@@ -1,189 +1,93 @@
-# Google Apps Script × JavaScript 辦公自動化應用班
+# Google Apps Script × AI 自動化實戰：從試算表到 LINE 智慧機器人
 
-> 54 小時完整課程：從 JavaScript 基礎到雲端自動化應用
-
-## 📚 課程簡介
-
-本課程結合 Google Apps Script（GAS）與 JavaScript，讓學生在學習程式語法的同時，立即看到真實的自動化與雲端整合效果。課程包含 10 個完整實作案例，涵蓋 Google Workspace 生態系統的各項應用。
-
-## 🎯 課程特色
-
-- ✅ **語法與實作並重**：邊學 JavaScript 語法，邊做出實用產品
-- ✅ **Google 生態整合**：充分運用 Google Workspace 服務
-- ✅ **70+ 練習題**：紮實的程式基礎訓練
-- ✅ **10 個實作專案**：從簡單到複雜的完整應用
-- ✅ **作品集導向**：課程結束即擁有完整作品集
+> 不用先學會 JavaScript，也能用 AI 做出真正能用的自動化系統。
+> 本 repo 為自學設計：照著單元順序走，每個單元都有觀念說明、AI 提示詞範例與動手實作。
 
 ---
 
-## 📖 課程大綱
+## 這門課適合誰
 
-### [單元 1：認識 Apps Script 與 JavaScript 基礎](./course-materials/unit-01-javascript-basics/)
-**時數：10 小時**
+- 想把重複的辦公室工作（整理表單、寄信、通知）交給程式的人
+- 沒寫過程式、或只懂一點點，但願意動手做的人
+- 想用 AI 幫忙寫程式，卻不知道怎麼問、怎麼檢查、怎麼除錯的人
 
-- GAS 簡介與 V8 runtime
-- JavaScript 變數與資料型別
-- 流程控制與函式
-- 陣列與物件操作
-- 錯誤處理與除錯
-- **產出：** 完成 70+ 個基礎練習題
+**先備條件：** 會用 Google 帳號、Google 試算表的基本操作。不需要會 JavaScript。
 
----
+## 這門課怎麼學
 
-### [單元 2：操作 Google Sheets](./course-materials/unit-02-google-sheets/)
-**時數：6 小時**
+本課程採用「**AI 寫程式碼，你懂觀念、會判斷**」的學習方式：
 
-- SpreadsheetApp 服務架構
-- 資料讀取與寫入
-- 格式化與進階操作
-- **實作案例 1：** [學生成績登錄系統](./course-materials/unit-02-google-sheets/case-study-01/)
+1. **理解觀念**：每個單元先用白話解釋這次要用到的程式觀念（變數、函式、陣列、物件、事件……）
+2. **向 AI 下指令**：使用單元提供的提示詞（prompt），請 AI（Gemini、ChatGPT、Claude 等）產生程式碼
+3. **讀懂並修改**：用學到的觀念讀懂 AI 給的程式，找到要改的地方
+4. **執行與除錯**：在 Apps Script 編輯器中執行，看懂錯誤訊息，再請 AI 協助修正
+5. **完成實作**：每個單元都有一個可以實際使用的成品
 
----
+> 學生不需要背語法，但要能回答：「這段程式在做什麼？資料從哪裡來、送到哪裡去？哪裡出錯了？」
 
-### [單元 3：自動寄信與通知](./course-materials/unit-03-email-notifications/)
-**時數：4 小時**
+## 最終成品
 
-- MailApp 與 GmailApp 服務
-- HTML 格式郵件與附件
-- 時間觸發器（Trigger）設定
-- **實作案例 2：** [自動寄送通知信](./course-materials/unit-03-email-notifications/case-study-02/)
-
----
-
-### [單元 4：檔案與雲端操作](./course-materials/unit-04-files-drive/)
-**時數：6 小時**
-
-- DriveApp 檔案與資料夾操作
-- 檔案權限與分享設定
-- **實作案例 3：** [Google Form 自動收集與統計](./course-materials/unit-04-files-drive/case-study-03/)
-- **實作案例 4：** [雲端硬碟整理助手](./course-materials/unit-04-files-drive/case-study-04/)
-- **實作案例 5：** [自動產出成績單 PDF](./course-materials/unit-04-files-drive/case-study-05/)
-
----
-
-### [單元 5：表單整合](./course-materials/unit-05-forms-integration/)
-**時數：4 小時**
-
-- FormApp 進階操作
-- 程式化建立與管理表單
-- 表單觸發器與自動化
-- **實作案例 6：** [簡易簽到系統](./course-materials/unit-05-forms-integration/case-study-06/)
-
----
-
-### [單元 6：建立簡易 Web App](./course-materials/unit-06-web-apps/)
-**時數：8 小時**
-
-- HTML Service 基礎
-- 前後端互動機制
-- HTML/CSS/JavaScript 基礎
-- **實作案例 7：** [每日報表寄送機器人](./course-materials/unit-06-web-apps/case-study-07/)
-- **實作案例 8：** [專案檔案上傳管理工具](./course-materials/unit-06-web-apps/case-study-08/)
-
----
-
-### [單元 7：API 整合應用](./course-materials/unit-07-api-integration/)
-**時數：6 小時**
-
-- UrlFetchApp 與 RESTful API
-- JSON 資料處理
-- API 錯誤處理與最佳實踐
-- **實作案例 9：** [天氣查詢 Web App](./course-materials/unit-07-api-integration/case-study-09/)
-
----
-
-### [單元 8：綜合實作展示](./course-materials/unit-08-final-project/)
-**時數：10 小時**
-
-- 專案規劃與需求分析
-- **實作案例 10：** [校內服務申請系統](./course-materials/unit-08-final-project/case-study-10/)（全功能整合）
-- 專案展示與分享
-- 作品集建立指引
-
----
-
-## 🚀 10 個完整實作案例
-
-| 編號 | 專案名稱 | 核心技能 | 單元 |
-|:---:|---------|---------|:----:|
-| 1️⃣ | 學生成績登錄系統 | SpreadsheetApp 操作 | 2 |
-| 2️⃣ | 自動寄送通知信 | MailApp + Trigger | 3 |
-| 3️⃣ | Google Form 自動收集與統計 | FormApp + Sheets 整合 | 4 |
-| 4️⃣ | 雲端硬碟整理助手 | DriveApp 檔案管理 | 4 |
-| 5️⃣ | 自動產出成績單 PDF | DriveApp + Docs Template | 4 |
-| 6️⃣ | 簡易簽到系統 | FormApp + 觸發器 | 5 |
-| 7️⃣ | 每日報表寄送機器人 | HTML Service + 定時觸發 | 6 |
-| 8️⃣ | 專案檔案上傳管理工具 | HTML 前端 + Drive API | 6 |
-| 9️⃣ | 天氣查詢 Web App | 外部 API + JSON 處理 | 7 |
-| 🔟 | 校內服務申請系統 | 全功能整合應用 | 8 |
-
----
-
-## 📂 教材結構
+課程結束時，你將完成一套整合系統：
 
 ```
-course-materials/
-├── shared-resources/          # 共用資源
-│   ├── instructor-guide.md    # 教學者指引
-│   ├── template-specifications.md
-│   └── gas-javascript-syntax-support.md
-├── unit-01-javascript-basics/ # 單元 1
-│   ├── lectures/              # 講義
-│   ├── examples/              # 範例程式碼
-│   ├── exercises/             # 練習題
-│   └── solutions/             # 練習題解答
-├── unit-02-google-sheets/     # 單元 2
-├── unit-03-email-notifications/
-├── unit-04-files-drive/
-├── unit-05-forms-integration/
-├── unit-06-web-apps/
-├── unit-07-api-integration/
-└── unit-08-final-project/
+ ┌──────────────────────┐        ┌───────────────────────┐        ┌──────────────┐
+ │ Google AI Studio 介面 │ ─────▶ │  Google Apps Script   │ ─────▶ │ Google 試算表 │
+ │  （AI 生成的網頁前端）  │ ◀───── │  （Web App / API）     │ ◀───── │  （資料庫）    │
+ └──────────────────────┘        └───────────┬───────────┘        └──────────────┘
+                                             │  ▲
+                                 Gemini API  │  │  LINE Messaging API
+                                             ▼  │
+                                   ┌─────────────────────┐
+                                   │  LINE 官方帳號機器人  │
+                                   │（推播通知、AI 智慧回覆）│
+                                   └─────────────────────┘
 ```
 
 ---
 
-## 🎓 學習路徑
+## 課程大綱（由淺至深）
 
-1. **基礎階段**（單元 1）：紮實的 JavaScript 語法訓練
-2. **服務整合階段**（單元 2-5）：學習各項 Google 服務 API
-3. **進階應用階段**（單元 6-7）：Web App 開發與外部 API 整合
-4. **綜合實作階段**（單元 8）：完整專案開發與作品集建立
+| 單元 | 主題 | 實作成品 |
+|:---:|------|---------|
+| 00 | [課前準備](./units/00-setup/) | 帳號、工具與 AI 助手就緒 |
+| 01 | [認識 Apps Script 與 AI 協作寫程式](./units/01-gas-and-ai-coding/) | 用 AI 寫出第一支自動化程式 |
+| 02 | [Google 試算表自動化](./units/02-google-sheets/) | 成績／訂單資料自動整理與統計 |
+| 03 | [Gmail、日曆與雲端硬碟](./units/03-gmail-calendar-drive/) | 自動寄送個人化通知信 |
+| 04 | [觸發器與 Google 表單整合](./units/04-triggers-and-forms/) | 報名表單自動回覆與每日彙整 |
+| 05 | [Web App 與 API 基礎](./units/05-web-app-and-api/) | 把試算表變成一個網路 API |
+| 06 | [在 Apps Script 中使用 Gemini AI](./units/06-gemini-api/) | AI 自動摘要與分類意見回饋 |
+| 07 | [用 Google AI Studio 打造前端介面](./units/07-ai-studio-frontend/) | AI 生成網頁介面串接試算表 |
+| 08 | [LINE 官方帳號與 Messaging API](./units/08-line-messaging-api/) | LINE 查詢與推播機器人 |
+| 09 | [LINE × Gemini 智慧客服機器人](./units/09-line-ai-chatbot/) | 會讀試算表資料的 AI 客服 |
+| 10 | [綜合專案：活動報名與通知系統](./units/10-final-project/) | AI Studio 介面 + GAS + LINE 完整系統 |
 
----
+### 學習路徑
 
-## 👨‍🏫 適合對象
-
-- 想學習程式設計的初學者
-- 需要辦公自動化技能的上班族
-- 想提升工作效率的教育工作者
-- 對雲端應用開發有興趣的學生
-
----
-
-## 📋 課前準備
-
-1. Google 帳號（建議使用測試帳號）
-2. 基本電腦操作能力
-3. 瀏覽器（建議使用 Chrome）
-4. 願意動手實作的學習態度
-
----
-
-## 📚 參考資源
-
-- [Google Apps Script 官方文件](https://developers.google.com/apps-script)
-- [JavaScript MDN 文件](https://developer.mozilla.org/zh-TW/docs/Web/JavaScript)
-- [課程共用資源](./course-materials/shared-resources/)
+- **基礎篇（00–02）**：認識環境、學會跟 AI 合作寫程式、操作試算表
+- **自動化篇（03–04）**：寄信、日曆、雲端硬碟、觸發器、表單
+- **連網篇（05–06）**：Web App、API、JSON，並讓程式擁有 AI 能力
+- **介面與通訊篇（07–09）**：AI Studio 前端介面、LINE 機器人
+- **整合篇（10）**：把所有元件組合成一套完整系統
 
 ---
 
-## 📝 授權說明
+## 共用資源
 
-本教材採用 [LICENSE](./LICENSE) 授權條款。
+- [AI 提示詞撰寫指南](./resources/ai-prompt-guide.md)：如何向 AI 描述需求、要求修改、請它除錯
+- [JavaScript 基本觀念速查](./resources/js-concepts.md)：看得懂 AI 程式碼所需的最少觀念
+- [常見錯誤與除錯](./resources/troubleshooting.md)：權限、部署、LINE Webhook 等常見問題
+- [名詞解釋](./resources/glossary.md)
 
----
+## 每個單元的結構
 
-## 💡 開始學習
+```
+units/XX-單元名稱/
+├── README.md        # 學習目標、觀念說明、實作步驟、自我檢核
+├── prompts/         # 本單元使用的 AI 提示詞
+├── code/            # 參考程式碼（AI 產生後經整理、可直接執行）
+└── exercises/       # 練習與挑戰題
+```
 
-👉 從 [單元 1：認識 Apps Script 與 JavaScript 基礎](./course-materials/unit-01-javascript-basics/) 開始你的學習之旅！
+## 授權
+
+見 [LICENSE](./LICENSE)。

@@ -1,0 +1,27 @@
+# 名詞解釋
+
+| 名詞 | 說明 |
+|------|------|
+| Google Apps Script（GAS） | Google 提供的雲端 JavaScript 執行環境，可操作 Google 各項服務 |
+| 函式（Function） | 一段有名字、可以重複執行的程式 |
+| 觸發器（Trigger） | 在特定事件發生時自動執行函式的設定 |
+| 事件物件（e） | 觸發器執行時傳入的資料，例如表單填答內容 |
+| Web App | 部署成網址的 Apps Script，可以接收網路請求 |
+| API | 讓程式之間互相溝通的介面 |
+| JSON | 程式之間交換資料的文字格式 |
+| GET / POST | 取得資料 / 送出資料的請求方式 |
+| 前端 / 後端 | 使用者看到的畫面 / 處理資料的伺服器程式 |
+| 指令碼屬性 | Apps Script 中保存金鑰等設定的地方，不會出現在程式碼中 |
+| Google AI Studio | Google 的 AI 開發平台，可取得 Gemini API 金鑰、用 Build 模式生成應用程式 |
+| Gemini API | 讓程式呼叫 Google Gemini 模型的介面 |
+| 提示詞（Prompt） | 給 AI 的指令或問題 |
+| 系統指示（System Instruction） | 設定 AI 角色與規則的提示詞 |
+| 結構化輸出 | 要求 AI 依指定格式（如 JSON）回傳結果 |
+| LINE 官方帳號 | 企業或個人在 LINE 上的帳號，可串接 Messaging API |
+| Messaging API | 讓程式透過 LINE 官方帳號收發訊息的介面 |
+| Webhook | 事件發生時，由對方伺服器主動呼叫你的網址 |
+| Channel access token | 呼叫 LINE Messaging API 時使用的憑證 |
+| Reply / Push | 回覆使用者訊息 / 主動傳送訊息 |
+| userId | LINE 使用者在你的官方帳號中的唯一識別碼 |
+| Flex Message | LINE 的卡片式訊息格式 |
+| CORS | 瀏覽器對跨網域請求的安全限制 |
