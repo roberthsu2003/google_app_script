@@ -22,7 +22,7 @@
 | 類型 | 檔案 | 說明 |
 |------|------|------|
 | 文件 | [`docs/line-setup.md`](./docs/line-setup.md) | **LINE 官方帳號與 Messaging API 設定步驟** |
-| 程式 | [`code/00-setup.gs`](./code/00-setup.gs) | 選單、設定 Token、檢查設定 |
+| 程式 | [`code/00-line-setup.gs`](./code/00-line-setup.gs) | 選單、設定 Token、檢查設定（檔名避開單元 05 的 `00-setup.gs`） |
 | 程式 | [`code/01-line.gs`](./code/01-line.gs) | **LINE 共用模組**（之後的單元都會使用） |
 | 程式 | [`code/02-webhook.gs`](./code/02-webhook.gs) | 接收 Webhook、分派事件、記錄、模擬測試 |
 | 程式 | [`code/03-api.gs`](./code/03-api.gs) | 活動 API ＋ LINE 分流（**取代**單元 07 的同名檔案） |

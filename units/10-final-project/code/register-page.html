@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>活動報名</title>
+<!--
+  單元 10 ｜ 參考報名網頁（單一 HTML 檔）
+  - 用途：和 AI Studio 產生的報名頁對照；無法使用 AI Studio 時的備案
+  - 只使用「公開」的 API（list、register、cancel），所以不需要也不可以放 API 金鑰
+  - 使用方式：把下面的 BASE_URL 換成你的 Web App 網址（/exec 結尾），用瀏覽器開啟
+  - 網址加上 ?event=E001 會直接開啟該活動的報名表（LINE「報名 E001」提供的連結）
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Noto Sans TC", sans-serif; background: #f5f7fb; color: #222; }
+  header { background: #1a73e8; color: #fff; padding: 20px; text-align: center; }
+  header h1 { margin: 0; font-size: 1.5rem; }
+  main { max-width: 960px; margin: 0 auto; padding: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.1); display: flex; flex-direction: column; gap: 6px; }
+  .card h3 { margin: 0; font-size: 1.1rem; }
+  .muted { color: #666; font-size: .9rem; }
+  .bar { height: 8px; background: #e8eaed; border-radius: 4px; overflow: hidden; }
+  .bar > div { height: 100%; background: #188038; }
+  .full .bar > div { background: #d93025; }
+  button { border: 0; border-radius: 8px; padding: 10px 14px; font-size: 1rem; cursor: pointer; background: #1a73e8; color: #fff; }
+  button:disabled { background: #bbb; cursor: not-allowed; }
+  button.secondary { background: #e8eaed; color: #222; }
+  input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; margin: 4px 0 12px; }
+  .panel { background: #fff; border-radius: 12px; padding: 16px; margin-top: 24px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  .msg { padding: 12px; border-radius: 8px; margin: 12px 0; white-space: pre-line; }
+  .msg.ok { background: #e6f4ea; } .msg.err { background: #fce8e6; }
+  dialog { border: 0; border-radius: 12px; width: min(420px, 92vw); padding: 20px; }
+  dialog::backdrop { background: rgba(0,0,0,.4); }
+  code { background: #f1f3f4; padding: 2px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header><h1>📅 活動報名</h1></header>
+<main>
+  <div id="status" class="muted">載入中…</div>
+  <div id="events" class="grid"></div>
+
+  <section class="panel">
+    <h2>取消報名</h2>
+    <label>報名編號<input id="cancelId" placeholder="例如 R0001"></label>
+    <label>Email<input id="cancelEmail" type="email" placeholder="報名時填寫的 Email"></label>
+    <button id="cancelBtn" class="secondary">取消報名</button>
+    <div id="cancelMsg"></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <h2 id="dlgTitle">報名</h2>
+  <div id="dlgBody">
+    <label>姓名<input id="name" maxlength="30"></label>
+    <label>Email<input id="email" type="email"></label>
+    <button id="submitBtn">送出報名</button>
+    <button class="secondary" onclick="dlg.close()">關閉</button>
+  </div>
+  <div id="dlgMsg"></div>
+</dialog>
+
+<script>
+  // ★ 換成你的 Web App 網址（/exec 結尾）
+  const BASE_URL = 'https://script.google.com/macros/s/你的部署ID/exec';
+
+  const $ = id => document.getElementById(id);
+  let events = [];
+  let current = null;
+
+  // GET：讀取資料
+  async function apiGet(action) {
+    const res = await fetch(`${BASE_URL}?action=${action}`);
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error);
+    return json.data;
+  }
+
+  // POST：用 text/plain 傳送 JSON 字串（避免 CORS 預檢，見單元 05）
+  async function apiPost(body) {
+    const res = await fetch(BASE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body),
+    });
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error);
+    return json.data;
+  }
+
+  // 防止活動名稱中的特殊字元被當成 HTML
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  async function loadEvents() {
+    try {
+      events = await apiGet('list');
+      $('status').textContent = `共 ${events.length} 個活動`;
+      render();
+      // 網址有 ?event=E001 時，直接開啟報名表
+      const id = new URLSearchParams(location.search).get('event');
+      if (id) openForm(id.toUpperCase());
+    } catch (err) {
+      $('status').innerHTML = `❌ 讀取失敗：${esc(err.message)}<br>請確認 BASE_URL 是否正確，並用瀏覽器直接開啟 <code>網址?action=list</code> 測試。`;
+    }
+  }
+
+  function render() {
+    $('events').innerHTML = events.map(e => {
+      const full = e['剩餘名額'] <= 0;
+      const pct = Math.min(100, Math.round(e['已報名'] / e['名額'] * 100));
+      return `<div class="card ${full ? 'full' : ''}">
+        <span class="muted">${esc(e['編號'])}</span>
+        <h3>${esc(e['名稱'])}</h3>
+        <div class="muted">📅 ${esc(e['日期'])}　📍 ${esc(e['地點'])}</div>
+        <div>${esc(e['說明'])}</div>
+        <div class="bar"><div style="width:${pct}%"></div></div>
+        <div class="muted">${full ? '已額滿' : `剩餘 ${e['剩餘名額']} / ${e['名額']} 位`}</div>
+        <button ${full ? 'disabled' : ''} onclick="openForm('${esc(e['編號'])}')">${full ? '已額滿' : '我要報名'}</button>
+      </div>`;
+    }).join('');
+  }
+
+  function openForm(id) {
+    current = events.find(e => e['編號'] === id);
+    if (!current) return;
+    $('dlgTitle').textContent = `報名：${current['名稱']}`;
+    $('dlgBody').style.display = '';
+    $('dlgMsg').innerHTML = '';
+    $('dlg').showModal();
+  }
+
+  $('submitBtn').onclick = async () => {
+    const btn = $('submitBtn');
+    btn.disabled = true;
+    btn.textContent = '送出中…';
+    try {
+      const r = await apiPost({
+        action: 'register',
+        data: { eventId: current['編號'], name: $('name').value, email: $('email').value },
+      });
+      $('dlgBody').style.display = 'none';
+      $('dlgMsg').innerHTML = `<div class="msg ok">✅ 報名成功！
+        報名編號：<b>${esc(r['報名編號'])}</b>
+        ${esc(r['日期'])}　${esc(r['地點'])}
+        確認信：${esc(r['確認信'])}</div>
+        <p>📅 <a href="${esc(r['日曆連結'])}" target="_blank">加入 Google 日曆</a></p>
+        <p>💬 想用 LINE 收到提醒？加入官方帳號後傳送：<br><code>綁定 ${esc(r['報名編號'])} ${esc($('email').value.trim())}</code></p>
+        <button class="secondary" onclick="dlg.close()">關閉</button>`;
+      loadEvents(); // 重新讀取剩餘名額
+    } catch (err) {
+      $('dlgMsg').innerHTML = `<div class="msg err">❌ ${esc(err.message)}</div>`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '送出報名';
+    }
+  };
+
+  $('cancelBtn').onclick = async () => {
+    if (!confirm('確定要取消報名嗎？')) return;
+    try {
+      const r = await apiPost({ action: 'cancel', id: $('cancelId').value, email: $('cancelEmail').value });
+      $('cancelMsg').innerHTML = `<div class="msg ok">已取消「${esc(r['活動名稱'])}」的報名。</div>`;
+      loadEvents();
+    } catch (err) {
+      $('cancelMsg').innerHTML = `<div class="msg err">❌ ${esc(err.message)}</div>`;
+    }
+  };
+
+  loadEvents();
+</script>
+</body>
+</html>

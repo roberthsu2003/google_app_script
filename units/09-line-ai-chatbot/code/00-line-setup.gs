@@ -1,8 +1,8 @@
 /**
- * 單元 09 ｜ 設定（取代單元 08 的 00-setup.gs）
+ * 單元 09 ｜ 設定（取代單元 08 的 00-line-setup.gs）
  *
  * 本單元的專案 = 單元 08 的專案，再加上本單元 code/ 的檔案：
- *   00-setup.gs、04-bot-commands.gs  → 取代單元 08 的同名檔案
+ *   00-line-setup.gs、04-bot-commands.gs → 取代單元 08 的同名檔案
  *   01-knowledge.gs、02-memory.gs、03-ai-chat.gs、05-chat-log.gs → 新增
  * Gemini 共用模組（單元 06 的 01-gemini.gs）在單元 07 時已經加入。
  */

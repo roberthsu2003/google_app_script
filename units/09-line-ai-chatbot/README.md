@@ -21,7 +21,7 @@
 
 | 檔案 | 說明 | 動作 |
 |------|------|------|
-| [`code/00-setup.gs`](./code/00-setup.gs) | 選單（加入本單元的項目）、設定管理員 | **取代**單元 08 的同名檔案 |
+| [`code/00-line-setup.gs`](./code/00-line-setup.gs) | 選單（加入本單元的項目）、設定管理員 | **取代**單元 08 的同名檔案 |
 | [`code/01-knowledge.gs`](./code/01-knowledge.gs) | 知識庫範例資料、整理成提示詞 | 新增 |
 | [`code/02-memory.gs`](./code/02-memory.gs) | 對話記憶 | 新增 |
 | [`code/03-ai-chat.gs`](./code/03-ai-chat.gs) | **AI 客服核心**：系統指示、結構化輸出、錯誤處理、模擬測試 | 新增 |
@@ -64,7 +64,7 @@
 
 ## 第 2 節：準備專案
 
-1. 開啟單元 08 的專案，加入本單元 `code/` 的 6 個檔案（`00-setup.gs`、`04-bot-commands.gs` **取代**舊版本）
+1. 開啟單元 08 的專案，加入本單元 `code/` 的 6 個檔案（`00-line-setup.gs`、`04-bot-commands.gs` **取代**舊版本）
 2. 確認有單元 06 的 `01-gemini.gs`，指令碼屬性有 `GEMINI_API_KEY`（單元 07 已加入）
 3. 重新整理試算表 → 選單「**③ 建立知識庫範例資料**」
 4. 在 LINE 傳「我的ID」給機器人，複製 userId → 選單「**④ 設定管理員 userId**」
