@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<!--
+  單元 07 ｜ 參考前端：活動平台（單一 HTML 檔）
+
+  用途：
+    1. 對照組：AI Studio 產生的介面應該要能做到這些功能
+    2. 備案：無法使用 Google AI Studio 的帳號（例如部分學校、公司帳號），可以用這個檔案完成本單元
+
+  使用方式：下載後用瀏覽器打開，在「設定」貼上 Web App 網址。
+
+  注意：這是純前端的檔案，管理功能的 API 金鑰會存在你自己瀏覽器的 localStorage 中，
+       只適合自己使用。要公開給別人使用的版本，請依 README 第 6 節把寫入功能移到伺服器端。
+-->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>活動平台</title>
+  <style>
+    :root { --main: #1a73e8; --bg: #f6f8fc; --danger: #d93025; --ok: #188038; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, "Noto Sans TC", sans-serif; background: var(--bg); color: #202124; }
+    header { background: var(--main); color: #fff; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    header h1 { margin: 0; font-size: 1.3rem; }
+    nav button { background: transparent; color: #fff; border: 1px solid #fff8; border-radius: 20px; padding: .3rem .9rem; cursor: pointer; }
+    nav button.active { background: #fff; color: var(--main); }
+    main { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .8rem; margin-bottom: 1rem; }
+    .stat { background: #fff; border-radius: 12px; padding: .8rem; text-align: center; box-shadow: 0 1px 3px #0002; }
+    .stat b { display: block; font-size: 1.6rem; color: var(--main); }
+    .toolbar { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
+    input, textarea { font: inherit; padding: .5rem; border: 1px solid #ccc; border-radius: 8px; }
+    .toolbar input[type=search] { flex: 1; min-width: 200px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .card { background: #fff; border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px #0002; display: flex; flex-direction: column; gap: .4rem; }
+    .card h3 { margin: 0; font-size: 1.1rem; }
+    .meta { color: #5f6368; font-size: .9rem; }
+    .bar { height: 8px; background: #e8eaed; border-radius: 4px; overflow: hidden; }
+    .bar div { height: 100%; background: var(--ok); }
+    .bar div.full { background: var(--danger); }
+    .badge { align-self: flex-start; font-size: .8rem; padding: .1rem .6rem; border-radius: 10px; background: #e6f4ea; color: var(--ok); }
+    .badge.full { background: #fce8e6; color: var(--danger); }
+    button.primary { background: var(--main); color: #fff; border: none; border-radius: 8px; padding: .5rem 1rem; cursor: pointer; font: inherit; }
+    button.danger { background: #fff; color: var(--danger); border: 1px solid var(--danger); border-radius: 8px; padding: .3rem .8rem; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: wait; }
+    form { background: #fff; border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px #0002; display: grid; gap: .6rem; margin-bottom: 1rem; }
+    form label { display: grid; gap: .2rem; font-size: .9rem; }
+    .row { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .row > * { flex: 1; }
+    .msg { padding: .7rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+    .msg.error { background: #fce8e6; color: var(--danger); }
+    .msg.info { background: #e8f0fe; color: var(--main); }
+    .hidden { display: none; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+    td, th { padding: .5rem; border-bottom: 1px solid #eee; text-align: left; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📅 活動平台</h1>
+    <nav>
+      <button data-tab="list" class="active">活動列表</button>
+      <button data-tab="admin">管理</button>
+      <button data-tab="settings">設定</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="msg" class="msg hidden"></div>
+
+    <!-- 活動列表（公開） -->
+    <section id="tab-list">
+      <div class="stats" id="stats"></div>
+      <div class="toolbar">
+        <input type="search" id="keyword" placeholder="搜尋活動名稱、地點、說明…">
+        <label><input type="checkbox" id="onlyAvailable"> 只顯示還有名額</label>
+      </div>
+      <div class="grid" id="list"></div>
+    </section>
+
+    <!-- 管理（需要金鑰） -->
+    <section id="tab-admin" class="hidden">
+      <form id="addForm">
+        <h3 style="margin:0">新增活動</h3>
+        <label>名稱 *<input name="名稱" required></label>
+        <div class="row">
+          <label>日期 *<input name="日期" type="date" required></label>
+          <label>名額 *<input name="名額" type="number" min="1" required></label>
+          <label>地點<input name="地點"></label>
+        </div>
+        <label>說明<textarea name="說明" rows="2"></textarea></label>
+        <div class="row" style="flex:0">
+          <button type="button" id="aiBtn">✨ AI 產生介紹</button>
+          <button class="primary" type="submit">新增</button>
+        </div>
+      </form>
+      <table>
+        <thead><tr><th>編號</th><th>名稱</th><th>日期</th><th>報名</th><th></th></tr></thead>
+        <tbody id="adminList"></tbody>
+      </table>
+    </section>
+
+    <!-- 設定 -->
+    <section id="tab-settings" class="hidden">
+      <form id="settingsForm">
+        <label>Web App 網址（/exec 結尾）<input name="url" required></label>
+        <label>API 金鑰（管理功能需要）<input name="key"></label>
+        <button class="primary" type="submit">儲存</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // ===== 設定 =====
+    const config = {
+      get url() { return localStorage.getItem('url') || ''; },
+      get key() { return localStorage.getItem('key') || ''; },
+    };
+    let events = [];
+
+    // ===== 呼叫 API =====
+    async function apiGet(params) {
+      const url = new URL(config.url);
+      Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+      const res = await fetch(url);
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error);
+      return json.data;
+    }
+
+    async function apiPost(body) {
+      const res = await fetch(config.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // 避免 CORS 預檢請求
+        body: JSON.stringify({ ...body, key: config.key }),
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error);
+      return json.data;
+    }
+
+    // ===== 畫面 =====
+    const $ = id => document.getElementById(id);
+    function showMsg(text, type = 'info') {
+      $('msg').textContent = text;
+      $('msg').className = 'msg ' + type;
+      if (type === 'info') setTimeout(() => $('msg').classList.add('hidden'), 3000);
+    }
+    const escape = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    function renderList() {
+      const k = $('keyword').value.trim().toLowerCase();
+      const shown = events.filter(e =>
+        (!k || [e.名稱, e.地點, e.說明].join(' ').toLowerCase().includes(k)) &&
+        (!$('onlyAvailable').checked || e.剩餘名額 > 0)
+      );
+      $('list').innerHTML = shown.length ? shown.map(e => {
+        const pct = Math.min(100, Math.round(e.已報名 / e.名額 * 100));
+        const full = e.剩餘名額 === 0;
+        return `<div class="card">
+          <span class="badge ${full ? 'full' : ''}">${full ? '已額滿' : '剩 ' + e.剩餘名額 + ' 位'}</span>
+          <h3>${escape(e.名稱)}</h3>
+          <div class="meta">📅 ${escape(e.日期)}　📍 ${escape(e.地點)}</div>
+          <div>${escape(e.說明)}</div>
+          <div class="bar"><div class="${full ? 'full' : ''}" style="width:${pct}%"></div></div>
+          <div class="meta">已報名 ${e.已報名} / ${e.名額}</div>
+        </div>`;
+      }).join('') : '<p>沒有符合的活動</p>';
+
+      $('adminList').innerHTML = events.map(e => `<tr>
+        <td>${e.編號}</td><td>${escape(e.名稱)}</td><td>${e.日期}</td><td>${e.已報名}/${e.名額}</td>
+        <td><button class="danger" data-delete="${e.編號}">刪除</button></td></tr>`).join('');
+    }
+
+    async function load() {
+      if (!config.url) { showMsg('請先到「設定」貼上 Web App 網址', 'error'); switchTab('settings'); return; }
+      $('list').innerHTML = '<p>載入中…</p>';
+      try {
+        const [list, stats] = await Promise.all([apiGet({ action: 'list' }), apiGet({ action: 'stats' })]);
+        events = list;
+        $('stats').innerHTML = [
+          ['活動數', stats.活動數], ['總名額', stats.總名額],
+          ['總報名', stats.總報名人數], ['整體報名率', stats.整體報名率 + '%'],
+        ].map(([t, v]) => `<div class="stat"><b>${v}</b>${t}</div>`).join('');
+        renderList();
+      } catch (err) {
+        $('list').innerHTML = '';
+        showMsg('讀取失敗：' + err.message, 'error');
+      }
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      ['list', 'admin', 'settings'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== name));
+    }
+
+    // ===== 事件 =====
+    document.querySelectorAll('nav button').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+    $('keyword').oninput = renderList;
+    $('onlyAvailable').onchange = renderList;
+
+    $('settingsForm').url.value = config.url;
+    $('settingsForm').key.value = config.key;
+    $('settingsForm').onsubmit = e => {
+      e.preventDefault();
+      localStorage.setItem('url', e.target.url.value.trim());
+      localStorage.setItem('key', e.target.key.value.trim());
+      showMsg('已儲存');
+      switchTab('list');
+      load();
+    };
+
+    $('aiBtn').onclick = async () => {
+      const f = $('addForm');
+      if (!f.名稱.value) return showMsg('請先輸入活動名稱', 'error');
+      $('aiBtn').disabled = true;
+      $('aiBtn').textContent = 'AI 撰寫中…';
+      try {
+        const r = await apiPost({ action: 'ai_describe', data: { 名稱: f.名稱.value, 日期: f.日期.value, 地點: f.地點.value } });
+        f.說明.value = r.說明;
+        showMsg('標語建議：' + r.標語);
+      } catch (err) {
+        showMsg('AI 產生失敗：' + err.message, 'error');
+      } finally {
+        $('aiBtn').disabled = false;
+        $('aiBtn').textContent = '✨ AI 產生介紹';
+      }
+    };
+
+    $('addForm').onsubmit = async e => {
+      e.preventDefault();
+      const f = e.target;
+      const data = { 名稱: f.名稱.value, 日期: f.日期.value, 名額: Number(f.名額.value), 地點: f.地點.value, 說明: f.說明.value };
+      const btn = f.querySelector('[type=submit]');
+      btn.disabled = true;
+      try {
+        const added = await apiPost({ action: 'add', data });
+        showMsg('已新增 ' + added.編號);
+        f.reset();
+        load();
+      } catch (err) {
+        showMsg('新增失敗：' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    $('adminList').onclick = async e => {
+      const id = e.target.dataset.delete;
+      if (!id || !confirm('確定要刪除 ' + id + '？')) return;
+      try {
+        await apiPost({ action: 'delete', id });
+        showMsg('已刪除 ' + id);
+        load();
+      } catch (err) {
+        showMsg('刪除失敗：' + err.message, 'error');
+      }
+    };
+
+    load();
+  </script>
+</body>
+</html>
