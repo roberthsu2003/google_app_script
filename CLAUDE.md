@@ -19,3 +19,9 @@
 - 金鑰一律存在指令碼屬性（`PropertiesService`），不可寫在程式碼或前端
 - 程式碼附繁體中文註解；試算表採批次讀寫
 - 前端呼叫 GAS Web App 的 POST 使用 `text/plain` 傳送 JSON 字串
+
+## Gemini 慣例（單元 06 起）
+- 一律使用 `units/06-gemini-api/code/01-gemini.gs` 共用模組（`askGemini`、`askGeminiJson`，options 支援 `system`、`history`）
+- REST `generateContent`；模型預設 `gemini-flash-latest`，可用指令碼屬性 `GEMINI_MODEL` 覆寫；不寫死特定版本名稱
+- 結構化輸出用 `responseMimeType` + `responseJsonSchema`；不使用 `temperature` 等取樣參數（新模型已棄用）
+- 提醒免費方案資料可能被用於改善產品；對外發送的 AI 內容遵守「人在迴圈中」
