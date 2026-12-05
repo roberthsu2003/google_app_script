@@ -35,6 +35,9 @@
 | Webhook「Verify」顯示錯誤，但實際傳訊正常 | Apps Script 回應會經過轉址 | 以實際傳訊測試為準，並查看 Apps Script 執行記錄 |
 | `Invalid reply token` | replyToken 已使用過或逾時 | 每個 replyToken 只回覆一次，處理太久時改用 Push |
 | 推播失敗 | 超過當月訊息則數 | 查看官方帳號方案與用量 |
+| 不確定 LINE 有沒有送到程式 | — | 看「LINE紀錄」工作表：沒有紀錄＝Webhook 設定或部署問題；有紀錄但沒回覆＝看備註欄的錯誤（單元 08） |
+| AI 客服一直回「暫時無法回答」 | Gemini 金鑰、額度或部署版本 | 看「對話紀錄」AI回答欄的錯誤訊息（單元 09） |
+| Apps Script 不允許新增同名檔案 | 不同單元的檔案同名 | 依單元 README 的檔案表「取代」或「新增」；單元 08 起 LINE 的設定檔名為 `00-line-setup.gs` |
 
 ## 除錯好習慣
 

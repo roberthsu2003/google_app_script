@@ -25,3 +25,9 @@
 - REST `generateContent`；模型預設 `gemini-flash-latest`，可用指令碼屬性 `GEMINI_MODEL` 覆寫；不寫死特定版本名稱
 - 結構化輸出用 `responseMimeType` + `responseJsonSchema`；不使用 `temperature` 等取樣參數（新模型已棄用）
 - 提醒免費方案資料可能被用於改善產品；對外發送的 AI 內容遵守「人在迴圈中」
+
+## LINE 與整合專案慣例（單元 08 起）
+- 一律使用 `units/08-line-messaging-api/code/01-line.gs` 共用模組（`lineReply`、`linePush`、`lineLoading`、`textMessage`…），Token 存指令碼屬性 `LINE_TOKEN`
+- 同一個 `doPost` 以 `destination` + `events` 分辨 LINE Webhook 與網頁 API；Apps Script 讀不到標頭，以 `LINE_BOT_USER_ID` 檢查 destination 代替簽章驗證
+- 單元 05～10 的檔案會放進同一個 Apps Script 專案：**檔名與全域函式／常數名稱不可重複**；後面單元要改前面的檔案時，提供同名「取代」版本並在 README 標明
+- `replyToken` 為 `'TEST'` 時只印出不送出，用於模擬測試
