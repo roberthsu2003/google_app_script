@@ -1,0 +1,21 @@
+# 專案說明（給 AI 協作者）
+
+本 repo 是「Google Apps Script × AI 自動化實戰」自學課程教材。
+
+## 課程原則
+- 全部使用繁體中文
+- 課程內容**不寫學習時數**
+- 由淺至深：單元 00 → 10，後面單元會重複使用前面單元的共用函式（`gemini.gs`、`line.gs`）
+- 學生不需要會 JavaScript，但要懂基本觀念；範例程式以「AI 產生 → 學生讀懂、修改」的方式教學，每個實作都附 AI 提示詞
+- 每個單元都要有實作成品，並可讓學生自學（步驟完整、附自我檢核）
+- 必須整合 Google AI Studio（Build 模式產生的前端介面，呼叫 GAS Web App）與 LINE（Messaging API，LINE Notify 已停止服務）
+
+## 結構
+- `units/XX-name/README.md`：單元主教材（學習目標、核心觀念、實作、提示詞、自我檢核）
+- `units/XX-name/prompts/`、`code/`、`exercises/`：提示詞、參考程式碼（`.gs`）、練習
+- `resources/`：共用資源（提示詞指南、JS 觀念速查、除錯、名詞解釋）
+
+## 程式碼慣例
+- 金鑰一律存在指令碼屬性（`PropertiesService`），不可寫在程式碼或前端
+- 程式碼附繁體中文註解；試算表採批次讀寫
+- 前端呼叫 GAS Web App 的 POST 使用 `text/plain` 傳送 JSON 字串
