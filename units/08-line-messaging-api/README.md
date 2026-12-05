@@ -42,7 +42,7 @@
 Channel access token 存在指令碼屬性 LINE_TOKEN。
 請寫：
 1. doPost(e)：解析 LINE 傳來的事件，處理 message（文字）與 follow 事件
-2. 收到「查詢 xxx」時，到試算表「商品」搜尋名稱包含 xxx 的資料並回覆
+2. 收到「查詢 xxx」時，呼叫單元 05 的 listEvents(xxx) 搜尋活動並回覆
 3. 其他文字回覆使用說明
 4. follow 事件時，把 userId 與時間記錄到「使用者」工作表
 5. replyMessage(replyToken, text) 與 pushMessage(userId, text) 兩個共用函式

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+  單元 05 ｜ API 測試頁
+  使用方式：下載這個檔案，用瀏覽器直接打開（雙擊），貼上你的 Web App 網址即可測試。
+  這個頁面示範「瀏覽器前端如何呼叫 Apps Script API」，單元 07 的 AI Studio 介面也是用同樣的方式。
+-->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>活動 API 測試頁</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 2em auto; padding: 0 1em; }
+    input, textarea, select, button { font-size: 1em; padding: .4em; margin: .2em 0; }
+    input[type=text], textarea { width: 100%; box-sizing: border-box; }
+    textarea { height: 7em; font-family: monospace; }
+    pre { background: #f4f4f4; padding: 1em; overflow: auto; max-height: 400px; }
+    .row { display: flex; gap: .5em; align-items: center; }
+    fieldset { margin-bottom: 1em; }
+  </style>
+</head>
+<body>
+  <h1>活動 API 測試頁</h1>
+
+  <fieldset>
+    <legend>設定</legend>
+    <label>Web App 網址（/exec 結尾）<input type="text" id="url"></label>
+    <label>API 金鑰（POST 時需要）<input type="text" id="key"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>GET 讀取</legend>
+    <div class="row">
+      <select id="getAction">
+        <option value="list">list 活動列表</option>
+        <option value="get">get 單一活動</option>
+        <option value="hello">hello 打招呼</option>
+      </select>
+      <input type="text" id="getParam" placeholder="keyword / id / name（可空白）">
+      <button onclick="doGet()">送出 GET</button>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>POST 寫入</legend>
+    <textarea id="postBody">{
+  "action": "add",
+  "data": { "名稱": "瀏覽器新增的活動", "日期": "2027-06-01", "地點": "線上", "名額": 20 }
+}</textarea>
+    <button onclick="doPost()">送出 POST</button>
+  </fieldset>
+
+  <h3>回應</h3>
+  <pre id="result">（尚未送出）</pre>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    // 記住網址與金鑰，重新整理後不用再貼
+    ['url', 'key'].forEach(id => {
+      $(id).value = localStorage.getItem(id) || '';
+      $(id).addEventListener('change', () => localStorage.setItem(id, $(id).value.trim()));
+    });
+
+    function show(data) { $('result').textContent = JSON.stringify(data, null, 2); }
+
+    async function doGet() {
+      const action = $('getAction').value;
+      const paramName = { list: 'keyword', get: 'id', hello: 'name' }[action];
+      const url = new URL($('url').value.trim());
+      url.searchParams.set('action', action);
+      if ($('getParam').value) url.searchParams.set(paramName, $('getParam').value);
+      show('讀取中…');
+      try {
+        const res = await fetch(url);          // GET：直接 fetch 網址
+        show(await res.json());
+      } catch (err) {
+        show('錯誤：' + err.message);
+      }
+    }
+
+    async function doPost() {
+      let body;
+      try { body = JSON.parse($('postBody').value); }
+      catch (err) { return show('JSON 格式錯誤：' + err.message); }
+      body.key = $('key').value.trim();
+      show('送出中…');
+      try {
+        const res = await fetch($('url').value.trim(), {
+          method: 'POST',
+          // ⚠️ 重點：使用 text/plain，避免瀏覽器先送「預檢請求」而被 Apps Script 拒絕（CORS）
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(body),
+        });
+        show(await res.json());
+      } catch (err) {
+        show('錯誤：' + err.message);
+      }
+    }
+  </script>
+</body>
+</html>
