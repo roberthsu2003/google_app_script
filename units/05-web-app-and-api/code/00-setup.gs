@@ -4,6 +4,7 @@
  * 執行 setup05()：
  *   1. 建立「活動」工作表（6 筆固定的範例活動）
  *   2. 產生一組 API 金鑰，存入指令碼屬性 API_KEY（已存在就不會重新產生）
+ *   3. 記下試算表 ID，供部署後的 Web App 使用
  * 本單元做出的「活動 API」會在單元 07（AI Studio 介面）、08（LINE 機器人）繼續使用。
  */
 
@@ -21,7 +22,7 @@ const SAMPLE_EVENTS = [
 
 function setup05() {
   // 1. 範例資料
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = saveCourseSpreadsheetId();
   let sheet = ss.getSheetByName(EVENT_SHEET);
   if (sheet) sheet.clear(); else sheet = ss.insertSheet(EVENT_SHEET);
   sheet.getRange(1, 1, SAMPLE_EVENTS.length, SAMPLE_EVENTS[0].length).setValues(SAMPLE_EVENTS);
@@ -36,5 +37,21 @@ function setup05() {
     props.setProperty('API_KEY', Utilities.getUuid().replace(/-/g, '').slice(0, 16));
   }
   console.log('✅ 範例資料建立完成');
-  console.log('API_KEY：' + props.getProperty('API_KEY') + '（在「專案設定 → 指令碼屬性」也看得到）');
+  console.log('API_KEY 可在「專案設定 → 指令碼屬性」查看');
+}
+
+// 從綁定的編輯器執行。既有專案可單獨執行，保留工作表資料。
+function saveCourseSpreadsheetId() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('請從課程試算表的「擴充功能 → Apps Script」執行 saveCourseSpreadsheetId');
+  PropertiesService.getScriptProperties().setProperty('COURSE_SPREADSHEET_ID', ss.getId());
+  console.log('已記錄課程試算表 ID');
+  return ss;
+}
+
+// Web App 在背景執行，依已儲存的 ID 開啟試算表。
+function getCourseSpreadsheet() {
+  const id = PropertiesService.getScriptProperties().getProperty('COURSE_SPREADSHEET_ID');
+  if (!id) throw new Error('找不到課程試算表 ID，請在綁定的編輯器執行 saveCourseSpreadsheetId');
+  return SpreadsheetApp.openById(id);
 }

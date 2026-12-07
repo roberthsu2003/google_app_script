@@ -1,8 +1,8 @@
 # 單元 04：觸發器與 Google 表單整合
 
-> 不用按執行，程式也會自己動：表單一送出就回覆、額滿自動關閉、每天早上自動彙整。
+> 完成後，送出一筆測試報名就會新增資料並寄出確認信。請用新的試算表練習。
 
-[← 上一單元](../03-gmail-calendar-drive/) ｜ [回課程首頁](../../README.md) ｜ [下一單元 →](../05-web-app-and-api/)
+[← 上一單元](../03-gmail-calendar-drive/) ｜ [回課程首頁](../../README.md)
 
 ## 學習目標
 
@@ -14,26 +14,6 @@
 - 用程式建立 Google 表單，並在送出時自動處理資料、寄送回覆
 - 設定時間驅動觸發器，並用程式安裝、查看、移除觸發器
 - 在「執行項目」中查看背景執行的紀錄與錯誤
-
-## 本單元檔案
-
-本單元的程式是**一套完整的報名系統**，請把 `code/` 的 7 個檔案全部放進同一個專案。
-
-| 類型 | 檔案 | 說明 |
-|------|------|------|
-| 程式 | [`code/00-config.gs`](./code/00-config.gs) | **設定區**：表單標題、場次名額、信件範本 |
-| 程式 | [`code/01-helpers.gs`](./code/01-helpers.gs) | 共用函式：`fillTemplate`、`getColumnMap` 等 |
-| 程式 | [`code/02-setup-form.gs`](./code/02-setup-form.gs) | 用程式建立表單並連結試算表 |
-| 程式 | [`code/03-simple-triggers.gs`](./code/03-simple-triggers.gs) | 簡單觸發器：`onOpen` 選單、`onEdit` 自動時間戳記 |
-| 程式 | [`code/04-form-auto-reply.gs`](./code/04-form-auto-reply.gs) | **實作核心**：表單送出 → 編號、正取／候補、寄信、額滿關閉 |
-| 程式 | [`code/05-daily-summary.gs`](./code/05-daily-summary.gs) | 每日報名彙整 |
-| 程式 | [`code/06-setup-triggers.gs`](./code/06-setup-triggers.gs) | 安裝、列出、移除觸發器 |
-| 提示詞 | [`prompts/01-form-auto-reply.md`](./prompts/01-form-auto-reply.md) | 分四步完成報名系統 |
-| 提示詞 | [`prompts/02-event-object.md`](./prompts/02-event-object.md) | 事件物件與觸發器除錯 |
-| 練習 | [`exercises/README.md`](./exercises/README.md) | 觀念、讀程式、實作、應用 |
-| 答案 | [`exercises/answers.md`](./exercises/answers.md)、[`answers-unit04.gs`](./exercises/answers-unit04.gs) | 練習題答案 |
-
----
 
 ## 第 1 節：事件驅動的觀念
 
@@ -71,7 +51,7 @@
 ### 步驟
 
 1. 建立新試算表「單元04報名系統」，開啟 Apps Script
-2. 把 `code/` 的 7 個檔案全部新增進專案，儲存
+2. 把[程式範例](./code/)的 7 個 `.gs` 檔新增進專案，儲存
 3. 重新整理試算表，選單列出現「**報名系統**」（這是 `onOpen` 的效果）
 4. 點「報名系統 → 建立待辦事項範例（onEdit）」，完成授權
 5. 在「待辦事項」工作表 B 欄選擇狀態 → C 欄自動出現時間；選「完成」→ 整列變綠
@@ -97,6 +77,8 @@ function onEdit(e) {
 | 時間驅動 | 通常不需要使用 `e` |
 
 > ⚠️ 直接在編輯器按「執行」觸發器函式時，沒有事件發生，`e` 是 `undefined`，會出現 `Cannot read properties of undefined`。這不是程式寫錯，是測試方式不對（見第 6 節）。
+
+用[事件物件提示詞](./prompts/02-event-object.md)比較編輯儲存格與送出表單時，`e` 分別提供哪些欄位。
 
 ---
 

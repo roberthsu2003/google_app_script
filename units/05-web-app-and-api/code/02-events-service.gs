@@ -116,7 +116,7 @@ function validateEvent(data, isNew) {
 }
 
 function getEventSheet() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(EVENT_SHEET);
+  const sheet = getCourseSpreadsheet().getSheetByName(EVENT_SHEET);
   if (!sheet) throw new Error('找不到「' + EVENT_SHEET + '」工作表，請先執行 setup05()');
   return sheet;
 }

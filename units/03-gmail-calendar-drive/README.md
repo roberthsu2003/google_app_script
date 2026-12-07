@@ -1,8 +1,8 @@
 # 單元 03：Gmail、日曆與雲端硬碟
 
-> 讓程式代替你寄信、排行程、整理檔案、產生文件。
+> 完成後，你會用範例名單寄出一封個人化通知給自己。請用新的試算表練習。
 
-[← 上一單元](../02-google-sheets/) ｜ [回課程首頁](../../README.md) ｜ [下一單元 →](../04-triggers-and-forms/)
+[← 上一單元](../02-google-sheets/) ｜ [回課程首頁](../../README.md)
 
 ## 學習目標
 
@@ -15,29 +15,10 @@
 - 用 Google 文件範本產生個人化 PDF
 - 說明每日寄信配額等服務限制，以及安全測試的方法
 
-## 本單元檔案
-
-| 類型 | 檔案 | 說明 |
-|------|------|------|
-| 程式 | [`code/00-sample-data.gs`](./code/00-sample-data.gs) | 建立「通知名單」與「活動」範例資料 |
-| 程式 | [`code/01-mail-basics.gs`](./code/01-mail-basics.gs) | 純文字、HTML、附件、配額、草稿、搜尋信件 |
-| 程式 | [`code/02-template.gs`](./code/02-template.gs) | `fillTemplate()` 範本共用函式 |
-| 程式 | [`code/03-send-notifications.gs`](./code/03-send-notifications.gs) | **實作參考答案**：個人化繳費通知信 |
-| 程式 | [`code/04-calendar.gs`](./code/04-calendar.gs) | 從試算表建立日曆活動、查詢、刪除 |
-| 程式 | [`code/05-drive.gs`](./code/05-drive.gs) | 資料夾、檔案、分類整理、搜尋、分享 |
-| 程式 | [`code/06-pdf-from-template.gs`](./code/06-pdf-from-template.gs) | **延伸實作**：文件範本 → PDF → 附件寄出 |
-| 提示詞 | [`prompts/01-send-notifications.md`](./prompts/01-send-notifications.md) | 個人化通知信 |
-| 提示詞 | [`prompts/02-calendar-drive.md`](./prompts/02-calendar-drive.md) | 日曆與雲端硬碟 |
-| 提示詞 | [`prompts/03-pdf-from-template.md`](./prompts/03-pdf-from-template.md) | 文件範本產生 PDF |
-| 練習 | [`exercises/README.md`](./exercises/README.md) | 觀念、讀程式、實作、應用 |
-| 答案 | [`exercises/answers.md`](./exercises/answers.md)、[`answers-unit03.gs`](./exercises/answers-unit03.gs) | 練習題答案 |
-
----
-
 ## 第 1 節：準備與安全測試原則
 
 1. 建立新的試算表「單元03練習」，開啟 Apps Script
-2. 把 `code/` 的檔案各自新增為指令碼檔案
+2. 把[程式範例](./code/)的 `.gs` 檔各自新增為指令碼檔案
 3. 執行 `createSampleData03`，產生「通知名單」與「活動」兩張工作表
 
 ### ⚠️ 寄信、建立活動、移動檔案都是「做了就收不回來」的動作
@@ -147,6 +128,8 @@
 ---
 
 ## 第 5 節：Google 日曆
+
+想改用自己的日曆或資料夾，可以用[日曆與雲端硬碟提示詞](./prompts/02-calendar-drive.md)調整範例。
 
 執行 [`code/04-calendar.gs`](./code/04-calendar.gs)：
 

@@ -22,24 +22,21 @@
 
 **A4.** 封鎖事件**沒有** `replyToken`，而且使用者已經封鎖了官方帳號，也收不到任何訊息。程式只需要更新名單，把狀態改成「已封鎖」，之後就不會再推播給他（推播給封鎖的人也不會成功）。
 
-**A5.** 看請求的內容。LINE 的 Webhook 內容一定有 `destination` 和 `events` 兩個欄位：
+**A5.** 看請求的內容形狀。教學 Webhook 路徑會辨識 `destination` 和 `events`，再檢查教學開關：
 ```javascript
 if (body.destination !== undefined && Array.isArray(body.events)) {
-  return handleLineWebhook(body);   // LINE
+  return handleLineWebhook(body);   // Webhook 格式
 }
 return handleRequest('POST', body); // 網頁 API
 ```
 
-**A6.** 不一定。LINE 要求 2 秒內回應 200，但 Apps Script 會先回應一次轉址，而且久沒使用時啟動較慢，所以 Verify 可能顯示錯誤。程式其實仍然會執行。請以「**實際傳訊息有沒有回應**」為準。
+**A6.** Apps Script 的文字回應可能經過轉址。對照 LINE 後台與 Apps Script「執行項目」確認何處失敗。正式入口須通過 Verify 並測試實際回覆。
 
 **A7.**
-- **完全沒有紀錄**：LINE 沒有把訊息送到你的程式。檢查 Webhook URL 是否正確（`/exec` 結尾）、是否已部署最新版本、存取權是否為「所有人」、「Use webhook」與官方帳號的 Webhook 是否開啟。
+- **完全沒有紀錄**：檢查教學直連開關、收件帳號、Webhook URL、部署版本與「Use webhook」。即使請求有送達，關閉直連時也會在寫入紀錄前結束。
 - **有紀錄但沒回覆**：程式收到了，但處理或回覆時出錯。看紀錄的「備註」欄，或 Apps Script 的「執行項目」中的錯誤訊息（例如 Token 錯誤、Flex 格式錯誤）。
 
-**A8.** 驗證簽章需要讀取請求的**標頭（header）**，但 Apps Script 的 `doPost(e)` 讀不到標頭。替代方法：檢查內容中的 `destination` 是否等於自己機器人的 userId（`LINE_BOT_USER_ID`）。這只能擋掉送錯的請求，無法完全防止偽造，所以：
-- 不要公開 Webhook 網址
-- 不要讓 LINE 訊息觸發危險的操作（例如刪除資料）
-- 正式、重要的服務應改用可以驗證簽章的伺服器
+**A8.** `destination` 核對收件帳號。`doPost(e)` 讀不到簽章標頭，正式服務要讓能讀取原始請求內容與標頭的入口先驗簽，通過後才處理事件。
 
 **A9.** 第一次執行時，程式還不知道哪些活動「已經通知過」。如果直接比對，現有的 6 個活動全部都會被當成新活動推播出去，浪費額度也打擾使用者。所以第一次只記錄現有活動，之後新增的才會通知。
 

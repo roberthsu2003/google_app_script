@@ -27,7 +27,7 @@ const SAMPLE_KB = [
 
 // 建立知識庫範例資料（已存在時不覆蓋）
 function setup09() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getCourseSpreadsheet();
   if (ss.getSheetByName(KB_SHEET)) {
     SpreadsheetApp.getUi().alert('「知識庫」工作表已存在，沒有覆蓋。');
     return;
@@ -47,7 +47,7 @@ function setup09() {
  */
 function getKnowledgeText() {
   const lines = ['【常見問答】'];
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(KB_SHEET);
+  const sheet = getCourseSpreadsheet().getSheetByName(KB_SHEET);
   if (sheet) {
     sheet.getDataRange().getValues().slice(1)
       .filter(r => r[1] && r[2])

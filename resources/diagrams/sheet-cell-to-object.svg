@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="390" viewBox="0 0 590 390" role="img" aria-labelledby="title desc">
+  <title id="title">同一格資料的三種表示方式</title>
+  <desc id="desc">試算表範圍 A1:C2 的第一列是標題。B2 的小明在完整二維陣列中是 values[1][1]，把第二列轉成物件後可用 record['姓名'] 取得。</desc>
+  <defs>
+    <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#49617a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="588" height="388" rx="24" fill="#f8fafc" stroke="#c9d6e2" stroke-width="2"/>
+  <g fill="#fff" stroke="#a8bccc" stroke-width="2">
+    <rect x="60" y="36" width="470" height="121" rx="10"/>
+    <rect x="60" y="194" width="470" height="64" rx="12"/>
+    <rect x="60" y="296" width="470" height="64" rx="12"/>
+  </g>
+  <rect x="243" y="116" width="141" height="40" fill="#fff0c2"/>
+  <g fill="none" stroke="#a8bccc" stroke-width="2">
+    <path d="M60 75h470M60 116h470M107 36v121M243 36v121M384 36v121"/>
+  </g>
+  <g fill="none" stroke="#49617a" stroke-width="2" marker-end="url(#end)">
+    <path d="M295 158v35"/>
+    <path d="M295 259v36"/>
+  </g>
+  <g font-family="system-ui, 'Noto Sans TC', 'PingFang TC', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">
+    <text x="175" y="63">A</text><text x="313" y="63">B</text><text x="457" y="63">C</text>
+    <text x="83" y="103">1</text><text x="175" y="103">座號</text><text x="313" y="103">姓名</text><text x="457" y="103">國文</text>
+    <text x="83" y="143">2</text><text x="175" y="143">1</text><text x="313" y="143" font-weight="700">小明</text><text x="457" y="143">85</text>
+    <text x="295" y="218" font-size="16">二維陣列從 0 開始數</text>
+    <text x="295" y="244" font-family="monospace, 'PingFang TC', sans-serif">values[1][1] → '小明'</text>
+    <text x="295" y="320" font-size="16">物件靠欄位名稱取值</text>
+    <text x="295" y="346" font-family="monospace, 'PingFang TC', sans-serif">record['姓名'] → '小明'</text>
+  </g>
+</svg>

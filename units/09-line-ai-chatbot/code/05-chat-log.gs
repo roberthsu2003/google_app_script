@@ -103,7 +103,7 @@ ${questions}`,
     }
   );
 
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getCourseSpreadsheet();
   const sheet = ss.getSheetByName('知識庫建議') || ss.insertSheet('知識庫建議');
   sheet.clear();
   const data = [['類別', '問題', '答案']].concat(result.建議.map(s => [s.類別, s.問題, s.答案]));
@@ -118,7 +118,7 @@ function getDisplayName(userId) {
 }
 
 function getLogSheet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getCourseSpreadsheet();
   let sheet = ss.getSheetByName(LOG_SHEET);
   if (!sheet) {
     sheet = ss.insertSheet(LOG_SHEET);

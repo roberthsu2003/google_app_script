@@ -1,8 +1,8 @@
 # 單元 08：LINE 官方帳號與 Messaging API
 
-> 讓 Apps Script 透過 LINE 跟使用者對話：查詢活動、接收新活動通知。
+> 完成後，你會在執行記錄看到 LINE 機器人的活動卡片。沿用單元 07 的 Apps Script 專案，先用模擬資料練習。
 
-[← 上一單元](../07-ai-studio-frontend/) ｜ [回課程首頁](../../README.md) ｜ [下一單元 →](../09-line-ai-chatbot/)
+[← 上一單元](../07-ai-studio-frontend/) ｜ [回課程首頁](../../README.md)
 
 ## 學習目標
 
@@ -15,41 +15,9 @@
 - 記錄使用者名單，在有新活動時主動通知訂閱者
 - 說明用 Apps Script 當 Webhook 的限制，並能排除常見問題
 
-## 本單元檔案
+## LINE 如何把訊息送到程式
 
-本單元的專案 = 單元 07 的活動 API 專案 + 本單元 `code/` 的檔案。
-
-| 類型 | 檔案 | 說明 |
-|------|------|------|
-| 文件 | [`docs/line-setup.md`](./docs/line-setup.md) | **LINE 官方帳號與 Messaging API 設定步驟** |
-| 程式 | [`code/00-line-setup.gs`](./code/00-line-setup.gs) | 選單、設定 Token、檢查設定（檔名避開單元 05 的 `00-setup.gs`） |
-| 程式 | [`code/01-line.gs`](./code/01-line.gs) | **LINE 共用模組**（之後的單元都會使用） |
-| 程式 | [`code/02-webhook.gs`](./code/02-webhook.gs) | 接收 Webhook、分派事件、記錄、模擬測試 |
-| 程式 | [`code/03-api.gs`](./code/03-api.gs) | 活動 API ＋ LINE 分流（**取代**單元 07 的同名檔案） |
-| 程式 | [`code/04-bot-commands.gs`](./code/04-bot-commands.gs) | 機器人指令 |
-| 程式 | [`code/05-flex.gs`](./code/05-flex.gs) | Flex Message 活動卡片 |
-| 程式 | [`code/06-users.gs`](./code/06-users.gs) | 使用者名單 |
-| 程式 | [`code/07-push-notify.gs`](./code/07-push-notify.gs) | 新活動推播通知 |
-| 提示詞 | [`prompts/01-line-webhook.md`](./prompts/01-line-webhook.md) | 分三步完成 LINE 機器人 |
-| 提示詞 | [`prompts/02-flex-message.md`](./prompts/02-flex-message.md) | 設計 Flex Message |
-| 練習 | [`exercises/README.md`](./exercises/README.md) | 觀念、讀程式、實作、應用 |
-| 答案 | [`exercises/answers.md`](./exercises/answers.md)、[`answers-unit08.gs`](./exercises/answers-unit08.gs) | 練習題答案 |
-
----
-
-## 第 1 節：LINE 機器人的運作方式
-
-```
-                 ① 使用者傳「活動」
- 使用者的 LINE ─────────────────▶ LINE 平台
-      ▲                             │ ② Webhook：把事件 POST 到你的網址
-      │                             ▼
-      │                    Apps Script（/exec）
-      │                    doPost → 判斷指令 → 讀取試算表
-      │                             │ ③ 呼叫 LINE 的 reply API
-      │   ④ 使用者收到卡片          ▼
-      └──────────────────────── LINE 平台
-```
+![LINE 收到使用者的訊息後送出 Webhook POST，程式讀取活動，再透過 Reply API 回覆。](../../resources/diagrams/api-and-webhook.svg)
 
 | 名詞 | 說明 |
 |------|------|
@@ -63,37 +31,29 @@
 
 ---
 
-## 第 2 節：建立官方帳號與設定
+## 準備專案並模擬「活動」
 
-依照 [`docs/line-setup.md`](./docs/line-setup.md) 的步驟完成：
+沿用單元 07 專案，開啟[本單元程式](./code/)。
 
-1. 建立 LINE 官方帳號
-2. 啟用 Messaging API
-3. 回應設定：**關閉自動回應**、**開啟 Webhook**
-4. 取得 Channel access token
-5. 設定 Webhook URL（下一節部署後才有網址）
+| 動作 | 檔案 |
+|------|------|
+| **取代** | `03-api.gs` |
+| **新增** | `00-line-setup.gs`、`01-line.gs`、`02-webhook.gs`、`04-bot-commands.gs`、`05-flex.gs`、`06-users.gs`、`07-push-notify.gs` |
 
----
-
-## 第 3 節：準備專案並部署
-
-1. 開啟單元 07 的專案，把本單元 `code/` 的 8 個檔案加入（`03-api.gs` **取代**舊的版本）
-2. 重新整理試算表 → 選單「**LINE 機器人 → ① 設定 LINE Token**」貼上 Token
-3. 選單「**② 檢查設定**」→ 全部打勾
-4. **不用 LINE 也能先測試**：選單「模擬：傳送「活動」」，到執行記錄查看機器人會回覆什麼
-5. 部署新版本（管理部署作業 → 編輯 → 新版本），網址不變
-6. 回到 LINE Developers Console，把 `/exec` 網址填入 **Webhook URL**，開啟「Use webhook」
-7. 用手機掃描 QR code 加入好友 → 收到歡迎訊息 🎉
+1. 儲存程式並重新整理試算表，確認出現「**LINE 機器人**」選單。
+2. 點「**模擬：傳送『活動』**」，或在編輯器執行 `simulateList`。授權後，執行記錄應印出 `【模擬回覆】` 和活動卡片 JSON。這一步只需要單元 05 的活動資料。
+3. 卡片沒有出現時，先確認單元 05 的 `COURSE_SPREADSHEET_ID` 及「活動」工作表，再看「執行項目」的錯誤。
+4. 要在手機上測試回覆與推播，依[LINE 測試帳號設定](./docs/line-setup.md)建立專用帳號，再啟用教學直連。模擬測試通過即可接著練習本單元的指令。
 
 ### 一個網址，兩種用途
 
-單元 07 的網頁和本單元的 LINE 都會 POST 到同一個網址。一個專案只能有一個 `doPost`，所以用內容來分辨：
+單元 07 的網頁 API 和本單元的教學 Webhook 共用同一個 `doPost`。程式依內容的形狀分流，Webhook 直連預設關閉。
 
 ```javascript
 function doPost(e) {
   const body = JSON.parse(e.postData.contents);
   if (body.destination !== undefined && Array.isArray(body.events)) {
-    return handleLineWebhook(body);   // LINE 送來的（一定有 destination 和 events）
+    return handleLineWebhook(body);   // Webhook 格式，來源驗證另由正式入口負責
   }
   return handleRequest('POST', body); // 網頁送來的 API 請求
 }
@@ -101,7 +61,7 @@ function doPost(e) {
 
 ---
 
-## 第 4 節：Webhook 事件
+### Webhook 事件
 
 LINE 送來的內容：
 
@@ -125,17 +85,13 @@ LINE 送來的內容：
 | `unfollow` | 封鎖 | 狀態改為「已封鎖」、取消訂閱 | ❌ |
 | `message` | 傳訊息 | 依指令回覆 | ✅ |
 
-### 看得到 LINE 送來什麼：「LINE紀錄」工作表
-
-Webhook 在背景執行，看不到過程。程式把每個事件都記錄到「**LINE紀錄**」工作表，出錯時備註欄會寫下原因。這是除錯最重要的工具。
-
-### 模擬測試
+教學直連收到的事件會記在「**LINE紀錄**」工作表，處理失敗時可查看備註與「執行項目」。
 
 `simulateText('活動')` 會自己組出一個假的事件，`replyToken` 設為 `'TEST'`。`lineReply` 看到 `'TEST'` 時不會真的送出，只把要回覆的內容印在執行記錄中。修改指令後，先用模擬測試，確認沒問題再部署。
 
 ---
 
-## 第 5 節：回覆、推播與訊息額度
+## 回覆與推播
 
 [`code/01-line.gs`](./code/01-line.gs) 是之後單元都會使用的共用模組：
 
@@ -155,9 +111,9 @@ Webhook 在背景執行，看不到過程。程式把每個事件都記錄到「
 
 ---
 
-## 第 6 節：指令、快速回覆與 Flex Message
+### 指令、快速回覆與 Flex Message
 
-### 指令（[`code/04-bot-commands.gs`](./code/04-bot-commands.gs)）
+從[指令處理程式](./code/04-bot-commands.gs)查看以下回覆：
 
 | 使用者傳 | 機器人回覆 |
 |---------|----------|
@@ -170,17 +126,13 @@ Webhook 在背景執行，看不到過程。程式把每個事件都記錄到「
 
 注意 `handleTextMessage` 直接呼叫單元 05 的 `listEvents()`：**資料層和入口分開的好處**，網頁和 LINE 共用同一套資料功能。
 
-### 快速回覆
-
-訊息下方的按鈕，按下去等於使用者傳出那段文字：
+**快速回覆**是訊息下方的按鈕。按下去等於使用者傳出那段文字：
 
 ```javascript
 textMessage('你想做什麼？', ['活動', '查詢 線上', '訂閱', '說明'])
 ```
 
-### Flex Message 卡片（[`code/05-flex.gs`](./code/05-flex.gs)）
-
-Flex Message 用 JSON 描述版面，可以做出左右滑動的卡片。卡片上的按鈕使用 `message` 動作，按下去會傳出「查詢 E001」，機器人就會回覆這個活動。
+**Flex Message 卡片**用 JSON 描述版面，可以做出左右滑動的卡片。卡片上的按鈕使用 `message` 動作，按下去會傳出「查詢 E001」，機器人就會回覆這個活動。[卡片範例](./code/05-flex.gs)
 
 設計自己的卡片：用官方的 [Flex Message Simulator](https://developers.line.biz/flex-simulator/) 拖拉設計，再用 [提示詞 02](./prompts/02-flex-message.md) 請 AI 改成函式。
 
@@ -188,16 +140,14 @@ Flex Message 用 JSON 描述版面，可以做出左右滑動的卡片。卡片�
 
 ---
 
-## 第 7 節：使用者名單與推播通知
+### 訂閱與新活動通知
 
-### 使用者名單（[`code/06-users.gs`](./code/06-users.gs)）
-
-要主動推播，就要知道對方的 `userId`。程式在使用者加入好友或傳訊息時，自動記錄到「**使用者**」工作表：
+要主動推播，就要知道對方的 `userId`。程式在使用者加入好友或傳訊息時，自動記錄到「**使用者**」工作表。[名單程式](./code/06-users.gs)
 
 | userId | 顯示名稱 | 加入時間 | 狀態 | 訂閱 | 最後互動 |
 |--------|---------|---------|------|------|---------|
 
-### 新活動通知（[`code/07-push-notify.gs`](./code/07-push-notify.gs)）
+若已設定專用 LINE 測試帳號，可用以下步驟驗證[新活動推播](./code/07-push-notify.gs)。
 
 1. 在 LINE 傳「訂閱」
 2. 選單「**立即檢查新活動並通知**」（第一次執行只記錄現有活動）
@@ -209,23 +159,17 @@ Flex Message 用 JSON 描述版面，可以做出左右滑動的卡片。卡片�
 
 ---
 
-## 第 8 節：用 Apps Script 當 Webhook 的限制
+## 正式部署的條件
 
-Apps Script 免費、容易上手，很適合學習與小型服務，但有幾個限制要知道：
+Apps Script Web App 無法讀取 `X-Line-Signature` 標頭。`destination` 只核對收件帳號。教學直連只使用專用測試帳號和假資料，練完後關閉。
 
-| 限制 | 影響 | 本單元的處理 |
-|------|------|------------|
-| LINE 要求 **2 秒內**回應 200，Apps Script 會先**轉址**、冷啟動也較慢 | 後台的「Verify」或錯誤統計可能顯示錯誤 | 不影響運作，以實際傳訊息測試為準；Webhook 重新傳送保持關閉，避免重複處理 |
-| `doPost` **讀不到請求標頭** | 無法驗證 `x-line-signature` 簽章 | 檢查 `destination` 是否為自己的機器人；不公開網址；不讓 LINE 訊息觸發危險操作 |
-| 每天的執行次數與時間有配額 | 使用者很多時可能不夠 | 適合小型服務；大量使用時改用 Cloud Run 等伺服器 |
-
-> 知道工具的限制，才能在對的地方使用它。
+正式服務須使用能讀取原始請求內容及標頭的入口，例如 Cloud Run。入口先驗證 LINE 簽章，通過後才處理，或經過已驗證的後端連線交給服務。正式環境應維持 Apps Script 的教學直連關閉。驗收時在 LINE 後台確認 Verify 成功，並測試使用者能收到回覆。[LINE 官方簽章文件](https://developers.line.biz/en/docs/messaging-api/verify-webhook-signature/)
 
 ---
 
-## 第 9 節：練習題
+## 練習與自我檢核
 
-完成 [`exercises/README.md`](./exercises/README.md)：
+先依[指令實作提示詞](./prompts/01-line-webhook.md)練習，再做[練習題](./exercises/README.md)。
 
 - **A. 觀念題**：Webhook 流程、Reply 與 Push、replyToken 時效、請求分流、Verify 錯誤、除錯判斷、簽章限制
 - **B. 讀程式**：新增指令、空字串處理、數量限制
@@ -234,7 +178,7 @@ Apps Script 免費、容易上手，很適合學習與小型服務，但有幾�
 
 ---
 
-## 常見問題
+**遇到問題時**
 
 **Q：傳訊息給機器人沒有反應？**
 A：依 [`docs/line-setup.md`](./docs/line-setup.md) 最後的檢查清單。最快的判斷方式：看「LINE紀錄」有沒有紀錄。
@@ -256,7 +200,7 @@ A：使用者封鎖了官方帳號，或在 LINE 的隱私設定中沒有同意�
 
 ---
 
-## 自我檢核
+**完成檢核**
 
 - [ ] 我能建立 LINE 官方帳號、啟用 Messaging API 並取得 Token
 - [ ] 我能說明 Webhook 的運作流程
@@ -264,7 +208,7 @@ A：使用者封鎖了官方帳號，或在 LINE 的隱私設定中沒有同意�
 - [ ] 我能說明 Reply 與 Push 的差別，以及哪一種會計入額度
 - [ ] 我能用「LINE紀錄」與模擬測試找出問題
 - [ ] 我能用 Flex Message 與快速回覆改善使用體驗
-- [ ] 我完成了 LINE 機器人：查詢活動、訂閱、新活動推播
+- [ ] 我用模擬測試驗證活動查詢，並能說明訂閱和新活動推播的流程
 - [ ] 我能說出用 Apps Script 當 Webhook 的限制
 
-全部打勾後，前往 [單元 09：LINE × Gemini 智慧客服機器人 →](../09-line-ai-chatbot/)
+接著學習 [單元 09：LINE × Gemini 智慧客服機器人 →](../09-line-ai-chatbot/)

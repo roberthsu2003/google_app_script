@@ -159,7 +159,7 @@ function formatDateTime(d) {
 }
 
 function getRegSheet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getCourseSpreadsheet();
   let sheet = ss.getSheetByName(REG_SHEET);
   if (!sheet) {
     sheet = ss.insertSheet(REG_SHEET);

@@ -1,6 +1,6 @@
 # 單元 10：綜合專案：活動報名與通知系統
 
-> 把整門課學到的元件組合起來：AI Studio 介面 + Apps Script 後端 + 試算表 + Gemini + LINE。
+> 完成後，你會從網頁送出一筆報名，並在試算表看到新增的資料。沿用單元 09 的專案，驗收網頁報名後再接 LINE 與提醒。
 
 [← 上一單元](../09-line-ai-chatbot/) ｜ [回課程首頁](../../README.md)
 
@@ -14,44 +14,9 @@
 - 處理真實系統的問題：多人同時操作、重複送出、身分確認、個資保護
 - 完成一套可以展示、可以實際使用的作品，並說明它的設計
 
-## 本單元檔案
+## 規劃報名系統
 
-| 類型 | 檔案 | 說明 |
-|------|------|------|
-| 規劃 | [`planning-template.md`](./planning-template.md) | **專案規劃範本**（含範例專案的填寫方式） |
-| 展示 | [`presentation-guide.md`](./presentation-guide.md) | 成果展示、作品集、評量規準 |
-| 程式 | [`code/00-line-setup.gs`](./code/00-line-setup.gs) | 選單（分類成子選單）、報名系統設定（**取代**） |
-| 程式 | [`code/03-api.gs`](./code/03-api.gs) | 活動與報名 API ＋ LINE 分流（**取代**） |
-| 程式 | [`code/04-bot-commands.gs`](./code/04-bot-commands.gs) | 加入報名指令（**取代**） |
-| 程式 | [`code/10-registration.gs`](./code/10-registration.gs) | **報名服務**：報名、取消、綁定 LINE、名單 |
-| 程式 | [`code/11-notify.gs`](./code/11-notify.gs) | 確認信、日曆連結、活動提醒、每日彙整 |
-| 程式 | [`code/12-line-registration.gs`](./code/12-line-registration.gs) | LINE 報名指令 |
-| 前端 | [`code/register-page.html`](./code/register-page.html) | 參考報名網頁（對照組與備案） |
-| 提示詞 | [`prompts/01`～`04`](./prompts/) | 規劃、後端、AI Studio 頁面、LINE 與自動化 |
-| 練習 | [`exercises/`](./exercises/README.md) | 系統理解、測試、延伸挑戰、自選題目 |
-
----
-
-## 第 1 節：系統架構
-
-```
- 學員（手機瀏覽器）                管理者                    學員（LINE）
-      │                             │                          │
-      ▼                             ▼                          ▼
- AI Studio 報名頁 ─── 公開 API ──┐  AI Studio 管理頁           LINE 官方帳號
- （list、register、cancel）      │  （伺服器端＋Secrets）         │ Webhook
-                                 ▼          │ 帶金鑰              ▼
-                     ┌───────────────────────────────────────────────┐
-                     │ Apps Script Web App（doGet / doPost，同一個網址）│
-                     │  活動服務（05）  報名服務（10）  AI 客服（09）    │
-                     └──┬──────────┬──────────┬──────────┬───────────┘
-                        ▼          ▼          ▼          ▼
-                     試算表       Gmail      Gemini     LINE 推播
-              活動、報名、使用者、   確認信、               活動提醒
-              知識庫、對話紀錄     每日彙整
-                        ▲
-                  時間觸發器：每天 8 點彙整、9 點提醒
-```
+![網頁與 LINE 共用 Apps Script，後端讀寫試算表、呼叫 Gemini，並以 Gmail 或 LINE 發通知。](../../resources/diagrams/course-architecture.svg)
 
 ### 功能與單元對照
 
@@ -68,28 +33,15 @@
 
 ---
 
-## 第 2 節：規劃先於程式
-
-真實的專案從規劃開始。打開 [`planning-template.md`](./planning-template.md)，它包含 8 個部分：
-
-1. 專案一句話
-2. 使用者故事（分「必做」與「加分」）
-3. 資料表設計
-4. 功能與單元對照
-5. API 規格
-6. 祕密與權限
-7. 測試清單
-8. 時程
-
-範例專案已經填好「範例」欄。**做自選題目的人**，用 [提示詞 01](./prompts/01-plan-with-ai.md) 和 AI 一起完成規劃，最後一步請 AI「扮演資深工程師檢查規劃」。
+先看[專案規劃範本](./planning-template.md)已填好的活動報名範例。做自選題目時，用[規劃提示詞](./prompts/01-plan-with-ai.md)和 AI 確認使用者故事、資料表與測試情境。
 
 > 💡 規劃完成後，之後每一份給 AI 的提示詞都可以附上它。AI 知道全貌，給的程式就更一致。
 
 ---
 
-## 第 3 節：準備專案
+## 準備專案
 
-本單元的專案 = 單元 09 的專案 + 本單元 `code/` 的 `.gs` 檔案。
+以單元 09 的專案為起點，加入[本單元程式](./code/)。
 
 | 動作 | 檔案 |
 |------|------|
@@ -108,21 +60,16 @@
 | 單元 09 | `01-knowledge.gs`、`02-memory.gs`、`03-ai-chat.gs`、`05-chat-log.gs` |
 | 單元 10 | `00-line-setup.gs`、`03-api.gs`、`04-bot-commands.gs`、`10-registration.gs`、`11-notify.gs`、`12-line-registration.gs` |
 
-指令碼屬性：`API_KEY`、`GEMINI_API_KEY`、`LINE_TOKEN`、`LINE_BOT_USER_ID`、`ADMIN_USER_ID`、`LINE_BASIC_ID`、`SITE_URL`，選填 `ADMIN_EMAIL`、`GEMINI_MODEL`。
+指令碼屬性：活動 API 使用 `COURSE_SPREADSHEET_ID`、`API_KEY`，Gemini 使用 `GEMINI_API_KEY`，LINE 功能使用 `LINE_TOKEN`、`LINE_BOT_USER_ID`、`ADMIN_USER_ID`、`LINE_BASIC_ID`、`SITE_URL`。選填 `ADMIN_EMAIL`、`GEMINI_MODEL`。
 </details>
 
-### 步驟
-
-1. 加入、取代檔案後，重新整理試算表，選單變成「**活動系統**」
-2. 選單「**③ 建立報名工作表與設定**」：建立「報名」工作表、取得 LINE 加好友 ID、在知識庫加入報名相關問答
-3. 選單「**⑥ 檢查設定**」（`SITE_URL` 等第 5 節做完網頁再設定）
-4. 選單「**模擬測試 → 網頁報名 → 綁定 LINE → 我的報名**」：會報名 E004 並寄確認信給你自己，到執行記錄與信箱確認
-5. 部署新版本（管理部署作業 → 編輯 → 新版本）
-6. 瀏覽器開啟 `你的網址?action=list`，確認 E004 的已報名人數增加了
+1. 加入、取代檔案後重新整理試算表，確認選單出現「**活動系統**」。
+2. 選「**③ 建立報名工作表與設定**」，確認出現「報名」工作表。已有知識庫的專案會補上報名問答，已有 LINE Token 的專案也會設定加好友 ID。
+3. 完成授權後，從「管理部署作業 → 編輯 → 新版本」更新部署。用瀏覽器開啟 `你的網址?action=list`，確認可看到 E004，並記下它目前的已報名人數。
 
 ---
 
-## 第 4 節：後端：報名服務
+## 報名頁與管理頁
 
 [`code/10-registration.gs`](./code/10-registration.gs) 和單元 05 的活動服務一樣，**只處理資料，不管請求從哪裡來**。網頁和 LINE 呼叫的是同一組函式。
 
@@ -171,29 +118,30 @@ if (method === 'POST' && PUBLIC_POST.indexOf(action) === -1) checkApiKey(params.
 
 ---
 
-## 第 5 節：前端：報名頁與管理頁
+### 送出第一筆網頁報名
 
-用 [提示詞 03](./prompts/03-ai-studio-pages.md) 在 AI Studio 產生：
+先完成**里程碑一：查活動、送報名、試算表新增一列**。使用 [AI Studio 頁面提示詞](./prompts/03-ai-studio-pages.md) 的「報名網頁（公開）」產生公開報名頁，也可以下載[參考報名頁](./code/register-page.html)，將 `BASE_URL` 換成你的 `/exec` 網址後用瀏覽器開啟。
 
-| 頁面 | 使用的 API | 金鑰 |
-|------|-----------|------|
-| **報名頁**（公開） | list、register、cancel | 不需要，前端直接呼叫 |
-| **管理頁** | stats、registrations | 經由**伺服器端路由**加上金鑰（單元 07 第 7 節） |
+1. 開啟報名頁，選 E004「試算表自動化」。姓名填「測試學員」，Email 填你自己的信箱。
+2. 送出後確認網頁顯示報名編號，「報名」工作表新增一列，E004 的已報名人數比剛才多 1。
+3. 再送一次相同資料，應看到已報名過的提示，工作表的筆數維持不變。若剛才已用同一封 Email 練過，先用原報名編號與 Email 取消舊的測試報名，再測一次。
 
-報名頁的重點：
-- 送出時停用按鈕，避免重複送出
-- 成功後顯示**報名編號**、**加入 Google 日曆**、**LINE 綁定說明**
-- 支援 `?event=E001`：LINE 傳「報名 E001」時提供的連結會直接開啟報名表
+讀不到活動時，先在瀏覽器測 `/exec?action=list`。能讀取卻無法報名時，到 Apps Script「執行項目」查看錯誤，並確認部署版本已更新。也可以先檢查確認信和「加入 Google 日曆」連結。寄信失敗時，仍可用報名工作表確認資料是否寫入。
 
-完成後：
-1. 發布應用程式（或把 [`code/register-page.html`](./code/register-page.html) 放到任何可以公開的網址）
-2. 選單「**⑤ 設定活動網站網址**」貼上網址
-
-> 無法使用 AI Studio 時，[`code/register-page.html`](./code/register-page.html) 提供完整的報名頁（把 `BASE_URL` 換成你的網址）。
+基本報名通過後，再用同一份提示詞的「管理頁」做管理頁。管理頁以伺服器端路由加入金鑰，呼叫 `stats` 和 `registrations`。發布報名頁後，從「**⑤ 設定活動網站網址**」貼上網址，讓 LINE 指令連到對應的報名表。
 
 ---
 
-## 第 6 節：LINE：綁定、查詢與取消
+## LINE 綁定、查詢與取消
+
+**里程碑二**。用剛才的報名編號和 Email 測試綁定，再用「我的報名」確認可找到同一筆。可以用僅限教學的 LINE 測試帳號，或把下列函式貼到 Apps Script 的新指令碼檔案，換成自己的測試資料，再執行 `testMyRegistration`：
+
+```javascript
+function testMyRegistration() {
+  simulateText('綁定 R0001 test@example.com');
+  simulateText('我的報名');
+}
+```
 
 網頁報名的人和 LINE 上的人，程式怎麼知道是同一個人？答案是**綁定**：
 
@@ -219,7 +167,9 @@ LINE 傳「綁定 R0001 me@gmail.com」→ 報名編號與 Email 都正確 → L
 
 ---
 
-## 第 7 節：自動化：提醒與彙整
+## 活動提醒與每日彙整
+
+**里程碑三**。用測試報名確認活動提醒與每日彙整。
 
 [`code/11-notify.gs`](./code/11-notify.gs)：
 
@@ -234,9 +184,7 @@ LINE 傳「綁定 R0001 me@gmail.com」→ 報名編號與 Email 都正確 → L
 
 ---
 
-## 第 8 節：測試、展示與作品集
-
-### 完整流程測試
+## 驗收與展示
 
 | # | 情境 | 預期結果 |
 |---|------|---------|
@@ -257,7 +205,7 @@ LINE 傳「綁定 R0001 me@gmail.com」→ 報名編號與 Email 都正確 → L
 
 ---
 
-## 第 9 節：延伸挑戰與自選題目
+### 延伸挑戰與自選題目
 
 [`exercises/README.md`](./exercises/README.md)：
 
@@ -268,7 +216,7 @@ LINE 傳「綁定 R0001 me@gmail.com」→ 報名編號與 Email 都正確 → L
 
 ---
 
-## 常見問題
+### 排查常見錯誤
 
 **Q：網頁報名成功，但沒收到確認信？**
 A：看回傳的「確認信」欄位。「寄送失敗」時到 Apps Script「執行項目」查看錯誤；也檢查垃圾郵件匣。MailApp 每天有寄送數量限制。
@@ -290,7 +238,7 @@ A：範例專案的必做功能包含兩者，因為「同一套後端服務多�
 
 ---
 
-## 完成檢核
+### 完成檢核
 
 - [ ] 我完成了專案規劃（使用者故事、資料表、API、祕密與權限）
 - [ ] 網頁介面可以查詢活動、送出報名與取消

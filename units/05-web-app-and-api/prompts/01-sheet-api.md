@@ -1,6 +1,6 @@
 # 提示詞 01：把試算表變成 API（本單元實作）
 
-> 先執行 `setup05()` 建立「活動」工作表與 API 金鑰。建議分三步完成。
+> 先執行 `setup05()` 建立「活動」工作表、API 金鑰並記錄試算表 ID。已有範例資料的專案只需執行 `saveCourseSpreadsheetId()`。建議分三步完成。
 
 ## 第 1 步：資料層
 
@@ -10,7 +10,7 @@
 編號 | 名稱 | 日期 | 地點 | 名額 | 已報名 | 說明
 E001	Apps Script 入門工作坊	2027-01-09	台北教室A	30	12	從零開始認識 Google Apps Script
 
-請寫一個「只負責操作試算表」的資料層：
+專案的 00-setup.gs 已提供 getCourseSpreadsheet()，它會依儲存的試算表 ID 開啟資料。請用這個函式寫資料層，讓部署為 Web App 時也能操作試算表：
 1. listEvents(keyword)：回傳物件陣列，keyword 有值時在名稱、地點、說明中搜尋；
    日期轉成 yyyy-MM-dd 文字；每筆加上「剩餘名額」＝名額 − 已報名
 2. getEvent(id)：回傳單一活動，找不到就 throw new Error('找不到活動：...')

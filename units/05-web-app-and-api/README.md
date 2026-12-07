@@ -1,8 +1,8 @@
 # 單元 05：Web App 與 API 基礎
 
-> 把 Apps Script 部署成網址，讓網頁、LINE、其他程式都能跟它溝通。這是後面串接 AI Studio 與 LINE 的關鍵。
+> 完成後，透過 Web App 網址就能查詢試算表裡的活動。請用新的試算表練習，並保留這個專案供單元 07～10 使用。
 
-[← 上一單元](../04-triggers-and-forms/) ｜ [回課程首頁](../../README.md) ｜ [下一單元 →](../06-gemini-api/)
+[← 上一單元](../04-triggers-and-forms/) ｜ [回課程首頁](../../README.md)
 
 ## 學習目標
 
@@ -15,35 +15,11 @@
 - 用 `UrlFetchApp` 呼叫自己的 API 與外部 API
 - 說明 Web App 公開存取的風險，並用金鑰保護寫入操作
 
-## 本單元檔案
-
-| 類型 | 檔案 | 說明 |
-|------|------|------|
-| 程式 | [`code/00-setup.gs`](./code/00-setup.gs) | 建立「活動」範例資料與 API 金鑰 |
-| 程式 | [`code/01-json-basics.gs`](./code/01-json-basics.gs) | JSON 的轉換、巢狀結構、日期問題 |
-| 程式 | [`code/02-events-service.gs`](./code/02-events-service.gs) | **資料層**：活動的查詢、新增、修改、刪除 |
-| 程式 | [`code/03-api.gs`](./code/03-api.gs) | **API 入口**：`doGet`、`doPost`、路由、金鑰檢查 |
-| 程式 | [`code/04-test-client.gs`](./code/04-test-client.gs) | 用 `UrlFetchApp` 測試 API |
-| 程式 | [`code/05-fetch-open-data.gs`](./code/05-fetch-open-data.gs) | 呼叫外部匯率 API、快取 |
-| 工具 | [`code/api-tester.html`](./code/api-tester.html) | 在瀏覽器中測試 API 的網頁 |
-| 提示詞 | [`prompts/01-sheet-api.md`](./prompts/01-sheet-api.md) | 分三步把試算表變成 API |
-| 提示詞 | [`prompts/02-api-spec.md`](./prompts/02-api-spec.md) | 整理 API 規格（單元 07 會用到） |
-| 提示詞 | [`prompts/03-call-external-api.md`](./prompts/03-call-external-api.md) | 呼叫外部 API |
-| 練習 | [`exercises/README.md`](./exercises/README.md) | 觀念、讀程式、實作、應用 |
-| 答案 | [`exercises/answers.md`](./exercises/answers.md)、[`answers-unit05.gs`](./exercises/answers-unit05.gs) | 練習題答案 |
-
----
-
 ## 第 1 節：前端、後端與 API
 
-```
-   前端（使用者看到的畫面）              後端（處理資料的程式）
- ┌─────────────────────┐   請求    ┌───────────────────────┐      ┌──────────┐
- │ 網頁、LINE、App       │ ───────▶ │ Apps Script Web App   │ ───▶ │ 試算表    │
- │                     │ ◀─────── │ doGet / doPost        │ ◀─── │          │
- └─────────────────────┘   回應    └───────────────────────┘      └──────────┘
-                         （JSON）
-```
+![瀏覽器發出 GET 並從 doGet 取得 JSON。LINE 收到訊息時發出 Webhook POST，程式再呼叫 Reply API 傳送回覆。](../../resources/diagrams/api-and-webhook.svg)
+
+本單元先做上半部的活動查詢。Apps Script 收到請求後讀取試算表，再把活動資料包成 JSON 回給瀏覽器。下半部的 LINE 事件會在單元 08 實作。
 
 | 名詞 | 白話說明 | 本單元的例子 |
 |------|---------|------------|
@@ -90,8 +66,8 @@ JSON 長得很像 JavaScript 的物件，但它是**文字**：
 ## 第 3 節：準備資料與資料層
 
 1. 建立新試算表「單元05活動API」，開啟 Apps Script
-2. 把 `code/` 中 6 個 `.gs` 檔案新增進專案
-3. 執行 `setup05`：建立「活動」工作表，並產生 API 金鑰（存在指令碼屬性 `API_KEY`）
+2. 把[程式範例](./code/)中的 6 個 `.gs` 檔案新增進專案
+3. 執行 `setup05`，建立「活動」工作表，並在指令碼屬性儲存 `API_KEY` 與 `COURSE_SPREADSHEET_ID`
 4. 執行 `02-events-service.gs` 的 `testService`，確認資料層可以讀取
 
 ### 為什麼要分成「資料層」和「入口」？
@@ -109,9 +85,13 @@ JSON 長得很像 JavaScript 的物件，但它是**文字**：
 
 這樣同一套資料功能可以給網頁、LINE、編輯器共用，修改一處、處處生效。
 
+Web App 在背景執行時，資料層依已儲存的 ID 用 `SpreadsheetApp.openById()` 開啟試算表。已有專案時，請依[既有專案更新步驟](../../resources/troubleshooting.md#更新既有專案的試算表設定)保留活動資料並更新部署。
+
 ---
 
 ## 第 4 節：doGet、doPost 與路由
+
+想自己從資料層開始寫，可以用[試算表 API 提示詞](./prompts/01-sheet-api.md)逐步完成。
 
 ### 入口函式
 
@@ -144,7 +124,7 @@ const ROUTES = {
 
 ### 不用部署就能測試
 
-執行 `testDoGet`、`testDoPost`：它們自己組出一個假的 `e` 物件交給 `doGet` / `doPost`，結果印在執行記錄中。**先在編輯器測試成功，再部署**，可以省下很多時間。
+先在編輯器執行 `testDoGet`，應看到「線上」活動與查無 E999 的結果。再執行 `testDoPost`，應看到「日期」為必填，活動筆數保持不變。這兩個函式會組出模擬的 `e` 物件，讓你在部署前檢查路由與驗證。
 
 ---
 
@@ -173,7 +153,7 @@ const ROUTES = {
 你的網址?action=get&id=E003
 ```
 
-應該看到 JSON 回應。
+**部署驗收**。用無痕視窗開啟以 `/exec?action=list` 結尾的網址。剛完成 `setup05` 時，JSON 應有 `"ok": true`，且 `data` 有 6 筆、編號 E001～E006。只測 `hello` 只能確認網址可呼叫。若 `list` 失敗，先在專案設定確認 `COURSE_SPREADSHEET_ID`，再到「執行項目」查看錯誤。
 
 ### 測試 POST
 
@@ -233,7 +213,7 @@ JSON.parse(res.getContentText()); // 回應內容
 
 ### 延伸實作：匯率
 
-執行 [`code/05-fetch-open-data.gs`](./code/05-fetch-open-data.gs) 的 `updateRateSheet`：呼叫免金鑰的匯率 API，把常用幣別的匯率寫入「匯率」工作表。
+執行 [`code/05-fetch-open-data.gs`](./code/05-fetch-open-data.gs) 的 `updateRateSheet`，把常用幣別的匯率寫入「匯率」工作表。想換一個資料來源時，使用[外部 API 提示詞](./prompts/03-call-external-api.md)。
 
 程式中示範了兩個好習慣：
 
@@ -269,8 +249,8 @@ A：不行。一個專案只有一個 Web App 入口，用路由表依 `action` 
 **Q：網址最後是 `/dev`，別人打不開？**
 A：`/dev` 是「測試部署作業」的網址，只有你自己登入時能用。給別人要用 `/exec` 的網址。
 
-**Q：Apps Script 可以回傳 HTTP 狀態碼（例如 404）嗎？**
-A：不行，Web App 一律回傳 200。所以用回應中的 `ok` 和 `error` 表示成功或失敗。
+**Q：前端怎麼知道找不到活動？**
+A：本單元用 ContentService 回傳 JSON，程式透過 `ok` 和 `error` 回報查詢結果。瀏覽器仍可能遇到登入、轉址或其他 HTTP 錯誤。
 
 **Q：網頁呼叫時出現 CORS 錯誤？**
 A：POST 請用 `Content-Type: text/plain`（見 `api-tester.html`），並確認網址是 `/exec` 結尾、存取權為「所有人」。
@@ -286,6 +266,6 @@ A：POST 請用 `Content-Type: text/plain`（見 `api-tester.html`），並確�
 - [ ] 我能說明「所有人」存取權的風險，以及金鑰的兩種等級
 - [ ] 我能用 `UrlFetchApp` 呼叫 API 並檢查狀態碼
 - [ ] 我完成了活動 API，並用瀏覽器與 `api-tester.html` 測試成功
-- [ ] 我把 API 規格與網址記錄下來，準備在單元 07 使用
+- [ ] 我用 [API 規格範本](./prompts/02-api-spec.md)記錄了請求格式與網址，準備在單元 07 使用
 
-全部打勾後，前往 [單元 06：在 Apps Script 中使用 Gemini AI →](../06-gemini-api/)
+接著學習 [單元 06：在 Apps Script 中使用 Gemini AI →](../06-gemini-api/)

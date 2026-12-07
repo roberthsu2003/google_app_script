@@ -2,17 +2,14 @@
 
 > 本單元的程式已經完整提供在 `code/`。這些提示詞用來：請 AI 解釋程式、或寫出你自己的版本後和參考答案比較。
 
-## 第 1 步：鸚鵡機器人（確認 Webhook 連通）
+## 第 1 步：用模擬資料做鸚鵡機器人
 
 ```
-我要用 Google Apps Script 當 LINE Messaging API 的 Webhook。
-Channel access token 存在指令碼屬性 LINE_TOKEN。
-請寫：
-1. doPost(e)：解析 e.postData.contents，對每個 events 中的文字訊息，原封不動回覆相同的文字
-2. lineReply(replyToken, messages)：呼叫 https://api.line.me/v2/bot/message/reply
-3. 一定要回傳 ContentService.createTextOutput('OK')
-4. 把收到的事件記錄到「LINE紀錄」工作表（時間、事件類型、userId、文字）
-請加上繁體中文註解，並說明在 LINE Developers Console 要設定哪些項目。
+我要在 Google Apps Script 編輯器用假資料練習 LINE 事件。專案已有 lineReply；replyToken 為 TEST 時會把回覆印在執行記錄。
+1. 寫一個接收事件物件的函式，從文字事件讀取 message.text，再用 lineReply 回覆同一句話。
+2. 寫一個模擬函式，用 TEST 和文字「活動」測試，執行記錄應印出相同文字。
+3. 保留原本的 doPost 與教學直連開關，練習使用模擬函式。
+請加上繁體中文註解。
 ```
 
 ## 第 2 步：指令與卡片

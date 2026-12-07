@@ -16,10 +16,14 @@
  */
 
 function handleLineWebhook(body) {
-  // 安全檢查：destination 必須是自己的機器人（Apps Script 讀不到簽章標頭，用這個方式替代）
-  const botId = PropertiesService.getScriptProperties().getProperty('LINE_BOT_USER_ID');
-  if (botId && body.destination !== botId) {
-    console.warn('destination 不符，忽略這個請求：' + body.destination);
+  // Apps Script Web App 無法讀取 LINE 簽章標頭。僅在隔離的教學專案手動開放直連。
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('LINE_LAB_WEBHOOK_ENABLED') !== 'true') {
+    return ContentService.createTextOutput('ignored');
+  }
+  const botId = props.getProperty('LINE_BOT_USER_ID');
+  if (!botId || body.destination !== botId) {
+    console.warn('尚未設定 LINE_BOT_USER_ID 或 destination 不符，忽略這個請求');
     return ContentService.createTextOutput('ignored');
   }
 
@@ -71,7 +75,7 @@ function handleLineEvent(event) {
  * Webhook 在背景執行，看不到執行過程；有紀錄才能知道 LINE 到底送了什麼來。
  */
 function logLineEvent(event, note) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getCourseSpreadsheet();
   let sheet = ss.getSheetByName('LINE紀錄');
   if (!sheet) {
     sheet = ss.insertSheet('LINE紀錄');

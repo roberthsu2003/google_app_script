@@ -44,7 +44,7 @@ function getSubscribers() {
 }
 
 function getUserSheet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getCourseSpreadsheet();
   let sheet = ss.getSheetByName(USER_SHEET);
   if (!sheet) {
     sheet = ss.insertSheet(USER_SHEET);
