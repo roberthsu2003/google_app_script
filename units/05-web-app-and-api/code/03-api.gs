@@ -96,6 +96,7 @@ function testDoGet() {
 
 function testDoPost() {
   const key = PropertiesService.getScriptProperties().getProperty('API_KEY');
-  const body = { action: 'add', key: key, data: { 名稱: '測試活動', 日期: '2027-04-01', 名額: 10 } };
+  // 故意省略日期，確認伺服器會驗證欄位，也保留原本的 6 筆範例活動。
+  const body = { action: 'add', key: key, data: { 名稱: '測試活動', 名額: 10 } };
   console.log(doPost({ postData: { contents: JSON.stringify(body) } }).getContent());
 }

@@ -27,7 +27,8 @@
 - 提醒免費方案資料可能被用於改善產品；對外發送的 AI 內容遵守「人在迴圈中」
 
 ## LINE 與整合專案慣例（單元 08 起）
+- 單元 05 起，Web App 的資料層使用 `getCourseSpreadsheet()`，依指令碼屬性 `COURSE_SPREADSHEET_ID` 開啟試算表。更新既有專案可執行 `saveCourseSpreadsheetId` 保留資料
 - 一律使用 `units/08-line-messaging-api/code/01-line.gs` 共用模組（`lineReply`、`linePush`、`lineLoading`、`textMessage`…），Token 存指令碼屬性 `LINE_TOKEN`
-- 同一個 `doPost` 以 `destination` + `events` 分辨 LINE Webhook 與網頁 API；Apps Script 讀不到標頭，以 `LINE_BOT_USER_ID` 檢查 destination 代替簽章驗證
+- 同一個 `doPost` 以 `destination` + `events` 分辨 LINE Webhook 與網頁 API；Apps Script 讀不到標頭，教學直連需手動設 `LINE_LAB_WEBHOOK_ENABLED=true`，`LINE_BOT_USER_ID` 只核對收件帳號。正式入口需先驗證 LINE 簽章
 - 單元 05～10 的檔案會放進同一個 Apps Script 專案：**檔名與全域函式／常數名稱不可重複**；後面單元要改前面的檔案時，提供同名「取代」版本並在 README 標明
 - `replyToken` 為 `'TEST'` 時只印出不送出，用於模擬測試

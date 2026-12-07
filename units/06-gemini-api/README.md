@@ -1,8 +1,8 @@
 # 單元 06：在 Apps Script 中使用 Gemini AI
 
-> 不只是用 AI 寫程式，而是讓你的程式本身具備 AI 能力：摘要、分類、翻譯、擷取資訊、撰寫回覆。
+> 完成後，你會在試算表看到 AI 整理的回饋摘要與分類。請用新的試算表練習，單元 07 只會帶入 Gemini 共用模組。
 
-[← 上一單元](../05-web-app-and-api/) ｜ [回課程首頁](../../README.md) ｜ [下一單元 →](../07-ai-studio-frontend/)
+[← 上一單元](../05-web-app-and-api/) ｜ [回課程首頁](../../README.md)
 
 ## 學習目標
 
@@ -14,24 +14,6 @@
 - 用結構化輸出（JSON Schema）讓 AI 回傳程式好處理的資料
 - 處理配額、錯誤、執行時間等限制
 - 說明使用 AI 時的資料隱私與「人在迴圈中」原則
-
-## 本單元檔案
-
-| 類型 | 檔案 | 說明 |
-|------|------|------|
-| 程式 | [`code/00-setup.gs`](./code/00-setup.gs) | 選單、儲存金鑰、建立範例回饋資料 |
-| 程式 | [`code/01-gemini.gs`](./code/01-gemini.gs) | **Gemini 共用模組**（之後的單元都會使用） |
-| 程式 | [`code/02-prompt-basics.gs`](./code/02-prompt-basics.gs) | 提示詞技巧：系統指示、範例、翻譯、結構化輸出 |
-| 程式 | [`code/03-analyze-feedback.gs`](./code/03-analyze-feedback.gs) | **實作參考答案**：逐筆分析回饋、整體報告 |
-| 程式 | [`code/04-custom-function.gs`](./code/04-custom-function.gs) | 自訂函式 `=AI()` |
-| 程式 | [`code/05-reply-drafts.gs`](./code/05-reply-drafts.gs) | **延伸實作**：AI 撰寫 Gmail 回覆草稿 |
-| 提示詞 | [`prompts/01-gemini-module.md`](./prompts/01-gemini-module.md) | Gemini 共用模組 |
-| 提示詞 | [`prompts/02-analyze-feedback.md`](./prompts/02-analyze-feedback.md) | 分析回饋 |
-| 提示詞 | [`prompts/03-prompt-techniques.md`](./prompts/03-prompt-techniques.md) | 寫給程式用的提示詞 |
-| 練習 | [`exercises/README.md`](./exercises/README.md) | 觀念、讀程式、實作、應用 |
-| 答案 | [`exercises/answers.md`](./exercises/answers.md)、[`answers-unit06.gs`](./exercises/answers-unit06.gs) | 練習題答案 |
-
----
 
 ## 第 1 節：從「AI 幫我寫程式」到「程式使用 AI」
 
@@ -59,7 +41,7 @@
 
 1. 前往 [Google AI Studio](https://aistudio.google.com)，用 Google 帳號登入
 2. 點「**Get API key**」→「**Create API key**」，複製金鑰
-3. 建立新試算表「單元06 AI 分析」，開啟 Apps Script，把 `code/` 的 6 個檔案新增進專案
+3. 建立新試算表「單元06 AI 分析」，開啟 Apps Script，把[程式範例](./code/)的 6 個檔案新增進專案
 4. 重新整理試算表 → 選單「**AI 工具 → ① 設定 Gemini 金鑰**」→ 貼上金鑰
 5. 選單「**測試 Gemini 連線**」→ 執行記錄出現 AI 的打招呼
 
@@ -90,6 +72,8 @@ askGemini('我想請假三天', { system: '你是人資專員，回答要正式�
 // 回傳物件（結構化輸出）
 askGeminiJson('從留言擷取資料：我是陳大文，電話 0912345678', schema);
 ```
+
+想請 AI 解讀或實作這個模組時，使用[Gemini 模組提示詞](./prompts/01-gemini-module.md)。
 
 ### 模組裡做了哪些事？
 

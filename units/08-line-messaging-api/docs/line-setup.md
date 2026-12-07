@@ -14,7 +14,7 @@
         ↓
 ④ 取得 Channel access token （LINE Developers Console → Messaging API 分頁）
         ↓
-⑤ 設定 Webhook URL           （填入 Apps Script 的 /exec 網址）
+⑤ 設定教學用 Webhook URL      （專用測試帳號與練習試算表）
         ↓
 ⑥ 加入好友，開始測試
 ```
@@ -60,25 +60,14 @@
 
 > ⚠️ Token 等同密碼。外洩時到同一個位置按「Reissue」重新發行，舊的就會失效。
 
-## ⑤ 設定 Webhook URL
+## ⑤ 設定教學用 Webhook URL
+
+這個步驟只適用於專用測試帳號和假資料。正式入口須讀取原始請求與 `X-Line-Signature` 標頭並先驗證簽章。[LINE 官方簽章文件](https://developers.line.biz/en/docs/messaging-api/verify-webhook-signature/)
 
 1. 確認 Apps Script 已部署**最新版本**（單元 08 的 `03-api.gs`），複製 `/exec` 結尾的網址
-2. 在 Developers Console 的「Messaging API」分頁 →「**Webhook settings**」
-3. **Webhook URL**：貼上網址 →「Update」
-4. **Use webhook**：開啟
-5. **Webhook redelivery**：保持**關閉**（避免同一則訊息被處理兩次）
-
-### 關於「Verify」按鈕
-
-按下「Verify」時，**可能顯示錯誤**（例如 `302 Found` 或逾時）。這是因為：
-
-- LINE 要求伺服器在 **2 秒內**回應 **200**
-- Apps Script 的 Web App 會先回應一次**轉址**，而且久沒使用時啟動較慢
-
-**這不影響機器人運作**：Apps Script 收到請求後仍會執行程式並回覆訊息。請以「**實際傳訊息給機器人有沒有回應**」為準。
-同理，若開啟「Error statistics aggregation」，錯誤統計中可能出現這類紀錄，也屬正常現象。
-
-> 📝 這是 Apps Script 當作 Webhook 的限制之一。正式、大量使用的服務，通常會改用專門的伺服器（例如 Cloud Run、Cloud Functions）。
+2. 在 Apps Script「專案設定 → 指令碼屬性」新增 `LINE_LAB_WEBHOOK_ENABLED`，值填 `true`。
+3. 到 Developers Console「Messaging API → Webhook settings」，把網址貼到 **Webhook URL** 後按「Update」，開啟 **Use webhook**。教學練習維持 **Webhook redelivery** 關閉。
+4. 點 **Verify** 並查看結果。Apps Script 的文字回應會經過轉址，LINE 可能回報 `302` 或逾時。若出錯，對照 LINE 後台紀錄與 Apps Script「執行項目」。仍無法通過時，可回到 `simulateList` 練習指令和卡片。
 
 ## ⑥ 加入好友，開始測試
 
@@ -86,6 +75,8 @@
 2. 機器人應該會傳來歡迎訊息
 3. 傳「活動」、「查詢 線上」、「訂閱」試試看
 4. 回到試算表查看「**LINE紀錄**」與「**使用者**」工作表
+
+練習結束後，關閉 **Use webhook**，並移除 `LINE_LAB_WEBHOOK_ENABLED` 或把值改為 `false`。
 
 ---
 
@@ -96,6 +87,7 @@
 - [ ] Webhook URL 是 `/exec` 結尾（不是 `/dev`），而且是**最新部署版本**
 - [ ] Web App 存取權是「**所有人**」
 - [ ] 試算表選單「② 檢查設定」全部打勾
+- [ ] 教學專案的 `LINE_LAB_WEBHOOK_ENABLED` 已設為 `true`
 - [ ] 「LINE紀錄」工作表有沒有出現紀錄？
-  - **沒有紀錄**：LINE 沒有送到你的程式 → 檢查 Webhook URL、部署版本、存取權
+  - **沒有紀錄**：先檢查教學直連開關與 Bot ID，再確認 Webhook URL、部署版本、存取權
   - **有紀錄但沒回覆**：程式有收到但回覆失敗 → 看備註欄的錯誤訊息，或 Apps Script「執行項目」

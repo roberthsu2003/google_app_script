@@ -30,7 +30,7 @@ function onOpen() {
     .addToUi();
 }
 
-// 輸入 Channel access token，並自動取得機器人的 userId（用來驗證 webhook 的 destination）
+// 輸入 Channel access token，並自動取得機器人的 userId（用來核對 Webhook 的收件帳號）
 function saveLineToken() {
   const ui = SpreadsheetApp.getUi();
   const res = ui.prompt('設定 LINE Token', '請貼上 LINE Developers Console「Messaging API」分頁的 Channel access token（long-lived）：', ui.ButtonSet.OK_CANCEL);
@@ -51,6 +51,7 @@ function saveLineToken() {
 function checkLineSetup() {
   const props = PropertiesService.getScriptProperties();
   const checks = [
+    ['COURSE_SPREADSHEET_ID', !!props.getProperty('COURSE_SPREADSHEET_ID')],
     ['LINE_TOKEN', !!props.getProperty('LINE_TOKEN')],
     ['LINE_BOT_USER_ID', !!props.getProperty('LINE_BOT_USER_ID')],
     ['GEMINI_API_KEY', !!props.getProperty('GEMINI_API_KEY')],
@@ -65,7 +66,7 @@ function checkLineSetup() {
   } catch (err) {
     lines.push('❌ 連線失敗：' + err.message);
   }
-  lines.push('', 'Webhook URL 請填入 Web App 的 /exec 網址');
+  lines.push('', '可先執行模擬測試。教學直連的設定方式見單元 08。');
   SpreadsheetApp.getUi().alert(lines.join('\n'));
 }
 

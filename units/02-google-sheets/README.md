@@ -1,8 +1,8 @@
 # 單元 02：Google 試算表自動化
 
-> 試算表是本課程的「資料庫」。學會讀、寫、整理試算表，就能做出大部分的辦公自動化。
+> 完成後，你會從固定的 12 筆成績產生統計和需輔導名單。請用新的試算表練習。
 
-[← 上一單元](../01-gas-and-ai-coding/) ｜ [回課程首頁](../../README.md) ｜ [下一單元 →](../03-gmail-calendar-drive/)
+[← 上一單元](../01-gas-and-ai-coding/) ｜ [回課程首頁](../../README.md)
 
 ## 學習目標
 
@@ -15,29 +15,10 @@
 - 建立自訂選單與自訂函式
 - 清楚地向 AI 描述自己的試算表，並把範例程式改成適合自己的資料
 
-## 本單元檔案
-
-| 類型 | 檔案 | 說明 |
-|------|------|------|
-| 程式 | [`code/00-sample-data.gs`](./code/00-sample-data.gs) | 建立範例資料（「成績」、「訂單」） |
-| 程式 | [`code/01-sheet-basics.gs`](./code/01-sheet-basics.gs) | 取得工作表、範圍、讀取、寫入、格式 |
-| 程式 | [`code/02-rows-to-objects.gs`](./code/02-rows-to-objects.gs) | `getRecords()` 共用函式與 filter/map/sort/reduce |
-| 程式 | [`code/03-grade-report.gs`](./code/03-grade-report.gs) | **實作參考答案**：成績報表與自訂選單 |
-| 程式 | [`code/04-custom-functions.gs`](./code/04-custom-functions.gs) | 自訂函式 `=GRADE()`、`=WITH_TAX()` |
-| 程式 | [`code/05-batch-vs-loop.gs`](./code/05-batch-vs-loop.gs) | 一格一格寫 vs 批次寫的速度比較 |
-| 提示詞 | [`prompts/01-describe-sheet.md`](./prompts/01-describe-sheet.md) | **向 AI 描述試算表**（最重要） |
-| 提示詞 | [`prompts/02-grade-report.md`](./prompts/02-grade-report.md) | 分三步完成成績報表 |
-| 提示詞 | [`prompts/03-custom-function.md`](./prompts/03-custom-function.md) | 自訂函式 |
-| 提示詞 | [`prompts/04-adapt-to-my-sheet.md`](./prompts/04-adapt-to-my-sheet.md) | 把範例改成自己的資料 |
-| 練習 | [`exercises/README.md`](./exercises/README.md) | 觀念、讀程式、訂單實作、應用 |
-| 答案 | [`exercises/answers.md`](./exercises/answers.md)、[`answers-order-report.gs`](./exercises/answers-order-report.gs) | 練習題答案 |
-
----
-
 ## 第 1 節：準備範例資料
 
 1. 建立一份新的試算表，命名為「單元02練習」，開啟 Apps Script
-2. 把本單元 `code/` 的每個檔案，各自新增為一個指令碼檔案（左側「檔案 +」→「指令碼」，檔名可用 `00-sample-data` 等）
+2. 開啟[程式範例](./code/)，把每個 `.gs` 檔各自新增為一個指令碼檔案（左側「檔案 +」→「指令碼」，檔名可用 `00-sample-data` 等）
 3. 執行 `createSampleData`，完成授權
 4. 回到試算表，會看到「成績」和「訂單」兩張工作表
 
@@ -101,6 +82,10 @@ const name = range.getValue();                      // 小明
 ## 第 4 節：讀取與寫入
 
 ### 讀取：試算表資料 = 二維陣列
+
+如果讀取的範圍從 A1 開始，且第一列是標題，B2 的「小明」會在二維陣列的 `values[1][1]`。下一節把該列轉成物件後，就可以用欄位名稱讀取。
+
+![B2 的小明在包含標題的二維陣列中是 values[1][1]，轉成物件後是 record['姓名']。](../../resources/diagrams/sheet-cell-to-object.svg)
 
 ```javascript
 const values = sheet.getDataRange().getValues();
@@ -245,6 +230,8 @@ function onOpen() {                       // 試算表開啟時自動執行
 ### 自訂函式：在儲存格中使用自己的函式
 
 儲存 [`code/04-custom-functions.gs`](./code/04-custom-functions.gs) 後，在「成績」的 I2 輸入 `=GRADE(G2)`，或在 I2 輸入 `=GRADE(G2:G13)` 一次算整欄。
+
+想改成自己的計算規則時，使用[自訂函式提示詞](./prompts/03-custom-function.md)。
 
 | | 自訂選單 + 一般函式 | 自訂函式 |
 |---|---|---|

@@ -12,13 +12,13 @@
 
 **A4.** 為什麼收到 `unfollow`（封鎖）事件時，程式不回覆任何訊息？
 
-**A5.** 一個 Apps Script 專案只能有一個 `doPost`。本單元的網址同時給網頁 API 和 LINE 使用，程式怎麼分辨請求是誰送來的？
+**A5.** 共用的 `doPost` 怎麼把網頁 API 和教學 Webhook 格式分流？
 
-**A6.** 在 LINE Developers Console 按「Verify」顯示錯誤，代表機器人一定不能用嗎？
+**A6.** 教學 Webhook 的 Verify 顯示 302 時，應查看哪些紀錄？正式入口要通過什麼檢查？
 
 **A7.** 傳訊息給機器人沒有反應。「LINE紀錄」工作表**完全沒有紀錄**、和**有紀錄但沒回覆**，分別代表問題可能出在哪裡？
 
-**A8.** 一般的 LINE Webhook 會用 `x-line-signature` 驗證請求真的來自 LINE。為什麼本單元做不到？用什麼方法替代？
+**A8.** `destination` 可以核對什麼？正式服務須在哪裡驗證 `X-Line-Signature`？
 
 **A9.** `notifyNewEvents()` 第一次執行時只記錄、不推播。為什麼這樣設計？
 

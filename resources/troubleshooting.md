@@ -16,7 +16,22 @@
 |------|---------|---------|
 | 修改程式後網址仍是舊結果 | 沒有建立新版本 | 「管理部署作業 → 編輯 → 版本：新版本」 |
 | 前端出現 CORS 錯誤 | POST 使用 `application/json` 觸發預檢請求 | 改用 `text/plain` 傳送 JSON 字串 |
+| `hello` 成功但 `list` 讀取不到試算表 | 未記錄試算表 ID，或部署版本仍使用舊資料層 | 在綁定的編輯器執行 `saveCourseSpreadsheetId`，重新部署後以 `/exec?action=list` 驗收 |
 | 回應是 HTML 登入頁而不是 JSON | 存取權未設為「所有人」 | 重新檢查部署的存取權設定 |
+
+### 更新既有專案的試算表設定
+
+更新下表中專案已有的檔案。有取代版本時，以目前單元要求的版本為準。
+
+| 來源 | 需要更新的檔案 |
+|------|---------------|
+| 單元 05 | `00-setup.gs`、`02-events-service.gs`。若專案仍停在單元 05，也更新 `03-api.gs` 的模擬測試 |
+| 單元 08 | `02-webhook.gs`、`06-users.gs` |
+| 單元 09 | `01-knowledge.gs`、`05-chat-log.gs` |
+| 單元 10 | `10-registration.gs` |
+| 目前單元（08、09 或 10） | 各自版本的 `00-line-setup.gs` |
+
+從原本的試算表開啟 Apps Script，執行 `saveCourseSpreadsheetId`。它只更新指令碼屬性。接著部署新版本，再用 `/exec?action=list` 確認原有活動仍可讀取。
 
 ## Gemini API 問題
 
@@ -30,9 +45,9 @@
 
 | 症狀 | 可能原因 | 處理方式 |
 |------|---------|---------|
-| 傳訊息沒有任何反應 | Webhook 未啟用、網址錯誤、未部署新版本 | 檢查 Developers Console 的 Webhook 設定與「Use webhook」開關 |
+| 教學帳號傳訊息沒有反應 | 教學直連未啟用、網址錯誤或未部署新版本 | 先執行 `simulateList`，再檢查教學專案的 `LINE_LAB_WEBHOOK_ENABLED` 與 Developers Console 的「Use webhook」 |
 | 機器人回了預設訊息 | 官方帳號的自動回應未關閉 | 在 LINE Official Account Manager 關閉自動回應 |
-| Webhook「Verify」顯示錯誤，但實際傳訊正常 | Apps Script 回應會經過轉址 | 以實際傳訊測試為準，並查看 Apps Script 執行記錄 |
+| 教學 Webhook 的 Verify 顯示 302 或逾時 | Apps Script 的文字回應可能轉址 | 對照 LINE 後台和 Apps Script「執行項目」，必要時用 `simulateList` 繼續練習。正式入口須通過 Verify |
 | `Invalid reply token` | replyToken 已使用過或逾時 | 每個 replyToken 只回覆一次，處理太久時改用 Push |
 | 推播失敗 | 超過當月訊息則數 | 查看官方帳號方案與用量 |
 | 不確定 LINE 有沒有送到程式 | — | 看「LINE紀錄」工作表：沒有紀錄＝Webhook 設定或部署問題；有紀錄但沒回覆＝看備註欄的錯誤（單元 08） |
