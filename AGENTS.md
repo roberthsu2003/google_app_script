@@ -11,6 +11,7 @@
 - 教材同時是**上課講義**，學員多為上班族：範例與練習優先使用職場情境（報表、催款、請假、會議、客服…）
 - 每個單元都有「課堂練習（三選一）」：3 題職場情境，學生上課選 1 題做；每題含情境、要做出、AI 提示詞、完成標準；原有 `exercises/` 為課後練習
 - 本機同步為選修，見 `resources/clasp-sync.md`：先用複製貼上完成單元 01，之後才建立課程小專案（Node.js，只為安裝 clasp；範本在 `resources/clasp-starter/`），編輯器以 Antigravity 為例；一個 Apps Script 專案對應一個子資料夾，單元 05～10 共用 `event-system/`；AI 不可自行 `clasp push`
+- AI 工具：對話產生程式用 Gemini；本機編輯器與 MCP 用戶端用 Google Antigravity。教材不使用、不提及 Claude 等其他 AI 產品
 - 必須整合 Google AI Studio（Build 模式產生的前端介面，呼叫 GAS Web App）與 LINE（Messaging API，LINE Notify 已停止服務）
 
 ## 結構
@@ -41,6 +42,6 @@
 ## Workspace MCP 慣例（單元 11，選修）
 - 使用 Google 官方 Workspace MCP 伺服器（`https://<產品>mcp.googleapis.com/mcp/v1`），以官方設定指南為準：https://developers.google.com/workspace/guides/configure-mcp-servers
 - 本單元**不修改**單元 05～10 的 Apps Script 專案；改寫成程式的練習放在新專案，函式名稱加 `11` 結尾（如 `draftReminders11`）
-- OAuth 用戶端必須勾選「Use this client for an AI-powered agent」；用戶端密鑰只貼在 AI 助手的連接器設定，不可出現在對話、程式碼或教材範例
+- OAuth 用戶端必須勾選「Use this client for an AI-powered agent」；用戶端密鑰只由學生自己貼進 Antigravity 的 MCP 設定，不可出現在對話、程式碼或教材範例
 - 練習一律用試算表副本與測試資料；權限最小化（Gmail 只給讀取與建立草稿），對外動作只建立草稿，並教提示詞注入的防範
 - 設定畫面與配額變動快，教材不寫死畫面細節與價格，提醒以官方文件為準

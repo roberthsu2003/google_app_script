@@ -7,7 +7,7 @@
 
 ```
 我要把 Google Workspace 官方的 MCP 伺服器（試算表、Gmail、日曆）
-連接到 {Claude / Google Antigravity}，使用的是 {個人 Gmail / 學校 Workspace} 帳號。
+連接到 Google Antigravity，使用的是 {個人 Gmail / 學校 Workspace} 帳號。
 官方設定指南：https://developers.google.com/workspace/guides/configure-mcp-servers
 
 請一次只給我一個步驟，等我回報畫面後再給下一步。
@@ -25,7 +25,7 @@
 {貼上錯誤訊息，記得先刪掉任何金鑰、密鑰或權杖}
 
 我的設定狀況：
-- AI 助手：{Claude / Antigravity}
+- AI 助手：Google Antigravity
 - 用戶端類型：{Web application}
 - 有沒有勾選「Use this client for an AI-powered agent」：{有 / 不確定}
 - 正在連接的伺服器：{例如 https://sheetsmcp.googleapis.com/mcp/v1}
