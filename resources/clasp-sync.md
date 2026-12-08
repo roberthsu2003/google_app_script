@@ -8,11 +8,7 @@ clasp 是 Google 官方的工具，可以把 Apps Script 專案**下載到電腦
 
 ![複製貼上要每個檔案貼一次；小專案由 AI 直接改電腦上的檔案，再用 clasp push 上傳、clasp pull 下載](./diagrams/clasp-flow.svg)
 
-| 問題 | 答案 |
-|------|------|
-| Python 還是 Node.js？ | **Node.js**。clasp 是 Node.js 工具；本課程不需要 Python |
-| 要學 Node.js 嗎？ | **不用**。Node.js 只是用來安裝 clasp，你寫的程式仍然是 Apps Script |
-| 為什麼不直接全域安裝 clasp？ | 全域安裝（`npm install -g`）在 Mac 常遇到權限錯誤，全班版本也可能不同。裝在課程資料夾裡，不需要管理員權限，大家版本一致 |
+clasp 需要 Node.js，但**不用學 Node.js**：它只用來安裝 clasp，你寫的程式仍然是 Apps Script。clasp 裝在課程資料夾裡，不需要管理員權限，全班版本也一致。
 
 ## 資料夾結構
 
@@ -25,16 +21,11 @@ clasp 是 Google 官方的工具，可以把 Apps Script 專案**下載到電腦
     ├── AGENTS.md             ← 給 AI 的規則
     ├── .gitignore
     ├── node_modules/         ← npm install 自動產生，不用理它
-    ├── unit01/               ← 對應「單元01練習」試算表的 Apps Script
-    │   ├── .clasp.json       ← 記錄這個資料夾對應哪個 Apps Script 專案
-    │   ├── appsscript.json   ← 專案設定（時區、權限）
-    │   └── 程式碼.gs
-    ├── unit02/  unit03/  unit04/  unit06/
-    ├── event-system/         ← 單元 05、07～10 共用的活動系統專案
-    └── unit11/               ← 單元 11 提示詞 03 的獨立專案
+    └── unit02/               ← 一個 Apps Script 專案一個子資料夾（對照見下表）
+        ├── .clasp.json       ← 記錄這個資料夾對應哪個 Apps Script 專案
+        ├── appsscript.json   ← 專案設定（時區、權限）
+        └── 00-sample-data.gs …
 ```
-
-**一個 Apps Script 專案 = 一個子資料夾。**
 
 | 單元 | 資料夾 | 說明 |
 |------|-------|------|
