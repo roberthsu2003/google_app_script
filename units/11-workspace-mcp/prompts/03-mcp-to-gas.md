@@ -22,12 +22,13 @@
 2. 從「報名」工作表找出這些活動的報名者（已取消的不算）
 3. 為每位報名者建立 Gmail 草稿，內容包含姓名、活動名稱、日期、地點
 
-請改寫成 Google Apps Script：
-- 試算表用 getCourseSpreadsheet() 開啟（依指令碼屬性 COURSE_SPREADSHEET_ID）
+請改寫成 Google Apps Script，放在一個新的獨立 Apps Script 專案：
+- 試算表用 SpreadsheetApp.openById() 開啟，ID 存在指令碼屬性 PRACTICE_SPREADSHEET_ID（我的「單元11 MCP 練習」副本）
+- 另外寫一個 savePracticeSpreadsheetId11(id) 函式，讓我設定這個指令碼屬性
 - 用 getValues() 一次讀取整張表，不要一格一格讀
 - 先只建立 Gmail 草稿（GmailApp.createDraft），不要直接寄出
 - 函式名稱用 draftReminders11，避免和其他單元的函式重複
-- 加上建立每天早上 8 點執行的觸發器函式 setupTriggers11
+- 加上建立每天早上 8 點執行的觸發器函式 setupTriggers11，執行多次也只會有一個觸發器
 - 加上繁體中文註解
 ```
 
@@ -46,5 +47,5 @@
 3. 什麼情況下，我還是會想用 MCP 臨時處理，而不是跑這支程式？
 ```
 
-> ⚠️ 改寫好的程式要放進新的試算表或單元 11 專用的 Apps Script 專案練習，
-> 不要直接加進單元 10 的正式專案，以免和 `remindTomorrow` 重複寄出提醒。
+> ⚠️ 改寫好的程式放在新的獨立 Apps Script 專案（[script.google.com](https://script.google.com) →「新專案」），
+> 不要加進單元 10 的正式專案，以免和 `remindTomorrow` 重複寄出提醒；也不要指向單元 10 的正式試算表。
