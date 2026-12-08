@@ -1,6 +1,6 @@
 # 單元 11（延伸）：用 AI 代理人直接操作 Google Workspace（MCP）
 
-> 完成後，你能在 AI 助手的對話中直接查詢試算表、草擬 Gmail、建立日曆活動，並判斷一件工作該交給 AI 代理人（MCP）還是寫成 Apps Script。
+> 完成後，你能在 Antigravity 的 AI 對話中直接查詢試算表、草擬 Gmail、建立日曆活動，並判斷一件工作該交給 AI 代理人（MCP）還是寫成 Apps Script。
 > 本單元是**選修延伸**，不會改動單元 05～10 的 Apps Script 專案。請先完成單元 10。
 
 ## 開始前的條件
@@ -9,7 +9,7 @@
 |------|------|------|
 | Google 帳號 | 建議用**個人 Gmail 帳號**。學校或公司帳號要由管理員開放 AI 代理人與 OAuth 存取 | 用學校帳號設定失敗時，先問 IT 管理員 |
 | Google Cloud 專案 | 可以沿用單元 06 取得 Gemini 金鑰時建立的專案，或新建一個 | 能開啟 [Google Cloud Console](https://console.cloud.google.com) |
-| MCP 用戶端 | 支援「遠端 MCP + OAuth」的 AI 助手，例如 Claude（需 Pro、Max、Team 或 Enterprise 方案）或 Google Antigravity | 選定一個，本單元以這兩個為例 |
+| MCP 用戶端 | Google Antigravity（課程使用的 AI 編輯器） | 已安裝並能用 Google 帳號登入 |
 | 練習資料 | 單元 10 試算表的**副本** | 見第 3 節 |
 
 > ⚠️ MCP 伺服器、設定畫面與配額都還在快速變動。本單元的步驟以[官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers)為準，畫面不同時請以官方文件為主，或用[提示詞 01](./prompts/01-setup-helper.md) 請 AI 協助。
@@ -63,12 +63,7 @@ AI 代理人要用**你的身分**操作 Gmail 和試算表，所以需要一個
 1. 開啟[官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers)，找到「**Quick setup for personal use**」，點進 **Personal mode onboarding** 頁面
 2. 選擇 Google Cloud 專案（或建立新專案）
 3. 輸入用戶端名稱，例如 `課程 MCP 練習`
-4. 應用程式類型保持 **Web application**，在「已授權的重新導向 URI」加入你使用的 AI 助手網址：
-
-   | AI 助手 | 重新導向 URI |
-   |--------|-------------|
-   | Claude | `https://claude.ai/api/mcp/auth_callback` |
-   | Google Antigravity | `https://antigravity.google/oauth-callback` |
+4. 應用程式類型保持 **Web application**，在「已授權的重新導向 URI」加入 Antigravity 的網址：`https://antigravity.google/oauth-callback`（以官方指南為準）
 
 5. 確認 **「Use this client for an AI-powered agent」已勾選**
 6. 同意資料使用政策後建立，複製 **用戶端 ID（Client ID）** 與 **用戶端密鑰（Client Secret）**
@@ -81,7 +76,7 @@ AI 代理人要用**你的身分**操作 Gmail 和試算表，所以需要一個
 
 | 規則 | 說明 |
 |------|------|
-| 只貼到 AI 助手的連接器設定欄位 | 不要貼進對話內容、程式碼、GitHub、截圖 |
+| 只放在 Antigravity 的 MCP 設定中 | 不要貼進對話內容、程式碼、GitHub、截圖 |
 | 外洩就**立刻刪除** | 到 Google Cloud Console →「Google Auth Platform → 用戶端」刪除後重新建立 |
 | 不分享給同學 | 每個人建立自己的用戶端 |
 
@@ -110,23 +105,16 @@ AI 代理人會**真的**修改你的資料，所以練習時用副本，不要�
 
 ---
 
-## 第 4 節：連接 AI 助手
+## 第 4 節：在 Antigravity 連接 MCP 伺服器
 
 每個 MCP 伺服器要分別連接。先連 **試算表**，確認成功後再加 Gmail 與日曆。
 
-### 方式 A：Claude（claude.ai 或 Claude Desktop）
+1. 依官方指南，在 Antigravity 的 MCP 設定中加入試算表伺服器：`https://sheetsmcp.googleapis.com/mcp/v1`，並填入用戶端 ID 與用戶端密鑰（設定檔的位置與格式以官方指南為準）
+2. 回到 Antigravity，依畫面提示用你的 Google 帳號登入並同意授權
+3. 在 AI 對話中問「你可以使用哪些 Google 試算表工具？」，看到工具清單就是連接成功
+4. 重複以上步驟，加入 Gmail 與日曆（網址見第 1 節的表格）
 
-1. 開啟「設定 → 連接器（Connectors）」→「新增自訂連接器（Add custom connector）」
-2. 名稱：`Google Sheets MCP`；網址：`https://sheetsmcp.googleapis.com/mcp/v1`
-3. 展開「進階設定（Advanced settings）」，貼上用戶端 ID 與用戶端密鑰
-4. 按「連接」，用你的 Google 帳號登入並同意授權
-5. 重複以上步驟，加入 Gmail 與日曆
-
-> Team 或 Enterprise 方案可能需要由組織管理員在「管理設定 → 連接器」新增。
-
-### 方式 B：Google Antigravity
-
-依官方指南，在 Antigravity 的 MCP 設定檔中加入伺服器網址與 OAuth 用戶端資訊，再到設定畫面登入授權。設定檔的位置與格式請以官方指南為準。
+> ⚠️ 不要讓 AI 幫你編輯 MCP 設定檔：密鑰由你自己貼，也不要把設定檔放進要分享的資料夾或 GitHub。
 
 ### 權限最小化
 
@@ -309,7 +297,7 @@ A：參考官方指南中「離線存取（offline access）」的說明，或�
 A：技術上可以，但 Apps Script 預設的授權不能用在 AI 代理人，要另外建立用戶端。程式要操作 Workspace，直接用 `SpreadsheetApp`、`GmailApp` 更簡單，這正是前面單元做的事。
 
 **Q：會收費嗎？**
-A：MCP 伺服器有免費額度與每日請求數限制，付費方案的計費規則請以官方文件為準。AI 助手本身（例如 Claude 的付費方案）另外計算。
+A：MCP 伺服器有免費額度與每日請求數限制，付費方案的計費規則請以官方文件為準。Antigravity 本身的使用額度另外計算，請以官方說明為準。
 
 ---
 
