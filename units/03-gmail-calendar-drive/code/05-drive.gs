@@ -47,7 +47,7 @@ function demoOrganize() {
 }
 
 // 5-4：搜尋檔案（搜尋語法：title contains、mimeType、modifiedDate 等）
-function demoSearch() {
+function demoSearchFiles() {
   const files = DriveApp.searchFiles('title contains "單元" and trashed = false');
   let n = 0;
   while (files.hasNext() && n < 10) {

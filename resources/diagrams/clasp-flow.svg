@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+  <title id="title">複製貼上與 clasp 小專案的比較</title>
+  <desc id="desc">複製貼上：在 AI 對話中複製程式，貼到 Apps Script 編輯器，每個檔案都要貼一次。小專案：Antigravity 的 AI 直接修改電腦上的檔案，用 clasp push 上傳到 Apps Script 專案，用 clasp pull 下載回來。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
+  <rect width="1000" height="400" fill="#f8fafc"/>
+  <text x="30" y="46" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="21" text-anchor="start" fill="#4a6178" font-weight="700">複製貼上（單元 00～01）</text>
+  <rect x="30" y="66" width="220" height="64" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="140" y="105" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">AI 對話</text>
+  <rect x="560" y="66" width="300" height="64" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="710" y="105" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">Apps Script 編輯器</text>
+  <path d="M250 98 L556 98" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="347" y="72" width="113" height="24" rx="6" fill="#f8fafc"/>
+  <text x="403" y="88" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">複製 → 貼上</text>
+  <text x="710" y="160" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#4a6178">每個檔案都要貼一次</text>
+  <text x="30" y="236" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="21" text-anchor="start" fill="#4a6178" font-weight="700">小專案（完成單元 01 後，選修）</text>
+  <rect x="30" y="256" width="320" height="76" rx="12" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
+  <text x="190" y="287" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">Antigravity 的 AI</text>
+  <text x="190" y="314" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">直接修改電腦上的檔案</text>
+  <rect x="640" y="262" width="260" height="64" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="770" y="301" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">Apps Script 專案</text>
+  <path d="M350 282 L636 282" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="415" y="256" width="157" height="24" rx="6" fill="#f8fafc"/>
+  <text x="493" y="272" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">npx clasp push</text>
+  <path d="M640 312 L354 312" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="419" y="326" width="157" height="24" rx="6" fill="#f8fafc"/>
+  <text x="497" y="342" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">npx clasp pull</text>
+</svg>

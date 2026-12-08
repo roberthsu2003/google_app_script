@@ -14,7 +14,8 @@
 - 必須整合 Google AI Studio（Build 模式產生的前端介面，呼叫 GAS Web App）與 LINE（Messaging API，LINE Notify 已停止服務）
 
 ## 結構
-- `units/XX-name/README.md`：單元主教材（學習目標、核心觀念、實作、提示詞、自我檢核）
+- `units/XX-name/README.md`：單元主教材（核心觀念、實作、課堂練習、常見問題、自我檢核）。不放「學習目標」、頂端導覽列與只列摘要的章節；課後練習只在自我檢核下方放一行連結
+- 流程圖、架構圖一律用 SVG（`resources/diagrams/`），不用 ASCII 圖；根元素用 `viewBox` 加 `width="100%" height="100%" preserveAspectRatio="xMidYMid meet"` 與背景色，讓瀏覽器直接開啟時佔滿整個頁面；必須有 `<title>`、`<desc>` 與 Markdown 替代文字
 - `units/XX-name/prompts/`、`code/`、`exercises/`：提示詞、參考程式碼（`.gs`）、練習
 - `resources/`：共用資源（提示詞指南、JS 觀念速查、除錯、名詞解釋）
 

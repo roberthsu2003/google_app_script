@@ -1,7 +1,7 @@
 # Google Apps Script × AI 自動化實戰：從試算表到 LINE 智慧機器人
 
 > 不用先學會 JavaScript，也能用 AI 做出真正能用的自動化系統。
-> 本 repo 為自學設計：照著單元順序走，每個單元都有觀念說明、AI 提示詞範例與動手實作。
+> 可以上課使用，也可以自學：照著單元順序走，每個單元都有觀念說明、AI 提示詞、實作與課堂練習。
 
 ---
 
@@ -41,7 +41,3 @@
 - [常見錯誤與除錯](./resources/troubleshooting.md)：權限、部署、LINE Webhook 等常見問題
 - [名詞解釋](./resources/glossary.md)
 - [進階：用 Antigravity + clasp 管理 Apps Script 專案](./resources/clasp-sync.md)：完成單元 01 後，改用課程小專案，讓 AI 直接更新程式（選修）
-
-## 授權
-
-見 [LICENSE](./LICENSE)。

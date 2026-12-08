@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+  <title id="title">MCP 還是 Apps Script？</title>
+  <desc id="desc">只做一次或每次狀況不同，用 MCP 對話處理；要定時或在事件發生時自動執行，用 Apps Script 觸發器；要給別人用，用 Apps Script Web App；要每次結果都一樣、可以追蹤，用 Apps Script。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
+  <rect width="1000" height="440" fill="#f8fafc"/>
+  <rect x="30" y="170" width="180" height="64" rx="12" fill="#eef2f6" stroke="#a8bccc" stroke-width="2"/>
+  <text x="120" y="209" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">這件工作……</text>
+  <rect x="280" y="30" width="360" height="64" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="460" y="69" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">只做一次、或每次狀況都不同？</text>
+  <rect x="710" y="30" width="260" height="64" rx="12" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
+  <text x="840" y="69" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">MCP（對話處理）</text>
+  <path d="M210 202 L276 62" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M640 62 L706 62" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="280" y="130" width="360" height="64" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="460" y="169" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">要定時、或事件發生時自動執行？</text>
+  <rect x="710" y="130" width="260" height="64" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="840" y="169" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">Apps Script（觸發器）</text>
+  <path d="M210 202 L276 162" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M640 162 L706 162" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="280" y="230" width="360" height="64" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="460" y="269" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">要給別人用（網頁、LINE）？</text>
+  <rect x="710" y="230" width="260" height="64" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="840" y="269" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">Apps Script（Web App）</text>
+  <path d="M210 202 L276 262" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M640 262 L706 262" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="280" y="330" width="360" height="64" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="460" y="369" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">要每次結果都一樣、可以追蹤？</text>
+  <rect x="710" y="330" width="260" height="64" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="840" y="369" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">Apps Script</text>
+  <path d="M210 202 L276 362" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M640 362 L706 362" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+</svg>

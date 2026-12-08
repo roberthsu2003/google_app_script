@@ -66,5 +66,5 @@ function aiDescribeEvent(data, id, save) {
 // 不用部署就能測試
 function testAiFeatures() {
   console.log(JSON.stringify(getDashboardStats(), null, 2));
-  console.log(aiDescribeEvent({ 名稱: 'Google 表單進階應用', 日期: '2027-03-20', 地點: '線上' }));
+  console.log(aiDescribeEvent({ 名稱: 'Google 表單進階應用', 日期: daysFromToday(30), 地點: '線上' })); // daysFromToday 在單元 05 的 00-setup.gs
 }
