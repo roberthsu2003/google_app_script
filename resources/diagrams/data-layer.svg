@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+  <title id="title">資料層與入口的分工</title>
+  <desc id="desc">網頁呼叫 03-api.gs 的 doGet 或 doPost，LINE 呼叫單元 08 的 doPost，編輯器執行 testService，三者都呼叫 02-events-service.gs 的資料層函式，再由資料層讀寫試算表。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
+  <rect width="1000" height="400" fill="#f8fafc"/>
+  <text x="100" y="40" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#4a6178" font-weight="700">誰來呼叫</text>
+  <text x="370" y="40" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#4a6178" font-weight="700">入口</text>
+  <text x="705" y="40" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#4a6178" font-weight="700">資料層</text>
+  <rect x="30" y="64" width="140" height="60" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="100" y="101" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">網頁</text>
+  <rect x="210" y="64" width="320" height="60" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="370" y="100" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="17" text-anchor="middle" fill="#15304c">doGet / doPost（03-api.gs）</text>
+  <path d="M170 94 L206 94" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M530 94 L576 194" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="30" y="164" width="140" height="60" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="100" y="201" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">LINE</text>
+  <rect x="210" y="164" width="320" height="60" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="370" y="200" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="17" text-anchor="middle" fill="#15304c">doPost（單元 08）</text>
+  <path d="M170 194 L206 194" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M530 194 L576 194" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="30" y="264" width="140" height="60" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="100" y="301" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">編輯器</text>
+  <rect x="210" y="264" width="320" height="60" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="370" y="300" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="17" text-anchor="middle" fill="#15304c">testService（測試）</text>
+  <path d="M170 294 L206 294" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M530 294 L576 194" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="580" y="134" width="250" height="120" rx="12" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
+  <text x="705" y="174" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="18" text-anchor="middle" fill="#15304c">02-events-service.gs</text>
+  <text x="705" y="200" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="18" text-anchor="middle" fill="#15304c">listEvents</text>
+  <text x="705" y="226" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="18" text-anchor="middle" fill="#15304c">addEvent …</text>
+  <rect x="870" y="164" width="110" height="60" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
+  <text x="925" y="201" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">試算表</text>
+  <path d="M830 194 L866 194" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+</svg>

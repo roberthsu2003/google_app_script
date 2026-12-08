@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+  <title id="title">用文件範本產生個人化 PDF</title>
+  <desc id="desc">複製 Google 文件範本，把佔位符換成每個人的資料，轉成 PDF 後存到雲端硬碟並附加在信中，最後刪除暫存複本。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
+  <rect width="1000" height="420" fill="#f8fafc"/>
+  <text x="125" y="48" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c" font-weight="700">Google 文件範本</text>
+  <rect x="30" y="66" width="190" height="130" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="125" y="124" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="19" text-anchor="middle" fill="#15304c">姓名：{{姓名}}</text>
+  <text x="125" y="151" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="19" text-anchor="middle" fill="#15304c">金額：{{金額}}</text>
+  <text x="375" y="48" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c" font-weight="700">① 複製一份</text>
+  <rect x="280" y="66" width="190" height="130" rx="12" fill="#eef2f6" stroke="#a8bccc" stroke-width="2"/>
+  <text x="375" y="124" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="19" text-anchor="middle" fill="#15304c">姓名：{{姓名}}</text>
+  <text x="375" y="151" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="19" text-anchor="middle" fill="#15304c">金額：{{金額}}</text>
+  <text x="625" y="48" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c" font-weight="700">② 取代佔位符</text>
+  <rect x="530" y="66" width="190" height="130" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="625" y="124" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="19" text-anchor="middle" fill="#15304c">姓名：王小明</text>
+  <text x="625" y="151" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="19" text-anchor="middle" fill="#15304c">金額：1200</text>
+  <text x="875" y="48" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c" font-weight="700">③ 轉成 PDF</text>
+  <rect x="780" y="66" width="190" height="130" rx="12" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
+  <text x="875" y="138" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">PDF</text>
+  <path d="M220 131 L276 131" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M470 131 L526 131" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M720 131 L776 131" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="700" y="300" width="150" height="56" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
+  <text x="775" y="334" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#15304c">存到雲端硬碟</text>
+  <rect x="870" y="300" width="110" height="56" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
+  <text x="925" y="334" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#15304c">附加在信中</text>
+  <path d="M875 196 L775 296" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M875 196 L925 296" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="250" y="300" width="250" height="56" rx="12" fill="#fde2e1" stroke="#d98b8b" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="375" y="334" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#15304c">④ 刪除暫存複本</text>
+  <path d="M375 196 L375 296" fill="none" stroke="#49617a" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#end)"/>
+</svg>

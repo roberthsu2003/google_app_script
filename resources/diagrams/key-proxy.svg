@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+  <title id="title">保護金鑰：伺服器端代為轉送</title>
+  <desc id="desc">不安全的做法是瀏覽器直接帶金鑰呼叫 Apps Script，按 F12 就看得到金鑰。安全的做法是瀏覽器只送資料給 AI Studio 伺服器端，由伺服器端從 Secrets 加上金鑰後再呼叫 Apps Script。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
+  <rect width="1000" height="400" fill="#f8fafc"/>
+  <text x="30" y="46" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="21" text-anchor="start" fill="#b3423f" font-weight="700">✗ 不安全：前端直接帶金鑰</text>
+  <rect x="30" y="66" width="170" height="64" rx="12" fill="#fde2e1" stroke="#d98b8b" stroke-width="2"/>
+  <text x="115" y="105" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">瀏覽器</text>
+  <rect x="780" y="66" width="190" height="64" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="875" y="105" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">Apps Script</text>
+  <path d="M200 98 L776 98" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="394" y="72" width="187" height="24" rx="6" fill="#f8fafc"/>
+  <text x="488" y="88" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">{ key: "abc123" }</text>
+  <text x="488" y="156" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#b3423f">按 F12 就看得到金鑰</text>
+  <text x="30" y="226" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="21" text-anchor="start" fill="#2f7d46" font-weight="700">✓ 安全：伺服器端代為轉送</text>
+  <rect x="30" y="246" width="170" height="64" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
+  <text x="115" y="285" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">瀏覽器</text>
+  <rect x="380" y="246" width="250" height="64" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="505" y="285" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">AI Studio 伺服器端</text>
+  <rect x="780" y="246" width="190" height="64" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="875" y="285" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">Apps Script</text>
+  <path d="M200 278 L376 278" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="218" y="252" width="140" height="24" rx="6" fill="#f8fafc"/>
+  <text x="288" y="268" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">{ 新增的資料 }</text>
+  <path d="M630 278 L776 278" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="638" y="252" width="130" height="24" rx="6" fill="#f8fafc"/>
+  <text x="703" y="268" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">{ 加上 key }</text>
+  <text x="505" y="345" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#2f7d46">金鑰存在 Secrets，瀏覽器看不到</text>
+</svg>

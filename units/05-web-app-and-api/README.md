@@ -2,19 +2,6 @@
 
 > 完成後，透過 Web App 網址就能查詢試算表裡的活動。請用新的試算表練習，並保留這個專案供單元 07～10 使用。
 
-[← 上一單元](../04-triggers-and-forms/) ｜ [回課程首頁](../../README.md)
-
-## 學習目標
-
-完成本單元後，你能夠：
-
-- 說明前端、後端、API、請求、回應的基本觀念
-- 看懂與產生 JSON 資料
-- 用 `doGet` / `doPost` 接收請求，回傳 JSON
-- 將 Apps Script 部署為 Web App，並在修改後更新版本、保持網址不變
-- 用 `UrlFetchApp` 呼叫自己的 API 與外部 API
-- 說明 Web App 公開存取的風險，並用金鑰保護寫入操作
-
 ## 第 1 節：前端、後端與 API
 
 ![瀏覽器發出 GET 並從 doGet 取得 JSON。LINE 收到訊息時發出 Webhook POST，程式再呼叫 Reply API 傳送回覆。](../../resources/diagrams/api-and-webhook.svg)
@@ -73,13 +60,7 @@ JSON 長得很像 JavaScript 的物件，但它是**文字**：
 
 ### 為什麼要分成「資料層」和「入口」？
 
-```
-                ┌──────────────────────┐
- 網頁 ──▶ doGet/doPost（03-api.gs）──┐  │
-                                     ├─▶ listEvents / addEvent …（02-events-service.gs）──▶ 試算表
- LINE ──▶ doPost（單元 08）───────────┘  │
- 編輯器 ──▶ testService ─────────────────┘
-```
+![網頁、LINE、編輯器都透過入口呼叫同一個資料層，再讀寫試算表](../../resources/diagrams/data-layer.svg)
 
 - **資料層**（`02-events-service.gs`）：只負責操作試算表，包含資料驗證
 - **入口**（`03-api.gs`）：只負責接收請求、檢查金鑰、回傳 JSON
@@ -227,9 +208,8 @@ JSON.parse(res.getContentText()); // 回應內容
 
 ## 課堂練習（三選一）
 
-> 上課時**選一題**做。每題都用「AI 寫程式 → 自己執行 → 核對完成標準」的流程。提示詞中的 `{ }` 請換成你的內容；先用測試資料，成功後再套用到自己的工作資料。
+> 選一題做。提示詞中的 `{ }` 換成你的內容，先用測試資料，成功後再套用到自己的資料。
 > ⚠️ 練習請建立**新的試算表專案**，不要放進活動 API 專案：同一個專案只能有一個 `doGet`／`doPost`。
-
 
 ### 練習 A：同事分機查詢 API
 
@@ -301,17 +281,6 @@ JSON.parse(res.getContentText()); // 回應內容
 
 ---
 
-## 第 8 節：練習題
-
-完成 [`exercises/README.md`](./exercises/README.md)：
-
-- **A. 觀念題**：GET 與 POST、JSON 解析、日期、部署版本、存取權、CORS
-- **B. 讀程式**：路由表、伺服器端驗證
-- **C. 實作**：統計 API、篩選、**免金鑰的報名 API**、參數檢查、匯率換算
-- **D. 應用**：把自己的試算表變成 API，並整理成 API 規格
-
----
-
 ## 常見問題
 
 **Q：瀏覽器打開網址，出現 Google 登入畫面或「需要權限」？**
@@ -344,5 +313,7 @@ A：POST 請用 `Content-Type: text/plain`（見 `api-tester.html`），並確�
 - [ ] 我能用 `UrlFetchApp` 呼叫 API 並檢查狀態碼
 - [ ] 我完成了活動 API，並用瀏覽器與 `api-tester.html` 測試成功
 - [ ] 我用 [API 規格範本](./prompts/02-api-spec.md)記錄了請求格式與網址，準備在單元 07 使用
+
+> 課後練習：[練習題](./exercises/README.md)（答案在同一個資料夾）
 
 接著學習 [單元 06：在 Apps Script 中使用 Gemini AI →](../06-gemini-api/)

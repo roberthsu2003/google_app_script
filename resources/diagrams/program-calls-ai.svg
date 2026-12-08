@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+  <title id="title">從 AI 幫我寫程式到程式使用 AI</title>
+  <desc id="desc">單元 01 到 05：你用提示詞請 AI 寫程式，再貼到 Apps Script。單元 06 起：Apps Script 讀取試算表資料，把提示詞送給 Gemini API，取得結果後寫回試算表、寄信或回覆 LINE。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
+  <rect width="1000" height="440" fill="#f8fafc"/>
+  <text x="30" y="48" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="start" fill="#4a6178" font-weight="700">單元 01～05：AI 幫你寫程式</text>
+  <rect x="30" y="70" width="150" height="60" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="105" y="107" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">你</text>
+  <rect x="390" y="70" width="150" height="60" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="465" y="107" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">AI</text>
+  <rect x="750" y="70" width="220" height="60" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
+  <text x="860" y="107" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">貼到 Apps Script</text>
+  <path d="M180 100 L386 100" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="250" y="74" width="65" height="24" rx="6" fill="#f8fafc"/>
+  <text x="283" y="90" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">提示詞</text>
+  <path d="M540 100 L746 100" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="610" y="74" width="65" height="24" rx="6" fill="#f8fafc"/>
+  <text x="643" y="90" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">程式碼</text>
+  <text x="30" y="222" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="start" fill="#4a6178" font-weight="700">單元 06 起：程式呼叫 AI</text>
+  <rect x="30" y="250" width="150" height="60" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="105" y="287" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">試算表資料</text>
+  <rect x="300" y="250" width="200" height="60" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="400" y="287" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">Apps Script</text>
+  <rect x="700" y="250" width="200" height="60" rx="12" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
+  <text x="800" y="287" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">Gemini API</text>
+  <path d="M180 280 L296 280" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M500 268 L696 268" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="566" y="242" width="65" height="24" rx="6" fill="#f8fafc"/>
+  <text x="598" y="258" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">提示詞</text>
+  <path d="M700 296 L504 296" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="578" y="307" width="48" height="24" rx="6" fill="#f8fafc"/>
+  <text x="602" y="323" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">結果</text>
+  <path d="M400 310 L400 350" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="230" y="354" width="340" height="60" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
+  <text x="400" y="391" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">寫回試算表、寄信、回覆 LINE</text>
+</svg>

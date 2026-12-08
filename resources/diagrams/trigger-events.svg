@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 410" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+  <title id="title">事件、觸發器與函式</title>
+  <desc id="desc">開啟試算表觸發 onOpen 建立選單；編輯儲存格觸發 onEdit 寫入更新時間；表單送出觸發表單送出觸發器寄確認信並判斷正取；每天早上 8 點的時間觸發器寄出每日彙整。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
+  <rect width="980" height="410" fill="#f8fafc"/>
+  <text x="165" y="46" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#4a6178" font-weight="700">事件（某件事發生）</text>
+  <text x="490" y="46" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#4a6178" font-weight="700">觸發器</text>
+  <text x="815" y="46" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#4a6178" font-weight="700">函式（要做的事）</text>
+  <rect x="30" y="74" width="270" height="56" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="165" y="109" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">開啟試算表</text>
+  <rect x="370" y="74" width="240" height="56" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="490" y="109" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="20" text-anchor="middle" fill="#15304c">onOpen</text>
+  <rect x="680" y="74" width="270" height="56" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
+  <text x="815" y="109" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">建立選單</text>
+  <path d="M300 102 L366 102" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M610 102 L676 102" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="30" y="154" width="270" height="56" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="165" y="189" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">編輯儲存格</text>
+  <rect x="370" y="154" width="240" height="56" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="490" y="189" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="20" text-anchor="middle" fill="#15304c">onEdit</text>
+  <rect x="680" y="154" width="270" height="56" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
+  <text x="815" y="189" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">寫入更新時間</text>
+  <path d="M300 182 L366 182" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M610 182 L676 182" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="30" y="234" width="270" height="56" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="165" y="269" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">表單送出</text>
+  <rect x="370" y="234" width="240" height="56" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="490" y="269" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">表單送出觸發器</text>
+  <rect x="680" y="234" width="270" height="56" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
+  <text x="815" y="269" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">寄確認信、判斷正取</text>
+  <path d="M300 262 L366 262" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M610 262 L676 262" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="30" y="314" width="270" height="56" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="165" y="349" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">每天早上 8 點</text>
+  <rect x="370" y="314" width="240" height="56" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="490" y="349" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">時間觸發器</text>
+  <rect x="680" y="314" width="270" height="56" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
+  <text x="815" y="349" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">寄出每日彙整</text>
+  <path d="M300 342 L366 342" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M610 342 L676 342" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+</svg>

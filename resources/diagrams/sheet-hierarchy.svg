@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+  <title id="title">試算表程式的階層</title>
+  <desc id="desc">SpreadsheetApp 服務底下是整份試算表，試算表裡有工作表，工作表裡有範圍，範圍裡是值。每一層旁邊是取得它的程式寫法。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
+  <rect width="980" height="520" fill="#f8fafc"/>
+  <rect x="30" y="24" width="920" height="470" rx="14" fill="#eef2f6" stroke="#a8bccc" stroke-width="2"/>
+  <text x="52" y="68" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="22" text-anchor="start" fill="#15304c" font-weight="700">SpreadsheetApp</text>
+  <text x="259" y="68" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="start" fill="#4a6178">服務（入口）</text>
+  <text x="928" y="68" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="18" text-anchor="end" fill="#1d4f86">SpreadsheetApp</text>
+  <rect x="66" y="102" width="848" height="378" rx="14" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="88" y="146" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="22" text-anchor="start" fill="#15304c" font-weight="700">Spreadsheet</text>
+  <text x="254" y="146" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="start" fill="#4a6178">整份試算表</text>
+  <text x="892" y="146" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="18" text-anchor="end" fill="#1d4f86">getActiveSpreadsheet()</text>
+  <rect x="102" y="180" width="776" height="286" rx="14" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="124" y="224" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="22" text-anchor="start" fill="#15304c" font-weight="700">Sheet</text>
+  <text x="210" y="224" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="start" fill="#4a6178">工作表（分頁）</text>
+  <text x="856" y="224" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="18" text-anchor="end" fill="#1d4f86">getSheetByName('業績')</text>
+  <rect x="138" y="258" width="704" height="194" rx="14" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="160" y="302" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="22" text-anchor="start" fill="#15304c" font-weight="700">Range</text>
+  <text x="246" y="302" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="start" fill="#4a6178">範圍</text>
+  <text x="820" y="302" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="18" text-anchor="end" fill="#1d4f86">getRange('B2:E4')</text>
+  <rect x="174" y="336" width="632" height="102" rx="14" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
+  <text x="196" y="380" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="22" text-anchor="start" fill="#15304c" font-weight="700">值</text>
+  <text x="236" y="380" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="start" fill="#4a6178">二維陣列</text>
+  <text x="784" y="380" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="18" text-anchor="end" fill="#1d4f86">getValues() / setValues()</text>
+</svg>

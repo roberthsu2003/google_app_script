@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 690" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+  <title id="title">AI 客服的處理流程</title>
+  <desc id="desc">使用者傳訊息後，先判斷是不是指令；是指令就交給單元 08 的指令處理。不是指令時，顯示輸入中動畫，組合系統指示、知識庫、活動資料、最近的對話與問題，Gemini 回傳回答、意圖與是否需要真人，回覆 LINE 並寫入對話紀錄；需要真人時推播通知管理員。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
+  <rect width="980" height="690" fill="#f8fafc"/>
+  <rect x="250" y="24" width="420" height="56" rx="28" fill="#eef2f6" stroke="#a8bccc" stroke-width="2"/>
+  <text x="460" y="59" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">使用者：「線上課程要準備什麼？」</text>
+  <path d="M460 80 L460 112" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <polygon points="460,114.0 610.0,166 460,218.0 310.0,166" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
+  <text x="460" y="173" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c" font-weight="700">是指令嗎？</text>
+  <rect x="700" y="136" width="250" height="60" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="825" y="173" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">單元 08 的指令處理</text>
+  <path d="M610 166 L696 166" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="636" y="138" width="31" height="24" rx="6" fill="#f8fafc"/>
+  <text x="652" y="154" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">是</text>
+  <path d="M460 218 L460 258" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="470" y="228" width="31" height="24" rx="6" fill="#f8fafc"/>
+  <text x="485" y="244" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">否</text>
+  <rect x="110" y="262" width="700" height="180" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="130" y="316" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="start" fill="#15304c">① 顯示「輸入中」動畫</text>
+  <text x="130" y="344" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="start" fill="#15304c">② 組合提示詞：系統指示、知識庫、活動資料、最近的對話、問題</text>
+  <text x="130" y="374" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="start" fill="#15304c">③ Gemini 回傳 { 回答, 意圖, 需要真人 }</text>
+  <text x="130" y="402" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="start" fill="#15304c">④ 回覆 LINE、寫入對話紀錄</text>
+  <path d="M460 442 L460 482" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <polygon points="460,488.0 610.0,540 460,592.0 310.0,540" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
+  <text x="460" y="547" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c" font-weight="700">需要真人？</text>
+  <rect x="700" y="510" width="250" height="60" rx="12" fill="#fde2e1" stroke="#d98b8b" stroke-width="2"/>
+  <text x="825" y="547" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">推播通知管理員</text>
+  <path d="M610 540 L696 540" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="636" y="512" width="31" height="24" rx="6" fill="#f8fafc"/>
+  <text x="652" y="528" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">是</text>
+  <path d="M460 592 L460 632" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="470" y="602" width="31" height="24" rx="6" fill="#f8fafc"/>
+  <text x="485" y="618" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">否</text>
+  <rect x="360" y="636" width="200" height="44" rx="22" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
+  <text x="460" y="664" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#15304c">完成</text>
+</svg>

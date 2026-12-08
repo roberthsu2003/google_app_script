@@ -107,7 +107,7 @@ function simulateAiQuestion() {
 
 function simulateConversation() {
   clearHistory('U_TEST_USER');
-  simulateText('一月有哪些活動？');
+  simulateText('接下來一個月有哪些活動？');
   simulateText('第二個在哪裡上課？');   // 要靠記憶才知道「第二個」是指哪個活動
   console.log('記憶內容：' + JSON.stringify(getHistory('U_TEST_USER'), null, 2));
 }

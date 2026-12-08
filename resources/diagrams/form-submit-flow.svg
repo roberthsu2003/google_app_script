@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 700" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+  <title id="title">表單送出後的自動處理流程</title>
+  <desc id="desc">有人送出表單後，handleFormSubmit 產生報名編號，判斷同場次正取是否未滿：未滿就正取並寄確認信，已滿就候補並寄候補通知。接著寫回報名編號、狀態、通知時間；場次額滿就從表單選項移除，全部額滿就關閉表單。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
+  <rect width="980" height="700" fill="#f8fafc"/>
+  <rect x="370" y="24" width="240" height="54" rx="27" fill="#eef2f6" stroke="#a8bccc" stroke-width="2"/>
+  <text x="490" y="58" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">有人送出表單</text>
+  <path d="M490 78 L490 112" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="522" y="85" width="196" height="22" rx="6" fill="#f8fafc"/>
+  <text x="620" y="100" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="16" text-anchor="middle" fill="#4a6178">handleFormSubmit(e)</text>
+  <rect x="300" y="116" width="380" height="60" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="490" y="153" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">1. 產生報名編號 A0001</text>
+  <path d="M490 176 L490 206" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <polygon points="490,208.0 660.0,262 490,316.0 320.0,262" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
+  <text x="490" y="269" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c" font-weight="700">2. 同場次正取未滿？</text>
+  <rect x="40" y="352" width="300" height="60" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
+  <text x="190" y="389" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">正取 → 寄確認信</text>
+  <rect x="640" y="352" width="300" height="60" rx="12" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
+  <text x="790" y="389" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">候補 → 寄候補通知</text>
+  <path d="M330 262 L190 262 L190 348" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="244" y="234" width="31" height="24" rx="6" fill="#f8fafc"/>
+  <text x="260" y="250" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">是</text>
+  <path d="M650 262 L790 262 L790 348" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="704" y="234" width="31" height="24" rx="6" fill="#f8fafc"/>
+  <text x="720" y="250" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">否</text>
+  <rect x="240" y="468" width="500" height="60" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
+  <text x="490" y="505" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">3. 寫回：報名編號、狀態、通知時間</text>
+  <path d="M190 412 L190 440 L420 440 L420 464" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M790 412 L790 440 L560 440 L560 464" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <path d="M490 528 L490 560" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="200" y="564" width="580" height="96" rx="12" fill="#fde2e1" stroke="#d98b8b" stroke-width="2"/>
+  <text x="490" y="604" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">4. 場次額滿 → 從表單選項移除</text>
+  <text x="490" y="634" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">全部額滿 → 關閉表單</text>
+</svg>

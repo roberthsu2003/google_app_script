@@ -7,12 +7,7 @@
 
 clasp 是 Google 官方的工具，可以把 Apps Script 專案**下載到電腦**，讓 AI 編輯器（本課程以 Google Antigravity 為例）直接修改檔案，再**一個指令上傳**回去。
 
-```
-複製貼上：  AI 對話 ──複製──▶ 貼到 Apps Script 編輯器（每個檔案都要貼一次）
-
-小專案：    Antigravity 的 AI 直接修改電腦上的檔案 ──clasp push──▶ Apps Script 專案
-                                                    ◀──clasp pull──
-```
+![複製貼上要每個檔案貼一次；小專案由 AI 直接改電腦上的檔案，再用 clasp push 上傳、clasp pull 下載](./diagrams/clasp-flow.svg)
 
 ### 要建立什麼樣的專案？
 
