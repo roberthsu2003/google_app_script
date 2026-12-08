@@ -1,6 +1,6 @@
 # 單元 02 練習題
 
-> 先執行 [`code/00-sample-data.gs`](../code/00-sample-data.gs) 的 `createSampleData()`，練習會用到「成績」與「訂單」兩張工作表。
+> 先執行 [`code/00-sample-data.gs`](../code/00-sample-data.gs) 的 `createSampleData()`，練習會用到「業績」與「訂單」兩張工作表。
 > 答案在 [answers.md](./answers.md)，C 部分的完整程式在 [answers-order-report.gs](./answers-order-report.gs)。
 
 ## A. 觀念題
@@ -9,7 +9,7 @@
 
 **A2.** `sheet.getRange('B3:D3').getValues()` 回傳的陣列有幾列、幾欄？請寫出它的樣子（用 `[[...]]` 表示）。
 
-**A3.** 對「成績」工作表執行 `const values = sheet.getDataRange().getValues();` 後：
+**A3.** 對「業績」工作表執行 `const values = sheet.getDataRange().getValues();` 後：
 - `values[0][4]` 是什麼？
 - `values[5][1]` 是什麼？
 - `values[12][4]` 是什麼？
@@ -22,7 +22,7 @@ sheet.getRange(1, 1, 2, 2).setValues([
 ]);
 ```
 
-**A5.** `getRecords('成績')[2]['英文']` 的值是什麼？
+**A5.** `getRecords('業績')[2]['11月']` 的值是什麼？
 
 **A6.** 用自己的話說明：為什麼要用 `getValues` / `setValues` 一次讀寫，而不是在迴圈中用 `getValue` / `setValue`？（可以執行 [`code/05-batch-vs-loop.gs`](../code/05-batch-vs-loop.gs) 比較看看）
 
@@ -30,11 +30,11 @@ sheet.getRange(1, 1, 2, 2).setValues([
 
 ## B. 讀程式
 
-閱讀 [`code/03-grade-report.gs`](../code/03-grade-report.gs)，回答：
+閱讀 [`code/03-sales-report.gs`](../code/03-sales-report.gs)，回答：
 
-**B1.** 如果要把及格分數改成 70 分，要改哪裡？改完後「需輔導名單」會有幾個人？
-**B2.** `header.indexOf(subject)` 的作用是什麼？為什麼不直接寫死欄位編號？
-**B3.** 如果「成績」工作表新增一科「自然」（放在 F 欄、原本的數學後面），要改哪裡？
+**B1.** 如果要把每月業績目標改成 70 萬，要改哪裡？改完後「需關懷名單」會有幾個人？
+**B2.** `header.indexOf(month)` 的作用是什麼？為什麼不直接寫死欄位編號？
+**B3.** 如果「業績」工作表新增一個月「1月」（放在 F 欄、原本的 12 月後面），要改哪裡？
 
 ## C. 實作：訂單資料整理
 

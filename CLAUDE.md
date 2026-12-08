@@ -5,9 +5,12 @@
 ## 課程原則
 - 全部使用繁體中文
 - 課程內容**不寫學習時數**
-- 由淺至深：單元 00 → 10，後面單元會重複使用前面單元的共用函式（`gemini.gs`、`line.gs`）
+- 由淺至深：單元 00 → 10 為主線，後面單元會重複使用前面單元的共用函式（`gemini.gs`、`line.gs`）；單元 11 為選修延伸
 - 學生不需要會 JavaScript，但要懂基本觀念；範例程式以「AI 產生 → 學生讀懂、修改」的方式教學，每個實作都附 AI 提示詞
 - 每個單元都要有實作成品，並可讓學生自學（步驟完整、附自我檢核）
+- 教材同時是**上課講義**，學員多為上班族：範例與練習優先使用職場情境（報表、催款、請假、會議、客服…）
+- 每個單元都有「課堂練習（三選一）」：3 題職場情境，學生上課選 1 題做；每題含情境、要做出、AI 提示詞、完成標準；原有 `exercises/` 為課後練習
+- 本機同步為選修，見 `resources/clasp-sync.md`：先用複製貼上完成單元 01，之後才建立課程小專案（Node.js，只為安裝 clasp；範本在 `resources/clasp-starter/`），編輯器以 Antigravity 為例；一個 Apps Script 專案對應一個子資料夾，單元 05～10 共用 `event-system/`；AI 不可自行 `clasp push`
 - 必須整合 Google AI Studio（Build 模式產生的前端介面，呼叫 GAS Web App）與 LINE（Messaging API，LINE Notify 已停止服務）
 
 ## 結構
@@ -18,6 +21,7 @@
 ## 程式碼慣例
 - 金鑰一律存在指令碼屬性（`PropertiesService`），不可寫在程式碼或前端
 - 程式碼附繁體中文註解；試算表採批次讀寫
+- 範例資料中「會過期」的日期（活動日期、觸發時間）一律依執行當天推算，不寫死特定日期
 - 前端呼叫 GAS Web App 的 POST 使用 `text/plain` 傳送 JSON 字串
 
 ## Gemini 慣例（單元 06 起）
@@ -32,3 +36,10 @@
 - 同一個 `doPost` 以 `destination` + `events` 分辨 LINE Webhook 與網頁 API；Apps Script 讀不到標頭，教學直連需手動設 `LINE_LAB_WEBHOOK_ENABLED=true`，`LINE_BOT_USER_ID` 只核對收件帳號。正式入口需先驗證 LINE 簽章
 - 單元 05～10 的檔案會放進同一個 Apps Script 專案：**檔名與全域函式／常數名稱不可重複**；後面單元要改前面的檔案時，提供同名「取代」版本並在 README 標明
 - `replyToken` 為 `'TEST'` 時只印出不送出，用於模擬測試
+
+## Workspace MCP 慣例（單元 11，選修）
+- 使用 Google 官方 Workspace MCP 伺服器（`https://<產品>mcp.googleapis.com/mcp/v1`），以官方設定指南為準：https://developers.google.com/workspace/guides/configure-mcp-servers
+- 本單元**不修改**單元 05～10 的 Apps Script 專案；改寫成程式的練習放在新專案，函式名稱加 `11` 結尾（如 `draftReminders11`）
+- OAuth 用戶端必須勾選「Use this client for an AI-powered agent」；用戶端密鑰只貼在 AI 助手的連接器設定，不可出現在對話、程式碼或教材範例
+- 練習一律用試算表副本與測試資料；權限最小化（Gmail 只給讀取與建立草稿），對外動作只建立草稿，並教提示詞注入的防範
+- 設定畫面與配額變動快，教材不寫死畫面細節與價格，提醒以官方文件為準

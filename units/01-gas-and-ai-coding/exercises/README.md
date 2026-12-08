@@ -76,13 +76,13 @@ console.log(check(10));
 
 ## C. 修改程式
 
-以 [`code/03-multiplication-table.gs`](../code/03-multiplication-table.gs) 和 [`code/04-todo-template.gs`](../code/04-todo-template.gs) 為基礎，**先試著自己改**，卡住再用 [提示詞 04](../prompts/04-modify-code.md)：
+以 [`code/03-quote-table.gs`](../code/03-quote-table.gs) 和 [`code/04-todo-template.gs`](../code/04-todo-template.gs) 為基礎，**先試著自己改**，卡住再用 [提示詞 04](../prompts/04-modify-code.md)：
 
-- **C1.** 九九乘法表改成從 C3 開始放
-- **C2.** 九九乘法表改成 12 × 12
+- **C1.** 報價速查表改成從 C3 開始放
+- **C2.** 報價速查表多一個購買數量「100 個」，折扣 8 折
 - **C3.** 待辦清單的時段改成 08:00 ～ 18:00
 - **C4.** 待辦清單新增「優先順序」欄（挑戰：用下拉選單提供高、中、低）
-- **C5.** 九九乘法表中，結果大於 50 的格子變成紅色字
+- **C5.** 報價速查表中，金額超過 10,000 的格子變成紅色字
 
 ## D. 用 AI 創作
 

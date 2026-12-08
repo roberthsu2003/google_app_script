@@ -1,0 +1,8 @@
+{
+  "name": "gas-course",
+  "private": true,
+  "description": "Google Apps Script × AI 課程資料夾：只用來安裝 clasp，不需要寫 Node.js 程式",
+  "devDependencies": {
+    "@google/clasp": "^3.4.1"
+  }
+}

@@ -16,9 +16,9 @@
 
 ## 例子
 
-- `=GRADE(G2)`：分數轉等第
+- `=RATING(G2)`：月平均業績轉評等
 - `=WITH_TAX(100)`：計算含稅價格
-- `=AGE(C2)`：由生日計算年齡
-- `=MASK_PHONE(D2)`：手機號碼中間四碼變成 ****
+- `=SENIORITY(C2)`：由到職日計算年資
+- `=MASK_PHONE(D2)`：手機號碼中間四碼變成 ****（給外部的名單去識別化）
 
 📄 參考答案：[`code/04-custom-functions.gs`](../code/04-custom-functions.gs)

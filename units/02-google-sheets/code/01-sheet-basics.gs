@@ -16,13 +16,13 @@ function demoGetSheet() {
     console.log('工作表：' + sheet.getName());
   });
 
-  const gradeSheet = ss.getSheetByName('成績');       // 依名稱取得工作表
-  console.log('「成績」有 ' + gradeSheet.getLastRow() + ' 列、' + gradeSheet.getLastColumn() + ' 欄資料');
+  const salesSheet = ss.getSheetByName('業績');       // 依名稱取得工作表
+  console.log('「業績」有 ' + salesSheet.getLastRow() + ' 列、' + salesSheet.getLastColumn() + ' 欄資料');
 }
 
 // 1-2：指定範圍的四種寫法
 function demoGetRange() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('成績');
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('業績');
 
   const a = sheet.getRange('B2');           // 寫法 1：A1 表示法，單一儲存格
   const b = sheet.getRange('B2:E4');        // 寫法 2：A1 表示法，一個區塊
@@ -40,16 +40,16 @@ function demoGetRange() {
 
 // 1-3：讀取資料 —— getValue（一格）與 getValues（一區，二維陣列）
 function demoRead() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('成績');
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('業績');
 
   const name = sheet.getRange('B2').getValue();
-  console.log('B2 是：' + name); // 小明
+  console.log('B2 是：' + name); // 林志明
 
   const values = sheet.getDataRange().getValues();
   console.log('共 ' + values.length + ' 列（含標題）');
-  console.log('標題列：' + values[0]);           // 座號,姓名,國文,英文,數學
-  console.log('第一位學生：' + values[1]);        // 1,小明,85,92,78
-  console.log('小美的數學：' + values[3][4]);     // 91
+  console.log('標題列：' + values[0]);           // 員編,姓名,10月,11月,12月
+  console.log('第一位業務：' + values[1]);        // 1,林志明,85,92,78
+  console.log('王美玲的 12 月業績：' + values[3][4]); // 91
 }
 
 // 1-4：寫入資料 —— setValue（一格）、setValues（一區）、appendRow（加在最後）
@@ -62,14 +62,14 @@ function demoWrite() {
 
   // setValues：資料必須是二維陣列，而且大小要和範圍一樣（3 列 × 2 欄）
   const data = [
-    ['水果', '價格'],
-    ['蘋果', 30],
-    ['香蕉', 15],
+    ['品項', '價格'],
+    ['A4 影印紙', 650],
+    ['碳粉匣', 2200],
   ];
   sheet.getRange(3, 1, data.length, data[0].length).setValues(data);
 
   // appendRow：加在最後一列的下一列，參數是一維陣列
-  sheet.appendRow(['芭樂', 20]);
+  sheet.appendRow(['白板筆', 180]);
 
   console.log('已寫入「練習區」');
 }
