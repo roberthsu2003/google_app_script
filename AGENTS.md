@@ -10,8 +10,8 @@
 - 每個單元都要有實作成品，並可讓學生自學（步驟完整、附自我檢核）
 - 教材同時是**上課講義**，學員多為上班族：範例與練習優先使用職場情境（報表、催款、請假、會議、客服…）
 - 每個單元都有「課堂練習（三選一）」：3 題職場情境，學生上課選 1 題做；每題含情境、要做出、AI 提示詞、完成標準；原有 `exercises/` 為課後練習
-- 本機同步為選修，見 `resources/clasp-sync.md`：先用複製貼上完成單元 01，之後才建立課程小專案（Node.js，只為安裝 clasp；範本在 `resources/clasp-starter/`），編輯器以 Antigravity 為例；一個 Apps Script 專案對應一個子資料夾，單元 05～10 共用 `event-system/`；AI 不可自行 `clasp push`
-- AI 工具：對話產生程式用 Gemini；本機編輯器與 MCP 用戶端用 Google Antigravity。教材不使用、不提及 Claude 等其他 AI 產品
+- 單元 00～01 用複製貼上；**單元 02 起一律用 Antigravity + clasp**，見 `resources/clasp-sync.md`。課程資料夾 `gas-course` 是 Node.js 小專案（只為安裝 clasp，範本在 `resources/clasp-starter/`），用 `npm run new -- <資料夾> <指令碼ID>` 建立專案資料夾（本機副檔名維持 `.gs`）。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`、`unit11`；單元 05、07～10 共用 `event-system`；單元 05 課堂練習用 `unit05-practice`。單元 README 的建立專案步驟寫成「建立試算表 → 複製指令碼 ID → `npm run new` → 複製 `.gs` → `clasp push`」；沿用專案時先 `clasp pull` 再複製檔案。AI 不可自行 `clasp push`；push 不等於部署
+- AI 工具：單元 00～01 用 Gemini 對話產生程式；單元 02 起用 Google Antigravity 的 AI 直接修改檔案，Antigravity 也是單元 11 的 MCP 用戶端。教材不使用、不提及 Claude 等其他 AI 產品
 - 必須整合 Google AI Studio（Build 模式產生的前端介面，呼叫 GAS Web App）與 LINE（Messaging API，LINE Notify 已停止服務）
 
 ## 結構

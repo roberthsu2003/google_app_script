@@ -32,4 +32,4 @@
 - [JavaScript 基本觀念速查](./resources/js-concepts.md)：看得懂 AI 程式碼所需的最少觀念
 - [常見錯誤與除錯](./resources/troubleshooting.md)：權限、部署、LINE Webhook 等常見問題
 - [名詞解釋](./resources/glossary.md)
-- [進階：用 Antigravity + clasp 管理 Apps Script 專案](./resources/clasp-sync.md)：完成單元 01 後，改用課程小專案，讓 AI 直接更新程式（選修）
+- [用 Antigravity + clasp 管理 Apps Script 專案](./resources/clasp-sync.md)：完成單元 01 後設定一次，單元 02 起都用這個方式
