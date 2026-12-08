@@ -2,8 +2,8 @@
  * 單元 02 ｜ 範例 4：自訂函式 —— 在儲存格中直接使用自己寫的函式
  *
  * 使用方式：儲存程式後，回到試算表在儲存格輸入
- *   =GRADE(G2)          → 單一儲存格
- *   =GRADE(G2:G13)      → 一整欄，結果會自動往下填滿
+ *   =RATING(G2)         → 單一儲存格
+ *   =RATING(G2:G13)     → 一整欄，結果會自動往下填滿
  *   =WITH_TAX(100)      → 105
  *
  * 注意：
@@ -12,15 +12,15 @@
  */
 
 /**
- * 依平均分數回傳等第（A、B、C、D、F）。
- * @param {number|number[][]} avg 平均分數，或一個範圍
- * @return 等第
+ * 依月平均業績（萬元）回傳評等（A、B、C、D、F）。
+ * @param {number|number[][]} avg 月平均業績，或一個範圍
+ * @return 評等
  * @customfunction
  */
-function GRADE(avg) {
+function RATING(avg) {
   // 如果傳進來的是範圍（二維陣列），就對每一格分別計算
   if (Array.isArray(avg)) {
-    return avg.map(row => row.map(cell => GRADE(cell)));
+    return avg.map(row => row.map(cell => RATING(cell)));
   }
   if (avg === '' || avg === null) return '';
   if (avg >= 90) return 'A';

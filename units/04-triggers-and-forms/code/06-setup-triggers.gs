@@ -58,5 +58,5 @@ function triggerExamples() {
   ScriptApp.newTrigger('myFunction').timeBased().everyMinutes(15).create();              // 每 15 分鐘（可用 1、5、10、15、30）
   ScriptApp.newTrigger('myFunction').timeBased()
     .onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(9).create();                             // 每週一 9 點
-  ScriptApp.newTrigger('myFunction').timeBased().at(new Date('2026-12-31T23:00:00')).create(); // 指定時間執行一次
+  ScriptApp.newTrigger('myFunction').timeBased().at(new Date(Date.now() + 24 * 60 * 60 * 1000)).create(); // 指定時間執行一次（這裡是 24 小時後）
 }

@@ -23,7 +23,7 @@
 |:---:|------|---------|
 | 00 | [課前準備](./units/00-setup/) | 帳號、工具與 AI 助手就緒 |
 | 01 | [認識 Apps Script 與 AI 協作寫程式](./units/01-gas-and-ai-coding/) | 用 AI 寫出第一支自動化程式 |
-| 02 | [Google 試算表自動化](./units/02-google-sheets/) | 成績／訂單資料自動整理與統計 |
+| 02 | [Google 試算表自動化](./units/02-google-sheets/) | 業績／訂單資料自動整理與統計 |
 | 03 | [Gmail、日曆與雲端硬碟](./units/03-gmail-calendar-drive/) | 自動寄送個人化通知信 |
 | 04 | [觸發器與 Google 表單整合](./units/04-triggers-and-forms/) | 報名表單自動回覆與每日彙整 |
 | 05 | [Web App 與 API 基礎](./units/05-web-app-and-api/) | 把試算表變成一個網路 API |
@@ -32,6 +32,7 @@
 | 08 | [LINE 官方帳號與 Messaging API](./units/08-line-messaging-api/) | LINE 查詢與推播機器人 |
 | 09 | [LINE × Gemini 智慧客服機器人](./units/09-line-ai-chatbot/) | 會讀試算表資料的 AI 客服 |
 | 10 | [綜合專案：活動報名與通知系統](./units/10-final-project/) | AI Studio 介面 + GAS + LINE 完整系統 |
+| 11（延伸） | [用 AI 代理人直接操作 Google Workspace（MCP）](./units/11-workspace-mcp/) | 用對話處理報名資料，並判斷何時改寫成 Apps Script |
 
 ## 共用資源
 
@@ -39,6 +40,7 @@
 - [JavaScript 基本觀念速查](./resources/js-concepts.md)：看得懂 AI 程式碼所需的最少觀念
 - [常見錯誤與除錯](./resources/troubleshooting.md)：權限、部署、LINE Webhook 等常見問題
 - [名詞解釋](./resources/glossary.md)
+- [進階：用 Antigravity + clasp 管理 Apps Script 專案](./resources/clasp-sync.md)：完成單元 01 後，改用課程小專案，讓 AI 直接更新程式（選修）
 
 ## 授權
 

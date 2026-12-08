@@ -112,8 +112,12 @@ function sendEventReminders() {
 // 在指定的時間執行一次（例如活動前一天早上 9 點）
 function setupReminderTrigger() {
   removeTriggersFor(['sendEventReminders']);
+  // 指定時間必須在未來。這裡設定為「明天早上 9 點」，實際使用時改成活動前一天
+  const when = new Date();
+  when.setDate(when.getDate() + 1);
+  when.setHours(9, 0, 0, 0);
   ScriptApp.newTrigger('sendEventReminders').timeBased()
-    .at(new Date('2026-12-19T09:00:00+08:00'))
+    .at(when)
     .create();
 }
 

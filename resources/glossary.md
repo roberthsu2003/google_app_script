@@ -25,3 +25,9 @@
 | userId | LINE 使用者在你的官方帳號中的唯一識別碼 |
 | Flex Message | LINE 的卡片式訊息格式 |
 | CORS | 瀏覽器對跨網域請求的安全限制 |
+| MCP（Model Context Protocol） | 讓 AI 助手連接外部服務的標準協定，單元 11 用它讓 AI 直接操作 Workspace |
+| AI 代理人（AI Agent） | 能依你的指示自己決定步驟、使用工具完成工作的 AI |
+| OAuth 用戶端 | 讓程式或 AI 代理人以你的身分、經你同意存取 Google 服務的設定 |
+| 權限範圍（Scope） | OAuth 授權時，允許存取的資料與動作範圍 |
+| 提示詞注入（Prompt Injection） | 把指令藏在 AI 會讀到的資料中，誘導 AI 做出非預期的動作 |
+| clasp | Google 官方的命令列工具，可在電腦與 Apps Script 專案之間下載、上傳程式 |

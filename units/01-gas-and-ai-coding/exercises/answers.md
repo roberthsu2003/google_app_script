@@ -32,7 +32,7 @@
 sheet.getRange(3, 3, table.length, table[0].length).setValues(table);
 ```
 
-**C2.** 把兩個迴圈的 `9` 都改成 `12`，格式範圍的 `10` 改成 `13`。更好的做法是在最上方宣告 `const SIZE = 12;`，所有地方都使用 `SIZE`，以後只要改一個地方。
+**C2.** 只要在最上方兩個常數陣列的最後各加一項：`QUANTITIES` 加 `100`、`DISCOUNTS` 加 `0.8`。因為寫入範圍與格式都用 `table.length`、`table[0].length` 計算，不需要改其他地方。這就是「把會變動的值放在最上方常數、範圍不寫死」的好處。
 
 **C3.** 修改最上方的 `TIME_SLOTS` 陣列，加入 `'08:00'` 與 `'18:00'`。
 
@@ -46,9 +46,10 @@ sheet.getRange(2, 3, TIME_SLOTS.length, 1).setDataValidation(rule);
 
 **C5.** 在內層迴圈中判斷，或寫入後再用迴圈檢查每一格：
 ```javascript
-for (let i = 1; i <= 9; i++) {
-  for (let j = 1; j <= 9; j++) {
-    if (i * j > 50) {
+// table[0] 是標題列，所以資料從 table[1] 開始；第 0 欄是商品名稱，金額從第 1 欄開始
+for (let i = 1; i < table.length; i++) {
+  for (let j = 1; j < table[i].length; j++) {
+    if (table[i][j] > 10000) {
       sheet.getRange(i + 1, j + 1).setFontColor('red');
     }
   }
