@@ -1,6 +1,6 @@
 # 專案說明（給 AI 協作者）
 
-本 repo 是「Google Apps Script × AI 自動化實戰」自學課程教材。
+本 repo 是「Google Apps Script × AI 自動化實戰」課程教材（上課講義，也可自學）。
 
 ## 課程原則
 - 全部使用繁體中文
