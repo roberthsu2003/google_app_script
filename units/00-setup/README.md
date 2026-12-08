@@ -43,7 +43,7 @@
 |------|---------|------|
 | 06 | Gemini API 金鑰（Google AI Studio） | 有免費額度 |
 | 08 | LINE 官方帳號與 Messaging API | 免費方案有每月推播則數限制 |
-| 11（選修） | Google Cloud OAuth 用戶端、支援 MCP 的 AI 助手 | 依 AI 助手方案而定 |
+| 11（選修） | Google Cloud OAuth 用戶端、Antigravity | MCP 有免費額度 |
 
 ## 課前檢核
 
