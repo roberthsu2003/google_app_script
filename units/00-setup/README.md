@@ -20,7 +20,8 @@
 |------|------|------|
 | Google 帳號 | 個人 Gmail 帳號（建議） | 公司或學校的 Google Workspace 帳號，可能被管理員關閉 Apps Script 或限制寄信、外部存取 |
 | 瀏覽器 | Chrome（建議） | 登入多個 Google 帳號時，建議為課程**另開一個 Chrome 設定檔**，避免授權時選錯帳號 |
-| AI 助手 | [Gemini](https://gemini.google.com)（用同一個 Google 帳號登入） | 用來產生、解釋、修改程式；免費版即可。完成單元 01 後可改用 Antigravity（選修） |
+| AI 助手 | [Gemini](https://gemini.google.com)（用同一個 Google 帳號登入） | 單元 00～01 用來產生、解釋、修改程式；免費版即可 |
+| Antigravity、Node.js | 安裝在自己的電腦（Mac 或 Windows） | 單元 02 起使用：AI 直接修改程式檔，再用 clasp 上傳。完成單元 01 後依教學安裝 |
 | LINE | 手機安裝 LINE | 單元 08 起使用 |
 
 > ⚠️ **公司帳號注意**：上課練習請用個人帳號。不要把公司的客戶資料、員工個資貼給 AI 或放進練習用的試算表，課堂練習一律使用 AI 產生的假資料。
@@ -33,7 +34,7 @@
 
 如果公司帳號看不到「擴充功能 → Apps Script」，改用個人 Google 帳號建立練習用試算表。
 
-> 💡 **之後的選修：** 本課程先用「複製貼上」的方式。完成單元 01 後，可以照 [用 Antigravity + clasp 管理 Apps Script 專案](../../resources/clasp-sync.md) 建立課程小專案，讓 AI 直接修改程式檔案。
+> 💡 單元 00～01 先用「複製貼上」熟悉編輯器。完成單元 01 後，照 [用 Antigravity + clasp 管理 Apps Script 專案](../../resources/clasp-sync.md) 設定一次，單元 02 起都用這個方式。
 
 ## 第 3 節：之後會用到的帳號與金鑰
 

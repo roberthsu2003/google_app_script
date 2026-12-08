@@ -4,9 +4,10 @@
 
 ## 第 1 節：準備與安全測試原則
 
-1. 建立新的試算表「單元03練習」，開啟 Apps Script
-2. 把[程式範例](./code/)的 `.gs` 檔各自新增為指令碼檔案
-3. 執行 `createSampleData03`，產生「通知名單」與「活動」兩張工作表
+1. 建立新試算表「單元03練習」→「擴充功能 → Apps Script」→「⚙️ 專案設定」複製指令碼 ID
+2. 在 Antigravity 終端機（`gas-course`）執行 `npm run new -- unit03 "指令碼ID"`
+3. 把教材 `units/03-gmail-calendar-drive/code/` 的 `.gs` 檔複製到 `unit03`，執行 `cd unit03` 與 `npx clasp push`（[步驟說明](../../resources/clasp-sync.md#每個單元開始時)）
+4. 在 Apps Script 編輯器重新整理，執行 `createSampleData03`，產生「通知名單」與「活動」兩張工作表
 
 ### ⚠️ 寄信、建立活動、移動檔案都是「做了就收不回來」的動作
 
@@ -193,7 +194,7 @@ while (files.hasNext()) {      // 還有下一個嗎？
 
 ## 課堂練習（三選一）
 
-> 選一題做。提示詞中的 `{ }` 換成你的內容，先用測試資料，成功後再套用到自己的資料。
+> 選一題做。在 Antigravity 的 AI 對話中貼上提示詞，並加一句「寫在 `unit03` 資料夾」；AI 改完，你確認後再 `npx clasp push`。`{ }` 換成你的內容，先用測試資料。
 
 ### 練習 A：應收帳款催款信
 

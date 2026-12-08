@@ -47,5 +47,6 @@
 3. 什麼情況下，我還是會想用 MCP 臨時處理，而不是跑這支程式？
 ```
 
-> ⚠️ 改寫好的程式放在新的獨立 Apps Script 專案（[script.google.com](https://script.google.com) →「新專案」），
-> 不要加進單元 10 的正式專案，以免和 `remindTomorrow` 重複寄出提醒；也不要指向單元 10 的正式試算表。
+> ⚠️ 改寫好的程式放在新的獨立 Apps Script 專案：到 [script.google.com](https://script.google.com) →「新專案」→「⚙️ 專案設定」複製指令碼 ID，
+> 用 `npm run new -- unit11 "指令碼ID"` 建立資料夾，請 Antigravity 的 AI 寫在 `unit11`，確認後 `npx clasp push`。
+> 不要加進單元 10 的 `event-system`，以免和 `remindTomorrow` 重複寄出提醒；也不要指向單元 10 的正式試算表。

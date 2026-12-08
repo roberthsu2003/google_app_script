@@ -52,11 +52,12 @@ JSON 長得很像 JavaScript 的物件，但它是**文字**：
 
 ## 第 3 節：準備資料與資料層
 
-1. 建立新試算表「單元05活動API」，開啟 Apps Script
-2. 把[程式範例](./code/)中的 6 個 `.gs` 檔案新增進專案
-3. 執行 `setup05`，建立「活動」工作表，並在指令碼屬性儲存 `API_KEY` 與 `COURSE_SPREADSHEET_ID`
-   > 💡 範例活動的日期會從**執行當天**往後推算（7 天後、14 天後……），所以教材中看到的日期只是範例，和你的不同是正常的。課程上了一段時間、活動都過期時，再執行一次 `setup05` 即可更新日期（會清空「活動」工作表）。
-4. 執行 `02-events-service.gs` 的 `testService`，確認資料層可以讀取
+1. 建立新試算表「單元05活動API」→「擴充功能 → Apps Script」→「⚙️ 專案設定」複製指令碼 ID
+2. 在 Antigravity 終端機（`gas-course`）執行 `npm run new -- event-system "指令碼ID"`
+3. 把教材 `units/05-web-app-and-api/code/` 的 `.gs` 檔（6 個，不要複製 `api-tester.html`）複製到 `event-system`，執行 `cd event-system` 與 `npx clasp push`（[步驟說明](../../resources/clasp-sync.md#每個單元開始時)）
+4. 在 Apps Script 編輯器重新整理，執行 `setup05`，建立「活動」工作表，並在指令碼屬性儲存 `API_KEY` 與 `COURSE_SPREADSHEET_ID`
+   > 💡 這個專案資料夾 `event-system` 會一路用到單元 10。範例活動的日期會從**執行當天**往後推算（7 天後、14 天後……），所以教材中看到的日期只是範例，和你的不同是正常的。課程上了一段時間、活動都過期時，再執行一次 `setup05` 即可更新日期（會清空「活動」工作表）。
+5. 執行 `02-events-service.gs` 的 `testService`，確認資料層可以讀取
 
 ### 為什麼要分成「資料層」和「入口」？
 
@@ -208,8 +209,8 @@ JSON.parse(res.getContentText()); // 回應內容
 
 ## 課堂練習（三選一）
 
-> 選一題做。提示詞中的 `{ }` 換成你的內容，先用測試資料，成功後再套用到自己的資料。
-> ⚠️ 練習請建立**新的試算表專案**，不要放進活動 API 專案：同一個專案只能有一個 `doGet`／`doPost`。
+> 選一題做。先建立新試算表，用 `npm run new -- unit05-practice "指令碼ID"` 建立練習資料夾。在 Antigravity 的 AI 對話中貼上提示詞，並加一句「寫在 `unit05-practice` 資料夾」；AI 改完，你確認後再 `npx clasp push`。`{ }` 換成你的內容，先用測試資料。
+> ⚠️ 不要寫進 `event-system`：同一個專案只能有一個 `doGet`／`doPost`。
 
 ### 練習 A：同事分機查詢 API
 

@@ -21,7 +21,7 @@
 
 1. 前往 [Google AI Studio](https://aistudio.google.com)，用 Google 帳號登入
 2. 點「**Get API key**」→「**Create API key**」，複製金鑰
-3. 建立新試算表「單元06 AI 分析」，開啟 Apps Script，把[程式範例](./code/)的 6 個檔案新增進專案
+3. 建立新試算表「單元06 AI 分析」，用 `npm run new -- unit06 "指令碼ID"` 建立專案資料夾，把教材 `units/06-gemini-api/code/` 的 6 個 `.gs` 檔複製進去，`npx clasp push`（[步驟說明](../../resources/clasp-sync.md#每個單元開始時)）
 4. 重新整理試算表 → 選單「**AI 工具 → ① 設定 Gemini 金鑰**」→ 貼上金鑰
 5. 選單「**測試 Gemini 連線**」→ 執行記錄出現 AI 的打招呼
 
@@ -214,7 +214,7 @@ const r = askGeminiJson('學員回饋：「冷氣太冷了」', schema);
 
 ## 課堂練習（三選一）
 
-> 選一題做。提示詞中的 `{ }` 換成你的內容，先用測試資料，成功後再套用到自己的資料。
+> 選一題做。在 Antigravity 的 AI 對話中貼上提示詞，並加一句「寫在 `unit06` 資料夾」；AI 改完，你確認後再 `npx clasp push`。`{ }` 換成你的內容，先用測試資料。
 
 ### 練習 A：客訴自動分類與分派
 

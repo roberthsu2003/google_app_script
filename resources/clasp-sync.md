@@ -1,15 +1,12 @@
-# 進階：用 Antigravity + clasp 管理 Apps Script 專案（不用再複製貼上）
+# 用 Antigravity + clasp 管理 Apps Script 專案（單元 02 起使用）
 
-> **選修。** 本課程主要流程是「AI 產生程式 → 複製貼到 Apps Script 編輯器」，不需要本頁也能完成所有單元。
-> 建議**先用複製貼上完成單元 01**，熟悉 Apps Script 編輯器之後，再照本頁改用「小專案」的方式。
+> 單元 00～01 先用「複製貼上」熟悉 Apps Script 編輯器。**完成單元 01 後照本頁設定一次**，單元 02 起每個單元都用這個方式：AI 直接修改電腦上的檔案，你確認後用一個指令上傳。
 
 ## 這是什麼？
 
-clasp 是 Google 官方的工具，可以把 Apps Script 專案**下載到電腦**，讓 AI 編輯器（本課程以 Google Antigravity 為例）直接修改檔案，再**一個指令上傳**回去。
+clasp 是 Google 官方的工具，可以把 Apps Script 專案**下載到電腦**，讓 Antigravity 的 AI 直接修改檔案，再**一個指令上傳**回去。
 
 ![複製貼上要每個檔案貼一次；小專案由 AI 直接改電腦上的檔案，再用 clasp push 上傳、clasp pull 下載](./diagrams/clasp-flow.svg)
-
-### 要建立什麼樣的專案？
 
 | 問題 | 答案 |
 |------|------|
@@ -20,55 +17,64 @@ clasp 是 Google 官方的工具，可以把 Apps Script 專案**下載到電腦
 ## 資料夾結構
 
 ```
-gas-course/                  ← 課程資料夾，用 Antigravity 開啟這個
-├── package.json             ← 只用來安裝 clasp（範本見下方）
-├── AGENTS.md                ← 給 AI 的規則（範本見下方）
-├── .gitignore
-├── node_modules/            ← npm install 自動產生，不用理它
-├── unit01/                  ← 對應「單元01練習」試算表的 Apps Script
-│   ├── .clasp.json          ← 記錄這個資料夾對應哪個 Apps Script 專案
-│   ├── appsscript.json      ← 專案設定（時區、權限）
-│   └── 程式碼.js            ← 線上的 .gs，在電腦上會變成 .js（正常）
-├── unit02/
-├── unit03/
-├── unit04/
-├── unit06/
-└── event-system/            ← 單元 05～10 共用的活動系統專案
+文件/
+├── gas-course-教材/          ← 課程教材（下載的 ZIP 解壓縮），從這裡複製 .gs 檔
+└── gas-course/               ← 課程資料夾，用 Antigravity 開啟這個
+    ├── package.json          ← 安裝 clasp、提供 npm run new 指令
+    ├── scripts/new-project.js
+    ├── AGENTS.md             ← 給 AI 的規則
+    ├── .gitignore
+    ├── node_modules/         ← npm install 自動產生，不用理它
+    ├── unit01/               ← 對應「單元01練習」試算表的 Apps Script
+    │   ├── .clasp.json       ← 記錄這個資料夾對應哪個 Apps Script 專案
+    │   ├── appsscript.json   ← 專案設定（時區、權限）
+    │   └── 程式碼.gs
+    ├── unit02/  unit03/  unit04/  unit06/
+    ├── event-system/         ← 單元 05、07～10 共用的活動系統專案
+    └── unit11/               ← 單元 11 提示詞 03 的獨立專案
 ```
 
-**一個 Apps Script 專案 = 一個子資料夾。** 單元 05～10 在 Apps Script 是同一個專案，所以只對應一個資料夾。
+**一個 Apps Script 專案 = 一個子資料夾。**
 
-範本檔案在 [`clasp-starter/`](./clasp-starter/)：[`package.json`](./clasp-starter/package.json)、[`AGENTS.md`](./clasp-starter/AGENTS.md)、[`.gitignore`](./clasp-starter/.gitignore)。老師可以直接打包發給學生。
+| 單元 | 資料夾 | 說明 |
+|------|-------|------|
+| 01 | `unit01` | 設定完成後的第一次練習 |
+| 02、03、04、06 | `unit02`、`unit03`、`unit04`、`unit06` | 每個單元一份新試算表 |
+| 05、07～10 | `event-system` | 單元 05 建立一次，之後的單元在同一個資料夾加入或取代檔案 |
+| 05 課堂練習 | `unit05-practice` | Web App 練習不能和活動系統放在同一個專案 |
+| 11 | `unit11` | 提示詞 03 改寫的程式，放在新的獨立專案 |
+
+範本檔案在 [`clasp-starter/`](./clasp-starter/)。老師可以直接打包發給學生。
 
 ---
 
 ## 第一部分：手動準備（先不用開 Antigravity）
 
-### 步驟 1：安裝 Node.js
+### 步驟 1：安裝 Node.js 與 Antigravity
 
-到 [nodejs.org](https://nodejs.org) 下載 **LTS** 版安裝檔，一路按「下一步」完成。
+1. 到 [nodejs.org](https://nodejs.org) 下載 **LTS** 版安裝檔，一路按「下一步」完成
+2. 安裝 Google Antigravity，用課程的 Google 帳號登入
 
 ### 步驟 2：開啟 Apps Script API
 
 到 <https://script.google.com/home/usersettings>，把「Google Apps Script API」切換成**開啟**。沒開啟的話，之後的下載、上傳都會失敗。
 
-### 步驟 3：取得指令碼 ID
+### 步驟 3：下載課程教材
 
-1. 開啟單元 01 用的「單元01練習」試算表 →「擴充功能 → Apps Script」
-2. 左側「⚙️ 專案設定」→「ID」→ 複製**指令碼 ID**，先貼到記事本
+在課程的 GitHub 頁面按「**Code → Download ZIP**」，解壓縮到「文件」，資料夾改名為 `gas-course-教材`。之後每個單元的 `.gs` 檔都從這裡複製。
 
 ### 步驟 4：建立課程資料夾
 
 1. 在「文件」中建立資料夾 `gas-course`
-2. 把 [`clasp-starter/`](./clasp-starter/) 中的三個檔案複製進去（`package.json`、`AGENTS.md`、`.gitignore`）
+2. 把 `gas-course-教材/resources/clasp-starter/` 中的檔案和 `scripts` 資料夾全部複製進去
 
-> 💡 Mac 的 Finder 預設不顯示 `.` 開頭的檔案，按 `Command + Shift + .` 可以切換顯示。
+> 💡 Mac 的 Finder 預設不顯示 `.` 開頭的檔案（例如 `.gitignore`），按 `Command + Shift + .` 可以切換顯示。
 
-✅ **檢查：** `gas-course` 資料夾中有 `package.json` 和 `AGENTS.md`，手邊有一組指令碼 ID。
+✅ **檢查：** `gas-course` 中有 `package.json`、`AGENTS.md` 和 `scripts` 資料夾。
 
 ---
 
-## 第二部分：在 Antigravity 設定小專案
+## 第二部分：在 Antigravity 設定課程資料夾
 
 ### 步驟 5：開啟資料夾並設定安全規則
 
@@ -89,13 +95,16 @@ npx clasp login    # 會開啟瀏覽器，用課程的 Google 帳號登入並允
 
 ### 步驟 7：下載單元 01 的專案
 
+1. 開啟單元 01 的「單元01練習」試算表 →「擴充功能 → Apps Script」→ 左側「⚙️ 專案設定」→ 複製**指令碼 ID**
+2. 在終端機（`gas-course` 資料夾）執行：
+
 ```bash
-mkdir unit01
-cd unit01
-npx clasp clone-script "貼上你的指令碼ID"
+npm run new -- unit01 "貼上指令碼ID"
 ```
 
-✅ **檢查：** `unit01` 資料夾中出現 `.clasp.json`、`appsscript.json`，以及你在單元 01 寫的程式（副檔名是 `.js`）。
+✅ **檢查：** 出現 `unit01` 資料夾，裡面有 `.clasp.json`、`appsscript.json`，以及你在單元 01 寫的程式（副檔名是 `.gs`）。
+
+> `npm run new` 會建立資料夾、下載專案，並設定成用 `.gs` 副檔名，和課程的程式檔一致。
 
 ### 步驟 8：第一次用 AI 修改並上傳
 
@@ -110,6 +119,7 @@ npx clasp clone-script "貼上你的指令碼ID"
 確認 AI 改的內容後，自己在終端機上傳：
 
 ```bash
+cd unit01
 npx clasp push
 ```
 
@@ -117,18 +127,27 @@ npx clasp push
 
 ✅ **檢查：** 線上編輯器看得到 `sayHello`，執行記錄印出訊息。完成這一步，你就學會了整個流程。
 
-### 之後的新專案
-
-每個新單元建立 Apps Script 後，在 `gas-course` 中重複步驟 7：
-
-```bash
-cd ..              # 回到 gas-course
-mkdir unit02
-cd unit02
-npx clasp clone-script "單元02的指令碼ID"
-```
-
 ---
+
+## 每個單元開始時
+
+以單元 02 為例（其他單元把 `unit02` 換成上面表格的資料夾）：
+
+1. 建立單元要求的試算表 →「擴充功能 → Apps Script」→「⚙️ 專案設定」→ 複製指令碼 ID
+2. 在 Antigravity 終端機回到 `gas-course`，執行 `npm run new -- unit02 "指令碼ID"`
+3. 把 `gas-course-教材/units/02-google-sheets/code/` 中的 **`.gs` 檔**複製到 `unit02`（可以直接拖曳到 Antigravity 左側的檔案列表）
+4. 上傳：
+
+   ```bash
+   cd unit02
+   npx clasp push
+   ```
+
+5. 回到 Apps Script 編輯器重新整理，看到課程的檔案就完成了
+
+> ⚠️ 只複製 `.gs` 檔。`code/` 中的 `.html`（例如 `api-tester.html`）是用瀏覽器開啟的工具，放進資料夾會被一起上傳。
+
+**單元 07～10（沿用 `event-system`）：** 不用 `npm run new`。先 `cd event-system` 執行 `npx clasp pull`，再把單元 README 表格中的檔案複製進去：「新增」直接放入，「取代」覆蓋同名檔案。最後 `npx clasp push`，到編輯器確認後再部署新版本。
 
 ## 日常流程
 
@@ -143,6 +162,7 @@ npx clasp clone-script "單元02的指令碼ID"
 
 | 指令 | 做什麼 |
 |------|-------|
+| `npm run new -- 資料夾 "指令碼ID"` | 建立新的專案資料夾（在 `gas-course` 執行） |
 | `npx clasp pull` | 下載：線上 → 電腦 |
 | `npx clasp push` | 上傳：電腦 → 線上（會**整個取代**線上專案） |
 | `npx clasp open-script` | 在瀏覽器開啟這個 Apps Script 專案 |
@@ -180,8 +200,14 @@ A：Node.js 沒有安裝成功，或安裝後沒有重新開啟 Antigravity。�
 **Q：出現「User has not enabled the Apps Script API」？**
 A：回到步驟 2 開啟 Apps Script API，等幾分鐘再試。
 
-**Q：`clone-script` 出現「Project file already exists」？**
-A：這個資料夾已經有 `.clasp.json`。每個 Apps Script 專案要用一個新的空資料夾。
+**Q：`npm run new` 說資料夾已經有檔案？**
+A：每個 Apps Script 專案要用一個新的空資料夾。換一個資料夾名稱，或確認是不是已經建立過了。
+
+**Q：`npm run new` 找不到指令（Missing script: "new"）？**
+A：終端機不在 `gas-course` 資料夾。執行 `cd ..` 回到 `gas-course` 再試。
+
+**Q：push 出現檔名重複的錯誤？**
+A：同一個資料夾中有同名的 `.js` 和 `.gs`（例如 `03-api.js` 和 `03-api.gs`）。刪掉 `.js` 那個再 push。用 `npm run new` 建立的資料夾不會發生這個問題。
 
 **Q：push 後線上少了檔案？**
 A：push 會用電腦上的檔案取代整個專案。曾經建立過部署版本的話，可以從該版本的程式找回；沒有的話，只能從自己的備份復原。之後記得「先 pull 再改」。

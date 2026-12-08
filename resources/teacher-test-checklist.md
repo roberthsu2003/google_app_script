@@ -11,18 +11,21 @@
 | Gemini API 金鑰 | 單元 06 起需要（Google AI Studio 取得） |
 | LINE 測試官方帳號 | 單元 08 起需要，手機要能加好友 |
 | 瀏覽器 | Chrome，建議另開一個設定檔，避免授權時選錯帳號 |
-| Antigravity | 單元 11 需要，用同一個測試帳號登入 |
+| Antigravity、Node.js | 單元 02 起需要（clasp），單元 11 也用 Antigravity 當 MCP 用戶端；用同一個測試帳號登入 |
 | Google Cloud 專案 | 單元 11 需要，可沿用單元 06 的專案 |
 
 **符號說明：** 🆕 = 這次改版修改過，優先測試；🔍 = 畫面或規格可能改版，要對照官方文件確認教材；✉️ = 會寄信；📅 = 會建立日曆活動；📁 = 會在雲端硬碟建立檔案；📣 = 會用掉 LINE 推播額度。
 
 **專案對照：**
 
-| 單元 | Apps Script 專案 |
-|------|-----------------|
-| 01、02、03、04、06 | 各自建立一份新試算表 |
-| 05、07、08、09、10 | 同一份「單元05活動API」試算表，逐單元加入／取代檔案 |
-| 11 | 單元 10 試算表的副本「單元11 MCP 練習」；提示詞 03 的程式放在新的獨立專案 |
+| 單元 | Apps Script 專案 | 本機資料夾（`gas-course`） |
+|------|-----------------|------------------------|
+| 01 | 新試算表，複製貼上 | 設定完成後下載成 `unit01` |
+| 02、03、04、06 | 各自一份新試算表 | `unit02`、`unit03`、`unit04`、`unit06` |
+| 05、07、08、09、10 | 同一份「單元05活動API」試算表，逐單元加入／取代檔案 | `event-system` |
+| 11 | 單元 10 試算表的副本「單元11 MCP 練習」；提示詞 03 的程式放在新的獨立專案 | `unit11` |
+
+單元 02 起依 [clasp 教學](./clasp-sync.md)「每個單元開始時」建立專案：`npm run new` → 從教材複製 `.gs` → `npx clasp push`。
 
 ---
 
@@ -36,8 +39,30 @@
 - [ ] 單元 04 `triggerExamples`、練習 C4 `setupReminderTrigger`（單次觸發器改用未來時間）
 - [ ] 單元 07 `testAiFeatures`（日期改用 `daysFromToday`）
 - [ ] 單元 09 `simulateConversation`（問題改成「接下來一個月有哪些活動？」）
+- [ ] clasp 設定與 `npm run new`（單元 02 起改用 clasp，見下方「clasp 課程資料夾」）
 - [ ] 單元 11 全部（新單元，尤其是 🔍 項目與提示詞 03 產生的程式）
 - [ ] 單元 03 `demoSearchFiles`（原本和寄信範例的 `demoSearch` 同名，放在同一專案時只會有一個生效，已改名）
+
+---
+
+## clasp 課程資料夾（單元 01 完成後）🆕🔍
+
+Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
+
+| ☐ | 執行 | 預期結果 |
+|---|------|---------|
+| ☐ | 依 clasp 教學步驟 1～4 準備 `gas-course` | 有 `package.json`、`AGENTS.md`、`scripts/new-project.js` |
+| ☐ | 🔍 Antigravity 設定「終端機指令需要確認」 | 記下實際的設定名稱，補進教材 |
+| ☐ | 🔍 問 AI「你在這個資料夾要遵守哪些規則」 | 回答包含 `AGENTS.md` 的規則（不能自行 push 等） |
+| ☐ | `npm install`、`npx clasp login` | 安裝成功；瀏覽器登入後顯示已授權 |
+| ☐ | `npm run new -- unit01 "指令碼ID"` | `unit01` 有 `.clasp.json`（含 `scriptExtensions`）、`appsscript.json`、`程式碼.gs`，**沒有** `.js` |
+| ☐ | 貼編輯器網址代替指令碼 ID 再建一次（另一個資料夾名稱） | 一樣成功 |
+| ☐ | 對已有檔案的資料夾再執行一次 | 顯示「已經有檔案」，不會覆蓋 |
+| ☐ | 教學步驟 8：AI 新增 `sayHello`，自己 `npx clasp push` | AI 沒有自己 push；線上看得到 `sayHello` |
+| ☐ | 在線上編輯器改一行 → 本機 `npx clasp pull` | 改動下載成 `.gs`，沒有多出 `.js` |
+| ☐ | 單元 02：依「每個單元開始時」建立 `unit02` 並 push | 線上出現 6 個課程檔案 |
+| ☐ | 單元 05：建立 `event-system`，只複製 6 個 `.gs` | 線上沒有 `api-tester.html` |
+| ☐ | 單元 07：`event-system` 先 pull，再複製（03-api.gs 覆蓋）並 push | 線上只有一個 `03-api`；其他檔案都還在 |
 
 ---
 
@@ -323,7 +348,7 @@
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
 | ☐ | 用提示詞 1 判斷「每週一整理報名人數寄給主管」 | 建議用 Apps Script |
-| ☐ | 用提示詞 2 產生程式，貼進 script.google.com 的新獨立專案 | 有 `draftReminders11`、`setupTriggers11`、`savePracticeSpreadsheetId11`；用 `getValues()` 批次讀取；用 `GmailApp.createDraft` |
+| ☐ | script.google.com 建立新專案，`npm run new -- unit11 "指令碼ID"`；用提示詞 2 請 Antigravity 的 AI 寫在 `unit11`，自己 push | 有 `draftReminders11`、`setupTriggers11`、`savePracticeSpreadsheetId11`；用 `getValues()` 批次讀取；用 `GmailApp.createDraft` |
 | ☐ | 執行 `savePracticeSpreadsheetId11`，填入副本的 ID | 指令碼屬性出現 `PRACTICE_SPREADSHEET_ID` |
 | ☐ | 把副本某場活動日期改成明天，執行 `draftReminders11` ✉️ | 每位未取消的報名者各一封草稿；沒有寄出；已取消的沒有草稿 |
 | ☐ | 執行 `setupTriggers11` 兩次 | 只有一個每天早上 8 點的觸發器 |

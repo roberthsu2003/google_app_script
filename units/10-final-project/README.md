@@ -29,7 +29,7 @@
 
 ## 準備專案
 
-以單元 09 的專案為起點，加入[本單元程式](./code/)。
+沿用 `event-system` 資料夾：先 `npx clasp pull`，把[本單元程式](./code/)依下表複製進去（「取代」就是覆蓋同名檔案），再 `npx clasp push`。
 
 | 動作 | 檔案 |
 |------|------|
@@ -51,7 +51,7 @@
 指令碼屬性：活動 API 使用 `COURSE_SPREADSHEET_ID`、`API_KEY`，Gemini 使用 `GEMINI_API_KEY`，LINE 功能使用 `LINE_TOKEN`、`LINE_BOT_USER_ID`、`ADMIN_USER_ID`、`LINE_BASIC_ID`、`SITE_URL`。選填 `ADMIN_EMAIL`、`GEMINI_MODEL`。
 </details>
 
-1. 加入、取代檔案後重新整理試算表，確認選單出現「**活動系統**」。
+1. push 後重新整理試算表，確認選單出現「**活動系統**」。
 2. 選「**③ 建立報名工作表與設定**」，確認出現「報名」工作表。已有知識庫的專案會補上報名問答，已有 LINE Token 的專案也會設定加好友 ID。
 3. 完成授權後，從「管理部署作業 → 編輯 → 新版本」更新部署。用瀏覽器開啟 `你的網址?action=list`，確認可看到 E004，並記下它目前的已報名人數。
 
@@ -122,7 +122,7 @@ if (method === 'POST' && PUBLIC_POST.indexOf(action) === -1) checkApiKey(params.
 
 ## LINE 綁定、查詢與取消
 
-**里程碑二**。用剛才的報名編號和 Email 測試綁定，再用「我的報名」確認可找到同一筆。可以用僅限教學的 LINE 測試帳號，或把下列函式貼到 Apps Script 的新指令碼檔案，換成自己的測試資料，再執行 `testMyRegistration`：
+**里程碑二**。用剛才的報名編號和 Email 測試綁定，再用「我的報名」確認可找到同一筆。可以用僅限教學的 LINE 測試帳號，或請 Antigravity 的 AI 把下列函式加進 `event-system` 的新檔案，換成自己的測試資料後 push，再執行 `testMyRegistration`：
 
 ```javascript
 function testMyRegistration() {
@@ -195,7 +195,7 @@ LINE 傳「綁定 R0001 me@gmail.com」→ 報名編號與 Email 都正確 → L
 
 ## 課堂練習（三選一）：為系統加一個實用功能
 
-> 選一題做。提示詞中的 `{ }` 換成你的內容，先用測試資料，成功後再套用到自己的資料。
+> 選一題做。在 Antigravity 的 AI 對話中貼上提示詞，並加一句「寫在 `event-system` 資料夾」；AI 改完，你確認後再 `npx clasp push`。`{ }` 換成你的內容，先用測試資料。
 
 ### 練習 A：活動前自動寄名單給講師
 
