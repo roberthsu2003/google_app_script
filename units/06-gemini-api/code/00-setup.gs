@@ -1,7 +1,7 @@
 /**
  * 單元 06 ｜ 準備：儲存 Gemini API 金鑰與建立範例資料
  *
- * 1. 到 Google AI Studio（https://aistudio.google.com）→「Get API key」建立金鑰
+ * 1. 依單元 06 的 Gemini API 官方指南建立金鑰
  * 2. 重新整理試算表 → 選單「AI 工具 → ① 設定 Gemini 金鑰」貼上金鑰
  *    （或到「專案設定 → 指令碼屬性」手動新增 GEMINI_API_KEY）
  * 3. 選單「AI 工具 → ② 建立範例回饋資料」
@@ -30,7 +30,7 @@ function onOpen() {
 // 用對話框輸入金鑰，存入指令碼屬性（金鑰不會出現在程式碼中）
 function saveGeminiKey() {
   const ui = SpreadsheetApp.getUi();
-  const res = ui.prompt('設定 Gemini API 金鑰', '請貼上在 Google AI Studio 建立的 API 金鑰：', ui.ButtonSet.OK_CANCEL);
+  const res = ui.prompt('設定 Gemini API 金鑰', '請貼上在 Gemini API 金鑰管理頁建立的 API 金鑰：', ui.ButtonSet.OK_CANCEL);
   if (res.getSelectedButton() !== ui.Button.OK) return;
   const key = res.getResponseText().trim();
   if (!key) return ui.alert('金鑰是空的，未儲存');

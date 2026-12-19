@@ -77,7 +77,7 @@ function checkLineSetup() {
   } catch (err) {
     lines.push('❌ 連線失敗：' + err.message);
   }
-  lines.push('', '可先執行模擬測試。教學直連的設定方式見單元 08。');
+  lines.push('', '可先執行模擬測試。Worker 驗簽設定方式見單元 08。');
   SpreadsheetApp.getUi().alert(lines.join('\n'));
 }
 
@@ -120,7 +120,7 @@ function setup10() {
   console.log('✅ 報名系統設定完成');
 }
 
-// 活動網站網址（AI Studio 發布後的網址，或放參考網頁的網址）
+// 活動網站網址（網站部署後的 HTTPS 網址，或放參考網頁的網址）
 function saveSiteUrl() {
   const ui = SpreadsheetApp.getUi();
   const res = ui.prompt('設定活動網站網址', '請貼上報名網頁的網址（LINE「報名 E001」時會提供這個網址）：', ui.ButtonSet.OK_CANCEL);

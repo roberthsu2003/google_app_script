@@ -33,7 +33,7 @@ return handleRequest('POST', body); // 網頁 API
 **A6.** Apps Script 的文字回應可能經過轉址。對照 LINE 後台與 Apps Script「執行項目」確認何處失敗。正式入口須通過 Verify 並測試實際回覆。
 
 **A7.**
-- **完全沒有紀錄**：檢查教學直連開關、收件帳號、Webhook URL、部署版本與「Use webhook」。即使請求有送達，關閉直連時也會在寫入紀錄前結束。
+- **完全沒有紀錄**：檢查Worker 轉送憑證、收件帳號、Webhook URL、部署版本與「Use webhook」。即使請求有送達，憑證不符時也會在寫入紀錄前結束。
 - **有紀錄但沒回覆**：程式收到了，但處理或回覆時出錯。看紀錄的「備註」欄，或 Apps Script 的「執行項目」中的錯誤訊息（例如 Token 錯誤、Flex 格式錯誤）。
 
 **A8.** `destination` 核對收件帳號。`doPost(e)` 讀不到簽章標頭，正式服務要讓能讀取原始請求內容與標頭的入口先驗簽，通過後才處理事件。

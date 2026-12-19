@@ -1,7 +1,7 @@
 # 提示詞 02：寫出 API 規格
 
-> 寫好的 API 要給別人（或 AI Studio、LINE 機器人）使用，就需要一份「API 規格」。
-> 單元 07 會把這份規格直接交給 AI Studio 產生前端介面。
+> 寫好的 API 要給別人（或 Antigravity App、LINE 機器人）使用，就需要一份「API 規格」。
+> 單元 07 會把這份規格直接交給 Antigravity App 產生前端介面。
 
 ## 請 AI 幫你整理規格
 

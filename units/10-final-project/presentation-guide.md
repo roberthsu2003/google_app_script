@@ -28,7 +28,7 @@
 
 ```
 請用 Mermaid 語法畫出我的系統架構圖：
-- 前端：【AI Studio 報名網頁、管理頁】
+- 前端：【Antigravity App 報名網頁、管理頁】
 - 後端：Google Apps Script Web App
 - 資料：Google 試算表（【列出工作表】）
 - 外部服務：Gemini API、LINE Messaging API、Gmail
@@ -43,14 +43,14 @@
 - [ ] 截圖或示範影片（GIF）
 - [ ] 架構圖
 - [ ] 功能清單
-- [ ] 使用的技術：Google Apps Script、Google 試算表、Gemini API、Google AI Studio、LINE Messaging API
+- [ ] 使用的技術：Google Apps Script、Google 試算表、Gemini API、Antigravity App、LINE Messaging API
 - [ ] 安裝步驟：需要哪些檔案、設定哪些指令碼屬性（**只寫名稱，不寫值**）
 - [ ] 你學到了什麼
 
 ⚠️ 上傳前檢查：
 - [ ] 程式碼中沒有任何金鑰、Token（搜尋 `key`、`token`、`AIza`）
 - [ ] 沒有真實的個人資料（Email、電話、LINE userId）
-- [ ] AI Studio 用 GitHub 同步時，Secrets 不會被上傳，但仍要檢查程式碼中有沒有寫死的值
+- [ ] 提交前檢查 Git 變更清單，確認沒有 .env 或寫死的金鑰
 
 ## 評量規準（自評或互評）
 
@@ -58,6 +58,6 @@
 |------|------|------|------|
 | **功能完整** | 只完成部分流程 | 網頁、試算表、LINE 都能運作 | 加上 AI 與自動化，流程順暢 |
 | **資料正確** | 偶爾寫錯或重複 | 驗證輸入、不重複、不超賣 | 有錯誤處理與狀態紀錄 |
-| **安全** | 金鑰出現在前端 | 金鑰都在指令碼屬性與 Secrets | 公開 API 只回傳必要資料，並能說明理由 |
+| **安全** | 金鑰出現在前端 | 金鑰都在指令碼屬性與環境變數 | 公開 API 只回傳必要資料，並能說明理由 |
 | **使用者體驗** | 出錯時沒有提示 | 有清楚的成功與錯誤訊息 | 手機好用、有載入提示、有下一步按鈕 |
 | **說明能力** | 說不出資料怎麼流動 | 能用架構圖說明資料流程 | 能說明設計取捨與限制（例如 Apps Script 當 Webhook 的限制） |

@@ -42,7 +42,7 @@
 
 **C3.** 寫 `analyzeRow(row)` 與 `handleNewFeedback(e)`：新回饋進來時立即分析，如果是「抱怨」就馬上寄信通知你（結合單元 04 的表單送出觸發器）。
 
-**C4.** 寫 `generateEventCopy()`：為「AI Studio 介面設計」活動產生專業、活潑、溫馨三種風格的宣傳文案（標題、內文、hashtags），用結構化輸出。
+**C4.** 寫 `generateEventCopy()`：為「Antigravity App 介面設計」活動產生專業、活潑、溫馨三種風格的宣傳文案（標題、內文、hashtags），用結構化輸出。
 
 **C5.** 寫 `emailInsightReport()`：產生整體分析報告後，用 HTML 格式寄給自己。
 

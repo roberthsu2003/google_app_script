@@ -12,7 +12,11 @@
 | GET / POST | 取得資料 / 送出資料的請求方式 |
 | 前端 / 後端 | 使用者看到的畫面 / 處理資料的伺服器程式 |
 | 指令碼屬性 | Apps Script 中保存金鑰等設定的地方，不會出現在程式碼中 |
-| Google AI Studio | Google 的 AI 開發平台，可取得 Gemini API 金鑰、用 Build 模式生成應用程式 |
+| Wrangler | 在電腦上測試、部署 Worker 與管理 D1 的命令列工具 |
+| Workers Static Assets | 由 Cloudflare 提供網站的 HTML、CSS 與 JavaScript 檔案 |
+| Worker | 處理網站 API、核對管理權限與驗證 LINE 簽章的程式 |
+| D1 | Cloudflare 提供的 SQL 資料庫，本課程用來保存每日報名統計 |
+| Antigravity App | 用提示詞建立與修改本機網頁檔案，完成後用瀏覽器測試 |
 | Gemini API | 讓程式呼叫 Google Gemini 模型的介面 |
 | 提示詞（Prompt） | 給 AI 的指令或問題 |
 | 系統指示（System Instruction） | 設定 AI 角色與規則的提示詞 |

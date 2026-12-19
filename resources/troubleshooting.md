@@ -38,14 +38,14 @@
 | 症狀 | 可能原因 | 處理方式 |
 |------|---------|---------|
 | 401 / 403 | 金鑰錯誤或未設定 | 檢查指令碼屬性 `GEMINI_API_KEY` |
-| 404 | 模型名稱已更新或拼錯 | 到 AI Studio 確認目前可用的模型名稱 |
+| 404 | 模型名稱已更新或拼錯 | 到 [Gemini 模型清單](https://ai.google.dev/gemini-api/docs/models) 確認目前可用的模型名稱 |
 | 429 | 超過免費額度或請求太頻繁 | 稍後再試、降低頻率 |
 
 ## LINE 機器人問題
 
 | 症狀 | 可能原因 | 處理方式 |
 |------|---------|---------|
-| 教學帳號傳訊息沒有反應 | 教學直連未啟用、網址錯誤或未部署新版本 | 先執行 `simulateList`，再檢查教學專案的 `LINE_LAB_WEBHOOK_ENABLED` 與 Developers Console 的「Use webhook」 |
+| 教學帳號傳訊息沒有反應 | Worker 驗簽失敗、網址錯誤或未部署新版本 | 先執行 `simulateList`，再檢查Worker 與 GAS 的 `LINE_RELAY_TOKEN` 與 Developers Console 的「Use webhook」 |
 | 機器人回了預設訊息 | 官方帳號的自動回應未關閉 | 在 LINE Official Account Manager 關閉自動回應 |
 | 教學 Webhook 的 Verify 顯示 302 或逾時 | Apps Script 的文字回應可能轉址 | 對照 LINE 後台和 Apps Script「執行項目」，必要時用 `simulateList` 繼續練習。正式入口須通過 Verify |
 | `Invalid reply token` | replyToken 已使用過或逾時 | 每個 replyToken 只回覆一次，處理太久時改用 Push |

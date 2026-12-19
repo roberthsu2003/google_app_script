@@ -66,7 +66,7 @@ function checkLineSetup() {
   } catch (err) {
     lines.push('❌ 連線失敗：' + err.message);
   }
-  lines.push('', '可先執行模擬測試。教學直連的設定方式見單元 08。');
+  lines.push('', '可先執行模擬測試。Worker 驗簽設定方式見單元 08。');
   SpreadsheetApp.getUi().alert(lines.join('\n'));
 }
 

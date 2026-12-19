@@ -2,6 +2,14 @@
 
 > 完成後，你會在執行記錄看到 LINE 機器人的活動卡片。沿用單元 07 的 Apps Script 專案，先用模擬資料練習。
 
+**老師示範**　比較回覆與推播，說明簽章。
+
+**學生跟做**　先模擬「活動」，再驗證測試 Webhook。
+
+**全班驗收**　模擬不發訊息，實機收到正確活動。
+
+> **跟做方式**　用 Antigravity App 跟做。沿用 GAS 專案時，先確認本機沒有未同步的修改，再於專案資料夾執行 `npx clasp pull`，請 AI 只改指定檔案、不執行上傳。自己檢查差異後再執行 `npx clasp push`。網頁範例在 `event-web` 用 `npm run dev` 測試，不用 clasp。
+
 ## 第 1 節：LINE 如何把訊息送到程式
 
 ![LINE 收到使用者的訊息後送出 Webhook POST，程式讀取活動，再透過 Reply API 回覆。](../../resources/diagrams/api-and-webhook.svg)
@@ -10,7 +18,7 @@
 |------|------|
 | **LINE 官方帳號** | 機器人在 LINE 上的身分，使用者加它為好友 |
 | **Messaging API** | 讓程式透過官方帳號收發訊息的介面 |
-| **Webhook** | 有事件發生時，LINE **主動呼叫你的網址**（就是單元 05 的 `doPost`） |
+| **Webhook** | 有事件發生時，LINE **主動呼叫你的網址**（Worker 驗簽後轉給 `doPost`） |
 | **Channel access token** | 程式呼叫 LINE API 時使用的憑證（等同密碼） |
 | **userId** | 每個使用者在你的官方帳號中的唯一識別碼 |
 
@@ -30,11 +38,11 @@
 1. 重新整理試算表，確認出現「**LINE 機器人**」選單。
 2. 點「**模擬：傳送『活動』**」，或在編輯器執行 `simulateList`。授權後，執行記錄應印出 `【模擬回覆】` 和活動卡片 JSON。這一步只需要單元 05 的活動資料。
 3. 卡片沒有出現時，先確認單元 05 的 `COURSE_SPREADSHEET_ID` 及「活動」工作表，再看「執行項目」的錯誤。
-4. 要在手機上測試回覆與推播，依[LINE 測試帳號設定](./docs/line-setup.md)建立專用帳號，再啟用教學直連。模擬測試通過即可接著練習本單元的指令。
+4. 要在手機上測試回覆與推播，依[LINE 測試帳號設定](./docs/line-setup.md)建立專用帳號，再設定 Worker 的 `/api/line`。模擬測試通過即可接著練習本單元的指令。
 
 ### 一個網址，兩種用途
 
-單元 07 的網頁 API 和本單元的教學 Webhook 共用同一個 `doPost`。程式依內容的形狀分流，Webhook 直連預設關閉。
+單元 07 的網頁 API 和本單元的教學 Webhook 共用同一個 `doPost`。程式依內容的形狀分流，Worker 驗簽後由 GAS 核對轉送憑證，直連保持關閉。
 
 ```javascript
 function doPost(e) {
@@ -72,9 +80,27 @@ LINE 送來的內容：
 | `unfollow` | 封鎖 | 狀態改為「已封鎖」、取消訂閱 | ❌ |
 | `message` | 傳訊息 | 依指令回覆 | ✅ |
 
-教學直連收到的事件會記在「**LINE紀錄**」工作表，處理失敗時可查看備註與「執行項目」。
+Worker 轉送的事件會記在「**LINE紀錄**」工作表，處理失敗時可查看備註與「執行項目」。
 
 `simulateText('活動')` 會自己組出一個假的事件，`replyToken` 設為 `'TEST'`。`lineReply` 看到 `'TEST'` 時不會真的送出，只把要回覆的內容印在執行記錄中。修改指令後，先用模擬測試，確認沒問題再部署。
+
+### 帶做｜模擬 LINE 指令
+
+**老師示範**　展示 `simulateList` 的輸出，數出活動卡片張數。
+
+**學生跟做**　將下方提示詞貼到 Antigravity App。
+
+```text
+在 event-system 新增 query08，沿用 simulateText 模擬「查詢 線上」。說明 TEST 如何避免真的回覆，不修改 LINE 共用模組。
+```
+
+**讀懂結果**　文字交給指令處理函式，`replyToken` 為 `TEST` 時只印出模擬回覆。
+
+**動手修改**　用原始活動資料執行，再把查詢換成不存在的關鍵字。
+
+**驗收**　線上查詢找到 E002、E005，第二次有查無活動的回覆。
+
+**換你試試**　若要排除額滿活動，應先篩選還是先產生卡片？
 
 ---
 
@@ -144,13 +170,49 @@ textMessage('你想做什麼？', ['活動', '查詢 線上', '訂閱', '說明'
 
 已通知過的活動編號記在指令碼屬性 `NOTIFIED_IDS`，不會重複通知。
 
+### 帶做｜區分訂閱與推播
+
+**老師示範**　展示訂閱狀態欄，說明加入好友與同意訂閱的差異。
+
+**學生跟做**　將下方提示詞貼到 Antigravity App。
+
+```text
+閱讀 event-system 的 getSubscribers，新增 countSubscribers08，只印出訂閱人數，不列 userId，不呼叫 linePush，也不設定觸發器。
+```
+
+**讀懂結果**　先找出符合條件的使用者，再決定是否發送。
+
+**動手修改**　在測試副本只放兩位狀態為「好友」的假帳號（ID 用 U_DEMO_A 和 U_DEMO_B，避開會被排除的 U_TEST_USER），先讓一位訂閱，再讓兩位都訂閱。
+
+**驗收**　人數從 1 變成 2，測試沒有推播。
+
+**換你試試**　若有人已封鎖帳號，訂閱統計應如何處理？
+
 ---
 
 ## 第 4 節：正式部署的條件
 
 Apps Script Web App 無法讀取 `X-Line-Signature` 標頭。`destination` 只核對收件帳號。教學直連只使用專用測試帳號和假資料，練完後關閉。
 
-正式服務須使用能讀取原始請求內容及標頭的入口，例如 Cloud Run。入口先驗證 LINE 簽章，通過後才處理，或經過已驗證的後端連線交給服務。正式環境應維持 Apps Script 的教學直連關閉。驗收時在 LINE 後台確認 Verify 成功，並測試使用者能收到回覆。[LINE 官方簽章文件](https://developers.line.biz/en/docs/messaging-api/verify-webhook-signature/)
+正式服務須使用能讀取原始請求內容及標頭的入口，本課程使用 Cloudflare Worker 的 `/api/line`。入口先驗證 LINE 簽章，通過後才處理，或經過已驗證的後端連線交給服務。正式環境應維持 Apps Script 的教學直連關閉。驗收時在 LINE 後台確認 Verify 成功，並測試使用者能收到回覆。[LINE 官方簽章文件](https://developers.line.biz/en/docs/messaging-api/verify-webhook-signature/)
+
+### 帶做｜確認入口會拒絕不合格的事件
+
+**老師示範**　展示測試報告，指出未帶簽章與內容被更動的兩個案例。
+
+**學生跟做**　將下方提示詞貼到 Antigravity App。
+
+```text
+閱讀 event-web/test/worker.test.js 和 src/index.js，列出 LINE 測試中三次請求的預期狀態碼及轉送次數。不要讀設定、改檔或部署。
+```
+
+**讀懂結果**　驗簽用原始請求內容，核對成功才把事件交給 GAS。
+
+**動手修改**　在 `event-web` 執行 `npm test`，對照測試中的斷言與模擬轉送紀錄。
+
+**驗收**　三次預期為 401、401、200，只有一次模擬轉送。
+
+**換你試試**　為什麼只核對機器人的 ID 無法取代簽章？
 
 ---
 
@@ -159,11 +221,16 @@ Apps Script Web App 無法讀取 `X-Line-Signature` 標頭。`destination` 只�
 > 選一題做。在 Antigravity 的 AI 對話中貼上提示詞，並加一句「寫在 `event-system` 資料夾」；AI 改完，你確認後再 `npx clasp push`。`{ }` 換成你的內容，先用測試資料。
 > 練習的程式請新增成獨立檔案（例如 `21-practice08.gs`），函式名稱加上 `08` 結尾，避免和其他單元重複。改完記得**部署新版本**，LINE 才會使用新程式。
 
+**獨立挑戰**　可用[實作紀錄表](../../resources/practice-record.md)記錄結果。先讀情境與完成標準，自己寫提示詞。卡住時再展開參考。完成後展示成品、自己改過的一項需求，以及正常和例外情況各一次的測試結果。
+
 ### 練習 A：部門公告一鍵推播
 
 **情境：** 重要公告用 Email 常被忽略，大家比較常看 LINE。
 
 **要做出：** 在「公告」工作表寫好公告，從選單一鍵推播給所有訂閱的同事，並記錄發送結果。
+
+<details>
+<summary>參考 AI 提示詞（需要時展開）</summary>
 
 ```
 我使用 Google Apps Script，專案中已有 LINE 共用模組（linePush(to, messages)、textMessage(text)），
@@ -178,6 +245,8 @@ Token 存在指令碼屬性 LINE_TOKEN，「使用者」工作表有 userId 欄�
 請加上繁體中文註解，並說明推播（Push）為什麼會用掉每月額度。
 ```
 
+</details>
+
 ✅ **完成標準：** 測試模式下只有你自己收到；公告狀態正確更新；同一則公告不會被推播兩次。
 
 ### 練習 B：LINE 查分機
@@ -185,6 +254,9 @@ Token 存在指令碼屬性 LINE_TOKEN，「使用者」工作表有 userId 欄�
 **情境：** 同事想在 LINE 直接問「分機 王小明」就得到答案。
 
 **要做出：** 新增 LINE 指令「分機 關鍵字」，回覆符合的姓名、部門、分機。
+
+<details>
+<summary>參考 AI 提示詞（需要時展開）</summary>
 
 ```
 我使用 Google Apps Script，專案中已有 LINE 共用模組（lineReply(replyToken, messages)、textMessage(text)），
@@ -199,6 +271,8 @@ Token 存在指令碼屬性 LINE_TOKEN，「使用者」工作表有 userId 欄�
 請加上繁體中文註解。
 ```
 
+</details>
+
 ✅ **完成標準：** 用 testExtension08 測試三種情況（1 筆、多筆、查無）都正確；部署新版本後在 LINE 實際查詢成功。
 
 ### 練習 C：每天早上推播今日行程
@@ -206,6 +280,9 @@ Token 存在指令碼屬性 LINE_TOKEN，「使用者」工作表有 userId 欄�
 **情境：** 每天早上想先看一眼今天的會議和待辦，不想打開好幾個 App。
 
 **要做出：** 每個工作日早上 8 點，自動把今天的日曆行程和到期待辦推播到你的 LINE。
+
+<details>
+<summary>參考 AI 提示詞（需要時展開）</summary>
 
 ```
 我使用 Google Apps Script，專案中已有 LINE 共用模組（linePush(to, messages)、textMessage(text)），
@@ -219,6 +296,8 @@ Token 存在指令碼屬性 LINE_TOKEN，「使用者」工作表有 userId 欄�
 2. setupMorningTrigger08()：安裝每天早上 8 點的時間觸發器，不重複安裝
 請加上繁體中文註解，並估算一個月會用掉多少推播額度。
 ```
+
+</details>
 
 ✅ **完成標準：** 手動執行時 LINE 收到正確的今日行程；週末執行不會推播；觸發器只有一個。
 

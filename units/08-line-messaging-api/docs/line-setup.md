@@ -60,14 +60,13 @@
 
 > ⚠️ Token 等同密碼。外洩時到同一個位置按「Reissue」重新發行，舊的就會失效。
 
-## ⑤ 設定教學用 Webhook URL
+## ⑤ 用 Cloudflare Worker 驗證 LINE 簽章
 
-這個步驟只適用於專用測試帳號和假資料。正式入口須讀取原始請求與 `X-Line-Signature` 標頭並先驗證簽章。[LINE 官方簽章文件](https://developers.line.biz/en/docs/messaging-api/verify-webhook-signature/)
-
-1. 確認 Apps Script 已部署**最新版本**（單元 08 的 `03-api.gs`），複製 `/exec` 結尾的網址
-2. 在 Apps Script「專案設定 → 指令碼屬性」新增 `LINE_LAB_WEBHOOK_ENABLED`，值填 `true`。
-3. 到 Developers Console「Messaging API → Webhook settings」，把網址貼到 **Webhook URL** 後按「Update」，開啟 **Use webhook**。教學練習維持 **Webhook redelivery** 關閉。
-4. 點 **Verify** 並查看結果。Apps Script 的文字回應會經過轉址，LINE 可能回報 `302` 或逾時。若出錯，對照 LINE 後台紀錄與 Apps Script「執行項目」。仍無法通過時，可回到 `simulateList` 練習指令和卡片。
+1. 沿用單元 07 的 Worker。確認 GAS 已更新 `02-webhook.gs`、`03-api.gs` 並部署新版本。移除舊的 `LINE_LAB_WEBHOOK_ENABLED` 直連開關。
+2. 自行產生一組獨立的長隨機密碼，存入 GAS 指令碼屬性 `LINE_RELAY_TOKEN`。在 `event-web` 執行 `npx wrangler secret put LINE_RELAY_TOKEN`，提示時貼入相同值。GAS 會拒絕缺少此憑證的 Webhook。
+3. 在 LINE Developers 的 Channel 基本設定取得 Channel secret，執行 `npx wrangler secret put LINE_CHANNEL_SECRET` 並自行輸入。Channel access token 仍只放在 GAS 的 `LINE_TOKEN`，兩者用途不同。
+4. 在 LINE Developers 的 Messaging API 設定 Webhook URL 為網站 HTTPS 網址加 `/api/line`。開啟 Use webhook，課堂測試先關閉重送。按 Verify，應成功。若遇到 401 檢查 Channel secret，502 檢查轉送憑證、Bot ID、GAS 網址與版本。
+5. Worker 依[官方驗簽方法](https://developers.line.biz/en/docs/messaging-api/verify-webhook-signature/)先核對原始內容和簽章，再轉送。Verify 的空事件不會新增訊息紀錄。真人測試需另傳「活動」。正式服務還需處理重送去重與回應逾時。
 
 ## ⑥ 加入好友，開始測試
 
@@ -76,7 +75,7 @@
 3. 傳「活動」、「查詢 線上」、「訂閱」試試看
 4. 回到試算表查看「**LINE紀錄**」與「**使用者**」工作表
 
-練習結束後，關閉 **Use webhook**，並移除 `LINE_LAB_WEBHOOK_ENABLED` 或把值改為 `false`。
+練習結束後若暫停使用，關閉 Use webhook。
 
 ---
 
@@ -84,10 +83,10 @@
 
 - [ ] 「回應設定」中 Webhook 已開啟、自動回應已關閉
 - [ ] Developers Console 的「Use webhook」已開啟
-- [ ] Webhook URL 是 `/exec` 結尾（不是 `/dev`），而且是**最新部署版本**
+- [ ] Webhook URL 結尾為 `/api/line`，Verify 成功
 - [ ] Web App 存取權是「**所有人**」
 - [ ] 試算表選單「② 檢查設定」全部打勾
-- [ ] 教學專案的 `LINE_LAB_WEBHOOK_ENABLED` 已設為 `true`
+- [ ] Worker 與 GAS 的 `LINE_RELAY_TOKEN` 相同，直連關閉
 - [ ] 「LINE紀錄」工作表有沒有出現紀錄？
-  - **沒有紀錄**：先檢查教學直連開關與 Bot ID，再確認 Webhook URL、部署版本、存取權
+  - **沒有紀錄**：先檢查Worker 設定與 Bot ID，再確認 Webhook URL、部署版本、存取權
   - **有紀錄但沒回覆**：程式有收到但回覆失敗 → 看備註欄的錯誤訊息，或 Apps Script「執行項目」

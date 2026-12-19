@@ -169,10 +169,10 @@ function processPending() {
 
 /**
  * 測試工具：用程式送出 n 筆假的表單回應（Email 使用你自己的加號別名）。
- * 若已安裝觸發器，每一筆都會觸發 handleFormSubmit；若還沒安裝，之後執行 processPending()。
+ * 先手動填一次上午場。程式提交不會觸發送出事件，待回應寫入後另外執行 processPending()。
  */
 function submitTestResponses() {
-  const n = 5;
+  const n = 4; // 加上手動送出的第一筆，共 3 位正取與 2 位候補
   const form = FormApp.openById(PropertiesService.getScriptProperties().getProperty('FORM_ID'));
   const [user, domain] = Session.getEffectiveUser().getEmail().split('@');
   const items = {};
@@ -194,6 +194,5 @@ function submitTestResponses() {
       .withItemResponse(items['場次'].asMultipleChoiceItem().createResponse(session))
       .submit();
     console.log(`已送出第 ${i + 1} 筆：${names[i % names.length]} / ${session}`);
-    Utilities.sleep(3000); // 等觸發器處理完，名額計算才會正確
   }
 }

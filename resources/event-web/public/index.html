@@ -1,16 +1,5 @@
 <!DOCTYPE html>
-<!--
-  單元 07 ｜ 參考前端：活動平台（單一 HTML 檔）
-
-  用途：
-    1. 對照組：AI Studio 產生的介面應該要能做到這些功能
-    2. 備案：無法使用 Google AI Studio 的帳號（例如部分學校、公司帳號），可以用這個檔案完成本單元
-
-  使用方式：下載後用瀏覽器打開，在「設定」貼上 Web App 網址。
-
-  注意：這是純前端的檔案，管理功能的 API 金鑰會存在你自己瀏覽器的 localStorage 中，
-       只適合自己使用。要公開給別人使用的版本，請依 README 第 6 節把寫入功能移到伺服器端。
--->
+<!-- 單元 07：在 event-web 執行 npm run dev 開啟網站。 -->
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
@@ -61,7 +50,7 @@
     <nav>
       <button data-tab="list" class="active">活動列表</button>
       <button data-tab="admin">管理</button>
-      <button data-tab="settings">設定</button>
+
     </nav>
   </header>
 
@@ -78,8 +67,13 @@
       <div class="grid" id="list"></div>
     </section>
 
-    <!-- 管理（需要金鑰） -->
+    <!-- 管理操作一律由 Worker 驗證 -->
     <section id="tab-admin" class="hidden">
+      <label>管理密碼（僅本頁使用）<input id="password" type="password" autocomplete="off"></label>
+      <h3>每日報名統計</h3>
+      <button id="snapshot">儲存今日統計</button>
+      <button id="history">查看最近 30 筆</button>
+      <pre id="report" aria-live="polite"></pre>
       <form id="addForm">
         <h3 style="margin:0">新增活動</h3>
         <label>名稱 *<input name="名稱" required></label>
@@ -100,27 +94,14 @@
       </table>
     </section>
 
-    <!-- 設定 -->
-    <section id="tab-settings" class="hidden">
-      <form id="settingsForm">
-        <label>Web App 網址（/exec 結尾）<input name="url" required></label>
-        <label>API 金鑰（管理功能需要）<input name="key"></label>
-        <button class="primary" type="submit">儲存</button>
-      </form>
-    </section>
   </main>
-
   <script>
-    // ===== 設定 =====
-    const config = {
-      get url() { return localStorage.getItem('url') || ''; },
-      get key() { return localStorage.getItem('key') || ''; },
-    };
+    const BASE_URL = '/api/events';
     let events = [];
 
     // ===== 呼叫 API =====
     async function apiGet(params) {
-      const url = new URL(config.url);
+      const url = new URL(BASE_URL, location.origin);
       Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
       const res = await fetch(url);
       const json = await res.json();
@@ -129,10 +110,10 @@
     }
 
     async function apiPost(body) {
-      const res = await fetch(config.url, {
+      const res = await fetch(BASE_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // 避免 CORS 預檢請求
-        body: JSON.stringify({ ...body, key: config.key }),
+        headers: { 'Content-Type': 'text/plain;charset=utf-8', 'X-Admin-Password': $('password').value },
+        body: JSON.stringify(body),
       });
       const json = await res.json();
       if (!json.ok) throw new Error(json.error);
@@ -163,17 +144,16 @@
           <div class="meta">📅 ${escape(e.日期)}　📍 ${escape(e.地點)}</div>
           <div>${escape(e.說明)}</div>
           <div class="bar"><div class="${full ? 'full' : ''}" style="width:${pct}%"></div></div>
-          <div class="meta">已報名 ${e.已報名} / ${e.名額}</div>
+          <div class="meta">已報名 ${escape(e.已報名)} / ${escape(e.名額)}</div>
         </div>`;
       }).join('') : '<p>沒有符合的活動</p>';
 
       $('adminList').innerHTML = events.map(e => `<tr>
-        <td>${e.編號}</td><td>${escape(e.名稱)}</td><td>${e.日期}</td><td>${e.已報名}/${e.名額}</td>
-        <td><button class="danger" data-delete="${e.編號}">刪除</button></td></tr>`).join('');
+        <td>${escape(e.編號)}</td><td>${escape(e.名稱)}</td><td>${escape(e.日期)}</td><td>${escape(e.已報名)}/${escape(e.名額)}</td>
+        <td><button data-edit="${escape(e.編號)}">改名</button><button class="danger" data-delete="${escape(e.編號)}">刪除</button></td></tr>`).join('');
     }
 
     async function load() {
-      if (!config.url) { showMsg('請先到「設定」貼上 Web App 網址', 'error'); switchTab('settings'); return; }
       $('list').innerHTML = '<p>載入中…</p>';
       try {
         const [list, stats] = await Promise.all([apiGet({ action: 'list' }), apiGet({ action: 'stats' })]);
@@ -191,7 +171,7 @@
 
     function switchTab(name) {
       document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-      ['list', 'admin', 'settings'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== name));
+      ['list', 'admin'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== name));
     }
 
     // ===== 事件 =====
@@ -199,16 +179,17 @@
     $('keyword').oninput = renderList;
     $('onlyAvailable').onchange = renderList;
 
-    $('settingsForm').url.value = config.url;
-    $('settingsForm').key.value = config.key;
-    $('settingsForm').onsubmit = e => {
-      e.preventDefault();
-      localStorage.setItem('url', e.target.url.value.trim());
-      localStorage.setItem('key', e.target.key.value.trim());
-      showMsg('已儲存');
-      switchTab('list');
-      load();
-    };
+    // 管理密碼只在操作時送給同源 Worker。
+    for (const action of ['snapshot', 'history']) {
+      $(action).onclick = async () => {
+        try {
+          const rows = await apiPost({ action });
+          $('report').textContent = rows.length ? rows.map(r =>
+            r.day + '　' + r.events + ' 場　' + r.signups + '/' + r.seats + ' 人'
+          ).join('\n') : '尚無紀錄，請先儲存今日統計';
+        } catch (err) { $('report').textContent = err.message; }
+      };
+    }
 
     $('aiBtn').onclick = async () => {
       const f = $('addForm');
@@ -246,6 +227,14 @@
     };
 
     $('adminList').onclick = async e => {
+      const edit = e.target.dataset.edit;
+      if (edit) {
+        const name = prompt('新的活動名稱')?.trim();
+        if (!name) return;
+        try { await apiPost({ action: 'update', id: edit, data: { 名稱: name } }); await load(); }
+        catch (err) { showMsg(err.message, 'error'); }
+        return;
+      }
       const id = e.target.dataset.delete;
       if (!id || !confirm('確定要刪除 ' + id + '？')) return;
       try {

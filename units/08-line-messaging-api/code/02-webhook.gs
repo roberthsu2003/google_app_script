@@ -1,7 +1,7 @@
 /**
  * 單元 08 ｜ LINE Webhook：接收使用者的訊息與事件
  *
- * 流程：使用者傳訊息 → LINE 平台 → POST 到 Web App 網址 → doPost → handleLineWebhook
+ * 流程：使用者傳訊息 → LINE 平台 → Worker 驗簽後送到 Web App → doPost → handleLineWebhook
  *
  * LINE 送來的內容長這樣：
  * {
@@ -16,9 +16,10 @@
  */
 
 function handleLineWebhook(body) {
-  // Apps Script Web App 無法讀取 LINE 簽章標頭。僅在隔離的教學專案手動開放直連。
+  // Apps Script Web App 無法讀取 LINE 簽章標頭。已設定轉送憑證時，一律拒絕直連。
   const props = PropertiesService.getScriptProperties();
-  if (props.getProperty('LINE_LAB_WEBHOOK_ENABLED') !== 'true') {
+  const token = props.getProperty('LINE_RELAY_TOKEN');
+  if (token ? body.relayToken !== token : props.getProperty('LINE_LAB_WEBHOOK_ENABLED') !== 'true') {
     return ContentService.createTextOutput('ignored');
   }
   const botId = props.getProperty('LINE_BOT_USER_ID');

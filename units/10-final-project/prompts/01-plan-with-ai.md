@@ -5,7 +5,7 @@
 ## 第 1 步：從想法到使用者故事
 
 ```
-我想用 Google Apps Script、Google 試算表、Google AI Studio（網頁前端）、Gemini API 和 LINE 官方帳號
+我想用 Google Apps Script、Google 試算表、Antigravity App（網頁前端）、Gemini API 和 LINE 官方帳號
 做一個【專案主題，例如：社區教室預約系統】。
 使用者有：【例如：住戶、管理員】。
 

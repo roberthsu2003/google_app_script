@@ -27,7 +27,7 @@ ScriptApp.newTrigger('handleEdit').forSpreadsheet(SpreadsheetApp.getActive()).on
 
 **A8.** **10 份**。每個場次可收 3 位正取 + 2 位候補 = 5 人，兩個場次共 10 人。第 10 份送出後，兩個場次都從選項移除，表單關閉。
 
-**A9.** 會出現 `TypeError: Cannot read properties of undefined (reading 'namedValues')`。因為直接執行時沒有任何事件發生，`e` 是 `undefined`。測試方法：使用 `processPending()`（直接指定列號處理），或用 `submitTestResponses()` 送出真的表單回應。
+**A9.** 會出現 `TypeError: Cannot read properties of undefined (reading 'namedValues')`。因為直接執行時沒有任何事件發生，`e` 是 `undefined`。測試方法：手動填表驗證觸發器。若用 `submitTestResponses()` 建立回應，待資料寫入後核對所有未編號列的收件人，再執行 `processPending()` 補處理。
 
 ## B. 讀程式
 

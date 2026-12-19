@@ -8,7 +8,7 @@ clasp 是 Google 官方的工具，可以把 Apps Script 專案**下載到電腦
 
 ![複製貼上要每個檔案貼一次；小專案由 AI 直接改電腦上的檔案，再用 clasp push 上傳、clasp pull 下載](./diagrams/clasp-flow.svg)
 
-clasp 需要 Node.js，但**不用學 Node.js**：它只用來安裝 clasp，你寫的程式仍然是 Apps Script。clasp 裝在課程資料夾裡，不需要管理員權限，全班版本也一致。
+clasp 需要 Node.js，但**不用學 Node.js**：本機以 npm 安裝 clasp，單元 07 起另在 [event-web](./event-web/) 安裝 Wrangler。clasp 裝在課程資料夾裡，不需要管理員權限，全班版本也一致。
 
 ## 資料夾結構
 
