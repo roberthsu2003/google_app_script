@@ -8,6 +8,15 @@
 
 **本章導覽** ｜ [測試綁定與取消](#area-1) ｜ [核對同一筆報名的身分](#area-2)
 
+**自學提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
+
+```text
+請寫 bindLine 與 cancelRegistration 的測試流程，使用假編號 R0001、假信箱 test@example.com。先試錯誤信箱，再試正確信箱、查詢、取消和重複取消。
+先在對話中給出範例與檢查方式，不改檔、不執行指令。
+```
+
+**自己核對**　錯誤信箱不綁定。成功取消後只釋出一席，重複取消不能再增加名額。
+
 <a id="area-1"></a>
 
 ## 測試綁定與取消
@@ -45,7 +54,7 @@ function testMyRegistration() {
 
 **老師示範**　用遮住電子郵件（Email）的畫面對照網頁編號和 LINE 查詢結果。
 
-**學生跟做**　將下方提示詞貼到 Antigravity App。
+**學生跟做**　將下方提示詞貼到 Antigravity App。若有改檔，依[自學步驟](../../resources/ai-prompt-guide.md#自學操作)自行檢查、同步並驗證。
 
 ```text
 閱讀 event-system 的 bindLine、findRegistrationsByLine 和 handleRegistrationCommands，以假資料說明綁定要核對哪些欄位。不要呼叫 LINE，不輸出真實識別碼。

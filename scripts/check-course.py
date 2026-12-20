@@ -9,6 +9,7 @@ root = Path(__file__).resolve().parents[1]
 errors = []
 links = 0
 chapters = 0
+examples = diagnostics = exercises = 0
 
 
 def check(condition, path, message):
@@ -54,9 +55,34 @@ for unit in sorted((root / 'units').glob('[0-9][0-9]-*')):
     full = '\n'.join(docs[p] for p in [home, *pages])
     for section in ('常見問題', '自我檢核', '課堂練習（三選一）' if not pages else '課堂練習'):
         check(section in full, home, f'缺少{section}')
+    # 每題都能獨立取得提示詞和驗收條件，避免只在單元總覽提到提示詞。
+    practice = [p for p in pages if '課堂練習' in p.name] if pages else [home]
+    check(len(practice) == 1, home, '應有一份課堂練習')
+    for page in practice:
+        tasks = re.split(r'^#{2,3} 練習 [ABC]', docs[page], flags=re.M)[1:]
+        check(len(tasks) == 3, page, '課堂練習應有三題')
+        for letter, task in zip('ABC', tasks):
+            exercises += 1
+            check(all(word in task for word in ('情境', '要做出', '完成標準')),
+                  page, f'練習 {letter} 缺少情境、成品或完成標準')
+            check(re.search(r'<summary>[^<]*提示詞[^<]*</summary>\s*```(?:text)?\n\S.+?\n```',
+                            task, re.S), page, f'練習 {letter} 缺少可複製的提示詞')
     for index, page in enumerate(pages):
         chapters += 1
         text = docs[page]
+        if page not in practice:
+            diagnostic = '自我檢核' in page.name
+            label = '除錯提示詞' if diagnostic else '自學提示詞'
+            tool = 'Gemini' if unit.name.startswith('01-') else 'Antigravity App'
+            first = text.split('\n## ', 1)[0]
+            prompt = re.search(r'\*\*' + label + r'\*\*([^\n]+)\s*```text\n(.+?)\n```\s*\*\*自己核對\*\*[^\n]+',
+                               first, re.S)
+            check(prompt and tool in prompt[1] and prompt[2].strip(), page,
+                  f'章首須有{label}、{tool} 與核對方式')
+            if diagnostic:
+                diagnostics += 1
+            else:
+                examples += 1
         check(page.name.startswith(f'{index + 1:02}_'), page, '章節編號不連續')
         check(f'](./{page.name})' in docs[home], home, f'未列出 {page.name}')
         check(text.startswith('[課程總覽]') and '[🏠 回總覽](./README.md)' in text,
@@ -83,5 +109,6 @@ for path in images:
           path, '底層缺少背景矩形')
 
 print(f'{len(docs)} 份文件、{chapters} 章、{links} 個本機連結、{len(images)} 張圖')
+print(f'自學提示詞 {examples} 章、除錯提示詞 {diagnostics} 章、課堂練習 {exercises} 題')
 if errors:
     sys.exit('\n'.join(errors))

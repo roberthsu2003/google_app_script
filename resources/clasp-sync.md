@@ -121,7 +121,7 @@ npx clasp push
 
 1. 建立單元要求的試算表 →「擴充功能 → Apps Script」→「⚙️ 專案設定」→ 複製指令碼 ID
 2. 在 Antigravity 終端機回到 `gas-course`，執行 `npm run new -- unit02 "指令碼ID"`
-3. 把 `gas-course-教材/units/02-google-sheets/code/` 中的 **`.gs` 檔**複製到 `unit02`（可以直接拖曳到 Antigravity 左側的檔案列表）
+3. 把 `gas-course-教材/units/02-google-sheets/code/` 中的 00、01、02、04、05 號 `.gs` 檔複製到 `unit02`。先保留 `03-sales-report.gs` 當作解答，等[第 06 章](../units/02-google-sheets/06_業績自動整理與統計.md)自己產生報表後再比對。
 4. 上傳：
 
    ```bash

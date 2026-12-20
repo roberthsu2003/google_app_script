@@ -8,6 +8,15 @@
 
 **本章導覽** ｜ [延伸實作：匯率](#area-1) ｜ [驗算匯率換算方向](#area-2)
 
+**自學提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
+
+```text
+請用固定的測試匯率示範 fetchRates、快取和 updateRateSheet 的分工。先寫純計算函式，已知 1 元台幣可換 0.025 單位外幣，算出 1 單位外幣等於幾元台幣，再處理匯率為零或空白，不向外部服務送請求。
+先在對話中給出範例與檢查方式，不改檔、不執行指令。程式請加繁體中文註解，說明輸入、處理和輸出。
+```
+
+**自己核對**　正常結果是 40，無效匯率要顯示提示。改用 0.05 的匯率應得 20。
+
 `doGet` / `doPost` 是「別人呼叫我」；`UrlFetchApp` 是「我呼叫別人」。
 
 ```javascript
@@ -40,7 +49,7 @@ JSON.parse(res.getContentText()); // 回應內容
 
 **老師示範**　對照「一元台幣可換多少外幣」與報表欄名。
 
-**學生跟做**　將下方提示詞貼到 Antigravity App。
+**學生跟做**　將下方提示詞貼到 Antigravity App。若有改檔，依[自學步驟](../../resources/ai-prompt-guide.md#自學操作)自行檢查、同步並驗證。
 
 ```text
 閱讀 event-system 的 updateRateSheet。新增 rateCheck05，用假設匯率 0.025 測試換算，加入零值檢查，不連線、不寫表。

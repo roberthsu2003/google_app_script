@@ -3,6 +3,12 @@
 > 不用先學會 JavaScript，也能用 AI 做出真正能用的自動化系統。
 > 適合會操作 Google 試算表、想把重複工作自動化的上班族。可以上課使用，也可以自學：從[單元 00](./units/00-setup/README.md) 開始依序學習。
 
+## 自學從哪裡開始
+
+第一次使用請從[單元 00 的採購小計](./units/00-setup/README.md#first-purchase)開始。先用 Gemini 產生三筆假資料，自己算出第一筆金額，再把數量改成 4。能說明小計為什麼從 36 變成 48，就可以往下做。
+
+本課程採用人工智慧優先（AI First）的學習方式。每章先用提示詞產生範例或測試計畫，再由你實際執行、核對，最後獨立修改一個條件。詳見[自學操作與除錯提示詞](./resources/ai-prompt-guide.md#自學操作)。
+
 ## 課堂怎麼進行
 
 老師展示成品並講解關鍵觀念，學生用 AI 跟做、核對結果，再從每單元的三個職場情境中選一題獨立完成。可參照[逐單元授課表](./resources/teaching-guide.md)、[學生實作紀錄表](./resources/practice-record.md)和[教師測試清單](./resources/teacher-test-checklist.md)。
