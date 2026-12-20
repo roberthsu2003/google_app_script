@@ -35,7 +35,7 @@
 4. setupTriggers10()：每天 9 點執行 remindTomorrow，重複執行不會安裝兩次
 ```
 
-## API
+## 應用程式介面（API）
 
 ```
 我的 doPost 用 ROUTES 物件分派 action，所有 POST 都要檢查 API 金鑰。

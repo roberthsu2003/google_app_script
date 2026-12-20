@@ -1,4 +1,4 @@
-# 提示詞 01：依據知識庫回答的 AI 客服
+# 提示詞 01：依據知識庫回答的人工智慧（AI）客服
 
 > 本單元的程式已完整提供在 `code/`。這些提示詞用來：請 AI 解釋程式、寫出自己的版本，或改成你自己的主題。
 
@@ -23,7 +23,7 @@
 1. 系統指示：你是「【名稱】」的客服，只能根據知識庫回答，找不到就把「需要真人」設為 true；
    繁體中文、不超過 150 字、不使用 Markdown；只回答相關問題
 2. 用結構化輸出回傳 { 回答, 意圖, 需要真人 }，意圖從【列出意圖】中選一個
-3. 用 CacheService 依 userId 保存最近 5 輪對話，30 分鐘後過期，作為 history
+3. 模擬帳號立即記住草稿，實際帳號只在真人回覆送出後記住最終內容。用 CacheService 依 userId 保存最近 5 輪對話，30 分鐘後過期，作為 history
 請加上繁體中文註解。
 ```
 
@@ -32,11 +32,11 @@
 ```
 我已經有 lineReply、linePush、lineLoading(userId, 秒數)、textMessage(text, quickReplies) 與 askChatbot。
 請寫 handleAiMessage(event, text)：
-1. 先呼叫 lineLoading 顯示輸入中動畫
+1. 只有非 TEST 訊息才呼叫 lineLoading 顯示輸入中動畫
 2. 呼叫 askChatbot；發生錯誤時，回覆友善的錯誤訊息，不能沒有反應
-3. 先用 reply 回覆；如果 replyToken 失效，改用 push
+3. replyToken 為 TEST 時略過動畫及推播，只記錄並印出草稿。實際訊息只回覆固定收件通知，replyToken 失效才改用 push
 4. 把時間、userId、問題、意圖、回答、是否需要真人寫入「對話紀錄」工作表
-5. 需要真人時，推播通知管理員（指令碼屬性 ADMIN_USER_ID）
+5. 實際訊息一律標成待處理，僅由管理員核對草稿後填寫真人回覆並手動送出。推播通知管理員（指令碼屬性 ADMIN_USER_ID）
 ```
 
 ## 改成你自己的主題

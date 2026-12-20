@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 484" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">MCP 還是 Apps Script？</title>
   <desc id="desc">只做一次或每次狀況不同，用 MCP 對話處理；要定時或在事件發生時自動執行，用 Apps Script 觸發器；要給別人用，用 Apps Script Web App；要每次結果都一樣、可以追蹤，用 Apps Script。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
   <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
-  <rect width="1000" height="440" fill="#f8fafc"/>
   <rect x="30" y="170" width="180" height="64" rx="12" fill="#eef2f6" stroke="#a8bccc" stroke-width="2"/>
   <text x="120" y="209" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">這件工作……</text>
   <rect x="280" y="30" width="360" height="64" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
@@ -29,4 +29,5 @@
   <text x="840" y="369" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">Apps Script</text>
   <path d="M210 202 L276 362" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
   <path d="M640 362 L706 362" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <text x="500" y="464" text-anchor="middle" fill="#315474" font-size="16">模型情境協定（MCP）</text>
 </svg>

@@ -1,9 +1,11 @@
-# 提示詞 02：寫出 API 規格
+# 提示詞 02：寫出應用程式介面（API）規格
+
+> 日期占位文字請依執行當天推算，換成 `yyyy-MM-dd` 格式後再送出。
 
 > 寫好的 API 要給別人（或 Antigravity App、LINE 機器人）使用，就需要一份「API 規格」。
 > 單元 07 會把這份規格直接交給 Antigravity App 產生前端介面。
 
-## 請 AI 幫你整理規格
+## 請人工智慧（AI）幫你整理規格
 
 ```
 以下是我的 Google Apps Script Web App 程式。
@@ -22,14 +24,14 @@
 網址：https://script.google.com/macros/s/【部署 ID】/exec
 
 GET ?action=list[&keyword=關鍵字]
-  → { "ok": true, "data": [ { "編號": "E001", "名稱": "...", "日期": "2027-01-09",
+  → { "ok": true, "data": [ { "編號": "E001", "名稱": "...", "日期": "{今天加 7 天}",
        "地點": "...", "名額": 30, "已報名": 12, "說明": "...", "剩餘名額": 18 } ] }
 
 GET ?action=get&id=E001
   → { "ok": true, "data": { ...單一活動... } }
 
 POST（Content-Type: text/plain，內容為 JSON 字串，需要 key）
-  { "action": "add", "key": "金鑰", "data": { "名稱": "...", "日期": "2027-04-01", "名額": 10 } }
+  { "action": "add", "key": "金鑰", "data": { "名稱": "...", "日期": "{今天加 30 天}", "名額": 10 } }
   { "action": "update", "key": "金鑰", "id": "E001", "data": { "名額": 40 } }
   { "action": "delete", "key": "金鑰", "id": "E001" }
 

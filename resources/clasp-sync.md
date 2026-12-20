@@ -1,6 +1,6 @@
 # 用 Antigravity + clasp 管理 Apps Script 專案（單元 02 起使用）
 
-> 單元 00～01 先用「複製貼上」熟悉 Apps Script 編輯器。**完成單元 01 後照本頁設定一次**，單元 02 起每個單元都用這個方式：AI 直接修改電腦上的檔案，你確認後用一個指令上傳。
+> 單元 00～01 先用「複製貼上」熟悉 Apps Script 編輯器。**完成單元 01 後照本頁設定一次**，單元 02 起每個單元都用這個方式：人工智慧（AI）直接修改電腦上的檔案，你確認後用一個指令上傳。
 
 ## 這是什麼？
 
@@ -8,34 +8,29 @@ clasp 是 Google 官方的工具，可以把 Apps Script 專案**下載到電腦
 
 ![複製貼上要每個檔案貼一次；小專案由 AI 直接改電腦上的檔案，再用 clasp push 上傳、clasp pull 下載](./diagrams/clasp-flow.svg)
 
-clasp 需要 Node.js，但**不用學 Node.js**：本機以 npm 安裝 clasp，單元 07 起另在 [event-web](./event-web/) 安裝 Wrangler。clasp 裝在課程資料夾裡，不需要管理員權限，全班版本也一致。
+clasp 需要 Node.js，但**不用學 Node.js**：本機以 npm 安裝 clasp，單元 07 起另在 [event-web](./event-web/README.md) 安裝 Wrangler。clasp 裝在課程資料夾裡，不需要管理員權限，全班版本也一致。
 
 ## 資料夾結構
 
-```
-文件/
-├── gas-course-教材/          ← 課程教材（下載的 ZIP 解壓縮），從這裡複製 .gs 檔
-└── gas-course/               ← 課程資料夾，用 Antigravity 開啟這個
-    ├── package.json          ← 安裝 clasp、提供 npm run new 指令
-    ├── scripts/new-project.js
-    ├── AGENTS.md             ← 給 AI 的規則
-    ├── .gitignore
-    ├── node_modules/         ← npm install 自動產生，不用理它
-    └── unit02/               ← 一個 Apps Script 專案一個子資料夾（對照見下表）
-        ├── .clasp.json       ← 記錄這個資料夾對應哪個 Apps Script 專案
-        ├── appsscript.json   ← 專案設定（時區、權限）
-        └── 00-sample-data.gs …
-```
+![教材與練習資料夾分開，每個指令碼專案使用獨立子資料夾](./diagrams/course-folders.svg)
+
+| 位置 | 用途 |
+| --- | --- |
+| `gas-course-教材` | 保留原始程式，供複製與比對 |
+| `gas-course/package.json`、`scripts/new-project.js` | 安裝 clasp、提供 `npm run new` |
+| `gas-course/AGENTS.md`、`.gitignore` | 設定協作規則和忽略檔案 |
+| `gas-course/node_modules` | 執行 `npm install` 後自動產生 |
+| `gas-course/unit02` | 放置 `.clasp.json`（專案對應）、`appsscript.json`（時區和權限）及 `.gs` 程式 |
 
 | 單元 | 資料夾 | 說明 |
 |------|-------|------|
 | 01 | `unit01` | 設定完成後的第一次練習 |
 | 02、03、04、06 | `unit02`、`unit03`、`unit04`、`unit06` | 每個單元一份新試算表 |
 | 05、07～10 | `event-system` | 單元 05 建立一次，之後的單元在同一個資料夾加入或取代檔案 |
-| 05 課堂練習 | `unit05-practice` | Web App 練習不能和活動系統放在同一個專案 |
+| 05 課堂練習 | `unit05-practice` | 網頁應用程式（Web App）練習不能和活動系統放在同一個專案 |
 | 11 | `unit11` | 提示詞 03 改寫的程式，放在新的獨立專案 |
 
-範本檔案在 [`clasp-starter/`](./clasp-starter/)。老師可以直接打包發給學生。
+範本檔案在 [`clasp-starter/`](./clasp-starter/README.md)。老師可以直接打包發給學生。
 
 ---
 
@@ -86,7 +81,7 @@ npx clasp login    # 會開啟瀏覽器，用課程的 Google 帳號登入並允
 
 ### 步驟 7：下載單元 01 的專案
 
-1. 開啟單元 01 的「單元01練習」試算表 →「擴充功能 → Apps Script」→ 左側「⚙️ 專案設定」→ 複製**指令碼 ID**
+1. 開啟單元 01 的「單元01練習」試算表 →「擴充功能 → Apps Script」→ 左側「⚙️ 專案設定」→ 複製**指令碼識別碼（ID）**
 2. 在終端機（`gas-course` 資料夾）執行：
 
 ```bash
@@ -175,7 +170,7 @@ push 會用電腦上的檔案**取代線上專案的全部內容**。線上有�
 
 ### 3. 登入方式即將改變
 
-clasp 官方說明：預設的登入用戶端將在 **2027 年 3 月 1 日**停用，之後要使用自己 Google Cloud 專案的 OAuth 用戶端登入（`npx clasp login --creds <憑證檔>`）。開課前請到 [clasp 官方說明](https://github.com/google/clasp) 確認最新的登入方式。
+clasp 官方說明：預設的登入用戶端將在 **2027 年 3 月 1 日**停用，之後要使用自己 Google Cloud 專案的開放授權（OAuth）用戶端登入（`npx clasp login --creds <憑證檔>`）。開課前請到 [clasp 官方說明](https://github.com/google/clasp) 確認最新的登入方式。
 
 ## 安全提醒
 

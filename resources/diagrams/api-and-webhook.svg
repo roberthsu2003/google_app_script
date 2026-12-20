@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 544" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">查詢 API 與 LINE Webhook 的比較</title>
   <desc id="desc">瀏覽器主動發 GET 給 doGet 並取得 JSON 回應。LINE 平台收到訊息事件時主動發 POST 給網站。正式環境先驗簽，再交給程式處理。程式透過獨立的 LINE Reply API 呼叫傳送回覆。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
   <defs>
     <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0l10 5-10 5z" fill="#49617a"/>
@@ -37,4 +38,7 @@
       <text x="320" y="404">正式上線時，Webhook 入口先驗證簽章。</text>
     </g>
   </g>
+  <text x="320" y="464" text-anchor="middle" fill="#315474" font-size="16">應用程式介面（API）　JavaScript 物件表示法（JSON）</text>
+  <text x="320" y="494" text-anchor="middle" fill="#315474" font-size="16">事件通知（Webhook）　讀取請求（GET）</text>
+  <text x="320" y="524" text-anchor="middle" fill="#315474" font-size="16">提交請求（POST）</text>
 </svg>

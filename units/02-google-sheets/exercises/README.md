@@ -39,7 +39,7 @@ sheet.getRange(1, 1, 2, 2).setValues([
 ## C. 實作：訂單資料整理
 
 使用「訂單」工作表（欄位：訂單編號 | 日期 | 客戶 | 商品 | 數量 | 單價 | 付款狀態）。
-每題都請先用 [提示詞 01](../prompts/01-describe-sheet.md) 描述資料，再請 AI 協助。
+每題都請先用 [提示詞 01](../prompts/01-describe-sheet.md) 描述資料，再請人工智慧（AI）協助。
 
 **C1.** 寫函式 `calcAmount()`：在 H 欄新增「金額」＝數量 × 單價。
 

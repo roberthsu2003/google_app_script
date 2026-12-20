@@ -46,7 +46,7 @@ function testApiGet() {
 function testApiWrite() {
   const key = PropertiesService.getScriptProperties().getProperty('API_KEY');
 
-  const added = callPost({ action: 'add', key: key, data: { 名稱: 'API 測試活動', 日期: '2027-05-01', 地點: '線上', 名額: 15 } });
+  const added = callPost({ action: 'add', key: key, data: { 名稱: 'API 測試活動', 日期: daysFromToday(30), 地點: '線上', 名額: 15 } });
   console.log('新增：', added);
   const id = added.data['編號'];
 

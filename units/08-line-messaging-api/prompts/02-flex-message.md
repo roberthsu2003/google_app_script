@@ -1,11 +1,11 @@
-# 提示詞 02：設計 Flex Message
+# 提示詞 02：設計卡片訊息（Flex Message）
 
 ## 方法 1：用官方模擬器設計
 
 1. 打開 [Flex Message Simulator](https://developers.line.biz/flex-simulator/)
 2. 從範本開始，拖拉調整版面
-3. 右上角「View as JSON」複製 JSON
-4. 請 AI 改成函式：
+3. 右上角「View as JSON」複製 JavaScript 物件表示法（JSON）
+4. 請人工智慧（AI）改成函式：
 
 ```
 下面是我在 LINE Flex Message Simulator 設計的卡片 JSON。

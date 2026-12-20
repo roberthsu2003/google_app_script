@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 466" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>同一個姓名如何出現在確認信中</title>
+  <desc>表單題目，在「姓名」填入王小明。試算表欄位，「姓名」欄新增一筆王小明。事件物件（Event Object），e.namedValues['姓名'][0] 取得王小明。信件範本（Template），{{姓名}} 您好，填入後成為「王小明 您好」。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <text x="35" y="48" font-size="28" font-weight="700" fill="#16324e">同一個姓名如何出現在確認信中</text>
+  <g transform="translate(32 76)" font-size="21">
+    <rect width="876" height="70" rx="14" fill="#f1f6fa" stroke="#a6c2d4"/>
+    <circle cx="42" cy="35" r="20" fill="#12655f"/>
+    <text x="42" y="42" text-anchor="middle" fill="#fff">1</text>
+    <text x="86" y="42" font-weight="700" fill="#183b59">表單題目</text>
+    <text x="370" y="42" fill="#254861">在「姓名」填入王小明</text>
+  </g>
+  <path d="M74 148v17m-6 -6 6 6 6 -6" fill="none" stroke="#38698a" stroke-width="3"/>
+  <g transform="translate(32 170)" font-size="21">
+    <rect width="876" height="70" rx="14" fill="#f1f6fa" stroke="#a6c2d4"/>
+    <circle cx="42" cy="35" r="20" fill="#12655f"/>
+    <text x="42" y="42" text-anchor="middle" fill="#fff">2</text>
+    <text x="86" y="42" font-weight="700" fill="#183b59">試算表欄位</text>
+    <text x="370" y="42" fill="#254861">「姓名」欄新增一筆王小明</text>
+  </g>
+  <path d="M74 242v17m-6 -6 6 6 6 -6" fill="none" stroke="#38698a" stroke-width="3"/>
+  <g transform="translate(32 264)" font-size="21">
+    <rect width="876" height="70" rx="14" fill="#f1f6fa" stroke="#a6c2d4"/>
+    <circle cx="42" cy="35" r="20" fill="#12655f"/>
+    <text x="42" y="42" text-anchor="middle" fill="#fff">3</text>
+    <text x="86" y="42" font-weight="700" fill="#183b59">事件物件（Event Object）</text>
+    <text x="370" y="42" fill="#254861">e.namedValues['姓名'][0] 取得王小明</text>
+  </g>
+  <path d="M74 336v17m-6 -6 6 6 6 -6" fill="none" stroke="#38698a" stroke-width="3"/>
+  <g transform="translate(32 358)" font-size="21">
+    <rect width="876" height="70" rx="14" fill="#f1f6fa" stroke="#a6c2d4"/>
+    <circle cx="42" cy="35" r="20" fill="#12655f"/>
+    <text x="42" y="42" text-anchor="middle" fill="#fff">4</text>
+    <text x="86" y="42" font-weight="700" fill="#183b59">信件範本（Template）</text>
+    <text x="370" y="42" fill="#254861">{{姓名}} 您好，填入後成為「王小明 您好」</text>
+  </g>
+</svg>

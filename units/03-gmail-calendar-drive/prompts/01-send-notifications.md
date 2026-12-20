@@ -8,7 +8,7 @@
 我使用 Google Apps Script（綁定在 Google 試算表）。
 工作表「通知名單」第 1 列是標題：
 姓名 | Email | 金額 | 截止日 | 寄送狀態
-王小明	me+test1@gmail.com	1200	2026-12-12
+王小明	me+test1@gmail.com	1200	{今天加 7 天，格式 yyyy-MM-dd}
 
 請寫程式：
 1. fillTemplate(template, data)：把範本中的 {{欄位名稱}} 換成 data 物件中的值，

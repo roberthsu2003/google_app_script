@@ -72,7 +72,7 @@ console.log(check(10));
 
 1. 錯誤訊息（或錯誤的結果）
 2. 你猜的原因
-3. 修正方式（可以使用 [提示詞 03](../prompts/03-fix-error.md) 請 AI 協助）
+3. 修正方式（可以使用 [提示詞 03](../prompts/03-fix-error.md) 請人工智慧（AI）協助）
 
 ## C. 修改程式
 

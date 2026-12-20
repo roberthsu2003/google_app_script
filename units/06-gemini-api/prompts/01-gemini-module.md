@@ -1,7 +1,7 @@
 # 提示詞 01：Gemini 共用模組
 
 > 這個模組之後的單元都會重複使用。可以直接使用參考答案 [`code/01-gemini.gs`](../code/01-gemini.gs)，
-> 也可以用下面的提示詞請 AI 寫一份，再和參考答案比較。
+> 也可以用下面的提示詞請人工智慧（AI）寫一份，再和參考答案比較。
 
 ```
 請用 Google Apps Script 寫一個呼叫 Gemini API 的共用模組：
@@ -14,7 +14,7 @@
 4. askGeminiJson(prompt, schema, options)：使用 generationConfig 的
    responseMimeType: 'application/json' 與 responseJsonSchema，回傳解析好的物件
 5. 從 candidates[0].content.parts 取出文字時，略過 thought 為 true 的部分
-6. 遇到 429 或 5xx 時等待後重試，最多 3 次
+6. 遇到 429 或 5xx 時等待後重試，含首次請求最多嘗試 3 次
 7. 把 400（金鑰錯誤）、404（模型不存在）、429（超過限制）翻譯成清楚的繁體中文錯誤訊息
 8. listGeminiModels()：列出支援 generateContent 的模型
 請加上繁體中文註解。

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 654" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>連接 LINE 測試帳號</title>
+  <desc>建立官方帳號，使用 LINE Official Account Manager。啟用訊息服務，在設定中啟用 Messaging API。調整回應設定，關閉自動回應並開啟事件通知（Webhook）。取得頻道存取權杖，在 LINE Developers 取得 Channel access token。設定接收網址，由 Cloudflare Worker 驗證簽章後轉送。測試訊息，加入好友，傳送「活動」並核對回覆。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <text x="35" y="48" font-size="28" font-weight="700" fill="#16324e">連接 LINE 測試帳號</text>
+  <g transform="translate(32 76)" font-size="21">
+    <rect width="876" height="70" rx="14" fill="#f1f6fa" stroke="#a6c2d4"/>
+    <circle cx="42" cy="35" r="20" fill="#12655f"/>
+    <text x="42" y="42" text-anchor="middle" fill="#fff">1</text>
+    <text x="86" y="42" font-weight="700" fill="#183b59">建立官方帳號</text>
+    <text x="370" y="42" fill="#254861">使用 LINE Official Account Manager</text>
+  </g>
+  <path d="M74 148v17m-6 -6 6 6 6 -6" fill="none" stroke="#38698a" stroke-width="3"/>
+  <g transform="translate(32 170)" font-size="21">
+    <rect width="876" height="70" rx="14" fill="#f1f6fa" stroke="#a6c2d4"/>
+    <circle cx="42" cy="35" r="20" fill="#12655f"/>
+    <text x="42" y="42" text-anchor="middle" fill="#fff">2</text>
+    <text x="86" y="42" font-weight="700" fill="#183b59">啟用訊息服務</text>
+    <text x="370" y="42" fill="#254861">在設定中啟用 Messaging API</text>
+  </g>
+  <path d="M74 242v17m-6 -6 6 6 6 -6" fill="none" stroke="#38698a" stroke-width="3"/>
+  <g transform="translate(32 264)" font-size="21">
+    <rect width="876" height="70" rx="14" fill="#f1f6fa" stroke="#a6c2d4"/>
+    <circle cx="42" cy="35" r="20" fill="#12655f"/>
+    <text x="42" y="42" text-anchor="middle" fill="#fff">3</text>
+    <text x="86" y="42" font-weight="700" fill="#183b59">調整回應設定</text>
+    <text x="370" y="42" fill="#254861">關閉自動回應並開啟事件通知（Webhook）</text>
+  </g>
+  <path d="M74 336v17m-6 -6 6 6 6 -6" fill="none" stroke="#38698a" stroke-width="3"/>
+  <g transform="translate(32 358)" font-size="21">
+    <rect width="876" height="70" rx="14" fill="#f1f6fa" stroke="#a6c2d4"/>
+    <circle cx="42" cy="35" r="20" fill="#12655f"/>
+    <text x="42" y="42" text-anchor="middle" fill="#fff">4</text>
+    <text x="86" y="42" font-weight="700" fill="#183b59">取得頻道存取權杖</text>
+    <text x="370" y="42" fill="#254861">在 LINE Developers 取得 Channel access token</text>
+  </g>
+  <path d="M74 430v17m-6 -6 6 6 6 -6" fill="none" stroke="#38698a" stroke-width="3"/>
+  <g transform="translate(32 452)" font-size="21">
+    <rect width="876" height="70" rx="14" fill="#f1f6fa" stroke="#a6c2d4"/>
+    <circle cx="42" cy="35" r="20" fill="#12655f"/>
+    <text x="42" y="42" text-anchor="middle" fill="#fff">5</text>
+    <text x="86" y="42" font-weight="700" fill="#183b59">設定接收網址</text>
+    <text x="370" y="42" fill="#254861">由 Cloudflare Worker 驗證簽章後轉送</text>
+  </g>
+  <path d="M74 524v17m-6 -6 6 6 6 -6" fill="none" stroke="#38698a" stroke-width="3"/>
+  <g transform="translate(32 546)" font-size="21">
+    <rect width="876" height="70" rx="14" fill="#f1f6fa" stroke="#a6c2d4"/>
+    <circle cx="42" cy="35" r="20" fill="#12655f"/>
+    <text x="42" y="42" text-anchor="middle" fill="#fff">6</text>
+    <text x="86" y="42" font-weight="700" fill="#183b59">測試訊息</text>
+    <text x="370" y="42" fill="#254861">加入好友，傳送「活動」並核對回覆</text>
+  </g>
+</svg>

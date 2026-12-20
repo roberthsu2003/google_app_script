@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">保護金鑰：伺服器端代為轉送</title>
   <desc id="desc">不安全的做法是瀏覽器直接帶金鑰呼叫 Apps Script，按 F12 就看得到金鑰。安全的做法是瀏覽器只送資料給 Cloudflare Worker，由伺服器端從環境變數讀取並加入金鑰後再呼叫 Apps Script。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
   <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
-  <rect width="1000" height="400" fill="#f8fafc"/>
   <text x="30" y="46" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="21" text-anchor="start" fill="#b3423f" font-weight="700">✗ 不安全：前端直接帶金鑰</text>
   <rect x="30" y="66" width="170" height="64" rx="12" fill="#fde2e1" stroke="#d98b8b" stroke-width="2"/>
   <text x="115" y="105" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">瀏覽器</text>

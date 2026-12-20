@@ -1,10 +1,10 @@
 # 單元 05 練習題
 
-> 先完成本單元實作（部署活動 API）。答案在 [answers.md](./answers.md)，C 部分完整程式在 [answers-unit05.gs](./answers-unit05.gs)。
+> 先完成本單元實作（部署活動應用程式介面（API））。答案在 [answers.md](./answers.md)，C 部分完整程式在 [answers-unit05.gs](./answers-unit05.gs)。
 
 ## A. 觀念題
 
-**A1.** 下列操作應該用 GET 還是 POST？
+**A1.** 下列操作應該用讀取請求（GET）還是提交請求（POST）？
 (a) 查詢活動列表　(b) 新增活動　(c) 搜尋關鍵字　(d) 刪除活動
 
 **A2.** API 回傳下列文字，用 `const res = JSON.parse(text)` 解析後，`res.data[1]['剩餘名額']` 是多少？

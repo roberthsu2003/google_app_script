@@ -4,7 +4,7 @@
  * 「對話紀錄」工作表：時間 | userId | 顯示名稱 | 問題 | 意圖 | AI回答 | 需要真人 | 真人回覆 | 處理狀態
  *
  * 人在迴圈中（Human in the loop）：
- *   AI 答不出來 → 推播通知管理員 → 管理員在試算表寫「真人回覆」→ 選單送出給使用者
+ *   收到實際提問 → 推播通知管理員 → 管理員在試算表寫「真人回覆」→ 選單送出給使用者
  */
 
 const LOG_SHEET = '對話紀錄';
@@ -13,11 +13,11 @@ const LOG_HEADER = ['時間', 'userId', '顯示名稱', '問題', '意圖', 'AI�
 /**
  * 寫入一筆對話紀錄，回傳列號。
  */
-function logChat(userId, question, result) {
+function logChat(userId, question, result, review = false) {
   const sheet = getLogSheet();
   sheet.appendRow([
     new Date(), userId, getDisplayName(userId), question,
-    result.意圖, result.回答, result.需要真人 ? '是' : '', '', result.需要真人 ? '待處理' : '',
+    result.意圖, result.回答, result.需要真人 ? '是' : '', '', review || result.需要真人 ? '待處理' : '',
   ]);
   return sheet.getLastRow();
 }
@@ -64,8 +64,10 @@ function sendHumanReply() {
     if (again !== ui.Button.YES) return;
   }
 
+  if (userId === 'U_TEST_USER') return ui.alert('這是模擬紀錄，不會送出訊息。');
   linePush(userId, textMessage(`💬 關於你的問題「${question}」\n\n${answer}\n\n—— 真人客服`));
   sheet.getRange(rowNo, 9).setValue('已回覆');
+  saveTurn(userId, question, answer);
   ui.alert('✅ 已傳送給使用者');
 }
 

@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 390" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 390" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">同一格資料的三種表示方式</title>
   <desc id="desc">試算表範圍 A1:C2 的第一列是標題。B2 的林志明在完整二維陣列中是 values[1][1]，把第二列轉成物件後可用 record['姓名'] 取得。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
   <defs>
     <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0l10 5-10 5z" fill="#49617a"/>

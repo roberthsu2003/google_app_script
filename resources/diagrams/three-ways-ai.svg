@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:#f8fafc" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 574" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">三種使用 AI 的方式</title>
   <desc id="desc">單元 01 到 05：你用提示詞請 AI 寫程式，放進 Apps Script（單元 02 起用 clasp 上傳）後自動執行。單元 06 到 10：Apps Script 把提示詞送給 Gemini API，結果寫回、寄信或回覆 LINE。單元 11：你用對話指揮 AI 代理人，透過 MCP 直接操作 Gmail、試算表與日曆。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
   <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
-  <rect width="1100" height="500" fill="#f8fafc"/>
   <text x="30" y="48" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="start" fill="#4a6178" font-weight="700">單元 01～05：AI 幫你寫程式</text>
   <rect x="30" y="68" width="140" height="62" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
   <text x="100" y="106" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">你</text>
@@ -49,4 +49,6 @@
   <text x="213" y="399" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">對話</text>
   <path d="M440 409 L526 409" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
   <path d="M720 409 L806 409" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <text x="550" y="524" text-anchor="middle" fill="#315474" font-size="16">人工智慧（AI）　應用程式介面（API）</text>
+  <text x="550" y="554" text-anchor="middle" fill="#315474" font-size="16">模型情境協定（MCP）</text>
 </svg>

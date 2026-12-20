@@ -1,6 +1,6 @@
 # 選修實驗：用 Supabase PostgreSQL 比較每日報名統計
 
-完成單元 07 後，可把同一個查詢帶到 PostgreSQL。成品是最近兩天的報名率報表。本練習只用 SQL 編輯器和假資料，主線仍用 D1，不需要更換 Worker 或複製任何金鑰。
+完成單元 07 後，可把同一個查詢帶到 PostgreSQL。成品是最近兩天的報名率報表。本練習只用結構化查詢語言（SQL）編輯器和假資料，主線仍用 D1，不需要更換 Worker 或複製任何金鑰。
 
 1. 在 [Supabase](https://supabase.com/dashboard) 建立獨立練習專案，先核對[方案限制](https://supabase.com/pricing)。開啟 SQL Editor，建立新查詢。
 2. 老師先指出 `VALUES` 裡每列的欄位，再請學生預測哪天報名率較高。貼上以下 SQL，整段執行。`WITH` 定義的資料只供這次查詢使用。
@@ -17,7 +17,7 @@ ORDER BY day DESC;
 
 3. 今天應顯示 45，昨天是 40。`NULLIF` 讓名額為零時的比例留空。試改今天的名額為零再測一次。
 
-**AI 提示詞**
+**人工智慧（AI）提示詞**
 
 ```text
 請解釋這段 PostgreSQL 查詢，保留 WITH 假資料，加入剩餘名額，結果不能小於零。

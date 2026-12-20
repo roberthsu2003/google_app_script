@@ -1,6 +1,6 @@
 # 提示詞 03：把對話流程寫成 Apps Script
 
-> 先用 MCP 把一件事做一次、確認流程正確，再請 AI 寫成 Apps Script，讓它每天自動執行。
+> 先用模型情境協定（MCP）把一件事做一次、確認流程正確，再請人工智慧（AI）寫成 Apps Script，讓它每天自動執行。
 > 這份提示詞在一般 AI 對話中使用即可（不需要 MCP）。
 
 ## 1. 判斷該用 MCP 還是 Apps Script
@@ -22,7 +22,7 @@
 2. 從「報名」工作表找出這些活動的報名者（已取消的不算）
 3. 為每位報名者建立 Gmail 草稿，內容包含姓名、活動名稱、日期、地點
 
-請改寫成 Google Apps Script，放在一個新的獨立 Apps Script 專案：
+請改寫成 Google Apps Script，只放在本單元獨立的 unit11 專案：
 - 試算表用 SpreadsheetApp.openById() 開啟，ID 存在指令碼屬性 PRACTICE_SPREADSHEET_ID（我的「單元11 MCP 練習」副本）
 - 另外寫一個 savePracticeSpreadsheetId11(id) 函式，讓我設定這個指令碼屬性
 - 用 getValues() 一次讀取整張表，不要一格一格讀
@@ -47,6 +47,4 @@
 3. 什麼情況下，我還是會想用 MCP 臨時處理，而不是跑這支程式？
 ```
 
-> ⚠️ 改寫好的程式放在新的獨立 Apps Script 專案：到 [script.google.com](https://script.google.com) →「新專案」→「⚙️ 專案設定」複製指令碼 ID，
-> 用 `npm run new -- unit11 "指令碼ID"` 建立資料夾，請 Antigravity 的 AI 寫在 `unit11`，確認後 `npx clasp push`。
-> 不要加進單元 10 的 `event-system`，以免和 `remindTomorrow` 重複寄出提醒；也不要指向單元 10 的正式試算表。
+> 請先依[第 06 章的專案設定](../06_MCP還是AppsScript.md#area-1)準備 `unit11`。沿用時先保留本機修改，再執行 `npx clasp pull`。檢查修改後自行執行 `npx clasp push`。只使用練習副本，不修改 `event-system`，不寄出郵件。

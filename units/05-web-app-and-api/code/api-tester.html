@@ -24,7 +24,7 @@
   <fieldset>
     <legend>設定</legend>
     <label>Web App 網址（/exec 結尾）<input type="text" id="url"></label>
-    <label>API 金鑰（POST 時需要）<input type="text" id="key"></label>
+    <label>API 金鑰（POST 時需要）<input type="password" autocomplete="off" id="key"></label>
   </fieldset>
 
   <fieldset>
@@ -44,7 +44,7 @@
     <legend>POST 寫入</legend>
     <textarea id="postBody">{
   "action": "add",
-  "data": { "名稱": "瀏覽器新增的活動", "日期": "2027-06-01", "地點": "線上", "名額": 20 }
+  "data": { "名稱": "瀏覽器新增的活動", "日期": "活動日期", "地點": "線上", "名額": 20 }
 }</textarea>
     <button onclick="doPost()">送出 POST</button>
   </fieldset>
@@ -54,11 +54,12 @@
 
   <script>
     const $ = id => document.getElementById(id);
-    // 記住網址與金鑰，重新整理後不用再貼
-    ['url', 'key'].forEach(id => {
-      $(id).value = localStorage.getItem(id) || '';
-      $(id).addEventListener('change', () => localStorage.setItem(id, $(id).value.trim()));
-    });
+    // 以本機日曆推算 30 天後，避免跨時區時日期差一天。
+    const date = new Date();
+    date.setDate(date.getDate() + 30);
+    const pad = n => String(n).padStart(2, '0');
+    const day = [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('-');
+    $('postBody').value = $('postBody').value.replace('活動日期', day);
 
     function show(data) { $('result').textContent = JSON.stringify(data, null, 2); }
 

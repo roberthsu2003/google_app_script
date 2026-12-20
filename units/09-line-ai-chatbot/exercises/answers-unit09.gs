@@ -4,7 +4,7 @@
  * 使用方式：
  *   C2：在 04-bot-commands.gs 的 handleTextMessage() 最前面加入：
  *         if (handleFeedback(event, text)) return;
- *       並把 03-ai-chat.gs 的 quick 改成 ['👍 有幫助', '👎 沒幫助', '真人客服']
+ *       在 05-chat-log.gs 的 sendHumanReply 中，將 textMessage 的第二個參數設為 ['👍 有幫助', '👎 沒幫助', '真人客服']
  *   C4：在單元 08 的 02-webhook.gs，把「目前只看得懂文字訊息喔！」那一行改成：
  *         if (event.message.type === 'image') handleImageMessage(event);
  *         else lineReply(event.replyToken, textMessage('目前只看得懂文字和圖片喔！', MAIN_MENU));
@@ -21,9 +21,9 @@ function handleFeedback(event, text) {
   const sheet = getLogSheet();
   const values = sheet.getDataRange().getValues();
 
-  // 由下往上找這位使用者最近一筆紀錄
+  // 由下往上找這位使用者最近一筆已回覆的紀錄
   for (let i = values.length - 1; i >= 1; i--) {
-    if (values[i][1] === userId) {
+    if (values[i][1] === userId && values[i][8] === '已回覆') {
       if (!values[0][FEEDBACK_COL - 1]) sheet.getRange(1, FEEDBACK_COL).setValue('滿意度').setFontWeight('bold');
       sheet.getRange(i + 1, FEEDBACK_COL).setValue(text === '👍 有幫助' ? '有幫助' : '沒幫助');
       break;
@@ -69,6 +69,10 @@ function weeklyChatReport() {
 // ===== C4：圖片辨識：使用者傳照片，AI 說明內容 =====
 function handleImageMessage(event) {
   const userId = event.source.userId;
+  if (event.replyToken === 'TEST') {
+    console.log('模擬圖片訊息，不下載圖片或推播');
+    return;
+  }
   lineLoading(userId, 30);
   try {
     // 1. 從 LINE 下載圖片（注意網址是 api-data.line.me）
@@ -92,8 +96,9 @@ function handleImageMessage(event) {
       }],
     };
     const answer = extractText(callGemini(body));
-    logChat(userId, '[圖片]', { 回答: answer, 意圖: '其他', 需要真人: false });
-    replyOrPush(event, textMessage(answer, ['活動', '真人客服']));
+    const row = logChat(userId, '[圖片]', { 回答: answer, 意圖: '其他', 需要真人: false }, true);
+    requestHuman(userId, '[圖片]', row);
+    replyOrPush(event, textMessage('已收到圖片，工作人員確認後會再回覆。'));
   } catch (err) {
     console.error(err);
     replyOrPush(event, textMessage('抱歉，這張圖片我看不懂 😢'));

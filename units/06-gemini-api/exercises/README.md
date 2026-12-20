@@ -1,7 +1,7 @@
 # 單元 06 練習題
 
 > 先完成本單元實作（設定金鑰、分析回饋）。答案在 [answers.md](./answers.md)，C 部分完整程式在 [answers-unit06.gs](./answers-unit06.gs)。
-> AI 每次的回答都會不同，所以 C 部分沒有標準答案，檢查「格式正確、內容合理」即可。
+> 人工智慧（AI）每次的回答都會不同，所以 C 部分沒有標準答案，檢查「格式正確、內容合理」即可。
 
 ## A. 觀念題
 
@@ -44,7 +44,7 @@
 
 **C4.** 寫 `generateEventCopy()`：為「Antigravity App 介面設計」活動產生專業、活潑、溫馨三種風格的宣傳文案（標題、內文、hashtags），用結構化輸出。
 
-**C5.** 寫 `emailInsightReport()`：產生整體分析報告後，用 HTML 格式寄給自己。
+**C5.** 寫 `emailInsightReport()`：產生整體分析報告後，用超文字標記語言（HTML）格式寄給自己。
 
 **C6.（提示詞實驗）** 修改 `FEEDBACK_SYSTEM`，試試看：
 - 刪掉分類規則，結果有什麼變化？

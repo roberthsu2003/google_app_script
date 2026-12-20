@@ -10,14 +10,14 @@
 | 執行超過時間上限 | 一格一格讀寫、資料太多 | 改用 `getValues()` / `setValues()` 批次處理 |
 | 寄信失敗 | 超過每日寄信配額 | 減少寄送數量，或分天寄送 |
 
-## Web App 問題
+## 網頁應用程式（Web App）問題
 
 | 症狀 | 可能原因 | 處理方式 |
 |------|---------|---------|
 | 修改程式後網址仍是舊結果 | 沒有建立新版本 | 「管理部署作業 → 編輯 → 版本：新版本」 |
-| 前端出現 CORS 錯誤 | POST 使用 `application/json` 觸發預檢請求 | 改用 `text/plain` 傳送 JSON 字串 |
+| 前端出現跨來源資源共用（CORS）錯誤 | 提交請求（POST）使用 `application/json` 觸發預檢請求 | 改用 `text/plain` 傳送 JavaScript 物件表示法（JSON）字串 |
 | `hello` 成功但 `list` 讀取不到試算表 | 未記錄試算表 ID，或部署版本仍使用舊資料層 | 在綁定的編輯器執行 `saveCourseSpreadsheetId`，重新部署後以 `/exec?action=list` 驗收 |
-| 回應是 HTML 登入頁而不是 JSON | 存取權未設為「所有人」 | 重新檢查部署的存取權設定 |
+| 回應是超文字標記語言（HTML）登入頁而不是 JSON | 存取權未設為「所有人」 | 重新檢查部署的存取權設定 |
 
 ### 更新既有專案的試算表設定
 
@@ -45,13 +45,13 @@
 
 | 症狀 | 可能原因 | 處理方式 |
 |------|---------|---------|
-| 教學帳號傳訊息沒有反應 | Worker 驗簽失敗、網址錯誤或未部署新版本 | 先執行 `simulateList`，再檢查Worker 與 GAS 的 `LINE_RELAY_TOKEN` 與 Developers Console 的「Use webhook」 |
+| 教學帳號傳訊息沒有反應 | Worker 驗簽失敗、網址錯誤或未部署新版本 | 先執行 `simulateList`，再檢查Worker 與 Google Apps Script（GAS）的 `LINE_RELAY_TOKEN` 與 Developers Console 的「Use webhook」 |
 | 機器人回了預設訊息 | 官方帳號的自動回應未關閉 | 在 LINE Official Account Manager 關閉自動回應 |
-| 教學 Webhook 的 Verify 顯示 302 或逾時 | Apps Script 的文字回應可能轉址 | 對照 LINE 後台和 Apps Script「執行項目」，必要時用 `simulateList` 繼續練習。正式入口須通過 Verify |
+| 教學事件通知（Webhook）的 Verify 顯示 302 或逾時 | Apps Script 的文字回應可能轉址 | 對照 LINE 後台和 Apps Script「執行項目」，必要時用 `simulateList` 繼續練習。正式入口須通過 Verify |
 | `Invalid reply token` | replyToken 已使用過或逾時 | 每個 replyToken 只回覆一次，處理太久時改用 Push |
 | 推播失敗 | 超過當月訊息則數 | 查看官方帳號方案與用量 |
 | 不確定 LINE 有沒有送到程式 | — | 看「LINE紀錄」工作表：沒有紀錄＝Webhook 設定或部署問題；有紀錄但沒回覆＝看備註欄的錯誤（單元 08） |
-| AI 客服一直回「暫時無法回答」 | Gemini 金鑰、額度或部署版本 | 看「對話紀錄」AI回答欄的錯誤訊息（單元 09） |
+| 人工智慧（AI）客服一直回「暫時無法回答」 | Gemini 金鑰、額度或部署版本 | 看「對話紀錄」AI回答欄的錯誤訊息（單元 09） |
 | Apps Script 不允許新增同名檔案 | 不同單元的檔案同名 | 依單元 README 的檔案表「取代」或「新增」；單元 08 起 LINE 的設定檔名為 `00-line-setup.gs` |
 
 ## 除錯好習慣

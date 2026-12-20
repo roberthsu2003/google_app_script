@@ -91,9 +91,14 @@ function processRegistration(sheet, row, namedValues) {
   }
 
   // 5. 寫回試算表（依欄位名稱找位置，表單新增題目導致欄位移動也不會寫錯）
-  sheet.getRange(row, cols['報名編號']).setValue(record['報名編號']);
-  sheet.getRange(row, cols['狀態']).setValue(status);
-  sheet.getRange(row, cols['通知時間']).setValue(notifyResult);
+  const fields = ['報名編號', '狀態', '通知時間'].map(name => cols[name]);
+  const outputValues = [record['報名編號'], status, notifyResult];
+  if (fields.every((col, i) => col === fields[0] + i)) {
+    sheet.getRange(row, fields[0], 1, outputValues.length).setValues([outputValues]);
+  } else {
+    // 使用者移動過欄位時，只更新指定的格子，保留中間的公式。
+    fields.forEach((col, i) => sheet.getRange(row, col).setValue(outputValues[i]));
+  }
   console.log(`第 ${row} 列：${record['姓名']} → ${record['報名編號']} ${status}`);
 
   // 6. 更新表單場次選項

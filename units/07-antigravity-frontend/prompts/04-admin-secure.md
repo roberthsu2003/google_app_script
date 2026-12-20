@@ -1,6 +1,6 @@
 # 提示詞 04：管理活動與 D1 日報
 
-先按[Wrangler 指南](../../../resources/event-web/README.md)填好本機設定。不要把設定檔交給 AI。
+先按[Wrangler 指南](../../../resources/event-web/README.md)填好本機設定。不要把設定檔交給人工智慧（AI）。
 
 ```text
 請先閱讀 event-web/src/index.js 的路由，只修改 event-web/public/index.html。
@@ -15,4 +15,4 @@
 5. 不部署。說明如何用錯誤密碼和測試活動驗收。
 ```
 
-驗收時，先用錯誤密碼確認操作遭拒，再新增一場日期為下週的測試活動，改名後刪除。核對試算表與頁面一致，Network 中看不到 GAS 金鑰。
+驗收時，先用錯誤密碼確認操作遭拒，再新增一場日期為下週的測試活動，改名後刪除。核對試算表與頁面一致，Network 中看不到 Google Apps Script（GAS）金鑰。

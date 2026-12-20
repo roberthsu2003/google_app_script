@@ -111,11 +111,12 @@ function setup10() {
   const kb = getCourseSpreadsheet().getSheetByName(KB_SHEET);
   if (kb) {
     const existing = kb.getDataRange().getValues().map(r => r[1]);
-    [
+    const additions = [
       ['報名', '怎麼用 LINE 收到活動提醒？', '報名後，在 LINE 傳「綁定 報名編號 Email」，例如「綁定 R0001 me@gmail.com」，活動前一天就會用 LINE 提醒。報名編號在確認信中。'],
       ['報名', '怎麼查詢或取消我的報名？', '綁定 LINE 後傳「我的報名」查詢，傳「取消 報名編號」取消；也可以到活動網站輸入報名編號與 Email 取消。'],
       ['報名', '在 LINE 可以報名嗎？', '傳「報名 活動編號」，例如「報名 E001」，機器人會提供報名網址。'],
-    ].filter(row => existing.indexOf(row[1]) === -1).forEach(row => kb.appendRow(row));
+    ].filter(row => existing.indexOf(row[1]) === -1);
+    if (additions.length) kb.getRange(kb.getLastRow() + 1, 1, additions.length, 3).setValues(additions);
   }
   console.log('✅ 報名系統設定完成');
 }

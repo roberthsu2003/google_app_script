@@ -4,7 +4,7 @@
 
 ## 1. 在本機跑起來
 
-1. 複製教材的 [event-web](./) 到 `gas-course/event-web`，包含 `.gitignore`、`package-lock.json`，略過 `node_modules`、`.wrangler` 和任何個人設定。不要把它放到 `event-system` 裡。
+1. 複製教材的 `resources/event-web` 資料夾 到 `gas-course/event-web`，包含 `.gitignore`、`package-lock.json`，略過 `node_modules`、`.wrangler` 和任何個人設定。不要把它放到 `event-system` 裡。
 2. 在 Antigravity App 開啟 `gas-course` 的終端機，執行以下指令。建議 Node.js 24 LTS，若用 22 系列至少需 22.19。`npm ci` 依鎖定檔安裝 Wrangler，不需全域安裝。
 
 ```sh
@@ -16,7 +16,7 @@ npm test
 npm run db:local
 ```
 
-3. 自行在 `event-web` 建立 `.dev.vars`，每行等號後填入實際值。`GAS_URL` 填單元 07 已部署的完整 HTTPS 網址，結尾為 `/exec`。`EVENTS_API_KEY` 複製自 GAS 指令碼屬性 `API_KEY`。`ADMIN_PASSWORD` 使用密碼管理工具產生的長隨機英數密碼，與其他金鑰分開。不要把檔案放進 `public`、提交 Git 或貼給 AI。
+3. 自行在 `event-web` 建立 `.dev.vars`，每行等號後填入實際值。`GAS_URL` 填單元 07 已部署的完整 HTTPS 網址，結尾為 `/exec`。`EVENTS_API_KEY` 複製自 Google Apps Script（GAS）指令碼屬性 `API_KEY`。`ADMIN_PASSWORD` 使用密碼管理工具產生的長隨機英數密碼，與其他金鑰分開。不要把檔案放進 `public`、提交 Git 或貼給人工智慧（AI）。
 
 ```dotenv
 GAS_URL=
@@ -40,7 +40,7 @@ npx wrangler d1 execute DB --local --command "SELECT day, events, seats, signups
 **AI 提示詞**
 
 ```text
-只修改 event-web/public/index.html。在每日統計加一欄報名率，使用 signups / seats，四捨五入到整數百分比。名額為零顯示「尚無名額」。保留管理驗證、查詢與儲存功能，不讀取密鑰檔或部署。
+只修改 event-web/public/index.html。在每日統計加一欄報名率，使用 signups / seats，四捨五入到整數百分比。名額為零顯示「尚無名額」。保留管理驗證、查詢與儲存功能，不讀取金鑰檔或部署。
 ```
 
 ## 3. 發布到 Cloudflare
@@ -54,7 +54,7 @@ npx wrangler d1 create event-reports
 ```
 
 1. 在 [wrangler.jsonc](./wrangler.jsonc) 的既有 `d1_databases` 項目，把全零 `database_id` 換成建立結果的 UUID，保留 `binding` 為 `DB`。若詢問是否自動修改設定，選擇手動更新，避免重複綁定。已有資料庫時用 `npx wrangler d1 list` 核對，不必重建。
-2. 執行下列指令。`db:remote` 只套用資料表結構，不會上傳本機資料。首次部署尚無設定時 API 會拒絕管理操作。每個 `secret put` 都會提示輸入值，依本機相同名稱填入。不要將值直接打在指令列。
+2. 執行下列指令。`db:remote` 只套用資料表結構，不會上傳本機資料。首次部署尚無設定時應用程式介面（API）會拒絕管理操作。每個 `secret put` 都會提示輸入值，依本機相同名稱填入。不要將值直接打在指令列。
 
 ```sh
 npm run db:remote

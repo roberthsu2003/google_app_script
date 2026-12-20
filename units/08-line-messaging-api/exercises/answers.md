@@ -22,7 +22,7 @@
 
 **A4.** 封鎖事件**沒有** `replyToken`，而且使用者已經封鎖了官方帳號，也收不到任何訊息。程式只需要更新名單，把狀態改成「已封鎖」，之後就不會再推播給他（推播給封鎖的人也不會成功）。
 
-**A5.** 看請求的內容形狀。教學 Webhook 路徑會辨識 `destination` 和 `events`，再檢查教學開關：
+**A5.** 看請求的內容形狀。教學事件通知（Webhook）路徑會辨識 `destination` 和 `events`，再檢查教學開關：
 ```javascript
 if (body.destination !== undefined && Array.isArray(body.events)) {
   return handleLineWebhook(body);   // Webhook 格式
@@ -33,8 +33,8 @@ return handleRequest('POST', body); // 網頁 API
 **A6.** Apps Script 的文字回應可能經過轉址。對照 LINE 後台與 Apps Script「執行項目」確認何處失敗。正式入口須通過 Verify 並測試實際回覆。
 
 **A7.**
-- **完全沒有紀錄**：檢查Worker 轉送憑證、收件帳號、Webhook URL、部署版本與「Use webhook」。即使請求有送達，憑證不符時也會在寫入紀錄前結束。
-- **有紀錄但沒回覆**：程式收到了，但處理或回覆時出錯。看紀錄的「備註」欄，或 Apps Script 的「執行項目」中的錯誤訊息（例如 Token 錯誤、Flex 格式錯誤）。
+- **完全沒有紀錄**：檢查Worker 轉送憑證、收件帳號、Webhook 網址（URL）、部署版本與「Use webhook」。即使請求有送達，憑證不符時也會在寫入紀錄前結束。
+- **有紀錄但沒回覆**：程式收到了，但處理或回覆時出錯。看紀錄的「備註」欄，或 Apps Script 的「執行項目」中的錯誤訊息（例如權杖（Token）錯誤、Flex 格式錯誤）。
 
 **A8.** `destination` 核對收件帳號。`doPost(e)` 讀不到簽章標頭，正式服務要讓能讀取原始請求內容與標頭的入口先驗簽，通過後才處理事件。
 
@@ -46,7 +46,7 @@ return handleRequest('POST', body); // 網頁 API
 
 **B1.** `04-bot-commands.gs` 的 `handleTextMessage()`，在最後的 `return reply(helpMessage());` 之前加一段 `if (text === '今天') { ... }`。也可以加到 `MAIN_MENU` 讓它出現在快速回覆按鈕中。
 
-**B2.** 不會出錯。`eventBubble()` 中寫了 `e['說明'] || '（尚無說明）'`，說明是空的時候改用替代文字。這很重要，因為 LINE 不允許 Flex Message 中出現空字串的 text，否則整則訊息會被拒絕（400 錯誤）。
+**B2.** 不會出錯。`eventBubble()` 中寫了 `e['說明'] || '（尚無說明）'`，說明是空的時候改用替代文字。這很重要，因為 LINE 不允許卡片訊息（Flex Message）中出現空字串的 text，否則整則訊息會被拒絕（400 錯誤）。
 
 **B3.** 每次最多回覆 **5 則**訊息（`normalizeMessages` 中的 `slice(0, 5)`）；carousel 最多 **12 張**卡片（`eventCarousel` 中的 `slice(0, 12)`）。快速回覆按鈕最多 13 個（`textMessage` 中的 `slice(0, 13)`）。
 

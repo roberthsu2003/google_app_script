@@ -5,7 +5,7 @@
 **A1.** 存在 Apps Script 的**指令碼屬性**（`GEMINI_API_KEY`）。絕對不能放的地方：
 1. 程式碼中（分享專案、複製試算表時會一起被看到）
 2. 前端網頁（任何人都能從原始碼看到，單元 07 會再強調）
-3. GitHub 等公開的地方，以及聊天訊息、AI 對話
+3. GitHub 等公開的地方，以及聊天訊息、人工智慧（AI）對話
 
 萬一外洩，立刻到 Gemini API 金鑰管理頁刪除該金鑰，再建立新的。
 
@@ -14,7 +14,7 @@
 **A3.** 生成式 AI 每次產生文字時都帶有隨機性。讓結果更穩定的方法：
 - 系統指示中寫清楚每個分類的判斷規則
 - 提供範例（few-shot）
-- 用 JSON Schema 的 `enum` 限制選項、`integer` 與 `minimum`/`maximum` 限制數值
+- 用 JavaScript 物件表示法（JSON） Schema 的 `enum` 限制選項、`integer` 與 `minimum`/`maximum` 限制數值
 - 限制長度與格式
 
 （新版 Gemini 模型已不建議調整 `temperature` 等取樣參數。）
@@ -70,6 +70,6 @@ ScriptApp.newTrigger('handleNewFeedback')
 
 **C4.** Schema 的最外層必須是物件，所以用 `{ versions: [...] }` 包住陣列。產生的文案在單元 07 可以拿來當作網頁內容。
 
-**C5.** 重用 `generateInsightReport()` 的回傳值，組成 HTML 後用 `MailApp.sendEmail` 寄出。
+**C5.** 重用 `generateInsightReport()` 的回傳值，組成超文字標記語言（HTML）後用 `MailApp.sendEmail` 寄出。
 
 **C6.** 沒有標準答案。通常會觀察到：刪掉分類規則後，「建議」和「抱怨」容易混淆。這說明**規則寫得越清楚，結果越穩定**。

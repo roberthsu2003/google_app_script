@@ -3,7 +3,7 @@
  *
  * 流程：
  *   使用者傳文字 → 顯示「輸入中」動畫 → 組合系統指示 + 知識庫 + 對話記憶
- *   → Gemini（結構化輸出：回答、意圖、是否需要真人）→ 回覆 LINE → 寫入對話紀錄
+ *   → Gemini（結構化輸出：回答、意圖、是否需要真人）→ 寫入對話紀錄 → 真人審核後送出
  */
 
 const CHAT_CONFIG = {
@@ -53,7 +53,8 @@ function askChatbot(userId, question) {
     history: getHistory(userId),
   });
   if (result.需要真人) result.回答 = result.回答 || CHAT_CONFIG.handoffText;
-  saveTurn(userId, question, result.回答);
+  // 模擬對話立即記住回答，真實使用者只記住審核後已送出的內容。
+  if (userId === 'U_TEST_USER') saveTurn(userId, question, result.回答);
   return result;
 }
 
@@ -77,11 +78,13 @@ function handleAiMessage(event, text) {
     return replyOrPush(event, textMessage('抱歉，AI 小幫手暫時無法回答 😢\n請稍後再試，或傳「真人客服」找工作人員。', ['真人客服', '活動']));
   }
 
-  const row = logChat(userId, text, result);
-  if (result.需要真人) requestHuman(userId, text, row);
+  // 模擬只印出草稿。實際訊息一律交由管理員核對，保留模型的分類供統計。
+  const row = logChat(userId, text, result, !isTest);
+  if (isTest) return lineReply('TEST', textMessage(result.回答));
 
-  const quick = result.需要真人 ? ['活動', '說明'] : ['活動', '真人客服', '重新開始'];
-  return replyOrPush(event, textMessage(result.回答, quick));
+  requestHuman(userId, text, row);
+  const receipt = '已收到你的問題，工作人員確認後會再回覆。';
+  return replyOrPush(event, textMessage(receipt, ['活動', '重新開始']));
 }
 
 /**
