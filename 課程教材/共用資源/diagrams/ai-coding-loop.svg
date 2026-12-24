@@ -1,32 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 494" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
-  <title id="title">與 AI 協作寫程式的流程</title>
-  <desc id="desc">描述需求後取得程式與說明，執行測試。失敗時回報錯誤、小步修改，再回到描述需求；成功時讀懂程式並改成自己要的。</desc>
-  <rect width="100%" height="100%" fill="#FFFFFF" />
-  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
-  <rect x="40" y="50" width="240" height="70" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
-  <text x="160" y="92" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c" font-weight="700">① 描述需求</text>
-  <rect x="370" y="50" width="250" height="70" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="495" y="92" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">② 取得程式與說明</text>
-  <rect x="710" y="50" width="230" height="70" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="825" y="92" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">③ 執行測試</text>
-  <path d="M280 85 L366 85" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <path d="M620 85 L706 85" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <polygon points="825,167.0 915.0,215 825,263.0 735.0,215" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
-  <text x="825" y="222" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c" font-weight="700">成功？</text>
-  <path d="M825 120 L825 163" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="370" y="180" width="250" height="70" rx="12" fill="#fde2e1" stroke="#d98b8b" stroke-width="2"/>
-  <text x="495" y="222" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">④ 回報錯誤</text>
-  <rect x="40" y="180" width="240" height="70" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="160" y="222" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">⑤ 小步修改</text>
-  <path d="M735 215 L624 215" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="664" y="187" width="31" height="24" rx="6" fill="#f8fafc"/>
-  <text x="680" y="203" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">否</text>
-  <path d="M370 215 L284 215" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <path d="M160 180 L160 124" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <path d="M825 263 L825 326" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="834" y="284" width="31" height="24" rx="6" fill="#f8fafc"/>
-  <text x="850" y="300" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">是</text>
-  <rect x="640" y="330" width="300" height="74" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
-  <text x="790" y="374" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c" font-weight="700">⑥ 讀懂並改成自己要的</text>
-  <text x="490" y="474" text-anchor="middle" fill="#315474" font-size="16">人工智慧（AI）</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">與人工智慧（AI）協作寫程式的循環</title>
+  <desc id="desc">先描述需求，取得程式後用少量資料測試。結果不對時回報錯誤並只改一處，再測一次。結果正確後讀懂程式，改成自己需要的樣子。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#B3261E"/></marker><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker><marker id="m-mail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#9A6700"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">和人工智慧（AI）一起寫程式</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">每次只改一處，改完就用同一份資料再測</text>
+  <circle cx="66" cy="150" r="17" fill="#1D5FBF"/>
+  <text x="66" y="156.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="94" y="157" font-size="22" font-weight="700" fill="#1B2B3A" xml:space="preserve">描述需求</text>
+  <rect x="48" y="180" width="300" height="176" rx="14" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.5"/>
+  <text x="68" y="216" font-size="18" font-weight="700" fill="#1D5FBF" xml:space="preserve">環境</text>
+  <text x="124" y="216" font-size="18" fill="#1B2B3A" xml:space="preserve">綁定試算表</text>
+  <text x="68" y="254" font-size="18" font-weight="700" fill="#1D5FBF" xml:space="preserve">輸入</text>
+  <text x="124" y="254" font-size="18" fill="#1B2B3A" xml:space="preserve">商品、單價</text>
+  <text x="68" y="292" font-size="18" font-weight="700" fill="#1D5FBF" xml:space="preserve">處理</text>
+  <text x="124" y="292" font-size="18" fill="#1B2B3A" xml:space="preserve">單價 × 數量</text>
+  <text x="68" y="330" font-size="18" font-weight="700" fill="#1D5FBF" xml:space="preserve">輸出</text>
+  <text x="124" y="330" font-size="18" fill="#1B2B3A" xml:space="preserve">從 A1 寫入</text>
+  <circle cx="446" cy="150" r="17" fill="#22406B"/>
+  <text x="446" y="156.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="474" y="157" font-size="22" font-weight="700" fill="#1B2B3A" xml:space="preserve">取得程式與說明</text>
+  <rect x="428" y="180" width="340" height="176" rx="12" fill="#1E2B3A"/>
+  <path d="M428 214h340" stroke="#3A4A5C"/>
+  <circle cx="448" cy="197" r="5" fill="#F2766B"/>
+  <circle cx="466" cy="197" r="5" fill="#F2C14E"/>
+  <circle cx="484" cy="197" r="5" fill="#5FC27E"/>
+  <text x="510" y="203" font-size="15" font-weight="600" fill="#C9D6E4" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">程式碼.gs</text>
+  <text x="448" y="237.84" font-size="17" fill="#93A9BF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">// 小計＝單價 × 數量</text>
+  <text x="448" y="265.84" font-size="17" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">function createQuote() {</text>
+  <text x="448" y="293.84" font-size="17" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">  const total = 12 * 3;</text>
+  <text x="448" y="321.84" font-size="17" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">}</text>
+  <circle cx="866" cy="150" r="17" fill="#1B7A43"/>
+  <text x="866" y="156.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="894" y="157" font-size="22" font-weight="700" fill="#1B2B3A" xml:space="preserve">用少量資料測試</text>
+  <rect x="848" y="184" width="308" height="136" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="848" y="184" width="308" height="28" rx="4" fill="#EEF2F0"/>
+  <text x="936" y="204" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">A</text>
+  <text x="1026" y="204" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">B</text>
+  <text x="1111" y="204" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">C</text>
+  <rect x="848" y="212" width="38" height="108" rx="0" fill="#EEF2F0"/>
+  <rect x="886" y="212" width="270" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="867" y="235" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="936" y="236.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">單價</text>
+  <text x="1026" y="236.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">數量</text>
+  <text x="1111" y="236.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">小計</text>
+  <text x="867" y="271" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="936" y="272.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">12</text>
+  <text x="1026" y="272.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">3</text>
+  <rect x="1066" y="248" width="90" height="36" rx="0" fill="#E6F4EB"/>
+  <text x="1111" y="272.48" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">36</text>
+  <text x="867" y="307" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="936" y="308.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">12</text>
+  <text x="1026" y="308.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">4</text>
+  <rect x="1066" y="284" width="90" height="36" rx="0" fill="#E6F4EB"/>
+  <text x="1111" y="308.48" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">48</text>
+  <path d="M848 212h308M848 248h308M848 284h308M886 184v136M986 184v136M1066 184v136" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <text x="848" y="346" font-size="18" font-weight="600" fill="#1B7A43" xml:space="preserve">和自己手算的結果相同嗎？</text>
+  <path d="M352 268 L422 268" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <path d="M772 268 L842 268" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <path d="M880 366 L880 440" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
+  <rect x="855.49" y="385.76" width="49.02" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="880" y="404.12" font-size="17" font-weight="600" fill="#B3261E" text-anchor="middle" xml:space="preserve">不同</text>
+  <path d="M1070 366 L1070 440" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <rect x="1045.49" y="385.76" width="49.02" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="1070" y="404.12" font-size="17" font-weight="600" fill="#1B7A43" text-anchor="middle" xml:space="preserve">相同</text>
+  <rect x="746" y="446" width="230" height="120" rx="14" fill="#FFFFFF" stroke="#E9A9A4" stroke-width="1.8"/>
+  <text x="766" y="486.56" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">4 回報錯誤</text>
+  <text x="766" y="514.56" font-size="18" fill="#506274" xml:space="preserve">訊息、行號、</text>
+  <text x="766" y="541.56" font-size="18" fill="#506274" xml:space="preserve">預期與實際結果</text>
+  <rect x="992" y="446" width="160" height="120" rx="14" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.8"/>
+  <text x="1012" y="486.56" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">6 讀懂</text>
+  <text x="1012" y="514.56" font-size="18" fill="#506274" xml:space="preserve">再改成自己</text>
+  <text x="1012" y="541.56" font-size="18" fill="#506274" xml:space="preserve">要的樣子</text>
+  <rect x="428" y="446" width="270" height="120" rx="14" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.8"/>
+  <text x="448" y="486.56" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">5 只改一處</text>
+  <text x="448" y="514.56" font-size="18" fill="#506274" xml:space="preserve">先說明原因，</text>
+  <text x="448" y="541.56" font-size="18" fill="#506274" xml:space="preserve">再請 AI 修改</text>
+  <path d="M740 506 L704 506" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
+  <path d="M422 506 L402 506 Q390 506 390 494 L390 312 Q390 300 402 300 L422 300" fill="none" stroke="#9A6700" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-mail)"/>
+  <rect x="347.98" y="399.76" width="84.04" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="390" y="418.12" font-size="17" font-weight="600" fill="#9A6700" text-anchor="middle" xml:space="preserve">再測一次</text>
 </svg>

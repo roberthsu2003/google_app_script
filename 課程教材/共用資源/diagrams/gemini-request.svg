@@ -1,37 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 466" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
-  <title>共用函式（Function）如何取得 Gemini 的回答</title>
-  <desc>askGemini，接收問題與選項。buildRequest，組合系統指示、對話紀錄和提示詞。callGemini，傳送請求，遇到暫時性錯誤時重試。extractText，略過思考摘要，取出回答文字。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Gemini 共用模組的處理過程</title>
+  <desc id="desc">askGemini 接收問題，buildRequest 組合系統指示、對話紀錄與問題，callGemini 附上金鑰送出並在暫時性錯誤時重試，extractText 取出回答文字。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
-  <text x="35" y="48" font-size="28" font-weight="700" fill="#16324e">共用函式（Function）如何取得 Gemini 的回答</text>
-  <g transform="translate(32 76)" font-size="21">
-    <rect width="876" height="70" rx="14" fill="#f1f6fa" stroke="#a6c2d4"/>
-    <circle cx="42" cy="35" r="20" fill="#12655f"/>
-    <text x="42" y="42" text-anchor="middle" fill="#fff">1</text>
-    <text x="86" y="42" font-weight="700" fill="#183b59">askGemini</text>
-    <text x="370" y="42" fill="#254861">接收問題與選項</text>
-  </g>
-  <path d="M74 148v17m-6 -6 6 6 6 -6" fill="none" stroke="#38698a" stroke-width="3"/>
-  <g transform="translate(32 170)" font-size="21">
-    <rect width="876" height="70" rx="14" fill="#f1f6fa" stroke="#a6c2d4"/>
-    <circle cx="42" cy="35" r="20" fill="#12655f"/>
-    <text x="42" y="42" text-anchor="middle" fill="#fff">2</text>
-    <text x="86" y="42" font-weight="700" fill="#183b59">buildRequest</text>
-    <text x="370" y="42" fill="#254861">組合系統指示、對話紀錄和提示詞</text>
-  </g>
-  <path d="M74 242v17m-6 -6 6 6 6 -6" fill="none" stroke="#38698a" stroke-width="3"/>
-  <g transform="translate(32 264)" font-size="21">
-    <rect width="876" height="70" rx="14" fill="#f1f6fa" stroke="#a6c2d4"/>
-    <circle cx="42" cy="35" r="20" fill="#12655f"/>
-    <text x="42" y="42" text-anchor="middle" fill="#fff">3</text>
-    <text x="86" y="42" font-weight="700" fill="#183b59">callGemini</text>
-    <text x="370" y="42" fill="#254861">傳送請求，遇到暫時性錯誤時重試</text>
-  </g>
-  <path d="M74 336v17m-6 -6 6 6 6 -6" fill="none" stroke="#38698a" stroke-width="3"/>
-  <g transform="translate(32 358)" font-size="21">
-    <rect width="876" height="70" rx="14" fill="#f1f6fa" stroke="#a6c2d4"/>
-    <circle cx="42" cy="35" r="20" fill="#12655f"/>
-    <text x="42" y="42" text-anchor="middle" fill="#fff">4</text>
-    <text x="86" y="42" font-weight="700" fill="#183b59">extractText</text>
-    <text x="370" y="42" fill="#254861">略過思考摘要，取出回答文字</text>
-  </g>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">呼叫 askGemini 後，模組替你完成四件事</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">你只要寫一行程式，其餘細節放在 01-gemini.gs</text>
+  <rect x="48" y="122" width="1104" height="60" rx="12" fill="#1E2B3A"/>
+  <text x="68" y="160.52" font-size="20" fill="#F7D774" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">askGemini(&#x27;我想請假三天&#x27;, { system: &#x27;你是人資專員，回答不超過 80 字&#x27; })</text>
+  <rect x="48" y="212" width="252" height="270" rx="14" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.8"/>
+  <circle cx="80" cy="246" r="17" fill="#1D5FBF"/>
+  <text x="80" y="252.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="108" y="244" font-size="18" font-weight="700" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">askGemini</text>
+  <text x="108" y="268" font-size="17" fill="#506274" xml:space="preserve">接收問題</text>
+  <path d="M303 350 L329 350" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="332" y="212" width="252" height="270" rx="14" fill="#FFF6DB" stroke="#E6CB7A" stroke-width="1.8"/>
+  <circle cx="364" cy="246" r="17" fill="#9A6700"/>
+  <text x="364" y="252.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="392" y="244" font-size="18" font-weight="700" fill="#9A6700" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">buildRequest</text>
+  <text x="392" y="268" font-size="17" fill="#506274" xml:space="preserve">組合內容</text>
+  <path d="M587 350 L613 350" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="616" y="212" width="252" height="270" rx="14" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.8"/>
+  <circle cx="648" cy="246" r="17" fill="#22406B"/>
+  <text x="648" y="252.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="676" y="244" font-size="18" font-weight="700" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">callGemini</text>
+  <text x="676" y="268" font-size="17" fill="#506274" xml:space="preserve">送出請求</text>
+  <path d="M871 350 L897 350" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="900" y="212" width="252" height="270" rx="14" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.8"/>
+  <circle cx="932" cy="246" r="17" fill="#1B7A43"/>
+  <text x="932" y="252.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">4</text>
+  <text x="960" y="244" font-size="18" font-weight="700" fill="#1B7A43" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">extractText</text>
+  <text x="960" y="268" font-size="17" fill="#506274" xml:space="preserve">取出文字</text>
+  <rect x="66" y="292" width="216" height="44" rx="8" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.5"/>
+  <text x="82" y="321" font-size="18" fill="#1B2B3A" xml:space="preserve">問題</text>
+  <rect x="66" y="348" width="216" height="44" rx="8" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.5"/>
+  <text x="82" y="377" font-size="18" fill="#1B2B3A" xml:space="preserve">選項：system</text>
+  <rect x="66" y="404" width="216" height="44" rx="8" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.5"/>
+  <text x="82" y="433" font-size="18" fill="#1B2B3A" xml:space="preserve">選項：history</text>
+  <rect x="350" y="292" width="216" height="44" rx="8" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.5"/>
+  <text x="364" y="321" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">系統指示</text>
+  <text x="556" y="321" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">角色與規則</text>
+  <rect x="350" y="348" width="216" height="44" rx="8" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.5"/>
+  <text x="364" y="377" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">對話紀錄</text>
+  <text x="556" y="377" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">前幾輪問答</text>
+  <rect x="350" y="404" width="216" height="44" rx="8" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.5"/>
+  <text x="364" y="433" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">這次的問題</text>
+  <text x="556" y="433" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve"></text>
+  <g transform="translate(635 299) scale(1.083)" fill="none" stroke="#22406B" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.8 12.2L20.5 2.5M16.5 6.5l3 3"/></g>
+  <text x="672" y="319" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">附上金鑰</text>
+  <g transform="translate(635 343) scale(1.083)" fill="none" stroke="#6B3FB5" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.1 6.9L20 12l-6.9 2.1L11 21l-2.1-6.9L2 12l6.9-2.1zM19.5 2.5v4M17.5 4.5h4"/></g>
+  <text x="672" y="363" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">傳送到 Gemini</text>
+  <rect x="634" y="388" width="216" height="78" rx="8" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="648" y="418" font-size="17" font-weight="600" fill="#1B2B3A" xml:space="preserve">忙碌或服務異常</text>
+  <text x="648" y="446" font-size="17" fill="#506274" xml:space="preserve">等待再試，最多 3 次</text>
+  <rect x="918" y="292" width="216" height="60" rx="8" fill="#FFFFFF" stroke="#E9A9A4" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <text x="1026" y="328" font-size="18" fill="#506274" text-anchor="middle" xml:space="preserve">略過思考摘要</text>
+  <rect x="918" y="366" width="216" height="100" rx="8" fill="#FFFFFF" stroke="#1B7A43" stroke-width="2.2"/>
+  <text x="934" y="398" font-size="18" fill="#1B2B3A" xml:space="preserve">您好，請填寫請</text>
+  <text x="934" y="426" font-size="18" fill="#1B2B3A" xml:space="preserve">假單並通知主管…</text>
+  <text x="934" y="454" font-size="15" fill="#506274" xml:space="preserve">（回答範例）</text>
+  <g transform="translate(49 521) scale(1.000)" fill="none" stroke="#22406B" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <text x="82" y="540" font-size="19" font-weight="600" fill="#22406B" xml:space="preserve">金鑰存在指令碼屬性，不寫在程式裡。金鑰錯誤時重試也沒有用，要先檢查設定</text>
 </svg>

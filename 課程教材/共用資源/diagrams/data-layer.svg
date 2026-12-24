@@ -1,34 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
-  <title id="title">資料層與入口的分工</title>
-  <desc id="desc">網頁呼叫 03-api.gs 的 doGet 或 doPost，LINE 呼叫單元 08 的 doPost，編輯器執行 testService，三者都呼叫 02-events-service.gs 的資料層函式，再由資料層讀寫試算表。</desc>
-  <rect width="100%" height="100%" fill="#FFFFFF" />
-  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
-  <text x="100" y="40" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#4a6178" font-weight="700">誰來呼叫</text>
-  <text x="370" y="40" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#4a6178" font-weight="700">入口</text>
-  <text x="705" y="40" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#4a6178" font-weight="700">資料層</text>
-  <rect x="30" y="64" width="140" height="60" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
-  <text x="100" y="101" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">網頁</text>
-  <rect x="210" y="64" width="320" height="60" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="370" y="100" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="17" text-anchor="middle" fill="#15304c">doGet / doPost（03-api.gs）</text>
-  <path d="M170 94 L206 94" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <path d="M530 94 L576 194" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="30" y="164" width="140" height="60" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
-  <text x="100" y="201" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">LINE</text>
-  <rect x="210" y="164" width="320" height="60" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="370" y="200" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="17" text-anchor="middle" fill="#15304c">doPost（單元 08）</text>
-  <path d="M170 194 L206 194" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <path d="M530 194 L576 194" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="30" y="264" width="140" height="60" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
-  <text x="100" y="301" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">編輯器</text>
-  <rect x="210" y="264" width="320" height="60" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="370" y="300" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="17" text-anchor="middle" fill="#15304c">testService（測試）</text>
-  <path d="M170 294 L206 294" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <path d="M530 294 L576 194" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="580" y="134" width="250" height="120" rx="12" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
-  <text x="705" y="174" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="18" text-anchor="middle" fill="#15304c">02-events-service.gs</text>
-  <text x="705" y="200" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="18" text-anchor="middle" fill="#15304c">listEvents</text>
-  <text x="705" y="226" font-family="ui-monospace, Menlo, Consolas, 'PingFang TC', monospace" font-size="18" text-anchor="middle" fill="#15304c">addEvent …</text>
-  <rect x="870" y="164" width="110" height="60" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
-  <text x="925" y="201" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">試算表</text>
-  <path d="M830 194 L866 194" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">入口與資料層的分工</title>
+  <desc id="desc">網頁、LINE 與編輯器從不同入口進來，都呼叫 02-events-service.gs 的資料層函式，再讀寫活動工作表。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker><marker id="m-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#067A3C"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">三個入口，共用同一套活動規則</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">資料層負責驗證與讀寫，修改一次，三邊都會更新</text>
+  <text x="48" y="142" font-size="19" font-weight="700" fill="#506274" xml:space="preserve">使用者</text>
+  <text x="300" y="142" font-size="19" font-weight="700" fill="#506274" xml:space="preserve">入口：接收請求</text>
+  <text x="648" y="142" font-size="19" font-weight="700" fill="#506274" xml:space="preserve">資料層：處理活動</text>
+  <text x="960" y="142" font-size="19" font-weight="700" fill="#506274" xml:space="preserve">資料</text>
+  <rect x="48" y="162" width="190" height="90" rx="14" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <rect x="64" y="183" width="48" height="48" rx="12" fill="#1D5FBF"/>
+  <g transform="translate(74.08 193.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
+  <text x="126" y="214.2" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">活動網站</text>
+  <rect x="300" y="162" width="250" height="90" rx="14" fill="#1E2B3A"/>
+  <text x="320" y="202" font-size="19" font-weight="700" fill="#FFFFFF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">doGet／doPost</text>
+  <text x="320" y="230" font-size="17" fill="#B9C8D8" xml:space="preserve">03-api.gs</text>
+  <path d="M244 207 L294 207" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <path d="M556 207 L588 207 Q600 207 600 219 L600 307 Q600 319 612 319 L642 319" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="48" y="274" width="190" height="90" rx="14" fill="#FFFFFF" stroke="#7FD3A2" stroke-width="1.8"/>
+  <rect x="64" y="295" width="48" height="48" rx="12" fill="#067A3C"/>
+  <g transform="translate(74.08 305.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h18v12.5H11l-5 4v-4H3z"/><path d="M7.5 9h9M7.5 12.5h6"/></g>
+  <text x="126" y="326.2" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">LINE</text>
+  <rect x="300" y="274" width="250" height="90" rx="14" fill="#1E2B3A"/>
+  <text x="320" y="314" font-size="19" font-weight="700" fill="#FFFFFF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">doPost</text>
+  <text x="320" y="342" font-size="17" fill="#B9C8D8" xml:space="preserve">單元 08 加入</text>
+  <path d="M244 319 L294 319" fill="none" stroke="#067A3C" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-line)"/>
+  <path d="M556 319 L642 319" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="48" y="386" width="190" height="90" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="64" y="407" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(74.08 417.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="126" y="438.2" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">編輯器</text>
+  <rect x="300" y="386" width="250" height="90" rx="14" fill="#1E2B3A"/>
+  <text x="320" y="426" font-size="19" font-weight="700" fill="#FFFFFF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">testService</text>
+  <text x="320" y="454" font-size="17" fill="#B9C8D8" xml:space="preserve">部署前先測試</text>
+  <path d="M244 431 L294 431" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <path d="M556 431 L588 431 Q600 431 600 419 L600 331 Q600 319 612 319 L642 319" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="648" y="162" width="246" height="314" rx="14" fill="#FFF6DB" stroke="#E6CB7A" stroke-width="2"/>
+  <text x="668" y="198" font-size="18" font-weight="700" fill="#9A6700" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">02-events-service.gs</text>
+  <rect x="664" y="216" width="214" height="42" rx="8" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.5"/>
+  <text x="674" y="243" font-size="16" font-weight="600" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">listEvents</text>
+  <text x="870" y="243" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">列出活動</text>
+  <rect x="664" y="266" width="214" height="42" rx="8" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.5"/>
+  <text x="674" y="293" font-size="16" font-weight="600" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">getEvent</text>
+  <text x="870" y="293" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">查詢一場</text>
+  <rect x="664" y="316" width="214" height="42" rx="8" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.5"/>
+  <text x="674" y="343" font-size="16" font-weight="600" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">addEvent</text>
+  <text x="870" y="343" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">驗證後新增</text>
+  <rect x="664" y="366" width="214" height="42" rx="8" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.5"/>
+  <text x="674" y="393" font-size="16" font-weight="600" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">updateEvent</text>
+  <text x="870" y="393" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">修改</text>
+  <rect x="664" y="416" width="214" height="42" rx="8" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.5"/>
+  <text x="674" y="443" font-size="16" font-weight="600" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">deleteEvent</text>
+  <text x="870" y="443" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">刪除</text>
+  <rect x="960" y="218" width="93.02" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(971.5 225.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="998" y="241" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">活動</text>
+  <rect x="960" y="256" width="192" height="168" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="960" y="256" width="192" height="42" rx="0" fill="#DCEFE3"/>
+  <text x="997" y="283.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">編號</text>
+  <text x="1093" y="283.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">剩餘名額</text>
+  <text x="997" y="325.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">E001</text>
+  <text x="1093" y="325.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">18</text>
+  <text x="997" y="367.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">E002</text>
+  <text x="1093" y="367.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="997" y="409.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">E003</text>
+  <text x="1093" y="409.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">0</text>
+  <path d="M960 298h192M960 340h192M960 382h192M1034 256v168" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <path d="M900 319 L954 319" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-start="url(#m-sheet)" marker-end="url(#m-sheet)"/>
+  <g transform="translate(49 521) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="540" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">例如把「名額必須是正整數」寫在 addEvent，任何入口新增活動時都會檢查</text>
 </svg>

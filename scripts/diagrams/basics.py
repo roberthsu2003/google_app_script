@@ -1,0 +1,293 @@
+"""單元 01～04 與 clasp 的圖解。"""
+from kit import D, C, INK, MUTE, LINE
+
+ALL = []
+def fig(f): ALL.append(f); return f
+
+
+@fig
+def ai_coding_loop():
+    d = D('ai-coding-loop', 1200, 600, '與人工智慧（AI）協作寫程式的循環', '先描述需求，取得程式後用少量資料測試。結果不對時回報錯誤並只改一處，再測一次。結果正確後讀懂程式，改成自己需要的樣子。', '和人工智慧（AI）一起寫程式', '每次只改一處，改完就用同一份資料再測')
+    d.badge(1, 66, 150, 'web'); d.t(94, 157, '描述需求', 22, 700)
+    d.r(48, 180, 300, 176, 14, C['web'][1], C['web'][2])
+    for i, (a, b) in enumerate([('環境', '綁定試算表'), ('輸入', '商品、單價'), ('處理', '單價 × 數量'), ('輸出', '從 A1 寫入')]):
+        d.t(68, 216 + i * 38, a, 18, 700, C['web'][0]); d.t(124, 216 + i * 38, b, 18)
+    d.badge(2, 446, 150, 'gas'); d.t(474, 157, '取得程式與說明', 22, 700)
+    d.code(428, 180, 340, ['// 小計＝單價 × 數量', 'function createQuote() {', '  const total = 12 * 3;', '}'], '程式碼.gs', h=176)
+    d.badge(3, 866, 150, 'sheet'); d.t(894, 157, '用少量資料測試', 22, 700)
+    d.sheet(848, 184, [100, 80, 90], [['單價', '數量', '小計'], ['12', '3', '36'], ['12', '4', '48']], hl={(1, 2), (2, 2)}, hc='sheet')
+    d.t(848, 346, '和自己手算的結果相同嗎？', 18, 600, C['sheet'][0])
+    d.arrow([(352, 268), (422, 268)], c='gas'); d.arrow([(772, 268), (842, 268)], c='gas')
+    d.arrow([(880, 366), (880, 440)], '不同', 'bad', at=(880, 398))
+    d.arrow([(1070, 366), (1070, 440)], '相同', 'sheet', at=(1070, 398))
+    d.card(746, 446, 230, 120, '4 回報錯誤', ['訊息、行號、', '預期與實際結果'], 'bad')
+    d.card(992, 446, 160, 120, '6 讀懂', ['再改成自己', '要的樣子'], 'sheet')
+    d.card(428, 446, 270, 120, '5 只改一處', ['先說明原因，', '再請 AI 修改'], 'mail')
+    d.arrow([(740, 506), (704, 506)], c='bad')
+    d.arrow([(422, 506), (390, 506), (390, 300), (422, 300)], '再測一次', 'mail', at=(390, 412))
+    return d
+
+
+@fig
+def gas_editor():
+    d = D('gas-editor', 1200, 640, 'Apps Script 編輯器與執行結果', '在編輯器選擇函式並執行。執行記錄顯示文字，helloSheet 函式另外把文字寫進試算表的 A1。', '在編輯器執行第一支程式', '畫面為示意，按鈕位置可能隨 Google 改版調整')
+    d.r(48, 122, 690, 470, 14, '#FFFFFF', C['gas'][2], 1.8)
+    d.r(48, 122, 690, 52, 14, C['gas'][1], None); d.r(48, 150, 690, 24, 0, C['gas'][1], None)
+    d.t(70, 156, '單元01', 19, 700, C['gas'][0])
+    d.r(300, 130, 100, 36, 8, C['web'][0], None); d.icon('play', 324, 148, 17, '#FFFFFF', 2); d.t(342, 155, '執行', 18, 700, '#FFFFFF')
+    d.r(412, 130, 190, 36, 8, '#FFFFFF', C['mail'][0], 2.4); d.t(428, 155, 'helloSheet', 18, 600, mono=True); d.t(580, 154, '▾', 18, fill=MUTE)
+    d.t(66, 208, '檔案', 16, 700, MUTE); d.r(58, 220, 134, 36, 8, C['gas'][1], None); d.t(70, 244, '程式碼.gs', 17, 600)
+    d.raw(f'<path d="M202 174V592M202 456H738" stroke="{LINE}" stroke-width="1.5"/>')
+    d.code(214, 186, 512, ['function helloSheet() {', '  const sheet =', '    SpreadsheetApp.getActiveSheet();', "  sheet.getRange('A1')", "    .setValue('Hello, …');", "  console.log('已寫入工作表');", '}'], h=258)
+    d.t(220, 486, '執行記錄', 17, 700)
+    d.t(220, 520, '開始執行', 17, fill=MUTE); d.t(220, 548, '已寫入工作表：工作表1', 17); d.t(220, 576, '執行完畢', 17, fill=MUTE)
+    d.badge(1, 507, 118, 'mail'); d.badge(2, 350, 118, 'web'); d.badge(3, 724, 482, 'gas')
+    for i, (n, a, b, c) in enumerate([(1, '選擇函式', '確認名稱是要測試的函式', 'mail'), (2, '按「執行」', '第一次可能要求授權', 'web'), (3, '查看執行記錄', '錯誤訊息也會出現在這裡', 'gas')]):
+        y = 146 + i * 72; d.badge(n, 796, y, c); d.t(824, y + 2, a, 21, 700); d.t(824, y + 30, b, 18, fill=MUTE)
+    s = d.sheet(780, 404, [300], [['Hello, 這是程式寫入的文字！'], ['目前時間']], '試算表', hl={(0, 0)}, hc='sheet', head=False, size=19)
+    d.badge(4, 912, 421, 'sheet'); d.t(780, 578, '最後回到試算表，核對 A1 與 A2', 19, 700, C['sheet'][0])
+    d.arrow([(742, 330), (760, 330), (760, 484), (774, 484)], c='sheet')
+    return d
+
+
+@fig
+def error_message():
+    d = D('error-message', 1200, 560, '錯誤訊息的四個線索', '錯誤訊息依序提供錯誤類型、原因、函式名稱與檔案行號。範例第 18 行找不到名為成績單的工作表，因此 sheet 是 null。', '從錯誤訊息找到要檢查的地方', '先看原因，再回到指定的檔案與行號')
+    d.r(48, 124, 1104, 116, 14, C['bad'][1], C['bad'][2], 1.8)
+    d.t(72, 172, 'TypeError', 21, 700, C['bad'][0], mono=True)
+    d.t(196, 172, ": Cannot read properties of null (reading 'getRange')", 21, 600, mono=True)
+    d.t(120, 216, 'bug2', 21, 700, C['gas'][0], mono=True); d.t(190, 216, '@', 21, mono=True); d.t(222, 216, '05-buggy.gs:18', 21, 700, C['web'][0], mono=True)
+    for x, w, n, a, b, c in [(48, 250, 1, '錯誤類型', '用錯了資料的種類', 'bad'), (314, 330, 2, '原因', '在 null（沒有東西）上取範圍', 'mail'), (660, 226, 3, '函式', '錯誤發生在 bug2', 'gas'), (902, 250, 4, '檔案與行號', '05-buggy.gs 第 18 行', 'web')]:
+        d.r(x, 264, w, 84, 12, '#FFFFFF', C[c][2], 1.8); d.badge(n, x + 30, 294, c); d.t(x + 56, 301, a, 20, 700, C[c][0]); d.t(x + 18, 333, b, 18, fill=MUTE, box=(x, x + w))
+    d.code(48, 374, 690, ["17   const sheet = ….getSheetByName('成績單');", ("18   sheet.getRange('A1').setValue('測試');", '#FFB4AB')], '05-buggy.gs', size=18, lh=32)
+    d.arrow([(744, 442), (792, 442)], c='bad')
+    d.card(798, 384, 354, 116, '往前一行找原因', ['沒有「成績單」工作表，', '所以 sheet 是 null'], 'bad', 'sheet')
+    d.note(48, 534, '修正方向：確認工作表名稱，或在找不到時先顯示提醒', 'sheet')
+    return d
+
+
+@fig
+def clasp_flow():
+    d = D('clasp-flow', 1200, 600, '用 clasp 同步電腦與 Apps Script', 'Antigravity 的 AI 修改電腦上的 gs 檔，學生檢查差異後執行 clasp push 上傳。線上編輯器的修改用 clasp pull 下載。網頁應用程式另外需要更新部署。', '用 clasp 同步電腦與雲端的程式', '從單元 02 起，人工智慧（AI）直接修改電腦上的檔案')
+    d.panel(48, 126, 400, 350, '電腦上的 gas-course', 'web', 'folder')
+    d.code(68, 176, 360, ['unit02/', '  .clasp.json', '  00-sample-data.gs', ('  03-sales-report.gs　已修改', '#F7D774')], 'Antigravity')
+    d.card(68, 352, 360, 104, 'AI 修改，你檢查差異', ['確認後再自己執行上傳'], 'ai', 'spark')
+    d.panel(752, 126, 400, 350, 'Google 雲端', 'gas', 'cloud')
+    d.card(772, 180, 360, 108, 'Apps Script 專案', ['在編輯器執行與查看記錄'], 'gas', 'code')
+    d.card(772, 348, 360, 108, '綁定的試算表', ['核對程式寫入的結果'], 'sheet', 'sheet')
+    d.arrow([(952, 294), (952, 342)], '執行', 'gas', at=(1000, 318))
+    d.arrow([(454, 236), (746, 236)], c='web'); d.t(600, 190, 'npx clasp push', 20, 700, C['web'][0], 'middle', True); d.t(600, 218, '上傳，取代線上檔案', 18, fill=MUTE, a='middle')
+    d.arrow([(746, 380), (454, 380)], c='gas'); d.t(600, 336, 'npx clasp pull', 20, 700, C['gas'][0], 'middle', True); d.t(600, 364, '下載線上最新版本', 18, fill=MUTE, a='middle')
+    d.note(48, 526, '開始修改前先 pull，避免蓋掉線上較新的程式', 'mail', 'bell')
+    d.note(48, 566, 'push 只更新專案程式，網頁應用程式（Web App）還要另外更新部署版本', 'bad', 'bell')
+    return d
+
+
+@fig
+def course_folders():
+    d = D('course-folders', 1200, 620, '教材與練習資料夾', '從 gas-course-教材 複製 gs 檔到 gas-course 的 unit02 子資料夾。gas-course 另有共用設定與其他單元專案。', '教材與練習分成兩個資料夾', '原始教材保持不變，練習只在 gas-course 進行')
+    d.panel(48, 126, 460, 420, 'gas-course-教材（只供複製）', 'none', 'folder')
+    def tree(x, y, rows):
+        for i, (dep, ic, s, c, m) in enumerate(rows):
+            yy = y + i * 46
+            if dep: d.raw(f'<path d="M{x + dep * 32 - 18} {yy - 32}V{yy - 6}h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>')
+            d.icon(ic, x + dep * 32 + 10, yy - 6, 23, C[c][0], 1.9); d.t(x + dep * 32 + 30, yy, s, 18, 600 if ic == 'folder' else 400)
+            if m: d.t(x + 444, yy, m, 17, fill=MUTE, a='end')
+    tree(72, 204, [(0, 'folder', '課程教材', 'none', ''), (1, 'folder', '辦公自動化', 'none', ''), (2, 'folder', '02_Google試算表自動化', 'none', ''), (3, 'folder', 'code', 'none', ''), (4, 'code', '00-sample-data.gs', 'gas', ''), (4, 'code', '01-sheet-basics.gs', 'gas', '')])
+    d.panel(672, 126, 480, 420, 'gas-course（在這裡練習）', 'web', 'folder')
+    tree(692, 204, [(0, 'doc', 'package.json', 'none', '安裝 clasp'), (0, 'doc', 'AGENTS.md', 'none', 'AI 協作規則'), (0, 'folder', 'unit02', 'web', '一個專案'), (1, 'doc', '.clasp.json', 'none', '對應線上專案'), (1, 'code', '00-sample-data.gs', 'gas', '複製過來'), (1, 'code', '01-sheet-basics.gs', 'gas', '複製過來'), (0, 'folder', 'event-system', 'web', '單元 05、07～10')])
+    d.arrow([(514, 388), (666, 388)], '複製 .gs', 'gas')
+    d.note(48, 594, '一個 Apps Script 專案對應一個子資料夾，不要混放', 'mail', 'bell')
+    return d
+
+
+@fig
+def sheet_hierarchy():
+    d = D('sheet-hierarchy', 1200, 640, '試算表的階層', '程式先取得試算表，再依名稱找到業績工作表，接著選取 B2 範圍，最後取得林志明這個值。', '程式一層一層找到儲存格', '從整份試算表開始，直到取得「林志明」')
+    d.r(48, 126, 560, 440, 16, C['sheet'][1], C['sheet'][2], 2)
+    d.badge(1, 80, 160, 'sheet'); d.t(108, 167, '試算表（Spreadsheet）', 20, 700, C['sheet'][0])
+    d.r(74, 192, 508, 312, 12, '#FFFFFF', C['web'][0], 2.4)
+    d.badge(2, 106, 224, 'web'); d.t(134, 231, '工作表（Sheet）「業績」', 20, 700, C['web'][0])
+    s = d.sheet(96, 256, [72, 108, 78, 78, 78], [['員編', '姓名', '10月', '11月', '12月'], ['1', '林志明', '85', '92', '78'], ['2', '陳美華', '72', '65', '58'], ['3', '王美玲', '95', '88', '91']], hl={(1, 1)}, hc='mail', rh=42, size=19)
+    d.outline(s[1, 1], s[1, 1]); d.t(96, 484, '範圍（Range）B2，裡面的值是「林志明」', 18, 600, C['mail'][0])
+    d.r(74, 516, 128, 34, 8, '#FFFFFF', C['web'][0], 2); d.t(138, 540, '業績', 18, 700, C['web'][0], 'middle')
+    d.r(210, 516, 128, 34, 8, '#F4F7FA', LINE); d.t(274, 540, '訂單', 18, fill=MUTE, a='middle')
+    for i, (n, c, a, b) in enumerate([(1, 'sheet', '取得這份試算表', 'getActiveSpreadsheet()'), (2, 'web', '依名稱找到工作表', "getSheetByName('業績')"), (3, 'mail', '選取儲存格範圍', "getRange('B2')"), (4, 'gas', '取得裡面的值', "getValue()")]):
+        y = 126 + i * 112; d.r(650, y, 502, 92, 14, '#FFFFFF', C[c][2], 1.8); d.badge(n, 684, y + 46, c)
+        d.t(718, y + 38, a, 20, 700); d.t(718, y + 70, b, 19, fill=C[c][0], mono=True)
+        if i < 3: d.arrow([(684, y + 94), (684, y + 108)], c='none')
+    d.note(48, 610, '工作表名稱要和分頁文字完全相同，否則會得到 null', 'bad', 'bell')
+    return d
+
+
+@fig
+def range_numbers():
+    d = D('range-numbers', 1200, 560, 'getRange 四個數字的意思', 'getRange(2, 2, 3, 4) 從第 2 列第 2 欄開始，選取 3 列 4 欄，結果是 B2 到 E4。', '用四個數字選取 B2:E4', '範圍（Range）的列與欄都從 1 開始數')
+    s = d.sheet(48, 150, [82, 112, 90, 90, 90], [['員編', '姓名', '10月', '11月', '12月'], ['1', '林志明', '85', '92', '78'], ['2', '陳美華', '72', '65', '58'], ['3', '王美玲', '95', '88', '91'], ['4', '張家傑', '45', '52', '60']], rh=50, size=20, hl={(r, c) for r in (1, 2, 3) for c in (1, 2, 3, 4)}, hc='web')
+    d.outline(s[1, 1], s[3, 4], 'web')
+    x0, y0 = s[1, 1][0], s[1, 1][1]; x1 = s[3, 4][0] + 90; y1 = s[3, 4][1] + 50
+    d.arrow([(x0 + 4, 466), (x1 - 4, 466)], '4 欄', 'sheet', both=True, at=((x0 + x1) / 2, 466), size=19)
+    d.arrow([(578, y0 + 4), (578, y1 - 4)], '3 列', 'mail', both=True, size=19)
+    d.r(660, 150, 492, 96, 14, '#1E2B3A', None)
+    x = d.t(688, 208, 'getRange(', 28, 700, '#E6EDF5', mono=True)
+    for v, col in (('2', '#9CC4FF'), (', ', '#E6EDF5'), ('2', '#D3B5FF'), (', ', '#E6EDF5'), ('3', '#F7D774'), (', ', '#E6EDF5'), ('4', '#8FE0AE'), (')', '#E6EDF5')):
+        x = d.t(x, 208, v, 28, 700, col, mono=True)
+    for i, (v, a, b, c) in enumerate([('2', '起始列', '從第 2 列開始', 'web'), ('2', '起始欄', '從第 2 欄（B）開始', 'ai'), ('3', '列數', '往下取 3 列', 'mail'), ('4', '欄數', '往右取 4 欄', 'sheet')]):
+        y = 292 + i * 48; d.badge(v, 690, y, c); d.t(722, y + 7, a, 20, 700, C[c][0]); d.t(818, y + 7, b, 20)
+    d.note(48, 522, '後兩個數字是「數量」，不是結束的位置。寫成 getRange(\'B2:E4\') 會選到相同範圍', 'web')
+    return d
+
+
+@fig
+def sheet_cell_to_object():
+    d = D('sheet-cell-to-object', 1200, 600, '從儲存格到欄位名稱', '試算表 B2 的林志明，在包含標題的二維陣列中是 values[1][1]，轉成物件後可以用 record 的姓名欄位取得。', '同一個「林志明」的三種找法', '儲存格從 1 開始數，陣列（Array）從 0 開始數')
+    d.t(48, 142, '1 試算表：第 2 列、B 欄', 20, 700, C['sheet'][0])
+    s = d.sheet(48, 158, [76, 110, 80], [['員編', '姓名', '10月'], ['1', '林志明', '85'], ['2', '陳美華', '72']], hl={(1, 1)}, rh=46, size=20)
+    d.outline(s[1, 1], s[1, 1])
+    d.arrow([(358, 256), (430, 256)], c='gas'); d.t(394, 232, '讀取', 17, 600, MUTE, 'middle')
+    d.t(440, 142, '2 二維陣列：values[1][1]', 20, 700, C['mail'][0])
+    for i in range(3): d.t(516 + [38, 126, 214][i], 176, f'[{i}]', 17, 700, C['mail'][0] if i == 1 else MUTE, 'middle', True)
+    for r, row in enumerate([['員編', '姓名', '10月'], ['1', "林志明", '85'], ['2', "陳美華", '72']]):
+        y = 190 + r * 50; d.t(496, y + 30, f'[{r}]', 17, 700, C['mail'][0] if r == 1 else MUTE, 'end', True)
+        for c, v in enumerate(row):
+            on = r == 1 and c == 1; d.r(510 + c * 88, y, 82, 44, 8, C['mail'][1] if on else '#F4F7FA', C['mail'][0] if on else LINE, 2.4 if on else 1.2)
+            d.t(551 + c * 88, y + 29, v, 19, 700 if on else 400, a='middle')
+    d.arrow([(784, 256), (842, 256)], c='gas'); d.t(812, 232, '轉換', 17, 600, MUTE, 'middle')
+    d.t(852, 142, "3 物件：record['姓名']", 20, 700, C['web'][0])
+    d.r(852, 158, 300, 178, 14, C['web'][1], C['web'][2], 1.8)
+    for i, (k, v) in enumerate([('員編', '1'), ('姓名', "'林志明'"), ('10月', '85')]):
+        y = 176 + i * 50; on = i == 1
+        if on: d.r(864, y, 276, 44, 8, '#FFFFFF', C['web'][0], 2.4)
+        d.t(882, y + 29, k, 20, 700, C['web'][0]); d.t(960, y + 29, v, 20, 700 if on else 400, mono=True)
+    d.code(48, 376, 528, ["const values = sheet", '  .getDataRange().getValues();', ("values[1][1]        // '林志明'", '#F7D774')], '用位置讀取', size=18, lh=30)
+    d.code(624, 376, 528, ["const records = getRecords('業績');", "const record = records[0];", ("record['姓名']      // '林志明'", '#9CC4FF')], '用欄位名稱讀取', size=18, lh=30)
+    d.note(48, 566, '欄位順序改變時，欄位名稱仍然找得到正確資料', 'web')
+    return d
+
+
+@fig
+def batch_vs_loop():
+    d = D('batch-vs-loop', 1200, 560, '逐格寫入與批次寫入', '寫入 200 列兩欄資料時，逐格 setValue 要呼叫 400 次，先整理成二維陣列再用 setValues 只要呼叫 1 次。', '寫入 200 列資料，要呼叫服務幾次？', '先在程式裡整理好，再一次寫回試算表')
+    for x, c, h, n, code in [(48, 'bad', '逐格寫入', '400 次', ['for (…) {', "  getRange(i, 1).setValue(…);", '  getRange(i, 2).setValue(…);', '}']), (620, 'sheet', '批次寫入', '1 次', ['for (…) {', '  data.push([…]);', '}', 'getRange(…).setValues(data);'])]:
+        d.r(x, 122, 532, 340, 16, C[c][1], C[c][2]); d.t(x + 24, 162, h, 24, 700, C[c][0]); d.t(x + 508, 164, n, 28, 700, C[c][0], 'end')
+        d.code(x + 20, 184, 492, code, size=17)
+    for x, c in ((68, 'bad'), (640, 'sheet')):
+        d.tile('code', x, 366, 'gas', 56); d.tile('sheet', x + 436, 366, 'sheet', 56)
+    for i in range(6): d.arrow([(134, 352 + i * 17), (494, 352 + i * 17)], c='bad')
+    d.r(268, 380, 96, 34, 8, '#FFFFFF', None); d.t(316, 404, '……', 22, 700, C['bad'][0], 'middle')
+    d.r(790, 358, 172, 72, 10, '#FFFFFF', C['sheet'][2], 1.8)
+    for r in range(3):
+        for k in range(2): d.r(806 + k * 72, 367 + r * 19, 66, 14, 3, C['sheet'][2], None)
+    d.arrow([(702, 394), (784, 394)], c='sheet'); d.arrow([(968, 394), (1070, 394)], c='sheet')
+    d.t(876, 452, '整理好的 200 列', 17, 600, C['sheet'][0], 'middle')
+    d.note(48, 512, '讀取也一樣：用一次 getValues() 取得整個範圍，再逐筆處理', 'sheet')
+    return d
+
+
+@fig
+def array_methods():
+    d = D('array-methods', 1200, 720, '四個常用的陣列方法', '以三位業務的業績為例，filter 篩選、map 取出欄位、sort 排序、reduce 累加。', '四種方法會把資料變成什麼樣子', '用「業績」工作表的前三筆資料比較')
+    d.sheet(48, 122, [130, 90, 90, 90], [['姓名', '10月', '11月', '12月'], ['林志明', '85', '92', '78'], ['陳美華', '72', '65', '58'], ['王美玲', '95', '88', '91']], '原始資料', letters=False, rh=40, size=19)
+    d.card(520, 150, 632, 130, '原始資料不必重新輸入', ['每種方法都從同一份資料開始，回答不同問題。', '單位為萬元。'], 'gas', 'code')
+    P = [(48, 344, 'filter', '篩選', '12 月業績 90 萬以上的人', 'web', [['姓名', '12月'], ['王美玲', '91']], '留下符合條件的資料'),
+         (620, 344, 'map', '轉換', '只需要姓名', 'ai', [['姓名'], ['林志明'], ['陳美華'], ['王美玲']], '筆數不變，內容改變'),
+         (48, 532, 'sort', '排序', '10 月業績由高到低', 'mail', [['姓名', '10月'], ['王美玲', '95'], ['林志明', '85'], ['陳美華', '72']], '筆數不變，順序改變'),
+         (620, 532, 'reduce', '累加', '11 月業績加總', 'sheet', None, '多筆資料合成一個值')]
+    for x, y, m, zh, q, c, rows, note in P:
+        d.r(x, y, 532, 172, 14, C[c][1], C[c][2], 1.8)
+        d.t(x + 20, y + 40, m, 24, 700, C[c][0], mono=True); d.t(x + 128, y + 39, zh, 20, 700)
+        d.t(x + 20, y + 84, q, 19, 600); d.t(x + 20, y + 150, note, 17, fill=MUTE)
+        if rows: d.sheet(x + 288, y + 12 + (4 - len(rows)) * 18, [120, 90][:len(rows[0])], rows, letters=False, size=18)
+        else:
+            d.t(x + 304, y + 62, '92 + 65 + 88', 22, mono=True); d.arrow([(x + 390, y + 78), (x + 390, y + 104)], c=c); d.t(x + 390, y + 142, '245', 32, 700, C[c][0], 'middle')
+    return d
+
+
+@fig
+def mail_merge():
+    d = D('mail-merge', 1200, 600, '用範本產生個人化信件', '程式把範本中的姓名、金額與截止日，依序換成試算表每一列的資料。每一列產生一封不同的信。', '一份範本，寄給每個人的內容都不同', '佔位符（Placeholder）的名稱要和試算表標題相同')
+    s = d.sheet(48, 124, [110, 90, 130], [['姓名', '金額', '截止日'], ['王小明', '1200', '第 7 天'], ['陳小華', '800', '第 7 天']], '通知名單', rh=42, size=19, hl={(1, 0), (1, 1), (1, 2)}, hc='web')
+    d.t(48, 354, '信件範本', 20, 700, C['mail'][0])
+    d.r(48, 370, 368, 156, 14, C['mail'][1], C['mail'][2], 1.8)
+    x = d.t(70, 410, '親愛的 ', 19); d.t(x, 410, '{{姓名}}', 19, 700, C['web'][0], mono=True)
+    x = d.t(70, 450, '應繳 ', 19); x = d.t(x, 450, '{{金額}}', 19, 700, C['web'][0], mono=True); d.t(x + 4, 450, '元', 19)
+    x = d.t(70, 490, '請於 ', 19); x = d.t(x, 490, '{{截止日}}', 19, 700, C['web'][0], mono=True); d.t(x + 4, 490, '前完成', 19)
+    d.card(498, 262, 212, 130, 'fillTemplate', ['逐列替換', '{{ }} 的內容'], 'gas', size=20)
+    d.arrow([(422, 236), (460, 236), (460, 308), (492, 308)], c='web'); d.arrow([(422, 446), (460, 446), (460, 346), (492, 346)], c='mail')
+    d.mail(800, 124, 352, 194, '王小明的信箱', '繳費通知', ['親愛的 王小明', '應繳 1200 元', '請於第 7 天前完成'])
+    d.mail(800, 336, 352, 194, '陳小華的信箱', '繳費通知', ['親愛的 陳小華', '應繳 800 元', '請於第 7 天前完成'])
+    d.arrow([(716, 308), (756, 308), (756, 222), (794, 222)], c='gas'); d.arrow([(716, 346), (756, 346), (756, 432), (794, 432)], c='gas')
+    d.note(48, 570, '信中仍出現 {{ }} 時，先核對範本文字與標題是否完全相同', 'bad', 'bell')
+    return d
+
+
+@fig
+def pdf_template_flow():
+    d = D('pdf-template-flow', 1200, 580, '從文件範本產生 PDF', '程式複製 Google 文件範本，把佔位符換成王小明的資料，轉成 PDF 後存到雲端硬碟並附加在信中，最後刪除暫存複本。', '為每個人產生可攜式文件格式（PDF）通知單', '範本只複製不修改，下一個人仍能使用')
+    def paper(x, c, a, b, tag):
+        d.r(x, 180, 214, 206, 10, '#FFFFFF', C[c][2], 2); d.r(x, 180, 214, 38, 10, C[c][1], None)
+        d.t(x + 107, 206, '繳費通知單', 18, 700, C[c][0], 'middle'); on = '{' not in a
+        d.t(x + 18, 256, '姓名', 17, fill=MUTE); d.t(x + 66, 256, a, 18, 700 if on else 400, C[c][0], mono=not on)
+        d.t(x + 18, 294, '金額', 17, fill=MUTE); d.t(x + 66, 294, b, 18, 700 if on else 400, C[c][0], mono=not on)
+        d.raw(f'<path d="M{x + 18} 322h178M{x + 18} 342h178M{x + 18} 362h110" stroke="#D9E1E9" stroke-width="5" stroke-linecap="round"/>')
+        d.t(x + 107, 164, tag, 19, 700, a='middle')
+    paper(48, 'none', '{{姓名}}', '{{金額}}', '文件範本'); paper(346, 'web', '{{姓名}}', '{{金額}}', '1 複製一份'); paper(644, 'sheet', '王小明', '1200 元', '2 填入資料')
+    paper(938, 'mail', '王小明', '1200 元', '3 轉成 PDF'); d.pill(1138, 350, 'PDF', 'bad', 16, True, 'end')
+    for x in (268, 566, 864): d.arrow([(x, 284), (x + 70 if x < 860 else x + 68, 284)], c='gas')
+    d.card(600, 462, 250, 74, '存到雲端硬碟', (), 'sheet', 'folder', 19); d.card(880, 462, 272, 74, '附加在通知信中', (), 'mail', 'mail', 19)
+    d.arrow([(1010, 392), (1010, 424), (725, 424), (725, 456)], c='sheet'); d.arrow([(1050, 392), (1050, 456)], c='mail')
+    d.card(346, 462, 220, 74, '4 刪除複本', (), 'bad', 'trash', 19); d.arrow([(453, 392), (453, 456)], c='bad', dash=True)
+    d.note(48, 506, '範本保持原樣', 'none')
+    return d
+
+
+@fig
+def trigger_events():
+    d = D('trigger-events', 1200, 620, '觸發器如何自動執行程式', '開啟試算表、編輯儲存格、送出表單與到達指定時間都會觸發對應函式。寄信需要使用可安裝觸發器。', '事情發生時，觸發器（Trigger）替你按下執行', '程式在 Google 雲端執行，電腦關機時仍可運作')
+    for x, s in ((48, '發生什麼事'), (442, '執行哪個函式'), (836, '你會看到什麼')): d.t(x, 142, s, 19, 700, MUTE)
+    R = [('sheet', '開啟試算表', '簡單觸發器', 'onOpen', '上方出現自訂選單', 'sheet', 'none'), ('code', '編輯儲存格', '簡單觸發器', 'onEdit', '同列寫入更新時間', 'clock', 'none'),
+         ('form', '有人送出表單', '可安裝觸發器', 'handleFormSubmit', '報名者收到確認信', 'mail', 'web'), ('clock', '每天早上 8 點', '可安裝觸發器', 'dailySummary', '管理者收到每日彙整', 'mail', 'web')]
+    for i, (ic, a, kind, fn, out, oi, c) in enumerate(R):
+        y = 160 + i * 100
+        d.card(48, y, 316, 80, a, (), c, ic); d.r(442, y, 316, 80, 14, '#1E2B3A', None)
+        d.t(466, y + 34, fn, 20, 700, '#FFFFFF', mono=True); d.t(466, y + 62, kind, 17, fill='#F7D774' if c == 'web' else '#B9C8D8')
+        d.card(836, y, 316, 80, out, (), 'sheet' if oi != 'mail' else 'mail', oi, 20)
+        d.arrow([(370, y + 40), (436, y + 40)], c='gas'); d.arrow([(764, y + 40), (830, y + 40)], c='gas')
+    d.note(48, 592, '需要寄信、存取其他檔案或定時執行時，使用可安裝觸發器', 'web', 'bell')
+    return d
+
+
+@fig
+def form_field():
+    d = D('form-field', 1200, 560, '姓名欄位如何傳到確認信', '表單題目姓名填入王小明，試算表姓名欄新增一筆，事件物件以姓名取值，最後填入信件範本。', '「姓名」一路從表單傳到確認信', '題目、欄位與範本使用同一個名稱，資料才接得起來')
+    L = [(48, '1 填寫表單', 'ai'), (338, '2 寫入試算表', 'sheet'), (608, '3 程式讀取', 'gas'), (902, '4 填入信件', 'mail')]
+    for x, s, c in L: d.t(x, 146, s, 20, 700, C[c][0])
+    d.r(48, 164, 220, 260, 14, '#FFFFFF', C['ai'][2], 1.8); d.r(48, 164, 220, 14, 7, C['ai'][0], None)
+    d.t(68, 212, '年終講座報名', 19, 700); d.t(68, 256, '姓名', 19, 700, C['bad'][0]); d.r(68, 268, 180, 42, 8, C['ai'][1], C['ai'][2]); d.t(82, 296, '王小明', 19)
+    d.t(68, 340, 'Email', 18, fill=MUTE); d.r(68, 352, 180, 32, 8, '#F4F7FA', LINE)
+    d.sheet(338, 200, [96, 96], [['姓名', '場次'], ['王小明', '上午場']], '報名資料', hl={(1, 0)}, hc='bad', rh=44, size=19, letters=False)
+    d.t(338, 368, '新增一列回覆', 18, fill=MUTE)
+    d.r(608, 200, 224, 154, 14, '#1E2B3A', None); d.t(626, 240, 'e.namedValues', 19, fill='#E6EDF5', mono=True); d.t(648, 272, "['姓名'][0]", 19, 700, '#FFB4AB', mono=True); d.t(626, 324, "→ '王小明'", 19, fill='#8FE0AE', mono=True)
+    d.t(608, 392, '事件物件（Event Object）', 18, fill=MUTE)
+    d.mail(902, 164, 250, 260, '王小明', '報名成功', ['{{姓名}} 您好', '↓ 替換後', '王小明 您好', '已保留您的名額'], size=18)
+    for a, b in ((274, 332), (542, 602), (838, 896)): d.arrow([(a, 286), (b, 286)], c='gas')
+    d.r(48, 456, 1104, 72, 14, C['bad'][1], C['bad'][2]); d.icon('bell', 82, 492, 28, C['bad'][0], 2)
+    d.t(112, 499, '若題目改成「您的姓名」，程式與範本仍寫「姓名」，後面兩步就取不到資料', 20, 600, C['bad'][0])
+    return d
+
+
+@fig
+def form_submit_flow():
+    d = D('form-submit-flow', 1200, 700, '表單送出後的處理流程', '收到表單後產生報名編號，同場次正取未滿三人就列為正取，否則列為候補。程式寫回狀態並寄信，候補也滿時從表單移除該場次。', '有人送出報名後，程式自動完成這些工作', '範例設定：每場正取 3 人，候補 2 人')
+    d.card(48, 128, 270, 96, '表單送出', ['選擇上午場'], 'ai', 'form'); d.card(396, 128, 330, 96, '產生報名編號', ['第四位取得 A0004'], 'gas', 'code')
+    d.arrow([(324, 176), (390, 176)], c='gas')
+    d.raw(f'<path d="M561 258L735 322L561 386L387 322Z" fill="{C["mail"][1]}" stroke="{C["mail"][2]}" stroke-width="2"/>'); d.t(561, 316, '上午場正取', 19, 700, a='middle'); d.t(561, 342, '未滿 3 人？', 19, 700, a='middle')
+    d.arrow([(561, 228), (561, 252)], c='gas')
+    d.card(48, 278, 250, 88, '正取', ['寄報名成功信'], 'sheet', 'check'); d.arrow([(381, 322), (304, 322)], '是', 'sheet')
+    d.card(396, 430, 330, 88, '候補', ['寄候補第 1 位通知'], 'mail', 'clock'); d.arrow([(561, 390), (561, 424)], '否', 'mail', at=(594, 406))
+    d.t(800, 150, '寫回「報名資料」', 20, 700, C['sheet'][0])
+    d.sheet(800, 166, [100, 80, 172], [['編號', '狀態', '信件'], ['A0001', '正取', '報名成功'], ['A0002', '正取', '報名成功'], ['A0003', '正取', '報名成功'], ['A0004', '候補', '候補第 1 位'], ['A0005', '候補', '候補第 2 位']], letters=False, rh=44, size=18, hl={(4, 1), (5, 1)})
+    d.arrow([(173, 372), (173, 560), (750, 560), (750, 300), (794, 300)], c='sheet'); d.arrow([(732, 474), (774, 474), (774, 364), (794, 364)], c='mail')
+    d.card(800, 484, 352, 108, '候補也滿了', ['從表單移除上午場選項'], 'bad', 'cross'); d.arrow([(976, 434), (976, 478)], c='bad')
+    d.r(48, 618, 1104, 56, 12, C['gas'][1], C['gas'][2]); d.icon('lock', 80, 646, 26, C['gas'][0], 2); d.t(108, 653, '用鎖定服務（LockService）一次處理一筆，避免兩個人同時取得最後一個名額', 20, 600, C['gas'][0])
+    return d

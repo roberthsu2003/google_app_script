@@ -1,32 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 390" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
-  <title id="title">同一格資料的三種表示方式</title>
-  <desc id="desc">試算表範圍 A1:C2 的第一列是標題。B2 的林志明在完整二維陣列中是 values[1][1]，把第二列轉成物件後可用 record['姓名'] 取得。</desc>
-  <rect width="100%" height="100%" fill="#FFFFFF" />
-  <defs>
-    <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0l10 5-10 5z" fill="#49617a"/>
-    </marker>
-  </defs>
-  <g fill="#fff" stroke="#a8bccc" stroke-width="2">
-    <rect x="60" y="36" width="470" height="121" rx="10"/>
-    <rect x="60" y="194" width="470" height="64" rx="12"/>
-    <rect x="60" y="296" width="470" height="64" rx="12"/>
-  </g>
-  <rect x="243" y="116" width="141" height="40" fill="#fff0c2"/>
-  <g fill="none" stroke="#a8bccc" stroke-width="2">
-    <path d="M60 75h470M60 116h470M107 36v121M243 36v121M384 36v121"/>
-  </g>
-  <g fill="none" stroke="#49617a" stroke-width="2" marker-end="url(#end)">
-    <path d="M295 158v35"/>
-    <path d="M295 259v36"/>
-  </g>
-  <g font-family="system-ui, 'Noto Sans TC', 'PingFang TC', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">
-    <text x="175" y="63">A</text><text x="313" y="63">B</text><text x="457" y="63">C</text>
-    <text x="83" y="103">1</text><text x="175" y="103">員編</text><text x="313" y="103">姓名</text><text x="457" y="103">10月</text>
-    <text x="83" y="143">2</text><text x="175" y="143">1</text><text x="313" y="143" font-weight="700">林志明</text><text x="457" y="143">85</text>
-    <text x="295" y="218" font-size="16">二維陣列從 0 開始數</text>
-    <text x="295" y="244" font-family="monospace, 'PingFang TC', sans-serif">values[1][1] → '林志明'</text>
-    <text x="295" y="320" font-size="16">物件靠欄位名稱取值</text>
-    <text x="295" y="346" font-family="monospace, 'PingFang TC', sans-serif">record['姓名'] → '林志明'</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">從儲存格到欄位名稱</title>
+  <desc id="desc">試算表 B2 的林志明，在包含標題的二維陣列中是 values[1][1]，轉成物件後可以用 record 的姓名欄位取得。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">同一個「林志明」的三種找法</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">儲存格從 1 開始數，陣列（Array）從 0 開始數</text>
+  <text x="48" y="142" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">1 試算表：第 2 列、B 欄</text>
+  <rect x="48" y="158" width="304" height="166" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="48" y="158" width="304" height="28" rx="4" fill="#EEF2F0"/>
+  <text x="124" y="178" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">A</text>
+  <text x="217" y="178" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">B</text>
+  <text x="312" y="178" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">C</text>
+  <rect x="48" y="186" width="38" height="138" rx="0" fill="#EEF2F0"/>
+  <rect x="86" y="186" width="266" height="46" rx="0" fill="#DCEFE3"/>
+  <text x="67" y="214" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="124" y="216.2" font-size="20" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">員編</text>
+  <text x="217" y="216.2" font-size="20" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">姓名</text>
+  <text x="312" y="216.2" font-size="20" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">10月</text>
+  <text x="67" y="260" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="124" y="262.2" font-size="20" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">1</text>
+  <rect x="162" y="232" width="110" height="46" rx="0" fill="#FFF6DB"/>
+  <text x="217" y="262.2" font-size="20" font-weight="700" fill="#9A6700" text-anchor="middle" xml:space="preserve">林志明</text>
+  <text x="312" y="262.2" font-size="20" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">85</text>
+  <text x="67" y="306" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="124" y="308.2" font-size="20" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="217" y="308.2" font-size="20" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳美華</text>
+  <text x="312" y="308.2" font-size="20" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">72</text>
+  <path d="M48 186h304M48 232h304M48 278h304M86 158v166M162 158v166M272 158v166" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="162" y="232" width="110" height="46" rx="2" fill="none" stroke="#9A6700" stroke-width="3"/>
+  <path d="M358 256 L430 256" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <text x="394" y="232" font-size="17" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">讀取</text>
+  <text x="440" y="142" font-size="20" font-weight="700" fill="#9A6700" xml:space="preserve">2 二維陣列：values[1][1]</text>
+  <text x="554" y="176" font-size="17" font-weight="700" fill="#506274" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">[0]</text>
+  <text x="642" y="176" font-size="17" font-weight="700" fill="#9A6700" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">[1]</text>
+  <text x="730" y="176" font-size="17" font-weight="700" fill="#506274" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">[2]</text>
+  <text x="496" y="220" font-size="17" font-weight="700" fill="#506274" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">[0]</text>
+  <rect x="510" y="190" width="82" height="44" rx="8" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.2"/>
+  <text x="551" y="219" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">員編</text>
+  <rect x="598" y="190" width="82" height="44" rx="8" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.2"/>
+  <text x="639" y="219" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">姓名</text>
+  <rect x="686" y="190" width="82" height="44" rx="8" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.2"/>
+  <text x="727" y="219" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">10月</text>
+  <text x="496" y="270" font-size="17" font-weight="700" fill="#9A6700" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">[1]</text>
+  <rect x="510" y="240" width="82" height="44" rx="8" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.2"/>
+  <text x="551" y="269" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">1</text>
+  <rect x="598" y="240" width="82" height="44" rx="8" fill="#FFF6DB" stroke="#9A6700" stroke-width="2.4"/>
+  <text x="639" y="269" font-size="19" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
+  <rect x="686" y="240" width="82" height="44" rx="8" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.2"/>
+  <text x="727" y="269" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">85</text>
+  <text x="496" y="320" font-size="17" font-weight="700" fill="#506274" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">[2]</text>
+  <rect x="510" y="290" width="82" height="44" rx="8" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.2"/>
+  <text x="551" y="319" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">2</text>
+  <rect x="598" y="290" width="82" height="44" rx="8" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.2"/>
+  <text x="639" y="319" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳美華</text>
+  <rect x="686" y="290" width="82" height="44" rx="8" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.2"/>
+  <text x="727" y="319" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">72</text>
+  <path d="M784 256 L842 256" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <text x="812" y="232" font-size="17" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">轉換</text>
+  <text x="852" y="142" font-size="20" font-weight="700" fill="#1D5FBF" xml:space="preserve">3 物件：record[&#x27;姓名&#x27;]</text>
+  <rect x="852" y="158" width="300" height="178" rx="14" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.8"/>
+  <text x="882" y="205" font-size="20" font-weight="700" fill="#1D5FBF" xml:space="preserve">員編</text>
+  <text x="960" y="205" font-size="20" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">1</text>
+  <rect x="864" y="226" width="276" height="44" rx="8" fill="#FFFFFF" stroke="#1D5FBF" stroke-width="2.4"/>
+  <text x="882" y="255" font-size="20" font-weight="700" fill="#1D5FBF" xml:space="preserve">姓名</text>
+  <text x="960" y="255" font-size="20" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">&#x27;林志明&#x27;</text>
+  <text x="882" y="305" font-size="20" font-weight="700" fill="#1D5FBF" xml:space="preserve">10月</text>
+  <text x="960" y="305" font-size="20" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">85</text>
+  <rect x="48" y="376" width="528" height="140" rx="12" fill="#1E2B3A"/>
+  <path d="M48 410h528" stroke="#3A4A5C"/>
+  <circle cx="68" cy="393" r="5" fill="#F2766B"/>
+  <circle cx="86" cy="393" r="5" fill="#F2C14E"/>
+  <circle cx="104" cy="393" r="5" fill="#5FC27E"/>
+  <text x="130" y="399" font-size="15" font-weight="600" fill="#C9D6E4" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">用位置讀取</text>
+  <text x="68" y="435.4" font-size="18" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">const values = sheet</text>
+  <text x="68" y="465.4" font-size="18" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">  .getDataRange().getValues();</text>
+  <text x="68" y="495.4" font-size="18" fill="#F7D774" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">values[1][1]        // &#x27;林志明&#x27;</text>
+  <rect x="624" y="376" width="528" height="140" rx="12" fill="#1E2B3A"/>
+  <path d="M624 410h528" stroke="#3A4A5C"/>
+  <circle cx="644" cy="393" r="5" fill="#F2766B"/>
+  <circle cx="662" cy="393" r="5" fill="#F2C14E"/>
+  <circle cx="680" cy="393" r="5" fill="#5FC27E"/>
+  <text x="706" y="399" font-size="15" font-weight="600" fill="#C9D6E4" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">用欄位名稱讀取</text>
+  <text x="644" y="435.4" font-size="18" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">const records = getRecords(&#x27;業績&#x27;);</text>
+  <text x="644" y="465.4" font-size="18" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">const record = records[0];</text>
+  <text x="644" y="495.4" font-size="18" fill="#9CC4FF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">record[&#x27;姓名&#x27;]      // &#x27;林志明&#x27;</text>
+  <g transform="translate(49 547) scale(1.000)" fill="none" stroke="#1D5FBF" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="566" font-size="19" font-weight="600" fill="#1D5FBF" xml:space="preserve">欄位順序改變時，欄位名稱仍然找得到正確資料</text>
 </svg>

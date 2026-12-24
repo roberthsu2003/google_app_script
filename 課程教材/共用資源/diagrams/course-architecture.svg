@@ -1,54 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 574" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">活動報名系統架構</title>
-  <desc id="desc">靜態網站與 LINE 經 Worker 連接 Apps Script，Worker 將每日統計存入 D1。Apps Script 讀寫 Google 試算表，呼叫 Gemini 產生待審草稿，並透過 Gmail 與 LINE 發送通知。</desc>
-  <rect width="100%" height="100%" fill="#FFFFFF" />
-  <defs>
-    <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0l10 5-10 5z" fill="#49617a"/>
-    </marker>
-  </defs>
-  <g fill="none" stroke="#49617a" stroke-width="2" marker-end="url(#end)">
-    <path d="M152 121v20h68v22"/>
-    <path d="M488 121v20H342v22"/>
-    <path d="M320 356v31H116v33"/>
-    <path d="M320 356v64"/>
-    <path d="M320 387h204v33"/>
-  </g>
-  <g stroke-width="2">
-    <rect x="40" y="40" width="224" height="80" rx="14" fill="#e8f0ff" stroke="#8aa8dd"/>
-    <rect x="376" y="40" width="224" height="80" rx="14" fill="#e3f5eb" stroke="#89bfa0"/>
-    <rect x="184" y="282" width="272" height="73" rx="14" fill="#153758" stroke="#153758"/>
-    <rect x="28" y="421" width="176" height="74" rx="14" fill="#e3f5eb" stroke="#89bfa0"/>
-    <rect x="232" y="421" width="176" height="74" rx="14" fill="#efeafd" stroke="#b1a4d7"/>
-    <rect x="436" y="421" width="176" height="74" rx="14" fill="#fff2db" stroke="#d9b577"/>
-  </g>
-  <g font-family="system-ui, 'Noto Sans TC', 'PingFang TC', sans-serif" text-anchor="middle" fill="#15304c">
-    <g font-size="21" font-weight="700">
-      <text x="152" y="72">Static Assets</text>
-      <text x="488" y="72">LINE 機器人</text>
-      <text x="320" y="314" fill="#fff">Apps Script 後端</text>
-      <text x="116" y="452">Google 試算表</text>
-      <text x="320" y="452">Gemini API</text>
-      <text x="524" y="452">Gmail、LINE</text>
-    </g>
-    <g font-size="17">
-      <text x="152" y="99">查活動、送出報名</text>
-      <text x="488" y="99">查報名、問客服</text>
-      <text x="320" y="338" fill="#e0ecf8">處理資料與規則</text>
-      <text x="116" y="476">儲存活動與報名</text>
-      <text x="320" y="476">產生客服回覆</text>
-      <text x="524" y="476">發確認信與提醒</text>
-    </g>
-  </g>
-  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#15304c">
-    <rect x="110" y="164" width="300" height="74" rx="14" fill="#ffedd5" stroke="#ea9534"/>
-    <text x="260" y="194" font-size="21" font-weight="700">Cloudflare Worker</text>
-    <text x="260" y="219" font-size="16">管理驗證、LINE 驗簽與轉送</text>
-    <rect x="468" y="164" width="144" height="74" rx="14" fill="#e3f5eb" stroke="#89bfa0"/>
-    <text x="540" y="194" font-size="21" font-weight="700">D1</text>
-    <text x="540" y="219" font-size="16">每日報名統計</text>
-    <path d="M410 201h56" stroke="#49617a" stroke-width="2" marker-end="url(#end)"/>
-    <path d="M320 238v42" stroke="#49617a" stroke-width="2" marker-end="url(#end)"/>
-  </g>
-  <text x="320" y="554" text-anchor="middle" fill="#315474" font-size="16">應用程式介面（API）</text>
+  <desc id="desc">網站與 LINE 的請求先到 Cloudflare Worker，經驗證後轉給 Apps Script。活動與報名保存在試算表，D1 保存每日統計，Gemini 擬稿，Gmail 與 LINE 發送通知。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-ai" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#6B3FB5"/></marker><marker id="m-cf" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#B4560B"/></marker><marker id="m-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#067A3C"/></marker><marker id="m-mail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#9A6700"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">最終成品：網站與 LINE 共用一套報名系統</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">同一份活動資料，可以從兩個地方查詢與報名</text>
+  <rect x="48" y="122" width="420" height="210" rx="12" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <path d="M49 164h418" stroke="#9DBDEB"/>
+  <circle cx="68" cy="143" r="4.5" fill="#B9C7D6"/>
+  <circle cx="84" cy="143" r="4.5" fill="#B9C7D6"/>
+  <circle cx="100" cy="143" r="4.5" fill="#B9C7D6"/>
+  <rect x="120" y="130" width="334" height="26" rx="13" fill="#EEF3F9"/>
+  <text x="134" y="149" font-size="15" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">你的網站/register</text>
+  <rect x="66" y="180" width="186" height="134" rx="10" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="80" y="210" font-size="18" font-weight="700" fill="#1B2B3A" xml:space="preserve">AI 提示詞實戰</text>
+  <text x="80" y="236" font-size="16" fill="#506274" xml:space="preserve">線上</text>
+  <text x="238" y="236" font-size="16" font-weight="600" fill="#1B7A43" text-anchor="end" xml:space="preserve">剩 2 位</text>
+  <rect x="80" y="256" width="158" height="40" rx="8" fill="#1D5FBF"/>
+  <text x="159" y="282" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">我要報名</text>
+  <rect x="262" y="180" width="186" height="134" rx="10" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="276" y="210" font-size="18" font-weight="700" fill="#1B2B3A" xml:space="preserve">試算表自動化</text>
+  <text x="276" y="236" font-size="16" fill="#506274" xml:space="preserve">台北教室A</text>
+  <text x="434" y="236" font-size="16" font-weight="600" fill="#1B7A43" text-anchor="end" xml:space="preserve">剩 25 位</text>
+  <rect x="276" y="256" width="158" height="40" rx="8" fill="#1D5FBF"/>
+  <text x="355" y="282" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">我要報名</text>
+  <rect x="880" y="116" width="272" height="222" rx="26" fill="#1B2B3A"/>
+  <rect x="888" y="124" width="256" height="206" rx="19" fill="#DCE7F1"/>
+  <rect x="888" y="124" width="256" height="42" rx="19" fill="#FFFFFF"/>
+  <rect x="888" y="148" width="256" height="18" rx="0" fill="#FFFFFF"/>
+  <text x="1016" y="152" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">活動小幫手</text>
+  <rect x="1040" y="180" width="92" height="39.2" rx="14" fill="#A9EBC2"/>
+  <text x="1054" y="205.28" font-size="16" fill="#1B2B3A" xml:space="preserve">我的報名</text>
+  <rect x="900" y="231.2" width="176.48" height="62.4" rx="14" fill="#FFFFFF"/>
+  <text x="914" y="256.48" font-size="16" fill="#1B2B3A" xml:space="preserve">R0001 試算表自動化</text>
+  <text x="914" y="279.68" font-size="16" fill="#1B2B3A" xml:space="preserve">台北教室A</text>
+  <rect x="380" y="396" width="440" height="94" rx="16" fill="#FDF0E3" stroke="#B4560B" stroke-width="2"/>
+  <rect x="398" y="419" width="48" height="48" rx="12" fill="#B4560B"/>
+  <g transform="translate(408.08 429.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.3 8.5-8 10-4.7-1.5-8-5-8-10v-6z"/><path d="M8.3 12l2.6 2.6 4.8-5"/></g>
+  <text x="464" y="436" font-size="22" font-weight="700" fill="#1B2B3A" xml:space="preserve">Cloudflare Worker</text>
+  <text x="464" y="466" font-size="18" fill="#506274" xml:space="preserve">提供網頁、驗證來源、保管金鑰</text>
+  <path d="M258 338 L258 431 Q258 443 270 443 L374 443" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <rect x="207.225" y="379.76" width="101.55" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="258" y="398.12" font-size="17" font-weight="600" fill="#1D5FBF" text-anchor="middle" xml:space="preserve">查詢、報名</text>
+  <path d="M1016 344 L1016 431 Q1016 443 1004 443 L826 443" fill="none" stroke="#067A3C" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-line)"/>
+  <rect x="920.662" y="379.76" width="190.676" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="1016" y="398.12" font-size="17" font-weight="600" fill="#067A3C" text-anchor="middle" xml:space="preserve">事件通知（Webhook）</text>
+  <rect x="48" y="512" width="250" height="92" rx="14" fill="#FFFFFF" stroke="#EBB98A" stroke-width="1.8"/>
+  <rect x="64" y="534" width="48" height="48" rx="12" fill="#B4560B"/>
+  <g transform="translate(74.08 544.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+  <text x="126" y="551.7" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">D1 資料庫</text>
+  <text x="126" y="579.7" font-size="18" fill="#506274" xml:space="preserve">每日統計</text>
+  <path d="M400 494 L400 505 Q400 513 392 513 L348 513 Q340 513 340 521 L340 550 Q340 558 332 558 L304 558" fill="none" stroke="#B4560B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-cf)"/>
+  <rect x="380" y="536" width="440" height="94" rx="16" fill="#1E2B3A"/>
+  <rect x="398" y="559" width="48" height="48" rx="12" fill="#1D5FBF"/>
+  <g transform="translate(408.08 569.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="464" y="576" font-size="22" font-weight="700" fill="#FFFFFF" xml:space="preserve">Apps Script</text>
+  <text x="464" y="606" font-size="18" fill="#C9D6E4" xml:space="preserve">檢查名額、寫入報名、安排提醒</text>
+  <path d="M600 494 L600 530" fill="none" stroke="#B4560B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-cf)"/>
+  <rect x="140" y="660" width="280" height="78" rx="14" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.8"/>
+  <rect x="156" y="675" width="48" height="48" rx="12" fill="#1B7A43"/>
+  <g transform="translate(166.08 685.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="218" y="693.09" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">Google 試算表</text>
+  <text x="218" y="719.59" font-size="17" fill="#506274" xml:space="preserve">活動與報名</text>
+  <rect x="460" y="660" width="280" height="78" rx="14" fill="#FFFFFF" stroke="#C1A9E8" stroke-width="1.8"/>
+  <rect x="476" y="675" width="48" height="48" rx="12" fill="#6B3FB5"/>
+  <g transform="translate(486.08 685.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.1 6.9L20 12l-6.9 2.1L11 21l-2.1-6.9L2 12l6.9-2.1zM19.5 2.5v4M17.5 4.5h4"/></g>
+  <text x="538" y="693.09" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">Gemini</text>
+  <text x="538" y="719.59" font-size="17" fill="#506274" xml:space="preserve">產生待審草稿</text>
+  <rect x="780" y="660" width="280" height="78" rx="14" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.8"/>
+  <rect x="796" y="675" width="48" height="48" rx="12" fill="#9A6700"/>
+  <g transform="translate(806.08 685.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="858" y="693.09" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">Gmail 與 LINE</text>
+  <text x="858" y="719.59" font-size="17" fill="#506274" xml:space="preserve">確認信與提醒</text>
+  <path d="M440 634 L440 640 Q440 645 435 645 L285 645 Q280 645 280 650 L280 655" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <path d="M600 634 L600 655" fill="none" stroke="#6B3FB5" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-ai)"/>
+  <path d="M760 634 L760 640 Q760 645 765 645 L915 645 Q920 645 920 650 L920 655" fill="none" stroke="#9A6700" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-mail)"/>
 </svg>

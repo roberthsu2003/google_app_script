@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">有無對話紀錄的差別</title>
+  <desc id="desc">追問第二個在哪裡時，沒有對話紀錄就不知道所指活動；附上最近對話後，Gemini 能判斷是第二項活動。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">「第二個在哪裡？」要靠前一句才看得懂</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">Gemini 每次呼叫都是新的，程式要把最近對話一起送出</text>
+  <rect x="48" y="120" width="366" height="380" rx="16" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="70" y="158" font-size="21" font-weight="700" fill="#B3261E" xml:space="preserve">只送出這一句</text>
+  <rect x="438" y="120" width="366" height="380" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="460" y="158" font-size="21" font-weight="700" fill="#1B7A43" xml:space="preserve">附上最近對話</text>
+  <rect x="200" y="268" width="192" height="46" rx="14" fill="#A9EBC2"/>
+  <text x="214" y="296" font-size="17" fill="#1B2B3A" xml:space="preserve">第二個在哪裡上課？</text>
+  <rect x="70" y="336" width="240" height="46" rx="14" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="84" y="364" font-size="17" fill="#1B2B3A" xml:space="preserve">請問您指的是哪一個活動？</text>
+  <rect x="616" y="178" width="168" height="46" rx="14" fill="#A9EBC2"/>
+  <text x="630" y="206" font-size="17" fill="#1B2B3A" xml:space="preserve">最近有哪些活動？</text>
+  <rect x="460" y="234" width="262" height="72" rx="14" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="474" y="262" font-size="17" fill="#1B2B3A" xml:space="preserve">1. Apps Script 入門工作坊</text>
+  <text x="474" y="288" font-size="17" fill="#1B2B3A" xml:space="preserve">2. AI 提示詞實戰</text>
+  <rect x="592" y="318" width="192" height="46" rx="14" fill="#A9EBC2"/>
+  <text x="606" y="346" font-size="17" fill="#1B2B3A" xml:space="preserve">第二個在哪裡上課？</text>
+  <rect x="460" y="376" width="262" height="72" rx="14" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="474" y="404" font-size="17" fill="#1B2B3A" xml:space="preserve">「AI 提示詞實戰」是線上</text>
+  <text x="474" y="430" font-size="17" fill="#1B2B3A" xml:space="preserve">課程。</text>
+  <text x="828" y="146" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">程式如何記住</text>
+  <rect x="828" y="166" width="324" height="76" rx="14" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <rect x="844" y="180" width="48" height="48" rx="12" fill="#1D5FBF"/>
+  <g transform="translate(854.08 190.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.8" r="4.3"/><path d="M3.8 21c.6-4.6 4-6.8 8.2-6.8s7.6 2.2 8.2 6.8"/></g>
+  <text x="906" y="198.09" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">依 userId 分開保存</text>
+  <text x="906" y="224.59" font-size="17" fill="#506274" xml:space="preserve">不會混到別人的對話</text>
+  <rect x="828" y="251" width="324" height="76" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="844" y="265" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(854.08 275.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h18v12.5H11l-5 4v-4H3z"/><path d="M7.5 9h9M7.5 12.5h6"/></g>
+  <text x="906" y="283.09" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">只留最近 5 輪</text>
+  <text x="906" y="309.59" font-size="17" fill="#506274" xml:space="preserve">太舊的內容用不到</text>
+  <rect x="828" y="336" width="324" height="76" rx="14" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.8"/>
+  <rect x="844" y="350" width="48" height="48" rx="12" fill="#9A6700"/>
+  <g transform="translate(854.08 360.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.6 2.2"/></g>
+  <text x="906" y="368.09" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">保存 30 分鐘</text>
+  <text x="906" y="394.59" font-size="17" fill="#506274" xml:space="preserve">之後視為新的對話</text>
+  <rect x="828" y="421" width="324" height="76" rx="14" fill="#FFFFFF" stroke="#E9A9A4" stroke-width="1.8"/>
+  <rect x="844" y="435" width="48" height="48" rx="12" fill="#B3261E"/>
+  <g transform="translate(854.08 445.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M9 6.5V4h6v2.5M6 6.5l1 14h10l1-14M10 10.5v6M14 10.5v6"/></g>
+  <text x="906" y="453.09" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">傳「重新開始」</text>
+  <text x="906" y="479.59" font-size="17" fill="#506274" xml:space="preserve">立即清除對話紀錄</text>
+  <g transform="translate(49 517) scale(1.000)" fill="none" stroke="#22406B" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.3 8.5-8 10-4.7-1.5-8-5-8-10v-6z"/><path d="M8.3 12l2.6 2.6 4.8-5"/></g>
+  <text x="82" y="536" font-size="19" font-weight="600" fill="#22406B" xml:space="preserve">實際對話要等客服送出「真人回覆」後才保存，避免引用未審核的草稿</text>
+</svg>

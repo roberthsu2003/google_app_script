@@ -94,8 +94,10 @@ for unit in sorted(p for p in (root / '課程教材').glob('*/*') if re.match(r'
                 check(f'[{label}](./{pages[index + offset].name})' in text,
                       page, f'{label}目的地錯誤')
 
+alltext = '\n'.join(docs.values())
 images = list((root / '課程教材/共用資源/diagrams').glob('*.svg'))
 for path in images:
+    check(path.name in alltext, path, '沒有任何教材使用這張圖')
     svg = ElementTree.parse(path).getroot()
     for key, expected in [('width', '100%'), ('height', '100%'),
                           ('preserveAspectRatio', 'xMidYMid meet')]:

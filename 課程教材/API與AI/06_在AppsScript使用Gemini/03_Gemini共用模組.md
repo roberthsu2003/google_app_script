@@ -36,7 +36,7 @@ askGeminiJson('從留言擷取資料：我是陳大文，電話 0912345678', sch
 
 ## 模組裡做了哪些事？
 
-![Gemini 共用模組如何組合問題、送出請求與取回文字](../../共用資源/diagrams/gemini-request.svg)
+![共用模組依序接收問題、組合內容、附上金鑰送出並取出回答文字](../../共用資源/diagrams/gemini-request.svg)
 
 `callGemini` 把金鑰放在 `x-goog-api-key` 標頭。遇到 `429` 或 `5xx` 會等待再試，含首次請求最多嘗試 3 次。其他錯誤會顯示中文說明。
 

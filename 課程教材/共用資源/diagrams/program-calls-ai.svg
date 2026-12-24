@@ -1,37 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 484" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
-  <title id="title">從 AI 幫我寫程式到程式使用 AI</title>
-  <desc id="desc">單元 01 到 05：你用提示詞請 AI 寫程式，再放進 Apps Script（單元 02 起用 clasp 上傳）。單元 06 起：Apps Script 讀取試算表資料，把提示詞送給 Gemini API，取得結果後寫回試算表、寄信或回覆 LINE。</desc>
-  <rect width="100%" height="100%" fill="#FFFFFF" />
-  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
-  <text x="30" y="48" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="start" fill="#4a6178" font-weight="700">單元 01～05：AI 幫你寫程式</text>
-  <rect x="30" y="70" width="150" height="60" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
-  <text x="105" y="107" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">你</text>
-  <rect x="390" y="70" width="150" height="60" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="465" y="107" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">AI</text>
-  <rect x="750" y="70" width="220" height="60" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
-  <text x="860" y="107" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">放進 Apps Script</text>
-  <path d="M180 100 L386 100" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="250" y="74" width="65" height="24" rx="6" fill="#f8fafc"/>
-  <text x="283" y="90" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">提示詞</text>
-  <path d="M540 100 L746 100" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="610" y="74" width="65" height="24" rx="6" fill="#f8fafc"/>
-  <text x="643" y="90" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">程式碼</text>
-  <text x="30" y="222" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="start" fill="#4a6178" font-weight="700">單元 06 起：程式呼叫 AI</text>
-  <rect x="30" y="250" width="150" height="60" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="105" y="287" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">試算表資料</text>
-  <rect x="300" y="250" width="200" height="60" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
-  <text x="400" y="287" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">Apps Script</text>
-  <rect x="700" y="250" width="200" height="60" rx="12" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
-  <text x="800" y="287" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">Gemini API</text>
-  <path d="M180 280 L296 280" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <path d="M500 268 L696 268" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="566" y="242" width="65" height="24" rx="6" fill="#f8fafc"/>
-  <text x="598" y="258" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">提示詞</text>
-  <path d="M700 296 L504 296" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="578" y="307" width="48" height="24" rx="6" fill="#f8fafc"/>
-  <text x="602" y="323" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">結果</text>
-  <path d="M400 310 L400 350" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="230" y="354" width="340" height="60" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
-  <text x="400" y="391" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">寫回試算表、寄信、回覆 LINE</text>
-  <text x="500" y="464" text-anchor="middle" fill="#315474" font-size="16">人工智慧（AI）　應用程式介面（API）</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">從 AI 幫你寫程式到程式使用 AI</title>
+  <desc id="desc">單元 01 到 05 由你向 AI 取得程式，單元 06 起由 Apps Script 把每筆回饋送給 Gemini，再將分類結果寫回試算表。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-ai" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#6B3FB5"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">人工智慧（AI）從寫程式的助手，變成程式的一部分</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">單元 06 起，程式會自己把資料送給 Gemini</text>
+  <text x="48" y="142" font-size="21" font-weight="700" fill="#1D5FBF" xml:space="preserve">單元 01～05：你請 AI 寫程式</text>
+  <rect x="48" y="158" width="1104" height="142" rx="16" fill="#E8F0FC"/>
+  <rect x="68" y="180" width="230" height="98" rx="14" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <rect x="84" y="205" width="48" height="48" rx="12" fill="#1D5FBF"/>
+  <g transform="translate(94.08 215.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.8" r="4.3"/><path d="M3.8 21c.6-4.6 4-6.8 8.2-6.8s7.6 2.2 8.2 6.8"/></g>
+  <text x="146" y="223.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">你</text>
+  <text x="146" y="251.06" font-size="18" fill="#506274" xml:space="preserve">描述需求</text>
+  <rect x="424" y="180" width="250" height="98" rx="14" fill="#FFFFFF" stroke="#C1A9E8" stroke-width="1.8"/>
+  <rect x="440" y="205" width="48" height="48" rx="12" fill="#6B3FB5"/>
+  <g transform="translate(450.08 215.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.1 6.9L20 12l-6.9 2.1L11 21l-2.1-6.9L2 12l6.9-2.1zM19.5 2.5v4M17.5 4.5h4"/></g>
+  <text x="502" y="223.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">AI</text>
+  <text x="502" y="251.06" font-size="18" fill="#506274" xml:space="preserve">產生程式碼</text>
+  <rect x="800" y="180" width="332" height="98" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="816" y="205" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(826.08 215.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="878" y="223.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">Apps Script</text>
+  <text x="878" y="251.06" font-size="18" fill="#506274" xml:space="preserve">檢查後執行，不再需要 AI</text>
+  <path d="M304 229 L418 229" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <rect x="327.735" y="198.76" width="66.53" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="361" y="217.12" font-size="17" font-weight="600" fill="#1D5FBF" text-anchor="middle" xml:space="preserve">提示詞</text>
+  <path d="M680 229 L794 229" fill="none" stroke="#6B3FB5" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-ai)"/>
+  <rect x="703.735" y="198.76" width="66.53" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="737" y="217.12" font-size="17" font-weight="600" fill="#6B3FB5" text-anchor="middle" xml:space="preserve">程式碼</text>
+  <text x="48" y="348" font-size="21" font-weight="700" fill="#6B3FB5" xml:space="preserve">單元 06 起：程式呼叫 AI</text>
+  <rect x="48" y="364" width="1104" height="226" rx="16" fill="#F1EBFB"/>
+  <rect x="68" y="388" width="93.02" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(79.5 395.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="106" y="411" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">回饋</text>
+  <rect x="68" y="426" width="230" height="144" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="68" y="426" width="230" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="183" y="450.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">意見回饋</text>
+  <text x="183" y="486.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">冷氣太冷了</text>
+  <text x="183" y="522.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">老師講得很清楚</text>
+  <text x="183" y="558.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">可以提供講義嗎？</text>
+  <path d="M68 462h230M68 498h230M68 534h230" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="376" y="424" width="200" height="98" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="392" y="449" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(402.08 459.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="454" y="466.7" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">程式</text>
+  <text x="454" y="494.7" font-size="18" fill="#506274" xml:space="preserve">逐筆處理</text>
+  <rect x="664" y="424" width="200" height="98" rx="14" fill="#FFFFFF" stroke="#C1A9E8" stroke-width="1.8"/>
+  <rect x="680" y="449" width="48" height="48" rx="12" fill="#6B3FB5"/>
+  <g transform="translate(690.08 459.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.1 6.9L20 12l-6.9 2.1L11 21l-2.1-6.9L2 12l6.9-2.1zM19.5 2.5v4M17.5 4.5h4"/></g>
+  <text x="742" y="466.7" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">Gemini</text>
+  <text x="742" y="494.7" font-size="18" fill="#506274" xml:space="preserve">閱讀與判斷</text>
+  <path d="M304 473 L370 473" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <path d="M582 452 L658 452" fill="none" stroke="#6B3FB5" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-ai)"/>
+  <path d="M658 496 L582 496" fill="none" stroke="#6B3FB5" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-ai)"/>
+  <text x="620" y="436" font-size="16" font-weight="600" fill="#6B3FB5" text-anchor="middle" xml:space="preserve">提示詞</text>
+  <text x="620" y="524" font-size="16" font-weight="600" fill="#6B3FB5" text-anchor="middle" xml:space="preserve">結果</text>
+  <rect x="910" y="388" width="128.04" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(921.5 395.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="948" y="411" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">寫回結果</text>
+  <rect x="910" y="426" width="222" height="144" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="910" y="426" width="222" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="958" y="450.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">分類</text>
+  <text x="1069" y="450.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">需要回覆</text>
+  <text x="958" y="486.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">抱怨</text>
+  <text x="1069" y="486.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">否</text>
+  <text x="958" y="522.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">讚美</text>
+  <text x="1069" y="522.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">否</text>
+  <text x="958" y="558.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">問題</text>
+  <text x="1069" y="558.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">是</text>
+  <path d="M910 462h222M910 498h222M910 534h222M1006 426v144" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <path d="M476 528 L476 558 Q476 570 488 570 L872 570 Q884 570 884 558 L884 502 Q884 490 894 490 L904 490" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
 </svg>

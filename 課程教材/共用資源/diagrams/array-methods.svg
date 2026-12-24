@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">四個常用的陣列方法</title>
+  <desc id="desc">以三位業務的業績為例，filter 篩選、map 取出欄位、sort 排序、reduce 累加。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">四種方法會把資料變成什麼樣子</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">用「業績」工作表的前三筆資料比較</text>
+  <rect x="48" y="122" width="128.04" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(59.5 129.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="86" y="145" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">原始資料</text>
+  <rect x="48" y="160" width="400" height="160" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="48" y="160" width="400" height="40" rx="0" fill="#DCEFE3"/>
+  <text x="113" y="186.84" font-size="19" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">姓名</text>
+  <text x="223" y="186.84" font-size="19" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">10月</text>
+  <text x="313" y="186.84" font-size="19" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">11月</text>
+  <text x="403" y="186.84" font-size="19" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">12月</text>
+  <text x="113" y="226.84" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
+  <text x="223" y="226.84" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">85</text>
+  <text x="313" y="226.84" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">92</text>
+  <text x="403" y="226.84" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">78</text>
+  <text x="113" y="266.84" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳美華</text>
+  <text x="223" y="266.84" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">72</text>
+  <text x="313" y="266.84" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">65</text>
+  <text x="403" y="266.84" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">58</text>
+  <text x="113" y="306.84" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王美玲</text>
+  <text x="223" y="306.84" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">95</text>
+  <text x="313" y="306.84" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">88</text>
+  <text x="403" y="306.84" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">91</text>
+  <path d="M48 200h400M48 240h400M48 280h400M178 160v160M268 160v160M358 160v160" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="520" y="150" width="632" height="130" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="536" y="166" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(546.08 176.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="598" y="195.56" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">原始資料不必重新輸入</text>
+  <text x="598" y="223.56" font-size="18" fill="#506274" xml:space="preserve">每種方法都從同一份資料開始，回答不同問題。</text>
+  <text x="598" y="250.56" font-size="18" fill="#506274" xml:space="preserve">單位為萬元。</text>
+  <rect x="48" y="344" width="532" height="172" rx="14" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.8"/>
+  <text x="68" y="384" font-size="24" font-weight="700" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">filter</text>
+  <text x="176" y="383" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">篩選</text>
+  <text x="68" y="428" font-size="19" font-weight="600" fill="#1B2B3A" xml:space="preserve">12 月業績 90 萬以上的人</text>
+  <text x="68" y="494" font-size="17" fill="#506274" xml:space="preserve">留下符合條件的資料</text>
+  <rect x="336" y="392" width="210" height="72" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="336" y="392" width="210" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="396" y="416.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">姓名</text>
+  <text x="501" y="416.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">12月</text>
+  <text x="396" y="452.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王美玲</text>
+  <text x="501" y="452.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">91</text>
+  <path d="M336 428h210M456 392v72" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="620" y="344" width="532" height="172" rx="14" fill="#F1EBFB" stroke="#C1A9E8" stroke-width="1.8"/>
+  <text x="640" y="384" font-size="24" font-weight="700" fill="#6B3FB5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">map</text>
+  <text x="748" y="383" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">轉換</text>
+  <text x="640" y="428" font-size="19" font-weight="600" fill="#1B2B3A" xml:space="preserve">只需要姓名</text>
+  <text x="640" y="494" font-size="17" fill="#506274" xml:space="preserve">筆數不變，內容改變</text>
+  <rect x="908" y="356" width="120" height="144" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="908" y="356" width="120" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="968" y="380.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">姓名</text>
+  <text x="968" y="416.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
+  <text x="968" y="452.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳美華</text>
+  <text x="968" y="488.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王美玲</text>
+  <path d="M908 392h120M908 428h120M908 464h120" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="48" y="532" width="532" height="172" rx="14" fill="#FFF6DB" stroke="#E6CB7A" stroke-width="1.8"/>
+  <text x="68" y="572" font-size="24" font-weight="700" fill="#9A6700" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">sort</text>
+  <text x="176" y="571" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">排序</text>
+  <text x="68" y="616" font-size="19" font-weight="600" fill="#1B2B3A" xml:space="preserve">10 月業績由高到低</text>
+  <text x="68" y="682" font-size="17" fill="#506274" xml:space="preserve">筆數不變，順序改變</text>
+  <rect x="336" y="544" width="210" height="144" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="336" y="544" width="210" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="396" y="568.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">姓名</text>
+  <text x="501" y="568.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">10月</text>
+  <text x="396" y="604.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王美玲</text>
+  <text x="501" y="604.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">95</text>
+  <text x="396" y="640.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
+  <text x="501" y="640.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">85</text>
+  <text x="396" y="676.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳美華</text>
+  <text x="501" y="676.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">72</text>
+  <path d="M336 580h210M336 616h210M336 652h210M456 544v144" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="620" y="532" width="532" height="172" rx="14" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.8"/>
+  <text x="640" y="572" font-size="24" font-weight="700" fill="#1B7A43" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">reduce</text>
+  <text x="748" y="571" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">累加</text>
+  <text x="640" y="616" font-size="19" font-weight="600" fill="#1B2B3A" xml:space="preserve">11 月業績加總</text>
+  <text x="640" y="682" font-size="17" fill="#506274" xml:space="preserve">多筆資料合成一個值</text>
+  <text x="924" y="594" font-size="22" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">92 + 65 + 88</text>
+  <path d="M1010 610 L1010 636" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <text x="1010" y="674" font-size="32" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">245</text>
+</svg>

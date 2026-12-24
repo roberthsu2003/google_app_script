@@ -5,7 +5,7 @@
 
 ## 整體流程
 
-![從建立 LINE 帳號到驗證簽章與測試訊息](../../../共用資源/diagrams/line-setup.svg)
+![在官方帳號後台建立帳號並啟用服務，到 LINE Developers 取得權杖與設定網址，最後用手機測試](../../../共用資源/diagrams/line-setup.svg)
 
 > 💡 自 2024 年 9 月起，Messaging API 的 Channel 必須**先建立官方帳號**再啟用，不能直接在 Developers Console 建立。
 

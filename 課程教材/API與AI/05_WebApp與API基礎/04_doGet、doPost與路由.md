@@ -32,6 +32,8 @@
 
 ## 路由表
 
+![網址的 action 決定執行 getEvent，id 指定 E003，最後回傳活動資料](../../共用資源/diagrams/route-request.svg)
+
 [`code/03-api.gs`](./code/03-api.gs) 用一個物件對應 `action` 與要執行的函式：
 
 ```javascript

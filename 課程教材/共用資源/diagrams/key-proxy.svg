@@ -1,29 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
-  <title id="title">保護金鑰：伺服器端代為轉送</title>
-  <desc id="desc">不安全的做法是瀏覽器直接帶金鑰呼叫 Apps Script，按 F12 就看得到金鑰。安全的做法是瀏覽器只送資料給 Cloudflare Worker，由伺服器端從環境變數讀取並加入金鑰後再呼叫 Apps Script。</desc>
-  <rect width="100%" height="100%" fill="#FFFFFF" />
-  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
-  <text x="30" y="46" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="21" text-anchor="start" fill="#b3423f" font-weight="700">✗ 不安全：前端直接帶金鑰</text>
-  <rect x="30" y="66" width="170" height="64" rx="12" fill="#fde2e1" stroke="#d98b8b" stroke-width="2"/>
-  <text x="115" y="105" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">瀏覽器</text>
-  <rect x="780" y="66" width="190" height="64" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="875" y="105" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">Apps Script</text>
-  <path d="M200 98 L776 98" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="394" y="72" width="187" height="24" rx="6" fill="#f8fafc"/>
-  <text x="488" y="88" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">{ key: "abc123" }</text>
-  <text x="488" y="156" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#b3423f">按 F12 就看得到金鑰</text>
-  <text x="30" y="226" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="21" text-anchor="start" fill="#2f7d46" font-weight="700">✓ 安全：伺服器端代為轉送</text>
-  <rect x="30" y="246" width="170" height="64" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
-  <text x="115" y="285" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">瀏覽器</text>
-  <rect x="380" y="246" width="250" height="64" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
-  <text x="505" y="285" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">Cloudflare Worker</text>
-  <rect x="780" y="246" width="190" height="64" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="875" y="285" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">Apps Script</text>
-  <path d="M200 278 L376 278" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="218" y="252" width="140" height="24" rx="6" fill="#f8fafc"/>
-  <text x="288" y="268" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">{ 新增的資料 }</text>
-  <path d="M630 278 L776 278" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="638" y="252" width="130" height="24" rx="6" fill="#f8fafc"/>
-  <text x="703" y="268" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">{ 加上 key }</text>
-  <text x="505" y="345" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" text-anchor="middle" fill="#2f7d46">金鑰存於環境變數，瀏覽器看不到</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">由伺服器端保管金鑰</title>
+  <desc id="desc">金鑰放在網頁時，任何人按 F12 就看得到。改由 Cloudflare Worker 檢查管理密碼並加入金鑰，瀏覽器就看不到金鑰。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#B3261E"/></marker><marker id="m-cf" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#B4560B"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">金鑰放在哪裡，別人才看不到？</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">網頁中的所有內容，使用者都能打開來看</text>
+  <rect x="48" y="118" width="1104" height="214" rx="16" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <g transform="translate(70 140) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <text x="106" y="159" font-size="21" font-weight="700" fill="#B3261E" xml:space="preserve">金鑰寫在網頁</text>
+  <rect x="72" y="178" width="520" height="134" rx="12" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <path d="M73 220h518" stroke="#9DBDEB"/>
+  <circle cx="92" cy="199" r="4.5" fill="#B9C7D6"/>
+  <circle cx="108" cy="199" r="4.5" fill="#B9C7D6"/>
+  <circle cx="124" cy="199" r="4.5" fill="#B9C7D6"/>
+  <rect x="144" y="186" width="434" height="26" rx="13" fill="#EEF3F9"/>
+  <text x="158" y="205" font-size="15" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">活動網站　按 F12</text>
+  <text x="92" y="252" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">fetch(網址, {</text>
+  <text x="114" y="282" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">key:</text>
+  <rect x="166" y="261" width="122" height="30" rx="6" fill="#B3261E"/>
+  <text x="227" y="283" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">&quot;abc123&quot;</text>
+  <text x="306" y="283" font-size="18" font-weight="700" fill="#B3261E" xml:space="preserve">← 誰都看得到</text>
+  <rect x="860" y="196" width="268" height="98" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="876" y="221" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(886.08 231.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="938" y="239.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">Apps Script</text>
+  <text x="938" y="267.06" font-size="18" fill="#506274" xml:space="preserve">無法分辨是誰</text>
+  <path d="M598 245 L854 245" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
+  <rect x="666.47" y="214.76" width="119.06" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="726" y="233.12" font-size="17" font-weight="600" fill="#B3261E" text-anchor="middle" xml:space="preserve">帶著金鑰送出</text>
+  <rect x="48" y="352" width="1104" height="226" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <g transform="translate(70 374) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="106" y="393" font-size="21" font-weight="700" fill="#1B7A43" xml:space="preserve">金鑰交給 Worker 保管</text>
+  <rect x="72" y="416" width="270" height="138" rx="12" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <path d="M73 458h268" stroke="#9DBDEB"/>
+  <circle cx="92" cy="437" r="4.5" fill="#B9C7D6"/>
+  <circle cx="108" cy="437" r="4.5" fill="#B9C7D6"/>
+  <circle cx="124" cy="437" r="4.5" fill="#B9C7D6"/>
+  <rect x="144" y="424" width="184" height="26" rx="13" fill="#EEF3F9"/>
+  <text x="158" y="443" font-size="15" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">活動網站</text>
+  <text x="92" y="490" font-size="18" fill="#1B2B3A" xml:space="preserve">新增的活動</text>
+  <text x="92" y="522" font-size="18" fill="#1B2B3A" xml:space="preserve">＋管理密碼</text>
+  <rect x="456" y="416" width="300" height="138" rx="14" fill="#FFFFFF" stroke="#B4560B" stroke-width="2"/>
+  <text x="476" y="448" font-size="19" font-weight="700" fill="#B4560B" xml:space="preserve">Cloudflare Worker</text>
+  <g transform="translate(478 468) scale(1.000)" fill="none" stroke="#B4560B" stroke-width="2.30" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.3 8.5-8 10-4.7-1.5-8-5-8-10v-6z"/><path d="M8.3 12l2.6 2.6 4.8-5"/></g>
+  <text x="512" y="487" font-size="18" fill="#1B2B3A" xml:space="preserve">1 檢查管理密碼</text>
+  <g transform="translate(478 508) scale(1.000)" fill="none" stroke="#B4560B" stroke-width="2.30" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.8 12.2L20.5 2.5M16.5 6.5l3 3"/></g>
+  <text x="512" y="527" font-size="18" fill="#1B2B3A" xml:space="preserve">2 加入金鑰</text>
+  <rect x="888" y="436" width="240" height="98" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="904" y="461" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(914.08 471.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="966" y="478.7" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">Apps Script</text>
+  <text x="966" y="506.7" font-size="18" fill="#506274" xml:space="preserve">核對金鑰</text>
+  <path d="M348 485 L450 485" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <rect x="356.98" y="449.76" width="84.04" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="399" y="468.12" font-size="17" font-weight="600" fill="#1D5FBF" text-anchor="middle" xml:space="preserve">沒有金鑰</text>
+  <path d="M762 485 L882 485" fill="none" stroke="#B4560B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-cf)"/>
+  <rect x="779.98" y="449.76" width="84.04" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="822" y="468.12" font-size="17" font-weight="600" fill="#B4560B" text-anchor="middle" xml:space="preserve">附上金鑰</text>
+  <g transform="translate(49 597) scale(1.000)" fill="none" stroke="#B4560B" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <text x="82" y="616" font-size="19" font-weight="600" fill="#B4560B" xml:space="preserve">本機的金鑰放 .dev.vars，正式網站使用 Secrets，都不放進 public 資料夾</text>
 </svg>

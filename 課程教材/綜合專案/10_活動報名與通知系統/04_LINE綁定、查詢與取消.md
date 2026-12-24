@@ -32,7 +32,7 @@ function testMyRegistration() {
 
 網頁報名的人和 LINE 上的人，程式怎麼知道是同一個人？答案是**綁定**：
 
-![用確認信中的編號與信箱綁定 LINE 帳號](../../共用資源/diagrams/line-bind.svg)
+![報名編號與電子郵件都相符時，程式才把 LINE 的 userId 寫入該筆報名](../../共用資源/diagrams/line-bind.svg)
 
 [`code/12-line-registration.gs`](./code/12-line-registration.gs) 的指令（想自己寫一遍，用[提示詞 04](./prompts/04-line-and-automation.md)）：
 

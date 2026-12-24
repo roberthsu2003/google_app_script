@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">LINE 事件的驗證過程</title>
+  <desc id="desc">LINE 用頻道金鑰產生簽章並送到 Cloudflare Worker。Worker 重新計算並比對，不符就回傳 401；相符才附上轉送憑證交給 Apps Script 再次核對。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#B3261E"/></marker><marker id="m-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#067A3C"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">確認訊息真的來自 LINE，才交給程式處理</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">簽章像封條，內容被改過或金鑰不同時就對不上</text>
+  <rect x="48" y="176" width="262" height="130" rx="14" fill="#FFFFFF" stroke="#7FD3A2" stroke-width="1.8"/>
+  <rect x="64" y="192" width="48" height="48" rx="12" fill="#067A3C"/>
+  <g transform="translate(74.08 202.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h18v12.5H11l-5 4v-4H3z"/><path d="M7.5 9h9M7.5 12.5h6"/></g>
+  <text x="126" y="224.2" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">LINE 平台</text>
+  <text x="126" y="249.2" font-size="16" fill="#506274" xml:space="preserve">事件內容</text>
+  <text x="126" y="273.2" font-size="16" fill="#506274" xml:space="preserve">＋簽章（Signature）</text>
+  <rect x="382" y="130" width="420" height="222" rx="16" fill="#FDF0E3" stroke="#EBB98A" stroke-width="1.8"/>
+  <g transform="translate(400 150) scale(1.333)" fill="none" stroke="#B4560B" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.3 8.5-8 10-4.7-1.5-8-5-8-10v-6z"/><path d="M8.3 12l2.6 2.6 4.8-5"/></g>
+  <text x="444" y="173" font-size="21" font-weight="700" fill="#B4560B" xml:space="preserve">Cloudflare Worker</text>
+  <rect x="402" y="200" width="176" height="74" rx="10" fill="#FFFFFF" stroke="#EBB98A" stroke-width="1.5"/>
+  <text x="490" y="231" font-size="17" font-weight="600" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">收到的簽章</text>
+  <text x="490" y="258" font-size="18" font-weight="700" fill="#067A3C" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">k8Qf…=</text>
+  <rect x="606" y="200" width="176" height="74" rx="10" fill="#FFFFFF" stroke="#EBB98A" stroke-width="1.5"/>
+  <text x="694" y="231" font-size="17" font-weight="600" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">自己算的簽章</text>
+  <text x="694" y="258" font-size="18" font-weight="700" fill="#067A3C" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">k8Qf…=</text>
+  <text x="592" y="244" font-size="26" font-weight="700" fill="#B4560B" text-anchor="middle" xml:space="preserve">=</text>
+  <text x="592" y="316" font-size="17" font-weight="600" fill="#B4560B" text-anchor="middle" xml:space="preserve">用 LINE_CHANNEL_SECRET 計算並比對</text>
+  <rect x="920" y="176" width="232" height="130" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="936" y="192" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(946.08 202.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="998" y="222.7" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">Apps Script</text>
+  <text x="998" y="249.2" font-size="17" fill="#506274" xml:space="preserve">核對轉送憑證</text>
+  <text x="998" y="274.7" font-size="17" fill="#506274" xml:space="preserve">再處理事件</text>
+  <path d="M316 241 L376 241" fill="none" stroke="#067A3C" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-line)"/>
+  <path d="M808 241 L914 241" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <text x="861" y="220" font-size="17" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">相符</text>
+  <path d="M592 358 L592 414" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
+  <rect x="567.49" y="371.76" width="49.02" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="592" y="390.12" font-size="17" font-weight="600" fill="#B3261E" text-anchor="middle" xml:space="preserve">不符</text>
+  <rect x="452" y="420" width="280" height="84" rx="14" fill="#FFFFFF" stroke="#E9A9A4" stroke-width="1.8"/>
+  <rect x="468" y="438" width="48" height="48" rx="12" fill="#B3261E"/>
+  <g transform="translate(478.08 448.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <text x="530" y="456.45" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">拒絕：401</text>
+  <text x="530" y="482.95" font-size="17" fill="#506274" xml:space="preserve">不會進入 Apps Script</text>
+  <rect x="48" y="420" width="330" height="84" rx="14" fill="#FFFFFF" stroke="#E9A9A4" stroke-width="1.8"/>
+  <rect x="64" y="438" width="48" height="48" rx="12" fill="#B3261E"/>
+  <g transform="translate(74.08 448.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.8" r="4.3"/><path d="M3.8 21c.6-4.6 4-6.8 8.2-6.8s7.6 2.2 8.2 6.8"/></g>
+  <text x="126" y="456.45" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">偽造的請求</text>
+  <text x="126" y="482.95" font-size="17" fill="#506274" xml:space="preserve">沒有正確的頻道金鑰</text>
+  <path d="M213 414 L213 352 Q213 340 225 340 L328 340 Q340 340 340 328 L340 302 Q340 290 352 290 L376 290" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m-bad)"/>
+  <text x="806" y="446" font-size="18" fill="#506274" xml:space="preserve">Apps Script 讀不到簽章標頭，</text>
+  <text x="806" y="474" font-size="18" fill="#506274" xml:space="preserve">所以由 Worker 先檢查。</text>
+  <g transform="translate(49 533) scale(1.000)" fill="none" stroke="#22406B" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <text x="82" y="552" font-size="19" font-weight="600" fill="#22406B" xml:space="preserve">正式使用時，保持 Apps Script 的教學直連關閉</text>
+</svg>

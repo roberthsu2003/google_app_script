@@ -1,34 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 700" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
-  <title id="title">表單送出後的自動處理流程</title>
-  <desc id="desc">有人送出表單後，handleFormSubmit 產生報名編號，判斷同場次正取是否未滿：未滿就正取並寄確認信，已滿就候補並寄候補通知。接著寫回報名編號、狀態、通知時間；場次額滿就從表單選項移除，全部額滿就關閉表單。</desc>
-  <rect width="100%" height="100%" fill="#FFFFFF" />
-  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
-  <rect x="370" y="24" width="240" height="54" rx="27" fill="#eef2f6" stroke="#a8bccc" stroke-width="2"/>
-  <text x="490" y="58" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">有人送出表單</text>
-  <path d="M490 78 L490 112" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="522" y="85" width="196" height="22" rx="6" fill="#f8fafc"/>
-  <text x="620" y="100" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="16" text-anchor="middle" fill="#4a6178">handleFormSubmit(e)</text>
-  <rect x="300" y="116" width="380" height="60" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="490" y="153" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">1. 產生報名編號 A0001</text>
-  <path d="M490 176 L490 206" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <polygon points="490,208.0 660.0,262 490,316.0 320.0,262" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
-  <text x="490" y="269" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c" font-weight="700">2. 同場次正取未滿？</text>
-  <rect x="40" y="352" width="300" height="60" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
-  <text x="190" y="389" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">正取 → 寄確認信</text>
-  <rect x="640" y="352" width="300" height="60" rx="12" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
-  <text x="790" y="389" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">候補 → 寄候補通知</text>
-  <path d="M330 262 L190 262 L190 348" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="244" y="234" width="31" height="24" rx="6" fill="#f8fafc"/>
-  <text x="260" y="250" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">是</text>
-  <path d="M650 262 L790 262 L790 348" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="704" y="234" width="31" height="24" rx="6" fill="#f8fafc"/>
-  <text x="720" y="250" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" text-anchor="middle" fill="#4a6178">否</text>
-  <rect x="240" y="468" width="500" height="60" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="490" y="505" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">3. 寫回：報名編號、狀態、通知時間</text>
-  <path d="M190 412 L190 440 L420 440 L420 464" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <path d="M790 412 L790 440 L560 440 L560 464" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <path d="M490 528 L490 560" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="200" y="564" width="580" height="96" rx="12" fill="#fde2e1" stroke="#d98b8b" stroke-width="2"/>
-  <text x="490" y="604" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">4. 場次額滿 → 從表單選項移除</text>
-  <text x="490" y="634" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">全部額滿 → 關閉表單</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">表單送出後的處理流程</title>
+  <desc id="desc">收到表單後產生報名編號，同場次正取未滿三人就列為正取，否則列為候補。程式寫回狀態並寄信，候補也滿時從表單移除該場次。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#B3261E"/></marker><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker><marker id="m-mail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#9A6700"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">有人送出報名後，程式自動完成這些工作</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">範例設定：每場正取 3 人，候補 2 人</text>
+  <rect x="48" y="128" width="270" height="96" rx="14" fill="#FFFFFF" stroke="#C1A9E8" stroke-width="1.8"/>
+  <rect x="64" y="152" width="48" height="48" rx="12" fill="#6B3FB5"/>
+  <g transform="translate(74.08 162.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 8h.01M11 8h5.5M8 12h.01M11 12h5.5M8 16h.01M11 16h5.5"/></g>
+  <text x="126" y="170.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">表單送出</text>
+  <text x="126" y="198.06" font-size="18" fill="#506274" xml:space="preserve">選擇上午場</text>
+  <rect x="396" y="128" width="330" height="96" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="412" y="152" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(422.08 162.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="474" y="170.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">產生報名編號</text>
+  <text x="474" y="198.06" font-size="18" fill="#506274" xml:space="preserve">第四位取得 A0004</text>
+  <path d="M324 176 L390 176" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <path d="M561 258L735 322L561 386L387 322Z" fill="#FFF6DB" stroke="#E6CB7A" stroke-width="2"/>
+  <text x="561" y="316" font-size="19" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">上午場正取</text>
+  <text x="561" y="342" font-size="19" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">未滿 3 人？</text>
+  <path d="M561 228 L561 252" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="48" y="278" width="250" height="88" rx="14" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.8"/>
+  <rect x="64" y="298" width="48" height="48" rx="12" fill="#1B7A43"/>
+  <g transform="translate(74.08 308.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="126" y="316.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">正取</text>
+  <text x="126" y="344.06" font-size="18" fill="#506274" xml:space="preserve">寄報名成功信</text>
+  <path d="M381 322 L304 322" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <rect x="326.745" y="291.76" width="31.51" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="342.5" y="310.12" font-size="17" font-weight="600" fill="#1B7A43" text-anchor="middle" xml:space="preserve">是</text>
+  <rect x="396" y="430" width="330" height="88" rx="14" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.8"/>
+  <rect x="412" y="450" width="48" height="48" rx="12" fill="#9A6700"/>
+  <g transform="translate(422.08 460.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.6 2.2"/></g>
+  <text x="474" y="468.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">候補</text>
+  <text x="474" y="496.06" font-size="18" fill="#506274" xml:space="preserve">寄候補第 1 位通知</text>
+  <path d="M561 390 L561 424" fill="none" stroke="#9A6700" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-mail)"/>
+  <rect x="578.245" y="393.76" width="31.51" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="594" y="412.12" font-size="17" font-weight="600" fill="#9A6700" text-anchor="middle" xml:space="preserve">否</text>
+  <text x="800" y="150" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">寫回「報名資料」</text>
+  <rect x="800" y="166" width="352" height="264" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="800" y="166" width="352" height="44" rx="0" fill="#DCEFE3"/>
+  <text x="850" y="194.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">編號</text>
+  <text x="940" y="194.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">狀態</text>
+  <text x="1066" y="194.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">信件</text>
+  <text x="850" y="238.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">A0001</text>
+  <text x="940" y="238.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">正取</text>
+  <text x="1066" y="238.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">報名成功</text>
+  <text x="850" y="282.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">A0002</text>
+  <text x="940" y="282.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">正取</text>
+  <text x="1066" y="282.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">報名成功</text>
+  <text x="850" y="326.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">A0003</text>
+  <text x="940" y="326.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">正取</text>
+  <text x="1066" y="326.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">報名成功</text>
+  <text x="850" y="370.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">A0004</text>
+  <rect x="900" y="342" width="80" height="44" rx="0" fill="#FFF6DB"/>
+  <text x="940" y="370.48" font-size="18" font-weight="700" fill="#9A6700" text-anchor="middle" xml:space="preserve">候補</text>
+  <text x="1066" y="370.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">候補第 1 位</text>
+  <text x="850" y="414.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">A0005</text>
+  <rect x="900" y="386" width="80" height="44" rx="0" fill="#FFF6DB"/>
+  <text x="940" y="414.48" font-size="18" font-weight="700" fill="#9A6700" text-anchor="middle" xml:space="preserve">候補</text>
+  <text x="1066" y="414.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">候補第 2 位</text>
+  <path d="M800 210h352M800 254h352M800 298h352M800 342h352M800 386h352M900 166v264M980 166v264" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <path d="M173 372 L173 548 Q173 560 185 560 L738 560 Q750 560 750 548 L750 312 Q750 300 762 300 L794 300" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <path d="M732 474 L762 474 Q774 474 774 462 L774 376 Q774 364 784 364 L794 364" fill="none" stroke="#9A6700" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-mail)"/>
+  <rect x="800" y="484" width="352" height="108" rx="14" fill="#FFFFFF" stroke="#E9A9A4" stroke-width="1.8"/>
+  <rect x="816" y="500" width="48" height="48" rx="12" fill="#B3261E"/>
+  <g transform="translate(826.08 510.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <text x="878" y="532.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">候補也滿了</text>
+  <text x="878" y="560.06" font-size="18" fill="#506274" xml:space="preserve">從表單移除上午場選項</text>
+  <path d="M976 434 L976 478" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
+  <rect x="48" y="618" width="1104" height="56" rx="12" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <g transform="translate(67 633) scale(1.083)" fill="none" stroke="#22406B" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <text x="108" y="653" font-size="20" font-weight="600" fill="#22406B" xml:space="preserve">用鎖定服務（LockService）一次處理一筆，避免兩個人同時取得最後一個名額</text>
 </svg>

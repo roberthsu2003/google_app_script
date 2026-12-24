@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">儲存程式與更新部署的差別</title>
+  <desc id="desc">儲存或 clasp push 只更新編輯器中的程式，網址仍執行版本 1。編輯既有部署並選擇新版本後，同一個網址才執行版本 2。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#B3261E"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">程式改好了，網址為什麼還是舊結果？</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">網頁應用程式（Web App）執行的是「部署時的版本」</text>
+  <text x="48" y="142" font-size="21" font-weight="700" fill="#B3261E" xml:space="preserve">只儲存或 clasp push</text>
+  <text x="48" y="384" font-size="21" font-weight="700" fill="#1B7A43" xml:space="preserve">再更新部署版本</text>
+  <rect x="48" y="160" width="1104" height="158" rx="16" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <rect x="68" y="186" width="290" height="106" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="84" y="202" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(94.08 212.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="146" y="233.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">編輯器的程式</text>
+  <text x="146" y="261.06" font-size="18" fill="#506274" xml:space="preserve">已經改好</text>
+  <rect x="476" y="186" width="290" height="106" rx="14" fill="#FFFFFF" stroke="#E9A9A4" stroke-width="1.8"/>
+  <rect x="492" y="202" width="48" height="48" rx="12" fill="#B3261E"/>
+  <g transform="translate(502.08 212.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19a4.8 4.8 0 0 1-.6-9.6 6 6 0 0 1 11.5 1.3A4.2 4.2 0 0 1 17.5 19z"/></g>
+  <text x="554" y="233.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">部署的版本</text>
+  <text x="554" y="261.06" font-size="18" fill="#506274" xml:space="preserve">仍是版本 1</text>
+  <rect x="884" y="186" width="248" height="106" rx="14" fill="#FFFFFF" stroke="#E9A9A4" stroke-width="1.8"/>
+  <rect x="900" y="202" width="48" height="48" rx="12" fill="#B3261E"/>
+  <g transform="translate(910.08 212.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
+  <text x="962" y="233.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">同一個網址</text>
+  <text x="962" y="261.06" font-size="18" fill="#506274" xml:space="preserve">舊結果</text>
+  <path d="M772 239 L878 239" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
+  <rect x="800.49" y="201.76" width="49.02" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="825" y="220.12" font-size="17" font-weight="600" fill="#B3261E" text-anchor="middle" xml:space="preserve">執行</text>
+  <path d="M364 239H396M438 239H470" stroke="#B3261E" stroke-width="2.4" stroke-dasharray="7 6"/>
+  <g transform="translate(402 224) scale(1.250)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <rect x="48" y="402" width="1104" height="158" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <rect x="68" y="428" width="290" height="106" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="84" y="444" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(94.08 454.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="146" y="475.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">編輯器的程式</text>
+  <text x="146" y="503.06" font-size="18" fill="#506274" xml:space="preserve">已經改好</text>
+  <rect x="476" y="428" width="290" height="106" rx="14" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.8"/>
+  <rect x="492" y="444" width="48" height="48" rx="12" fill="#1B7A43"/>
+  <g transform="translate(502.08 454.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19a4.8 4.8 0 0 1-.6-9.6 6 6 0 0 1 11.5 1.3A4.2 4.2 0 0 1 17.5 19z"/></g>
+  <text x="554" y="475.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">部署的版本</text>
+  <text x="554" y="503.06" font-size="18" fill="#506274" xml:space="preserve">版本 2</text>
+  <rect x="884" y="428" width="248" height="106" rx="14" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.8"/>
+  <rect x="900" y="444" width="48" height="48" rx="12" fill="#1B7A43"/>
+  <g transform="translate(910.08 454.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
+  <text x="962" y="475.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">同一個網址</text>
+  <text x="962" y="503.06" font-size="18" fill="#506274" xml:space="preserve">新結果</text>
+  <path d="M772 481 L878 481" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <rect x="800.49" y="443.76" width="49.02" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="825" y="462.12" font-size="17" font-weight="600" fill="#1B7A43" text-anchor="middle" xml:space="preserve">執行</text>
+  <path d="M364 481 L470 481" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <rect x="383.735" y="443.76" width="66.53" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="417" y="462.12" font-size="17" font-weight="600" fill="#1B7A43" text-anchor="middle" xml:space="preserve">新版本</text>
+  <rect x="232" y="361" width="58.96" height="31" rx="15.5" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="261.48" y="382.26" font-size="16" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">部署</text>
+  <text x="298.96" y="384" font-size="19" fill="#506274" xml:space="preserve">→</text>
+  <rect x="324.96" y="361" width="124.88" height="31" rx="15.5" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="387.4" y="382.26" font-size="16" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">管理部署作業</text>
+  <text x="457.84" y="384" font-size="19" fill="#506274" xml:space="preserve">→</text>
+  <rect x="483.84" y="361" width="58.96" height="31" rx="15.5" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="513.32" y="382.26" font-size="16" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">編輯</text>
+  <text x="550.8" y="384" font-size="19" fill="#506274" xml:space="preserve">→</text>
+  <rect x="576.8" y="361" width="124.88" height="31" rx="15.5" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="639.24" y="382.26" font-size="16" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">版本：新版本</text>
+  <text x="709.68" y="384" font-size="19" fill="#506274" xml:space="preserve">→</text>
+  <rect x="735.68" y="361" width="58.96" height="31" rx="15.5" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="765.16" y="382.26" font-size="16" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">部署</text>
+  <g transform="translate(49 577) scale(1.000)" fill="none" stroke="#9A6700" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="596" font-size="19" font-weight="600" fill="#9A6700" xml:space="preserve">選「新增部署作業」會得到另一個網址，網站與 LINE 的設定就要跟著改</text>
+</svg>

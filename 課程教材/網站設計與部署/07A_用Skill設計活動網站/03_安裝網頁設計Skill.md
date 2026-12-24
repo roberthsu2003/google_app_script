@@ -22,7 +22,7 @@
 
 ## 分清楚三份文件
 
-![先寫設計規範，再由 Skill 依規範修改網頁，核對功能後才部署，發現問題就補進規範。](../../共用資源/diagrams/design-skill-flow.svg)
+![AGENTS.md、DESIGN.md 與 SKILL.md 各有分工，AI 依規則修改網頁，核對後再自行部署](../../共用資源/diagrams/design-skill-flow.svg)
 
 技能（Skill）是一個資料夾，必備檔案是 `SKILL.md`。Antigravity 先看 Skill 的名稱與說明，判斷和工作有關時才讀取完整內容。
 

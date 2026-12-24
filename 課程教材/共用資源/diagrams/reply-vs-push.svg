@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">LINE 回覆與推播的差別</title>
+  <desc id="desc">回覆由使用者先傳訊息，使用約一分鐘有效且只能用一次的 replyToken，不計入每月額度。推播由程式主動傳送，需要 userId，會計入每月額度。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">回覆（Reply）與推播（Push）</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">先看是誰開始這段對話，再決定使用哪一種</text>
+  <rect x="48" y="120" width="532" height="440" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="72" y="160" font-size="22" font-weight="700" fill="#1B7A43" xml:space="preserve">回覆：使用者先傳訊息</text>
+  <rect x="414.64" y="138" width="141.36" height="31" rx="15.5" fill="#1B7A43"/>
+  <text x="485.32" y="159.26" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">不計入每月額度</text>
+  <rect x="620" y="120" width="532" height="440" rx="16" fill="#FFF6DB" stroke="#E6CB7A" stroke-width="1.5"/>
+  <text x="644" y="160" font-size="22" font-weight="700" fill="#9A6700" xml:space="preserve">推播：程式主動傳送</text>
+  <rect x="1003.12" y="138" width="124.88" height="31" rx="15.5" fill="#9A6700"/>
+  <text x="1065.56" y="159.26" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">計入每月額度</text>
+  <rect x="72" y="188" width="240" height="346" rx="26" fill="#1B2B3A"/>
+  <rect x="80" y="196" width="224" height="330" rx="19" fill="#DCE7F1"/>
+  <rect x="80" y="196" width="224" height="42" rx="19" fill="#FFFFFF"/>
+  <rect x="80" y="220" width="224" height="18" rx="0" fill="#FFFFFF"/>
+  <text x="192" y="224" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">活動小幫手</text>
+  <rect x="183.845" y="252" width="108.155" height="40.65" rx="14" fill="#A9EBC2"/>
+  <text x="197.845" y="278.36" font-size="17" fill="#1B2B3A" xml:space="preserve">查詢 E003</text>
+  <rect x="92" y="304.65" width="166.04" height="89.95" rx="14" fill="#FFFFFF"/>
+  <text x="106" y="331.01" font-size="17" fill="#1B2B3A" xml:space="preserve">LINE 機器人開發</text>
+  <text x="106" y="355.66" font-size="17" fill="#1B2B3A" xml:space="preserve">台中教室B</text>
+  <text x="106" y="380.31" font-size="17" fill="#1B2B3A" xml:space="preserve">已額滿</text>
+  <rect x="644" y="188" width="240" height="346" rx="26" fill="#1B2B3A"/>
+  <rect x="652" y="196" width="224" height="330" rx="19" fill="#DCE7F1"/>
+  <rect x="652" y="196" width="224" height="42" rx="19" fill="#FFFFFF"/>
+  <rect x="652" y="220" width="224" height="18" rx="0" fill="#FFFFFF"/>
+  <text x="764" y="224" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">活動小幫手</text>
+  <rect x="664" y="252" width="130" height="89.95" rx="14" fill="#FFFFFF"/>
+  <text x="678" y="278.36" font-size="17" fill="#1B2B3A" xml:space="preserve">明天有活動</text>
+  <text x="678" y="303.01" font-size="17" fill="#1B2B3A" xml:space="preserve">試算表自動化</text>
+  <text x="678" y="327.66" font-size="17" fill="#1B2B3A" xml:space="preserve">台北教室A</text>
+  <rect x="664" y="353.95" width="130" height="40.65" rx="14" fill="#FFFFFF"/>
+  <text x="678" y="380.31" font-size="17" fill="#1B2B3A" xml:space="preserve">記得攜帶筆電</text>
+  <rect x="334" y="188" width="224" height="76" rx="10" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="350" y="217" font-size="16" fill="#506274" xml:space="preserve">需要</text>
+  <text x="350" y="246" font-size="19" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">replyToken</text>
+  <rect x="334" y="276" width="224" height="76" rx="10" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="350" y="305" font-size="16" fill="#506274" xml:space="preserve">期限</text>
+  <text x="350" y="334" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">約 1 分鐘內</text>
+  <rect x="334" y="364" width="224" height="76" rx="10" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="350" y="393" font-size="16" fill="#506274" xml:space="preserve">次數</text>
+  <text x="350" y="422" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">只能用一次</text>
+  <rect x="334" y="452" width="224" height="76" rx="10" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="350" y="481" font-size="16" fill="#506274" xml:space="preserve">函式</text>
+  <text x="350" y="510" font-size="19" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">lineReply()</text>
+  <rect x="906" y="188" width="224" height="76" rx="10" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.5"/>
+  <text x="922" y="217" font-size="16" fill="#506274" xml:space="preserve">需要</text>
+  <text x="922" y="246" font-size="19" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">userId</text>
+  <rect x="906" y="276" width="224" height="76" rx="10" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.5"/>
+  <text x="922" y="305" font-size="16" fill="#506274" xml:space="preserve">期限</text>
+  <text x="922" y="334" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">沒有回覆期限</text>
+  <rect x="906" y="364" width="224" height="76" rx="10" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.5"/>
+  <text x="922" y="393" font-size="16" fill="#506274" xml:space="preserve">額度</text>
+  <text x="922" y="422" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">依帳號方案</text>
+  <rect x="906" y="452" width="224" height="76" rx="10" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.5"/>
+  <text x="922" y="481" font-size="16" fill="#506274" xml:space="preserve">函式</text>
+  <text x="922" y="510" font-size="19" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">linePush()</text>
+  <g transform="translate(49 587) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="606" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">能回覆就用回覆。活動提醒這類沒有人先傳訊息的情況，才使用推播</text>
+  <g transform="translate(49 621) scale(1.000)" fill="none" stroke="#506274" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="640" font-size="19" font-weight="600" fill="#506274" xml:space="preserve">每次最多傳送 5 則訊息</text>
+</svg>

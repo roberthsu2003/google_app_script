@@ -1,33 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 484" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
-  <title id="title">MCP 還是 Apps Script？</title>
-  <desc id="desc">只做一次或每次狀況不同，用 MCP 對話處理；要定時或在事件發生時自動執行，用 Apps Script 觸發器；要給別人用，用 Apps Script Web App；要每次結果都一樣、可以追蹤，用 Apps Script。</desc>
-  <rect width="100%" height="100%" fill="#FFFFFF" />
-  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
-  <rect x="30" y="170" width="180" height="64" rx="12" fill="#eef2f6" stroke="#a8bccc" stroke-width="2"/>
-  <text x="120" y="209" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" text-anchor="middle" fill="#15304c">這件工作……</text>
-  <rect x="280" y="30" width="360" height="64" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="460" y="69" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">只做一次、或每次狀況都不同？</text>
-  <rect x="710" y="30" width="260" height="64" rx="12" fill="#fff4d1" stroke="#d9b44a" stroke-width="2"/>
-  <text x="840" y="69" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">MCP（對話處理）</text>
-  <path d="M210 202 L276 62" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <path d="M640 62 L706 62" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="280" y="130" width="360" height="64" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="460" y="169" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">要定時、或事件發生時自動執行？</text>
-  <rect x="710" y="130" width="260" height="64" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
-  <text x="840" y="169" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">Apps Script（觸發器）</text>
-  <path d="M210 202 L276 162" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <path d="M640 162 L706 162" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="280" y="230" width="360" height="64" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="460" y="269" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">要給別人用（網頁、LINE）？</text>
-  <rect x="710" y="230" width="260" height="64" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
-  <text x="840" y="269" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">Apps Script（Web App）</text>
-  <path d="M210 202 L276 262" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <path d="M640 262 L706 262" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <rect x="280" y="330" width="360" height="64" rx="12" fill="#ffffff" stroke="#a8bccc" stroke-width="2"/>
-  <text x="460" y="369" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">要每次結果都一樣、可以追蹤？</text>
-  <rect x="710" y="330" width="260" height="64" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
-  <text x="840" y="369" font-family="system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="19" text-anchor="middle" fill="#15304c">Apps Script</text>
-  <path d="M210 202 L276 362" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <path d="M640 362 L706 362" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
-  <text x="500" y="464" text-anchor="middle" fill="#315474" font-size="16">模型情境協定（MCP）</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">選擇 MCP 或 Apps Script</title>
+  <desc id="desc">需要定時執行、給別人使用或每次結果一致時選 Apps Script，否則可用 MCP 對話處理一次性工作。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-ai" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#6B3FB5"/></marker><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">這件工作該用對話，還是寫成程式？</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">從上往下回答，遇到第一個「是」就能決定</text>
+  <rect x="48" y="122" width="500" height="98" rx="14" fill="#FFF6DB" stroke="#E6CB7A" stroke-width="1.8"/>
+  <rect x="66" y="147" width="48" height="48" rx="12" fill="#9A6700"/>
+  <g transform="translate(76.08 157.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.6 2.2"/></g>
+  <text x="132" y="165" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">需要定時或自動執行嗎？</text>
+  <text x="132" y="195" font-size="17" fill="#506274" xml:space="preserve">例如：每天早上寄出活動提醒</text>
+  <path d="M554 171 L758 171" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="639.215" y="139.32" width="33.57" height="27.36" rx="6" fill="#FFFFFF"/>
+  <text x="656" y="159.84" font-size="19" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">是</text>
+  <path d="M298 223 L298 244" fill="none" stroke="#6B3FB5" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-ai)"/>
+  <rect x="48" y="248" width="500" height="98" rx="14" fill="#FFF6DB" stroke="#E6CB7A" stroke-width="1.8"/>
+  <rect x="66" y="273" width="48" height="48" rx="12" fill="#9A6700"/>
+  <g transform="translate(76.08 283.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.8" r="4.3"/><path d="M3.8 21c.6-4.6 4-6.8 8.2-6.8s7.6 2.2 8.2 6.8"/></g>
+  <text x="132" y="291" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">要給別人使用嗎？</text>
+  <text x="132" y="321" font-size="17" fill="#506274" xml:space="preserve">例如：學員在 LINE 查詢自己的報名</text>
+  <path d="M554 297 L758 297" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="639.215" y="265.32" width="33.57" height="27.36" rx="6" fill="#FFFFFF"/>
+  <text x="656" y="285.84" font-size="19" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">是</text>
+  <path d="M298 349 L298 370" fill="none" stroke="#6B3FB5" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-ai)"/>
+  <rect x="48" y="374" width="500" height="98" rx="14" fill="#FFF6DB" stroke="#E6CB7A" stroke-width="1.8"/>
+  <rect x="66" y="399" width="48" height="48" rx="12" fill="#9A6700"/>
+  <g transform="translate(76.08 409.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="132" y="417" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">每次都要用相同規則嗎？</text>
+  <text x="132" y="447" font-size="17" fill="#506274" xml:space="preserve">例如：依固定條件計算報名率</text>
+  <path d="M554 423 L758 423" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="639.215" y="391.32" width="33.57" height="27.36" rx="6" fill="#FFFFFF"/>
+  <text x="656" y="411.84" font-size="19" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">是</text>
+  <path d="M298 475 L298 508" fill="none" stroke="#6B3FB5" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-ai)"/>
+  <text x="318" y="238" font-size="17" font-weight="700" fill="#6B3FB5" xml:space="preserve">否</text>
+  <text x="318" y="364" font-size="17" font-weight="700" fill="#6B3FB5" xml:space="preserve">否</text>
+  <text x="318" y="494" font-size="17" font-weight="700" fill="#6B3FB5" xml:space="preserve">否</text>
+  <rect x="764" y="122" width="388" height="350" rx="16" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="786" y="144" width="56" height="56" rx="12" fill="#22406B"/>
+  <g transform="translate(797.76 155.76) scale(1.353)" fill="none" stroke="#FFFFFF" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="858" y="170" font-size="24" font-weight="700" fill="#22406B" xml:space="preserve">Apps Script</text>
+  <text x="858" y="198" font-size="18" fill="#506274" xml:space="preserve">把步驟寫成程式</text>
+  <g transform="translate(789 239) scale(0.917)" fill="none" stroke="#22406B" stroke-width="3.01" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="824" y="257" font-size="19" fill="#1B2B3A" xml:space="preserve">不用你在場也能執行</text>
+  <g transform="translate(789 287) scale(0.917)" fill="none" stroke="#22406B" stroke-width="3.01" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="824" y="305" font-size="19" fill="#1B2B3A" xml:space="preserve">別人可從網頁或 LINE 使用</text>
+  <g transform="translate(789 335) scale(0.917)" fill="none" stroke="#22406B" stroke-width="3.01" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="824" y="353" font-size="19" fill="#1B2B3A" xml:space="preserve">相同資料會得到相同計算結果</text>
+  <g transform="translate(789 383) scale(0.917)" fill="none" stroke="#22406B" stroke-width="3.01" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="824" y="401" font-size="19" fill="#1B2B3A" xml:space="preserve">可以查看執行記錄</text>
+  <rect x="48" y="512" width="1104" height="98" rx="16" fill="#F1EBFB" stroke="#C1A9E8" stroke-width="1.8"/>
+  <rect x="68" y="537" width="48" height="48" rx="12" fill="#6B3FB5"/>
+  <g transform="translate(78.08 547.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.1 6.9L20 12l-6.9 2.1L11 21l-2.1-6.9L2 12l6.9-2.1zM19.5 2.5v4M17.5 4.5h4"/></g>
+  <text x="134" y="553" font-size="21" font-weight="700" fill="#6B3FB5" xml:space="preserve">模型情境協定（MCP）：用對話處理</text>
+  <text x="134" y="583" font-size="18" fill="#506274" xml:space="preserve">適合臨時整理信件、比較活動等工作，結果由你逐項核對</text>
+  <g transform="translate(49 625) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="644" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">也可以先用 MCP 試做一次，確認流程後再寫成 Apps Script</text>
 </svg>
