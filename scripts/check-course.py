@@ -24,7 +24,7 @@ def anchors(text):
     return ids
 
 
-docs = {p: p.read_text(encoding='utf-8') for base in ('units', 'resources')
+docs = {p: p.read_text(encoding='utf-8') for base in ('課程教材', 'skills')
         for p in (root / base).rglob('*.md')
         if not {'node_modules', '.wrangler', 'AGENTS.md'}.intersection(p.parts)}
 docs[root / 'README.md'] = (root / 'README.md').read_text(encoding='utf-8')
@@ -49,7 +49,7 @@ for path, text in docs.items():
     check(not code, path, '程式碼區塊未關閉')
     check(text.count('<details>') == text.count('</details>'), path, '折疊區塊不成對')
 
-for unit in sorted((root / 'units').glob('[0-9][0-9]-*')):
+for unit in sorted(p for p in (root / '課程教材').glob('*/*') if re.match(r'\d\d[A-Z]?_', p.name)):
     pages = sorted(unit.glob('[0-9][0-9]_*.md'))
     home = unit / 'README.md'
     full = '\n'.join(docs[p] for p in [home, *pages])
@@ -73,7 +73,7 @@ for unit in sorted((root / 'units').glob('[0-9][0-9]-*')):
         if page not in practice:
             diagnostic = '自我檢核' in page.name
             label = '除錯提示詞' if diagnostic else '自學提示詞'
-            tool = 'Gemini' if unit.name.startswith('01-') else 'Antigravity App'
+            tool = 'Gemini' if unit.name.startswith('01_') else 'Antigravity App'
             first = text.split('\n## ', 1)[0]
             prompt = re.search(r'\*\*' + label + r'\*\*([^\n]+)\s*```text\n(.+?)\n```\s*\*\*自己核對\*\*[^\n]+',
                                first, re.S)
@@ -94,7 +94,7 @@ for unit in sorted((root / 'units').glob('[0-9][0-9]-*')):
                 check(f'[{label}](./{pages[index + offset].name})' in text,
                       page, f'{label}目的地錯誤')
 
-images = list((root / 'resources/diagrams').glob('*.svg'))
+images = list((root / '課程教材/共用資源/diagrams').glob('*.svg'))
 for path in images:
     svg = ElementTree.parse(path).getroot()
     for key, expected in [('width', '100%'), ('height', '100%'),

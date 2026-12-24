@@ -1,16 +1,21 @@
 // 只在本機解析教學程式，使用模擬服務檢查客服流程，不會寄信、上傳或推播。
 import { readFileSync, readdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, basename } from 'node:path';
 import { Script, runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 
 const read = file => readFileSync(file, 'utf8');
-const units = readdirSync('units').filter(name => /^\d\d-/.test(name)).sort();
+// 單元分散在各部資料夾，依單元編號排序。07A 沒有指令碼，不列入。
+const root = '課程教材';
+const units = readdirSync(root, { withFileTypes: true }).filter(part => part.isDirectory())
+  .flatMap(part => readdirSync(join(root, part.name)).map(name => join(root, part.name, name)))
+  .filter(path => /^\d\d_/.test(basename(path)))
+  .sort((a, b) => basename(a).localeCompare(basename(b)));
 const project = new Map();
 let count = 0;
 for (const unit of units) {
-  const folder = join('units', unit);
-  const number = Number(unit.slice(0, 2));
+  const folder = unit;
+  const number = Number(basename(unit).slice(0, 2));
   for (const path of readdirSync(folder, { recursive: true })) {
     if (!path.endsWith('.gs')) continue;
     const file = join(folder, path);
@@ -71,7 +76,7 @@ for (const moved of [false, true]) {
     REG_CONFIG: { sessions: { 測試場: 2 } },
     getColumnMap: () => Object.fromEntries(headers.map((name, i) => [name, i + 1])),
   };
-  runInNewContext(read('units/04-triggers-and-forms/code/04-form-auto-reply.gs'), context);
+  runInNewContext(read('課程教材/辦公自動化/04_觸發器與Google表單/code/04-form-auto-reply.gs'), context);
   context.sendMail = () => {};
   context.updateSessionChoices = () => {};
   let writes = 0;

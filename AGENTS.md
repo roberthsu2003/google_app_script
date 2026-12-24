@@ -4,22 +4,25 @@
 
 ## 課程原則
 - 全部使用繁體中文
-- 由淺至深：單元 00 → 10 為主線，後面單元會重複使用前面單元的共用函式（`gemini.gs`、`line.gs`）；單元 11 為選修延伸，Supabase PostgreSQL 為單元 07 後的選修實驗
+- 由淺至深：單元 00 → 10 為主線，後面單元會重複使用前面單元的共用函式（`gemini.gs`、`line.gs`）；單元 07A（用 Skill 設計活動網站）與單元 11 為選修延伸，Supabase PostgreSQL 為單元 07 後的選修實驗
 - 學生不需要會 JavaScript，但要懂基本觀念；範例程式以「AI 產生 → 學生讀懂、修改」的方式教學，每個實作都附 AI 提示詞
 - 每個單元都要有實作成品，並可讓學生自學（步驟完整、附自我檢核）
 - 教材同時是**上課講義**，學員多為上班族：範例與練習優先使用職場情境（報表、催款、請假、會議、客服…）
 - 每個單元都有「課堂練習（三選一）」：3 題職場情境，學生上課選 1 題做；每題含情境、要做出、AI 提示詞、完成標準；原有 `exercises/` 為課後練習
-- 單元 00～01 用複製貼上；**單元 02 起一律用 Antigravity + clasp**，見 `resources/clasp-sync.md`。課程資料夾 `gas-course` 是 Node.js 小專案（只為安裝 clasp，範本在 `resources/clasp-starter/`），用 `npm run new -- <資料夾> <指令碼ID>` 建立專案資料夾（本機副檔名維持 `.gs`）。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`、`unit11`；單元 05、07～10 共用 `event-system`；單元 05 課堂練習用 `unit05-practice`。單元 README 的建立專案步驟寫成「建立試算表 → 複製指令碼 ID → `npm run new` → 複製 `.gs` → `clasp push`」；沿用專案時先 `clasp pull` 再複製檔案。AI 不可自行 `clasp push`；push 不等於部署
+- 單元 00～01 用複製貼上；**單元 02 起一律用 Antigravity + clasp**，見 `課程教材/共用資源/clasp-sync.md`。課程資料夾 `gas-course` 是 Node.js 小專案（只為安裝 clasp，範本在 `課程教材/共用資源/clasp-starter/`），用 `npm run new -- <資料夾> <指令碼ID>` 建立專案資料夾（本機副檔名維持 `.gs`）。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`、`unit11`；單元 05、07～10 共用 `event-system`；單元 05 課堂練習用 `unit05-practice`。單元 README 的建立專案步驟寫成「建立試算表 → 複製指令碼 ID → `npm run new` → 複製 `.gs` → `clasp push`」；沿用專案時先 `clasp pull` 再複製檔案。AI 不可自行 `clasp push`；push 不等於部署
 - AI 工具：單元 00～01 用 Gemini 對話產生程式；單元 02 起用 Google Antigravity 的 AI 直接修改檔案，Antigravity 也是單元 11 的 MCP 用戶端。教材不使用、不提及 Claude 等其他 AI 產品
 - 必須整合 Antigravity App 與 Cloudflare（event-web 獨立安裝 Wrangler，Static Assets 搭配 Worker 轉送 GAS，D1 儲存每日統計）與 LINE（Messaging API，LINE Notify 已停止服務）
 
-- 授課採老師講解示範、學生用 AI 跟做、核對結果、再獨立練習，見 resources/teaching-guide.md
+- 授課採老師講解示範、學生用 AI 跟做、核對結果、再獨立練習，見 `課程教材/共用資源/teaching-guide.md`
 
 ## 教材結構
 
-- `units/XX-name/README.md` 是單元入口。單元須涵蓋核心觀念、實作、課堂練習、常見問題與自我檢核。課後練習只在自我檢核下方放一行連結。
-- `units/XX-name/` 下的 `prompts/`、`code/`、`exercises/` 分別存放提示詞、參考程式碼（`.gs`）與課後練習。
-- `resources/` 存放共用圖解、提示詞指南、JavaScript 觀念速查、除錯指南與名詞解釋。
+- 教材採三層結構：`課程教材/<部>/<編號_單元>/`。七個部依序為開始之前、辦公自動化、API與AI、網站設計與部署、LINE機器人、綜合專案、延伸學習。`課程教材/README.md` 與每個部的 `README.md` 是導覽頁，新增或改名單元時要同步更新。
+- 單元編號固定不變，全文以「單元 05」這類編號互相引用。插入選修單元時用字母後綴，例如 `07A`，不重編後面的單元。
+- `課程教材/<部>/<編號_單元>/README.md` 是單元入口，標題下方放「課程首頁、教材總覽、部、單元」導覽列。單元須涵蓋核心觀念、實作、課堂練習、常見問題與自我檢核。課後練習只在自我檢核下方放一行連結。
+- 單元資料夾下的 `prompts/`、`code/`、`exercises/` 分別存放提示詞、參考程式碼（`.gs`）與課後練習。
+- `課程教材/共用資源/` 存放共用圖解、提示詞指南、JavaScript 觀念速查、除錯指南、名詞解釋、`clasp-starter` 與 `event-web` 範本。
+- `skills/` 存放可複製到 `gas-course/.agents/skills/` 的 Antigravity Skill。`event-web-design` 規範活動網站的修改範圍，`design_md` 協助產生設計規範。
 
 ## 教學文件撰寫與設計規範
 
@@ -29,8 +32,8 @@
 
 - 系統架構、資料流向、觀念對比、階層關係、服務互動、事件順序或操作步驟若用圖更清楚，就主動在相關段落加入圖解。例如介紹表單提交時，畫出誰觸發程式、資料寫到哪裡，以及誰收到通知。
 - 所有圖解一律製作成獨立的可縮放向量圖（SVG）。禁止使用 Mermaid 程式碼區塊或以文字符號拼圖（ASCII Art）。
-- 共用圖解集中存放於 `resources/diagrams/`。單篇專用的新圖可放在文章同層的 `images/`，既有圖檔沿用原路徑。
-- 在 Markdown 中以相對路徑嵌入圖片，替代文字須說明圖意。例如從單元首頁引用共用圖解，可寫成 `![表單提交後的資料處理流程](../../resources/diagrams/form-submit-flow.svg)`。
+- 共用圖解集中存放於 `課程教材/共用資源/diagrams/`。單篇專用的新圖可放在文章同層的 `images/`，既有圖檔沿用原路徑。
+- 在 Markdown 中以相對路徑嵌入圖片，替代文字須說明圖意。例如從單元首頁引用共用圖解，可寫成 `![表單提交後的資料處理流程](../../共用資源/diagrams/form-submit-flow.svg)`。
 
 ### 二、讓向量圖（SVG）在新分頁清楚顯示
 
@@ -62,7 +65,7 @@
 2. **依序命名章節**。用兩位數編號搭配具體主題，例如 `01_核心觀念.md`、`02_建立試算表.md`、`03_同步指令碼.md`。
 3. **標示閱讀位置**。每篇獨立章節頁首放學習進度導覽列，標出目前章節並提供其他章節的跳轉連結。頁尾依序放「⬅️ 上一章」「🏠 回總覽」「下一章 ➔」。首章與末章省略不存在的方向。
 4. **讓必要步驟容易找到**。用編號清單呈現步驟、表格比較差異、引用區塊（`>`）提醒注意事項。進階指令、長程式碼與補充細節可收進 `<details>`，並用 `<summary>` 說明展開後會看到什麼。
-5. **寫完整的相對路徑**。連到資料夾首頁時，連結一律以 `README.md` 結尾。例如從單元首頁返回課程總覽，寫成 `[🏠 回課程總覽](../../README.md)`。不可只寫資料夾名稱、`..` 或以 `/` 結尾。
+5. **寫完整的相對路徑**。連到資料夾首頁時，連結一律以 `README.md` 結尾。例如從單元首頁返回課程總覽，寫成 `[🏠 回課程總覽](../../../README.md)`。不可只寫資料夾名稱、`..` 或以 `/` 結尾。
 6. **驗證所有連結**。拆分或修改後，逐一從來源文件所在位置檢查總覽、章節、前後頁、頁內錨點與圖片路徑。若移動內容，須同步更新引用並確認原有入口仍可使用。
 
 #### 複雜章節的頁首導覽
@@ -77,7 +80,7 @@
 以下以單元 02 第 06 章示範兩種新增的導覽寫法。套用時保留跨章學習進度列，依實際標題調整頁內錨點，並在 GitHub 逐一驗證。
 
 ```markdown
-[課程總覽](../../README.md) › [單元 02 Google 試算表自動化](./README.md) › 06 業績自動整理與統計
+[課程總覽](../../../README.md) › [單元 02 Google 試算表自動化](./README.md) › 06 業績自動整理與統計
 
 <!-- 此處放跨章學習進度列 -->
 
@@ -151,14 +154,20 @@
 - 前端呼叫 GAS Web App 的 POST 使用 `text/plain` 傳送 JSON 字串
 
 ## Gemini 慣例（單元 06 起）
-- 一律使用 `units/06-gemini-api/code/01-gemini.gs` 共用模組（`askGemini`、`askGeminiJson`，options 支援 `system`、`history`）
+- 一律使用 `課程教材/API與AI/06_在AppsScript使用Gemini/code/01-gemini.gs` 共用模組（`askGemini`、`askGeminiJson`，options 支援 `system`、`history`）
 - REST `generateContent`；模型預設 `gemini-flash-latest`，可用指令碼屬性 `GEMINI_MODEL` 覆寫；不寫死特定版本名稱
 - 結構化輸出用 `responseMimeType` + `responseJsonSchema`；不使用 `temperature` 等取樣參數（新模型已棄用）
 - 提醒免費方案資料可能被用於改善產品；對外發送的 AI 內容遵守「人在迴圈中」
 
+## 網頁設計與 Skill 慣例（單元 07A，選修）
+- 設計規範存成 `event-web/DESIGN.md`，不可放進 `public/`。網頁以 CSS 變數對應規範中的顏色，LINE 卡片沿用同一組色碼
+- Skill 只處理外觀，修改範圍限於 `event-web/public/`。不改 Worker、GAS、D1 與金鑰，也不執行部署
+- 改外觀後一律重測單元 07 的範例數字。`npm test` 只檢查 Worker，不能代替畫面驗收
+- 引用第三方 Skill 前先讀內容、確認授權並實測，不以網路排名當作選用依據
+
 ## LINE 與整合專案慣例（單元 08 起）
 - 單元 05 起，Web App 的資料層使用 `getCourseSpreadsheet()`，依指令碼屬性 `COURSE_SPREADSHEET_ID` 開啟試算表。更新既有專案可執行 `saveCourseSpreadsheetId` 保留資料
-- 一律使用 `units/08-line-messaging-api/code/01-line.gs` 共用模組（`lineReply`、`linePush`、`lineLoading`、`textMessage`…），Token 存指令碼屬性 `LINE_TOKEN`
+- 一律使用 `課程教材/LINE機器人/08_LINE官方帳號與MessagingAPI/code/01-line.gs` 共用模組（`lineReply`、`linePush`、`lineLoading`、`textMessage`…），Token 存指令碼屬性 `LINE_TOKEN`
 - 同一個 `doPost` 以 `destination` + `events` 分辨 LINE Webhook 與網頁 API；Apps Script 讀不到標頭，教學直連需手動設 `LINE_LAB_WEBHOOK_ENABLED=true`，`LINE_BOT_USER_ID` 只核對收件帳號。主線透過 Worker 驗證 LINE 簽章，GAS 核對 LINE_RELAY_TOKEN，保持直連關閉
 - 單元 05～10 的檔案會放進同一個 Apps Script 專案：**檔名與全域函式／常數名稱不可重複**；後面單元要改前面的檔案時，提供同名「取代」版本並在 README 標明
 - `replyToken` 為 `'TEST'` 時只印出不送出，用於模擬測試

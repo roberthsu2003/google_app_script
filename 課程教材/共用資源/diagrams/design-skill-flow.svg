@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">用設計規範與技能改版的流程</title>
+  <desc id="desc">先寫設計規範，再套用技能修改網頁，核對功能後自行部署。核對時發現設計問題，回到規範補上規則。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#49617a"/></marker></defs>
+  <text x="40" y="48" font-size="24" font-weight="700" fill="#15304c">依規範修改，核對後再部署</text>
+  <rect x="40" y="90" width="215" height="100" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
+  <text x="147.5" y="133.0" text-anchor="middle" font-size="20" font-weight="700" fill="#15304c">1 設計規範</text>
+  <text x="147.5" y="161.0" text-anchor="middle" font-size="17" font-weight="400" fill="#4a6178">寫下顏色與規則</text>
+  <path d="M257 140 L301 140" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="305" y="90" width="215" height="100" rx="12" fill="#e6f4ea" stroke="#6fae80" stroke-width="2"/>
+  <text x="412.5" y="133.0" text-anchor="middle" font-size="20" font-weight="700" fill="#15304c">2 套用 Skill</text>
+  <text x="412.5" y="161.0" text-anchor="middle" font-size="17" font-weight="400" fill="#4a6178">只改指定網頁</text>
+  <path d="M522 140 L566 140" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="570" y="90" width="215" height="100" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="677.5" y="133.0" text-anchor="middle" font-size="20" font-weight="700" fill="#15304c">3 核對功能</text>
+  <text x="677.5" y="161.0" text-anchor="middle" font-size="17" font-weight="400" fill="#4a6178">搜尋、額滿、手機</text>
+  <path d="M787 140 L831 140" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <rect x="835" y="90" width="215" height="100" rx="12" fill="#e3eefb" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="942.5" y="133.0" text-anchor="middle" font-size="20" font-weight="700" fill="#15304c">4 自行部署</text>
+  <text x="942.5" y="161.0" text-anchor="middle" font-size="17" font-weight="400" fill="#4a6178">更新正式網站</text>
+  <path d="M677 192 L677 255 L147 255 L147 194" fill="none" stroke="#49617a" stroke-width="2.5" marker-end="url(#end)"/>
+  <text x="412" y="288" text-anchor="middle" font-size="18" fill="#4a6178">發現設計問題，先補規範，再改網頁</text>
+</svg>
