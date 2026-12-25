@@ -24,13 +24,20 @@ console.log(fillTemplate('{{姓名}} 的分數是 {{分數}}', { 姓名: '小美
 
 ## B. 讀程式
 
-閱讀 [`code/03-send-notifications.gs`](../code/03-send-notifications.gs)：
+閱讀第 04 章的參考答案 `code/03-send-notifications.gs`：
 
 **B1.** 要把寄件者名稱改成「學務處」、主旨改成「【提醒】繳費截止日 {{截止日}}」，要改哪裡？
 **B2.** 哪一行程式讓「已寄過的人」不會再收到信？
 **B3.** 如果每封信都要副本（CC）給 `accounting@example.com`，要在哪個函式加什麼？
 
 ## C. 實作
+
+操作步驟：
+
+1. C 部分會用到第 04 章參考答案的 `NOTIFY_CONFIG`、`sendOne` 與 `getNotifyRecords`。先用 [`code/03-send-notifications.gs`](../code/03-send-notifications.gs) 取代 `unit03` 中的同名檔案。
+2. 請人工智慧（AI）把新函式寫在 `unit03` 的新檔案，不執行上傳。
+3. 自己執行 `npx clasp push`，重新整理編輯器後測試。
+4. 對答案前，先刪除自己的練習檔，再複製答案檔到 `unit03`，避免函式名稱重複。C1 是修改原有檔案，請依答案說明手動修改。
 
 **C1.** 信件中加入「繳費帳號：台灣銀行（004）012-345678」，並讓金額顯示千分位（1200 → 1,200）。
 
@@ -43,7 +50,7 @@ console.log(fillTemplate('{{姓名}} 的分數是 {{分數}}', { 姓名: '小美
 
 **C5.** 寫 `logInbox()`：把收件匣最近 10 封信的日期、寄件者、主旨、是否未讀，整理到「收件匣摘要」工作表。
 
-**C6.** 寫 `listPdfFiles()`：把「單元03練習/繳費通知單」資料夾中的 PDF 檔名、網址、建立時間，列到「檔案清單」工作表。
+**C6.** 寫 `listPdfFiles()`：把「單元03練習/繳費通知單」資料夾中的 PDF 檔名、網址、建立時間，列到「檔案清單」工作表。先完成第 07 章，資料夾中才會有 PDF。
 
 ## D. 應用
 

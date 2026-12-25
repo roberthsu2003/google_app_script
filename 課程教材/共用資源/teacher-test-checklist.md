@@ -146,7 +146,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 
 ## 單元 03：Gmail、日曆與雲端硬碟 ✉️📅📁
 
-新試算表「單元03練習」，把 `code/` 的 7 個檔案加入專案。
+新試算表「單元03練習」，把 `code/` 的 10 個檔案加入專案。07～09 是課堂練習的參考程式。
 
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
@@ -170,6 +170,9 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | `createSampleTemplate` 📁 | 建立範本文件；指令碼屬性出現 `TEMPLATE_ID` |
 | ☐ | `generatePdfs` 📁 | 「單元03練習/繳費通知單」5 個 PDF，內容沒有殘留 `{{ }}`；試算表多「PDF」欄 |
 | ☐ | `testSendWithPdf` ✉️ | 收到附 PDF 的通知信 |
+| ☐ | 🆕 練習 A：`createSampleOrders03` → `sendPaymentReminders` 執行兩次 ✉️ | 只有自己收到 3 封【測試】信，金額有千分位；第二次「待寄送 0 筆」 |
+| ☐ | 🆕 練習 B：`createSampleMeetings` → `createMeetings` 執行兩次 → `deleteCreatedMeetings` 📅 | 下週一、三、五各一場，時間正確且沒有邀請對象；第二次 0 場；最後全部刪除 |
+| ☐ | 🆕 練習 C：`setupQuotes` → `generateQuotes` 執行兩次 📁 | 「單元03練習/報價單」3 個 PDF，沒有「暫存_」文件；第二次 0 份 |
 
 ## 單元 04：觸發器與 Google 表單 ✉️
 

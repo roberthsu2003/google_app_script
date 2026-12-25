@@ -58,9 +58,15 @@ function deleteSheetEvents() {
   values.slice(1).forEach((row, i) => {
     const eventId = row[5];
     if (eventId === '') return;
-    const event = calendar.getEventById(eventId);
-    if (event) event.deleteEvent();
+    try {
+      const event = calendar.getEventById(eventId);
+      if (event) event.deleteEvent();
+    } catch (err) {
+      // 可能已在日曆手動刪除。保留事件 ID，確認日曆後再自己清空儲存格
+      console.log(`第 ${i + 2} 列無法刪除：${err.message}`);
+      return;
+    }
     sheet.getRange(i + 2, 6).clearContent();
   });
-  console.log('已刪除工作表中的日曆活動');
+  console.log('刪除完成');
 }

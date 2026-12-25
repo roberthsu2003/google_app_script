@@ -23,18 +23,32 @@
 
 ## 步驟
 
-1. 執行 `createSampleTemplate`：自動建立一份範本文件，識別碼（ID）存入**指令碼屬性** `TEMPLATE_ID`
-   - 打開範本調整排版（加 Logo、改字型），但保留 `{{ }}` 佔位符
-2. 執行 `generatePdfs`：雲端硬碟「單元03練習/繳費通知單」出現 5 個 PDF，試算表多了「PDF」欄
-3. 執行 `testSendWithPdf`：收到附有 PDF 的通知信
+這一章直接使用參考程式。它會呼叫第 04 章參考答案中的函式，所以要先準備兩個檔案。
 
-📄 參考答案：[`code/06-pdf-from-template.gs`](./code/06-pdf-from-template.gs)，提示詞：[提示詞 03](./prompts/03-pdf-from-template.md)
+1. 用教材 `code/03-send-notifications.gs` 取代 `unit03` 中的同名檔案。想保留自己的版本，先複製到 `unit03` 以外的資料夾。
+2. 複製[文件範本參考程式](./code/06-pdf-from-template.gs)到 `unit03`，執行 `npx clasp push`，重新整理編輯器。
+3. 執行 `createSampleData03`，恢復 5 筆名單。
+4. 執行 `createSampleTemplate`。這次多用到 Google 文件，會再要求授權一次。
+5. 打開執行記錄中的範本網址，文件內應有 `{{姓名}}`、`{{金額}}`、`{{截止日}}`、`{{開立日期}}`。可以調整字型或加上標誌（Logo），但要保留這些佔位符。
+6. 執行 `generatePdfs`，執行記錄應印出 5 個「已產生：繳費通知單_姓名.pdf」。
+7. 回到「通知名單」，F 欄多了「PDF」與 5 個網址。打開 F2，核對姓名是王小明、金額是 NT$ 1200。
+8. 執行 `testSendWithPdf`。你會收到王小明的通知，附件是「繳費通知單_王小明.pdf」。這個函式只寄給你自己。
+
+> **每次執行都會新增檔案**　再執行 `generatePdfs`，資料夾會多出 5 個同名 PDF，工作表的網址會換成最新的一份。`createSampleTemplate` 也會建立新範本，只需執行一次。
+
+| 遇到的狀況 | 處理方法 |
+| --- | --- |
+| `找不到 TEMPLATE_ID` | 先執行 `createSampleTemplate` |
+| `NOTIFY_CONFIG is not defined` | 第 1 步的檔案沒有取代或上傳，重做第 1、2 步 |
+| `has already been declared` | `unit03` 有兩個檔案內容重複，刪除自己寫的那一份再上傳 |
+
+想改成自己的文件，例如報價單或證書，可參考[提示詞 03](./prompts/03-pdf-from-template.md)。
 
 <a id="area-2"></a>
 
 ## 指令碼屬性
 
-`PropertiesService.getScriptProperties()` 用來存放設定值（例如範本 ID），可以在編輯器左側「⚙️ 專案設定 → 指令碼屬性」查看與修改。
+`PropertiesService.getScriptProperties()` 用來存放設定值，例如範本 ID。可以在編輯器左側「⚙️ 專案設定 → 指令碼屬性」查看與修改。
 
 > 單元 06 起，Gemini API 金鑰、LINE Token 等**機密資料**都會存在這裡，而不是寫在程式碼中。
 
@@ -52,10 +66,32 @@
    ```
 
 3. 看懂重點：文件副本用來替換內容，輸出的 PDF 連結要寫回同一人的資料列。
-4. 只在練習副本中替範本加上「測試用」，用新樣本產生 PDF，不執行寄信函式。
-5. 核對結果：五筆資料都有可開啟的 PDF，抽查首尾兩份，姓名正確且有測試字樣。
+4. 打開 Google 文件「繳費通知單範本」，在標題後加上「（測試用）」，再執行 `generatePdfs`。不執行寄信函式。
+5. 核對結果：從 F2 和 F6 的網址開啟 PDF，姓名分別是王小明與李雅婷，標題都有「（測試用）」。
 
-**換你試試**　如何找出找不到對應欄名的佔位符？
+**換你試試**　產生前先找出名單沒有的佔位符。在 `06-pdf-from-template.gs` 最下方加入下列函式並上傳：
+
+```javascript
+// 檢查範本中的佔位符，名單沒有這一欄就印出來
+function checkTemplate03() {
+  const id = PropertiesService.getScriptProperties()
+    .getProperty('TEMPLATE_ID');
+  const text = DocumentApp.openById(id).getBody().getText();
+  const marks = text.match(/{{.*?}}/g) || [];
+  const data = getNotifyRecords()[0].data;
+
+  marks.forEach(mark => {
+    const key = mark.slice(2, -2).trim();
+    // 開立日期由程式產生，不在名單中
+    if (key !== '開立日期' && !(key in data)) {
+      console.log('名單沒有這一欄：' + mark);
+    }
+  });
+  console.log('檢查完成');
+}
+```
+
+先執行一次，應只印出「檢查完成」。在範本加上 `{{地址}}` 再執行，應多印出「名單沒有這一欄：{{地址}}」。測完刪除範本中的 `{{地址}}`。
 
 ---
 
