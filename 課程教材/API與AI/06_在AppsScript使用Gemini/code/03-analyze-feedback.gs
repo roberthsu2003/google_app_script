@@ -68,7 +68,7 @@ function analyzeFeedback() {
   }
 
   highlightResults(sheet, firstResultCol + 1);
-  console.log(`完成：分析 ${done} 筆、略過 ${skipped} 筆、失敗 ${failed} 筆`);
+  showResult(`完成：分析 ${done} 筆、略過 ${skipped} 筆、失敗 ${failed} 筆`);
 }
 
 // 依分類標示顏色
@@ -126,7 +126,7 @@ function generateInsightReport() {
   out.getRange('A:A').setFontWeight('bold');
   out.setColumnWidth(2, 500);
   out.getRange('B:B').setWrap(true);
-  console.log('已產生「AI 報告」工作表');
+  showResult('已產生「AI 報告」工作表');
   return report;
 }
 
@@ -138,7 +138,7 @@ function clearAnalysis() {
   if (col > 0 && sheet.getLastRow() > 1) {
     sheet.getRange(2, col, sheet.getLastRow() - 1, RESULT_COLUMNS.length).clearContent().setBackground(null);
   }
-  console.log('已清除分析結果');
+  showResult('已清除分析結果');
 }
 
 function getFeedbackSheet() {

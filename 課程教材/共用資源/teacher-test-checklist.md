@@ -237,13 +237,13 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 
 ## 單元 06：Gemini API
 
-新試算表「單元06 AI 分析」，把 `code/` 的 6 個檔案加入專案。
+新試算表「單元06 AI 分析」，把 `code/` 的 9 個檔案加入專案。06～08 是課堂練習的參考程式。
 
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
 | ☐ | 選單 ① 設定 Gemini 金鑰 | 指令碼屬性出現 `GEMINI_API_KEY`；程式碼中沒有金鑰 |
-| ☐ | 測試 Gemini 連線 | 執行記錄出現 AI 的打招呼 |
-| ☐ | 列出可用的模型 | 列出模型；預設 `gemini-flash-latest` 可用 |
+| ☐ | 🆕 測試 Gemini 連線 | 對話框出現「Gemini 回答：」與 AI 的打招呼 |
+| ☐ | 在編輯器執行 `listGeminiModels` | 列出模型；預設 `gemini-flash-latest` 可用 |
 | ☐ | `02-prompt-basics.gs` 六個範例 | 都有回應；`demoExtract` 回傳物件，「人數」是數字 |
 | ☐ | ② 建立範例回饋資料 | 「回饋」10 筆 |
 | ☐ | 分析回饋（逐筆） | 每筆寫入摘要、分類（只有讚美／建議／抱怨／問題）、情緒分數 1～5、需要回覆；結果和 [第 06 章](../API與AI/06_在AppsScript使用Gemini/06_AI自動分析課程回饋.md)的「合理結果」相近 |
@@ -252,6 +252,9 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 儲存格 `=AI("翻譯成英文", C2)` | 出現翻譯 |
 | ☐ | 為需要回覆的回饋建立 Gmail 草稿 | 草稿匣出現草稿，**沒有寄出** |
 | ☐ | 清除分析結果 | 分析欄位清空 |
+| ☐ | 🆕 練習 A：`createSampleComplaints` → `classifyComplaints` 執行兩次 | 8 筆都有類別與部門；冒煙、重複扣款是紅色；第二次 0 筆 |
+| ☐ | 🆕 練習 B：`createSampleNote` → `summarizeMeeting` | 紀念品詢價的負責人是「未指定」；場地沒有列為決議 |
+| ☐ | 🆕 練習 C：`setupInquiryLab` → 手動加標籤 → `draftInquiryReplies` ✉️ | 收到 2 封測試信；建立 2 封草稿，**沒有寄出**；標籤改為「AI已草擬」 |
 | ☐ | 金鑰改成錯的再測試 | 出現中文錯誤訊息「Gemini 金鑰無效」類型的提示 |
 
 ## 單元 07：網頁前端（沿用單元 05 專案）

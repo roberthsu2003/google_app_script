@@ -58,10 +58,15 @@ function demoExtract() {
 
 // 2-6：好的提示詞 vs 模糊的提示詞
 function demoPromptQuality() {
+  // 活動日期用今天加 30 天推算，避免範例過期
+  const date = new Date();
+  date.setDate(date.getDate() + 30);
+  const day = Utilities.formatDate(date, Session.getScriptTimeZone(), 'yyyy/MM/dd');
+
   const vague = askGemini('幫我寫一則活動公告');
   const clear = askGemini(`請寫一則活動公告，要求：
 - 活動：AI 提示詞實戰工作坊
-- 時間地點：2027/1/16（六）14:00，線上
+- 時間地點：${day} 14:00，線上
 - 對象：想用 AI 提升工作效率的上班族
 - 語氣：親切、有活力
 - 長度：80 字以內，最後一行是「立即報名 👉」`);

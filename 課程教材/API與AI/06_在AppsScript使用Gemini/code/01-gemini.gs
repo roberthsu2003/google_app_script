@@ -119,6 +119,8 @@ function explainGeminiError(code, text, model) {
 
   if (code === 400 && /API key/i.test(detail)) return 'Gemini 金鑰無效，請重新設定 GEMINI_API_KEY';
   if (code === 400) return 'Gemini 請求格式錯誤：' + detail;
+  if (code === 401) return 'Gemini 金鑰尚未生效或無效。剛建立的金鑰請等一分鐘再試';
+  if (code === 403 && /verif/i.test(detail)) return 'Gemini 專案需要驗證，請依訊息中的網址完成驗證：' + detail;
   if (code === 403) return 'Gemini 金鑰沒有權限：' + detail;
   if (code === 404) return `找不到模型「${model}」，請執行 listGeminiModels() 查詢可用的模型名稱`;
   if (code === 429) return 'Gemini 使用量超過限制（請求太頻繁或額度用完），請稍後再試';

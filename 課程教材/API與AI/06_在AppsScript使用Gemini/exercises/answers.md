@@ -60,7 +60,9 @@
 >
 > 電話寫入試算表前，要把欄位格式設為純文字，否則開頭的 0 會不見。
 
-**C3.** 重點：把「分析一列」獨立成 `analyzeRow(row)`，觸發器函式只負責取得列號。這樣不需要事件物件也能用 `testAnalyzeLastRow()` 測試。安裝觸發器：
+**C3.** 重點：把「分析一列」獨立成 `analyzeRow(row)`，觸發器函式只負責取得列號。這樣不需要事件物件也能用 `testAnalyzeLastRow()` 測試。最後一筆範例是抱怨，執行後應收到一封通知信。
+
+想接上真正的表單，先建立題目是「姓名、Email、回饋內容」的表單並連結到這份試算表。把原本的「回饋」改名為「回饋_範例」，再把表單的回應工作表改名為「回饋」，最後安裝觸發器：
 ```javascript
 ScriptApp.newTrigger('handleNewFeedback')
   .forSpreadsheet(SpreadsheetApp.getActive())

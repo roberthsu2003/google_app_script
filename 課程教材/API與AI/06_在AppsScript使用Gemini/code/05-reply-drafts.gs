@@ -33,5 +33,5 @@ function createReplyDrafts() {
     count++;
     Utilities.sleep(REQUEST_INTERVAL_MS);
   });
-  console.log(`已建立 ${count} 封回覆草稿，請到 Gmail「草稿」檢查、修改後再寄出`);
+  showResult(`已建立 ${count} 封回覆草稿，請到 Gmail「草稿」檢查、修改後再寄出`);
 }

@@ -52,20 +52,26 @@ function extractSignups() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = ss.getSheetByName('報名擷取') || ss.insertSheet('報名擷取');
   sheet.clear();
+  sheet.getRange('C:C').setNumberFormat('@'); // 寫入前先設成純文字，保留電話開頭的 0
   sheet.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
-  sheet.getRange('C:C').setNumberFormat('@'); // 電話用純文字，保留開頭的 0
   return rows;
 }
 
 // C3：新回饋進來時立即分析，抱怨就寄信通知（搭配單元 04 的表單送出觸發器）
 //   安裝：ScriptApp.newTrigger('handleNewFeedback').forSpreadsheet(SpreadsheetApp.getActive()).onFormSubmit().create();
 function handleNewFeedback(e) {
+  if (e.range.getSheet().getName() !== FEEDBACK_SHEET) return; // 其他表單的回應不處理
   analyzeRow(e.range.getRow());
 }
 
 function analyzeRow(row) {
   const sheet = getFeedbackSheet();
-  const header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  // 表單的回應工作表還沒有 AI 欄位時，先加在最右邊
+  let header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  if (header.indexOf(RESULT_COLUMNS[0]) === -1) {
+    sheet.getRange(1, header.length + 1, 1, RESULT_COLUMNS.length).setValues([RESULT_COLUMNS]);
+    header = header.concat(RESULT_COLUMNS);
+  }
   const data = sheet.getRange(row, 1, 1, header.length).getValues()[0];
   const text = data[header.indexOf('回饋內容')];
   const r = askGeminiJson(`學員回饋：「${text}」`, FEEDBACK_SCHEMA, { system: FEEDBACK_SYSTEM });

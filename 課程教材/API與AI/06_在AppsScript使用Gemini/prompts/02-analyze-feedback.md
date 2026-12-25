@@ -5,6 +5,8 @@
 ## 第 1 步：逐筆分析
 
 ```
+請直接改寫 unit06/03-analyze-feedback.gs，保留原有的常數與函式名稱，
+不要另外建立同名函式，不執行上傳。
 我已經有一個 Google Apps Script 函式 askGeminiJson(prompt, schema, options)，
 會呼叫 Gemini 並依照 JSON Schema 回傳物件，options.system 是系統指示。
 

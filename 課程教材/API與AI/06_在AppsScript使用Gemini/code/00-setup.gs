@@ -16,8 +16,7 @@ function onOpen() {
     .addItem('① 設定 Gemini 金鑰', 'saveGeminiKey')
     .addItem('② 建立範例回饋資料', 'createSampleFeedback')
     .addSeparator()
-    .addItem('測試 Gemini 連線', 'testGemini')
-    .addItem('列出可用的模型', 'listGeminiModels')
+    .addItem('測試 Gemini 連線', 'showGeminiTest')
     .addSeparator()
     .addItem('分析回饋（逐筆）', 'analyzeFeedback')
     .addItem('產生整體分析報告', 'generateInsightReport')
@@ -25,6 +24,17 @@ function onOpen() {
     .addSeparator()
     .addItem('清除分析結果', 'clearAnalysis')
     .addToUi();
+}
+
+// 顯示結果：寫到執行記錄，也在試算表右下角顯示訊息（從選單執行時看不到執行記錄）
+function showResult(message) {
+  console.log(message);
+  SpreadsheetApp.getActiveSpreadsheet().toast(message, '執行結果', 15);
+}
+
+// 從選單測試連線：把 AI 的回答顯示在對話框
+function showGeminiTest() {
+  SpreadsheetApp.getUi().alert('Gemini 回答：' + testGemini());
 }
 
 // 用對話框輸入金鑰，存入指令碼屬性（金鑰不會出現在程式碼中）
@@ -73,5 +83,5 @@ function createSampleFeedback() {
   sheet.setColumnWidth(4, 260);
   sheet.getRange('C:D').setWrap(true);
   sheet.setFrozenRows(1);
-  console.log('已建立「回饋」工作表，共 ' + rows.length + ' 筆');
+  showResult('已建立「回饋」工作表，共 ' + rows.length + ' 筆');
 }
