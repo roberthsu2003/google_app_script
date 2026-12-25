@@ -1,7 +1,5 @@
 [課程總覽](../../../README.md) › [單元 05 Web App 與 API 基礎](./README.md) › 02 JSON
 
-單元 05 ｜ [01](./01_前端、後端與API.md) · **02 JSON** · [03](./03_準備資料與資料層.md) · [04](./04_doGet、doPost與路由.md) · [05](./05_部署為WebApp.md) · [06](./06_安全觀念.md) · [07](./07_UrlFetchApp與主動呼叫其他API.md) · [08](./08_課堂練習.md) · [09](./09_常見問題與自我檢核.md)
-
 # 02 JavaScript 物件表示法（JSON）
 
 **練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
@@ -32,8 +30,8 @@ JSON 長得很像 JavaScript 的物件，但它是**文字**：
 
 **JSON 的規則：** 欄位名稱和文字都要用**雙引號**；沒有日期型別；不能有註解。
 
-完成[下一章的專案設定](./03_準備資料與資料層.md)後，再回來執行 [`code/01-json-basics.gs`](./code/01-json-basics.gs) 的四個範例，特別注意 `demoDate`：日期轉成 JSON 會變成世界協調時間（UTC）時間，所以應用程式介面（API）回傳前要先轉成 `yyyy-MM-dd` 文字。
+完成下一章的專案設定後，再回來執行 [`code/01-json-basics.gs`](./code/01-json-basics.gs) 的四個範例，特別注意 `demoDate`：日期轉成 JSON 會變成世界協調時間（UTC）時間，所以應用程式介面（API）回傳前要先轉成 `yyyy-MM-dd` 文字。
 
 ---
 
-[⬅️ 上一章](./01_前端、後端與API.md) ｜ [🏠 回總覽](./README.md) ｜ [下一章 ➔](./03_準備資料與資料層.md)
+[⬅️ 上一章](./01_前端、後端與API.md) ｜ [下一章 ➔](./03_準備資料與資料層.md)

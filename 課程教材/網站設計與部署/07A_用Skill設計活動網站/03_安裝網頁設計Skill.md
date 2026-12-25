@@ -1,10 +1,6 @@
 [課程總覽](../../../README.md) › [單元 07A 用 Skill 設計活動網站](./README.md) › 03 安裝網頁設計 Skill
 
-單元 07A ｜ [01](./01_看懂活動網站.md) · [02](./02_用DESIGN_md定義風格.md) · **03 安裝網頁設計 Skill** · [04](./04_套用設計並核對功能.md) · [05](./05_部署到Cloudflare_Worker.md) · [06](./06_延伸到報名頁與LINE卡片.md) · [07](./07_課堂練習.md) · [08](./08_常見問題與自我檢核.md)
-
 # 03 安裝網頁設計 Skill
-
-<a id="chapter-nav"></a>
 
 **本章導覽** ｜ [分清楚三份文件](#area-1) ｜ [安裝課程的 Skill](#area-2) ｜ [帶做｜確認 AI 真的讀到規則](#area-3) ｜ [使用其他 Skill 前先檢查](#area-4)
 
@@ -32,8 +28,6 @@
 | `DESIGN.md` | 網站應該長什麼樣子 | 主色與字級 |
 | `SKILL.md` | 改網站時要怎麼做 | 先列出不能動的程式，再修改外觀 |
 
-[↑ 回到本章導覽](#chapter-nav)
-
 <a id="area-2"></a>
 
 ## 安裝課程的 Skill
@@ -44,8 +38,6 @@
 4. 開啟新對話，輸入 `/`，確認清單出現 `event-web-design`。
 
 > Mac 的 Finder 預設隱藏 `.` 開頭的資料夾，按 `Command + Shift + .` 可切換顯示。介面有變動時，以 [Antigravity Skills 官方文件](https://antigravity.google/docs/skills)為準。
-
-[↑ 回到本章導覽](#chapter-nav)
 
 <a id="area-3"></a>
 
@@ -73,8 +65,6 @@
 
 > Skill 是給 AI 的工作說明，不能取代權限設定。終端機指令仍要維持「執行前先詢問」，修改後也要自己看差異。
 
-[↑ 回到本章導覽](#chapter-nav)
-
 <a id="area-4"></a>
 
 ## 使用其他 Skill 前先檢查
@@ -88,8 +78,6 @@
 
 同時安裝多個設計 Skill，可能讓 AI 收到互相衝突的規則。同一頁先固定使用一個。
 
-[↑ 回到本章導覽](#chapter-nav)
-
 ---
 
-[⬅️ 上一章](./02_用DESIGN_md定義風格.md) ｜ [🏠 回總覽](./README.md) ｜ [下一章 ➔](./04_套用設計並核對功能.md)
+[⬅️ 上一章](./02_用DESIGN_md定義風格.md) ｜ [下一章 ➔](./04_套用設計並核對功能.md)

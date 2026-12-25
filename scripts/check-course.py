@@ -30,6 +30,7 @@ docs = {p: p.read_text(encoding='utf-8') for base in ('課程教材', 'skills')
 docs[root / 'README.md'] = (root / 'README.md').read_text(encoding='utf-8')
 for path, text in docs.items():
     code = False
+    seen = set()
     for number, line in enumerate(text.splitlines(), 1):
         if line.lstrip().startswith('```'):
             code = not code
@@ -42,6 +43,11 @@ for path, text in docs.items():
             links += 1
             name, _, fragment = unquote(target).partition('#')
             dest = (path.parent / name).resolve() if name else path
+            # 同一頁的每個目的地只留一個入口，避免讀者分心。圖片不算連結。
+            if '![' not in line:
+                key = (dest, '' if name else fragment)
+                check(key not in seen, path, f'第 {number} 行重複連到 {target}')
+                seen.add(key)
             check(dest.is_file(), path, f'第 {number} 行連結缺檔或指向資料夾 {target}')
             if fragment:
                 check(fragment in anchors(docs.get(dest, '')), path,
@@ -85,8 +91,8 @@ for unit in sorted(p for p in (root / '課程教材').glob('*/*') if re.match(r'
                 examples += 1
         check(page.name.startswith(f'{index + 1:02}_'), page, '章節編號不連續')
         check(f'](./{page.name})' in docs[home], home, f'未列出 {page.name}')
-        check(text.startswith('[課程總覽]') and '[🏠 回總覽](./README.md)' in text,
-              page, '缺少麵包屑或回總覽')
+        check(text.startswith('[課程總覽]') and '](./README.md)' in text.split('\n', 1)[0],
+              page, '缺少麵包屑')
         if text.count('\n## ') > 1:
             check('**本章導覽**' in text, page, '缺少章內導覽')
         for offset, label in [(-1, '⬅️ 上一章'), (1, '下一章 ➔')]:

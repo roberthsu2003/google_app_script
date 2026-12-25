@@ -46,4 +46,4 @@
 - 班級作業繳交與提醒：繳交紀錄、截止前提醒、AI 回答作業問題
 - 設備報修與進度通知：網頁報修、狀態更新時 LINE 通知、AI 初步判斷問題
 
-用 [提示詞 01](../prompts/01-plan-with-ai.md) 和 [planning-template.md](../planning-template.md) 開始規劃。
+用 [提示詞 01](../prompts/01-plan-with-ai.md) 和上方的規劃範本 `planning-template.md` 開始規劃。

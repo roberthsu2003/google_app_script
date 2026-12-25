@@ -1,10 +1,6 @@
 [課程總覽](../../../README.md) › [單元 07A 用 Skill 設計活動網站](./README.md) › 02 用 DESIGN.md 定義風格
 
-單元 07A ｜ [01](./01_看懂活動網站.md) · **02 用 DESIGN.md 定義風格** · [03](./03_安裝網頁設計Skill.md) · [04](./04_套用設計並核對功能.md) · [05](./05_部署到Cloudflare_Worker.md) · [06](./06_延伸到報名頁與LINE卡片.md) · [07](./07_課堂練習.md) · [08](./08_常見問題與自我檢核.md)
-
 # 02 用 DESIGN.md 定義風格
-
-<a id="chapter-nav"></a>
 
 **本章導覽** ｜ [設計規範記錄哪些事](#area-1) ｜ [選一種適合的風格](#area-2) ｜ [帶做｜建立自己的設計規範](#area-3)
 
@@ -36,8 +32,6 @@
 
 先看[活動網站的規範範例](./examples/DESIGN.md)。檔案上方兩條 `---` 之間是設定值，下方是使用說明。
 
-[↑ 回到本章導覽](#chapter-nav)
-
 <a id="area-2"></a>
 
 ## 選一種適合的風格
@@ -51,15 +45,13 @@
 
 本單元的範例採用公共服務風。想看更多風格與圖例，可參考 [AI-UI_UX-Builder 的風格圖鑑](https://github.com/roberthsu2003/AI-UI_UX-Builder/blob/main/%E8%AA%B2%E7%A8%8B%E6%95%99%E6%9D%90/%E5%AE%9A%E7%BE%A9%E9%A2%A8%E6%A0%BC/%E5%BB%BA%E7%AB%8B%E8%87%AA%E5%B7%B1%E7%9A%84DESIGN_md/03_%E5%B8%B8%E7%94%A8%E8%A8%AD%E8%A8%88%E9%A2%A8%E6%A0%BC%E5%9C%96%E9%91%91.md)。
 
-[↑ 回到本章導覽](#chapter-nav)
-
 <a id="area-3"></a>
 
 ## 帶做｜建立自己的設計規範
 
 **老師示範**　打開範例，對照 `danger` 色碼和「已額滿」標籤的關係。
 
-**學生跟做**　把[範例規範](./examples/DESIGN.md)複製為 `event-web/DESIGN.md`，再將下方提示詞貼到 Antigravity App。
+**學生跟做**　把上方的範例規範複製為 `event-web/DESIGN.md`，再將下方提示詞貼到 Antigravity App。
 
 ```text
 只修改 event-web/DESIGN.md。這是公司內部活動報名網站的設計規範。
@@ -79,8 +71,6 @@
 
 > 還沒有品牌色時，可以沿用範例。也可以在完成第 03 章後，用 `/design_md` 從截圖或文字產生另一份規範。
 
-[↑ 回到本章導覽](#chapter-nav)
-
 ---
 
-[⬅️ 上一章](./01_看懂活動網站.md) ｜ [🏠 回總覽](./README.md) ｜ [下一章 ➔](./03_安裝網頁設計Skill.md)
+[⬅️ 上一章](./01_看懂活動網站.md) ｜ [下一章 ➔](./03_安裝網頁設計Skill.md)

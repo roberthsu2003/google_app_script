@@ -1,10 +1,6 @@
 [課程總覽](../../../README.md) › [單元 07A 用 Skill 設計活動網站](./README.md) › 06 延伸到報名頁與 LINE 卡片
 
-單元 07A ｜ [01](./01_看懂活動網站.md) · [02](./02_用DESIGN_md定義風格.md) · [03](./03_安裝網頁設計Skill.md) · [04](./04_套用設計並核對功能.md) · [05](./05_部署到Cloudflare_Worker.md) · **06 延伸到報名頁與 LINE 卡片** · [07](./07_課堂練習.md) · [08](./08_常見問題與自我檢核.md)
-
 # 06 延伸到報名頁與 LINE 卡片
-
-<a id="chapter-nav"></a>
 
 **本章導覽** ｜ [先確認可以做哪一段](#area-1) ｜ [統一 LINE 卡片的顏色](#area-2) ｜ [帶做｜讓報名頁使用同一套設計](#area-3)
 
@@ -29,8 +25,6 @@
 | LINE 活動卡片 | [單元 08](../../LINE機器人/08_LINE官方帳號與MessagingAPI/README.md) | `event-system/05-flex.gs` |
 | 網頁報名表 | [單元 10 第 03 章](../../綜合專案/10_活動報名與通知系統/03_報名頁與管理頁.md) | `event-web/public/register.html` |
 
-[↑ 回到本章導覽](#chapter-nav)
-
 <a id="area-2"></a>
 
 ## 統一 LINE 卡片的顏色
@@ -54,8 +48,6 @@ Flex Message 是 LINE 的卡片訊息，用 JSON 描述版面。它不能直接�
 5. 需要在手機確認時，依[正式部署的條件](../../LINE機器人/08_LINE官方帳號與MessagingAPI/04_正式部署的條件.md)更新部署，用測試帳號查看。
 
 **驗收**　一般與額滿活動的顏色不同，仍看得到「已額滿」文字，按下按鈕會查詢正確活動。
-
-[↑ 回到本章導覽](#chapter-nav)
 
 <a id="area-3"></a>
 
@@ -83,8 +75,6 @@ Flex Message 是 LINE 的卡片訊息，用 JSON 描述版面。它不能直接�
 
 > 從 LINE 開啟一般網頁時，網站不會自動知道使用者的 LINE 身分。課程用報名編號和 Email 完成綁定。若要在網頁中取得 LINE 身分，需另外學習 [LIFF](https://developers.line.biz/en/docs/liff/overview/)，並由伺服器驗證登入資料。
 
-[↑ 回到本章導覽](#chapter-nav)
-
 ---
 
-[⬅️ 上一章](./05_部署到Cloudflare_Worker.md) ｜ [🏠 回總覽](./README.md) ｜ [下一章 ➔](./07_課堂練習.md)
+[⬅️ 上一章](./05_部署到Cloudflare_Worker.md) ｜ [下一章 ➔](./07_課堂練習.md)

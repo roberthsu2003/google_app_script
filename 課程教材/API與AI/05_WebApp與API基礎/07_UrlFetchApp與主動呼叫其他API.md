@@ -1,10 +1,6 @@
 [課程總覽](../../../README.md) › [單元 05 Web App 與 API 基礎](./README.md) › 07 UrlFetchApp：主動呼叫其他 API
 
-單元 05 ｜ [01](./01_前端、後端與API.md) · [02](./02_JSON.md) · [03](./03_準備資料與資料層.md) · [04](./04_doGet、doPost與路由.md) · [05](./05_部署為WebApp.md) · [06](./06_安全觀念.md) · **07 UrlFetchApp：主動呼叫其他 API** · [08](./08_課堂練習.md) · [09](./09_常見問題與自我檢核.md)
-
 # 07 UrlFetchApp：主動呼叫其他應用程式介面（API）
-
-<a id="chapter-nav"></a>
 
 **本章導覽** ｜ [延伸實作：匯率](#area-1) ｜ [驗算匯率換算方向](#area-2)
 
@@ -49,7 +45,7 @@ JSON.parse(res.getContentText()); // 回應內容
 
 **老師示範**　對照「一元台幣可換多少外幣」與報表欄名。
 
-**學生跟做**　將下方提示詞貼到 Antigravity App。若有改檔，依[練習步驟](../../共用資源/ai-prompt-guide.md#練習操作)自行檢查、同步並驗證。
+**學生跟做**　將下方提示詞貼到 Antigravity App。若有改檔，依練習步驟自行檢查、同步並驗證。
 
 ```text
 閱讀 event-system 的 updateRateSheet。新增 rateCheck05，用假設匯率 0.025 測試換算，加入零值檢查，不連線、不寫表。
@@ -63,8 +59,6 @@ JSON.parse(res.getContentText()); // 回應內容
 
 **換你試試**　報表若要顯示 100 單位外幣的成本，該改哪一步？
 
-[↑ 回到本章導覽](#chapter-nav)
-
 ---
 
-[⬅️ 上一章](./06_安全觀念.md) ｜ [🏠 回總覽](./README.md) ｜ [下一章 ➔](./08_課堂練習.md)
+[⬅️ 上一章](./06_安全觀念.md) ｜ [下一章 ➔](./08_課堂練習.md)

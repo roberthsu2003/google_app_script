@@ -1,14 +1,12 @@
 # 單元 07A（選修）：用 Skill 設計活動網站
 
-[課程首頁](../../../README.md) ｜ [教材總覽](../../README.md) ｜ [網站設計與部署](../README.md) ｜ **單元 07A**
+[課程總覽](../../../README.md) › 網站設計與部署 › 單元 07A
 
 活動網站已經可以查詢資料，但同事反映手機上不容易找到還有名額的活動。你會寫一份設計規範，用技能（Skill）讓人工智慧（AI）依規範修改網頁，再部署到 Cloudflare Worker。
 
 - **適用情境**　想改善活動網站的外觀，並讓報名頁與 LINE 卡片使用相同設計。
 - **先備知識**　完成[單元 07](../07_用Antigravity建立活動網站/README.md)，活動頁能顯示範例資料。
 - **環境需求**　Antigravity App、可執行的 `event-web`，以及自己的 Cloudflare 測試網站。
-
-[快速開始，看懂活動網站](./01_看懂活動網站.md)
 
 > **修改範圍**　本單元修改 `event-web/public` 的網頁。第 06 章另外調整 LINE 卡片的顏色。Worker、D1 與活動資料保持不變。
 
@@ -31,5 +29,3 @@
 - [design_md Skill](../../../skills/design_md/README.md)
 - [設計規範範例](./examples/DESIGN.md)
 - [活動頁參考成品](./examples/index.html)
-
-[🏠 回課程總覽](../../../README.md)

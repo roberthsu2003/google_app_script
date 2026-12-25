@@ -1,10 +1,6 @@
 [課程總覽](../../../README.md) › [單元 05 Web App 與 API 基礎](./README.md) › 04 doGet、doPost 與路由
 
-單元 05 ｜ [01](./01_前端、後端與API.md) · [02](./02_JSON.md) · [03](./03_準備資料與資料層.md) · **04 doGet、doPost 與路由** · [05](./05_部署為WebApp.md) · [06](./06_安全觀念.md) · [07](./07_UrlFetchApp與主動呼叫其他API.md) · [08](./08_課堂練習.md) · [09](./09_常見問題與自我檢核.md)
-
 # 04 doGet、doPost 與路由
-
-<a id="chapter-nav"></a>
 
 **本章導覽** ｜ [入口函式](#area-1) ｜ [路由表](#area-2) ｜ [回應格式](#area-3) ｜ [不用部署就能測試](#area-4) ｜ [讀懂成功與失敗回應](#area-5)
 
@@ -45,8 +41,6 @@ const ROUTES = {
 
 要新增功能，只要在路由表加一行。
 
-[↑ 回到本章導覽](#chapter-nav)
-
 <a id="area-3"></a>
 
 ## 回應格式
@@ -70,7 +64,7 @@ const ROUTES = {
 
 **老師示範**　展示查無活動與查無關鍵字兩種回應。
 
-**學生跟做**　將下方提示詞貼到 Antigravity App。若有改檔，依[練習步驟](../../共用資源/ai-prompt-guide.md#練習操作)自行檢查、同步並驗證。
+**學生跟做**　將下方提示詞貼到 Antigravity App。若有改檔，依練習步驟自行檢查、同步並驗證。
 
 ```text
 在 event-system 新增 routeCheck05，模擬呼叫 doGet，分別查 get 的 E002 與 E999。用 getContentText 讀 JSON，只印 ok 和編號或錯誤，不部署。
@@ -84,8 +78,6 @@ const ROUTES = {
 
 **換你試試**　若省略 action，預期看到什麼？
 
-[↑ 回到本章導覽](#chapter-nav)
-
 ---
 
-[⬅️ 上一章](./03_準備資料與資料層.md) ｜ [🏠 回總覽](./README.md) ｜ [下一章 ➔](./05_部署為WebApp.md)
+[⬅️ 上一章](./03_準備資料與資料層.md) ｜ [下一章 ➔](./05_部署為WebApp.md)
