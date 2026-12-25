@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">demoAll 依序算出三位學生的平均與等第</title>
+  <desc id="desc">for 迴圈每次從 students 拿出一位學生。calcTotal 算總分，除以 2 得到平均，getGrade 判斷等第，最後各印出一行。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">demoAll：把前面的觀念組合起來</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">每一輪拿出一位學生叫做 s，走完同樣的步驟</text>
+  <rect x="48" y="122" width="330" height="76" rx="12" fill="#FFF6DB" stroke="#E6CB7A" stroke-width="1.8"/>
+  <text x="213" y="154" font-size="20" font-weight="700" fill="#9A6700" text-anchor="middle" xml:space="preserve">拿出一位學生</text>
+  <text x="213" y="183" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">陣列＋物件</text>
+  <rect x="412" y="122" width="170" height="76" rx="12" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.8"/>
+  <text x="497" y="154" font-size="20" font-weight="700" fill="#22406B" text-anchor="middle" xml:space="preserve">算總分</text>
+  <text x="497" y="183" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">calcTotal</text>
+  <rect x="616" y="122" width="150" height="76" rx="12" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.8"/>
+  <text x="691" y="154" font-size="20" font-weight="700" fill="#22406B" text-anchor="middle" xml:space="preserve">算平均</text>
+  <text x="691" y="183" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">÷ 2</text>
+  <rect x="800" y="122" width="150" height="76" rx="12" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.8"/>
+  <text x="875" y="154" font-size="20" font-weight="700" fill="#22406B" text-anchor="middle" xml:space="preserve">判斷等第</text>
+  <text x="875" y="183" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">getGrade</text>
+  <rect x="984" y="122" width="168" height="76" rx="12" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.8"/>
+  <text x="1068" y="154" font-size="20" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">印出一行</text>
+  <text x="1068" y="183" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">執行記錄</text>
+  <rect x="48" y="222" width="330" height="86" rx="12" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.8"/>
+  <circle cx="78" cy="265" r="17" fill="#9A6700"/>
+  <text x="78" y="271.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="108" y="273" font-size="24" font-weight="700" fill="#1B2B3A" xml:space="preserve">小明</text>
+  <text x="178" y="257" font-size="17" font-weight="600" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">chinese</text>
+  <text x="178" y="288" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">80</text>
+  <text x="284" y="257" font-size="17" font-weight="600" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">math</text>
+  <text x="284" y="288" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">92</text>
+  <rect x="412" y="222" width="170" height="86" rx="12" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="497" y="262" font-size="25" font-weight="700" fill="#22406B" text-anchor="middle" xml:space="preserve">172</text>
+  <text x="497" y="292" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">80 + 92</text>
+  <rect x="616" y="222" width="150" height="86" rx="12" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="691" y="262" font-size="25" font-weight="700" fill="#22406B" text-anchor="middle" xml:space="preserve">86</text>
+  <text x="691" y="292" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">172 ÷ 2</text>
+  <rect x="800" y="222" width="150" height="86" rx="12" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="875" y="277" font-size="32" font-weight="700" fill="#22406B" text-anchor="middle" xml:space="preserve">B</text>
+  <rect x="984" y="222" width="168" height="86" rx="12" fill="#E6F4EB" stroke="#1B7A43" stroke-width="2"/>
+  <text x="1068" y="259" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">小明：平均 86</text>
+  <text x="1068" y="288" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">等第 B</text>
+  <path d="M382 265 L408 265" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <path d="M586 265 L612 265" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <path d="M770 265 L796 265" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <path d="M954 265 L980 265" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="48" y="328" width="330" height="86" rx="12" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.8"/>
+  <circle cx="78" cy="371" r="17" fill="#9A6700"/>
+  <text x="78" y="377.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="108" y="379" font-size="24" font-weight="700" fill="#1B2B3A" xml:space="preserve">小華</text>
+  <text x="178" y="363" font-size="17" font-weight="600" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">chinese</text>
+  <text x="178" y="394" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">75</text>
+  <text x="284" y="363" font-size="17" font-weight="600" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">math</text>
+  <text x="284" y="394" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">48</text>
+  <rect x="412" y="328" width="170" height="86" rx="12" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="497" y="368" font-size="25" font-weight="700" fill="#22406B" text-anchor="middle" xml:space="preserve">123</text>
+  <text x="497" y="398" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">75 + 48</text>
+  <rect x="616" y="328" width="150" height="86" rx="12" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="691" y="368" font-size="25" font-weight="700" fill="#22406B" text-anchor="middle" xml:space="preserve">61.5</text>
+  <text x="691" y="398" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">123 ÷ 2</text>
+  <rect x="800" y="328" width="150" height="86" rx="12" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="875" y="383" font-size="32" font-weight="700" fill="#22406B" text-anchor="middle" xml:space="preserve">C</text>
+  <rect x="984" y="328" width="168" height="86" rx="12" fill="#E6F4EB" stroke="#1B7A43" stroke-width="2"/>
+  <text x="1068" y="365" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">小華：平均 61.5</text>
+  <text x="1068" y="394" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">等第 C</text>
+  <path d="M382 371 L408 371" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <path d="M586 371 L612 371" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <path d="M770 371 L796 371" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <path d="M954 371 L980 371" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="48" y="434" width="330" height="86" rx="12" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.8"/>
+  <circle cx="78" cy="477" r="17" fill="#9A6700"/>
+  <text x="78" y="483.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="108" y="485" font-size="24" font-weight="700" fill="#1B2B3A" xml:space="preserve">小美</text>
+  <text x="178" y="469" font-size="17" font-weight="600" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">chinese</text>
+  <text x="178" y="500" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">95</text>
+  <text x="284" y="469" font-size="17" font-weight="600" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">math</text>
+  <text x="284" y="500" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">90</text>
+  <rect x="412" y="434" width="170" height="86" rx="12" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="497" y="474" font-size="25" font-weight="700" fill="#22406B" text-anchor="middle" xml:space="preserve">185</text>
+  <text x="497" y="504" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">95 + 90</text>
+  <rect x="616" y="434" width="150" height="86" rx="12" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="691" y="474" font-size="25" font-weight="700" fill="#22406B" text-anchor="middle" xml:space="preserve">92.5</text>
+  <text x="691" y="504" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">185 ÷ 2</text>
+  <rect x="800" y="434" width="150" height="86" rx="12" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="875" y="489" font-size="32" font-weight="700" fill="#22406B" text-anchor="middle" xml:space="preserve">A</text>
+  <rect x="984" y="434" width="168" height="86" rx="12" fill="#E6F4EB" stroke="#1B7A43" stroke-width="2"/>
+  <text x="1068" y="471" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">小美：平均 92.5</text>
+  <text x="1068" y="500" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">等第 A</text>
+  <path d="M382 477 L408 477" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <path d="M586 477 L612 477" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <path d="M770 477 L796 477" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <path d="M954 477 L980 477" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <text x="48" y="574" font-size="19" font-weight="600" fill="#9A6700" xml:space="preserve">迴圈做完第 1 位，就回到最左邊換第 2 位，直到三位都做完</text>
+  <g transform="translate(49 593) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="612" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">把小華的 math 從 48 改成 50，只有第 2 列的數字會變</text>
+</svg>

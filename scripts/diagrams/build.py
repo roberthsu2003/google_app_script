@@ -2,11 +2,11 @@
 import sys
 
 sys.dont_write_bytecode = True
-import basics, services, projects
+import basics, concepts, services, projects
 
 want = set(sys.argv[1:])
 bad = total = 0
-for module in (basics, services, projects):
+for module in (basics, concepts, services, projects):
     for make in module.ALL:
         d = make()
         if want and d.name not in want:

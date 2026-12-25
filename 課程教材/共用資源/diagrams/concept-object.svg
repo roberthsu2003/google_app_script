@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">物件是有欄位名稱的資料卡</title>
+  <desc id="desc">student 物件原本有 name、score、className 三個欄位。程式把 score 從 92 改成 95，再新增 email 欄位，卡片因此變成四個欄位。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-mail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#9A6700"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">物件（Object）：有欄位名稱的資料卡</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">用名稱找資料，不用記它排在第幾個</text>
+  <rect x="48" y="126" width="430" height="336" rx="16" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="2"/>
+  <rect x="48" y="126" width="430" height="58" rx="16" fill="#22406B"/>
+  <rect x="48" y="160" width="430" height="24" rx="0" fill="#22406B"/>
+  <g transform="translate(68 141) scale(1.167)" fill="none" stroke="#FFFFFF" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.8" r="4.3"/><path d="M3.8 21c.6-4.6 4-6.8 8.2-6.8s7.6 2.2 8.2 6.8"/></g>
+  <text x="108" y="163" font-size="22" font-weight="700" fill="#FFFFFF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">student</text>
+  <text x="458" y="162" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="end" xml:space="preserve">修改前</text>
+  <text x="74" y="231" font-size="20" font-weight="700" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">name</text>
+  <text x="218" y="231" font-size="20" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">&#x27;小明&#x27;</text>
+  <text x="74" y="297" font-size="20" font-weight="700" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">score</text>
+  <text x="218" y="297" font-size="20" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">92</text>
+  <text x="74" y="363" font-size="20" font-weight="700" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">className</text>
+  <text x="218" y="363" font-size="20" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">&#x27;701&#x27;</text>
+  <rect x="722" y="126" width="430" height="336" rx="16" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="2"/>
+  <rect x="722" y="126" width="430" height="58" rx="16" fill="#22406B"/>
+  <rect x="722" y="160" width="430" height="24" rx="0" fill="#22406B"/>
+  <g transform="translate(742 141) scale(1.167)" fill="none" stroke="#FFFFFF" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.8" r="4.3"/><path d="M3.8 21c.6-4.6 4-6.8 8.2-6.8s7.6 2.2 8.2 6.8"/></g>
+  <text x="782" y="163" font-size="22" font-weight="700" fill="#FFFFFF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">student</text>
+  <text x="1132" y="162" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="end" xml:space="preserve">修改後</text>
+  <text x="748" y="231" font-size="20" font-weight="700" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">name</text>
+  <text x="892" y="231" font-size="20" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">&#x27;小明&#x27;</text>
+  <rect x="732" y="260" width="410" height="58" rx="8" fill="#FFF6DB" stroke="#9A6700" stroke-width="2"/>
+  <text x="748" y="297" font-size="20" font-weight="700" fill="#9A6700" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">score</text>
+  <text x="892" y="297" font-size="20" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">95</text>
+  <text x="748" y="363" font-size="20" font-weight="700" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">className</text>
+  <text x="892" y="363" font-size="20" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">&#x27;701&#x27;</text>
+  <rect x="732" y="392" width="410" height="58" rx="8" fill="#E6F4EB" stroke="#1B7A43" stroke-width="2"/>
+  <text x="748" y="429" font-size="20" font-weight="700" fill="#1B7A43" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">email</text>
+  <text x="892" y="429" font-size="20" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">&#x27;ming@example.com&#x27;</text>
+  <text x="263" y="428" font-size="18" fill="#506274" text-anchor="middle" xml:space="preserve">還沒有 email 欄位</text>
+  <path d="M490 289 L714 289" fill="none" stroke="#9A6700" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-mail)"/>
+  <text x="600" y="238" font-size="18" font-weight="700" fill="#9A6700" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">student.score</text>
+  <text x="600" y="266" font-size="18" font-weight="700" fill="#9A6700" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">= 95</text>
+  <text x="600" y="320" font-size="18" fill="#506274" text-anchor="middle" xml:space="preserve">換掉原本的 92</text>
+  <path d="M490 421 L714 421" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <text x="600" y="398" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">student.email = …</text>
+  <text x="600" y="452" font-size="18" fill="#506274" text-anchor="middle" xml:space="preserve">沒有就新增欄位</text>
+  <rect x="48" y="492" width="1104" height="62" rx="12" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.8"/>
+  <text x="72" y="531" font-size="22" font-weight="700" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">student.name</text>
+  <text x="256" y="531" font-size="20" fill="#1B2B3A" xml:space="preserve">讀成「student 的 name」，拿到 小明</text>
+  <text x="48" y="594" font-size="19" font-weight="600" fill="#22406B" xml:space="preserve">中間的點，就像中文的「的」</text>
+</svg>

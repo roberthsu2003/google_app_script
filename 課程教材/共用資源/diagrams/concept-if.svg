@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">條件判斷依序檢查分數</title>
+  <desc id="desc">分數 72 先檢查是否大於等於 90，不成立。再檢查是否大於等於 60，成立，所以印出及格，後面的補考不執行。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker><marker id="m-mail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#9A6700"/></marker><marker id="m-none" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#506274"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">條件判斷（Conditional）：依順序檢查</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">以 score 是 72 為例，遇到第一個「是」就停下來</text>
+  <rect x="48" y="170" width="150" height="100" rx="14" fill="#FFF6DB" stroke="#9A6700" stroke-width="2.4"/>
+  <text x="123" y="208" font-size="19" font-weight="600" fill="#9A6700" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">score</text>
+  <text x="123" y="250" font-size="34" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">72</text>
+  <rect x="300" y="160" width="230" height="120" rx="14" fill="#E9EEF6" stroke="#22406B" stroke-width="2.2"/>
+  <text x="415" y="208" font-size="21" font-weight="700" fill="#22406B" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">score &gt;= 90</text>
+  <text x="415" y="246" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">72 有到 90 嗎？</text>
+  <rect x="640" y="160" width="230" height="120" rx="14" fill="#E9EEF6" stroke="#22406B" stroke-width="2.2"/>
+  <text x="755" y="208" font-size="21" font-weight="700" fill="#22406B" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">score &gt;= 60</text>
+  <text x="755" y="246" font-size="19" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">72 有到 60 嗎？</text>
+  <text x="415" y="146" font-size="18" font-weight="700" fill="#506274" text-anchor="middle" xml:space="preserve">if（如果）</text>
+  <text x="755" y="146" font-size="18" font-weight="700" fill="#506274" text-anchor="middle" xml:space="preserve">else if（不然如果）</text>
+  <text x="1067" y="146" font-size="18" font-weight="700" fill="#506274" text-anchor="middle" xml:space="preserve">else（以上都不是）</text>
+  <path d="M204 220 L294 220" fill="none" stroke="#9A6700" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-mail)"/>
+  <path d="M536 220 L634 220" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="569.245" y="189.76" width="31.51" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="585" y="208.12" font-size="17" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">否</text>
+  <path d="M876 220 L974 220" fill="none" stroke="#506274" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m-none)"/>
+  <rect x="909.245" y="189.76" width="31.51" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="925" y="208.12" font-size="17" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">否</text>
+  <rect x="300" y="356" width="230" height="74" rx="12" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="415" y="401" font-size="22" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">優等</text>
+  <rect x="640" y="356" width="230" height="74" rx="12" fill="#E6F4EB" stroke="#1B7A43" stroke-width="3"/>
+  <text x="755" y="403" font-size="23" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">印出「及格」</text>
+  <rect x="982" y="183" width="170" height="74" rx="12" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="1067" y="228" font-size="22" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">需要補考</text>
+  <path d="M415 286 L415 350" fill="none" stroke="#506274" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m-none)"/>
+  <rect x="399.245" y="302.76" width="31.51" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="415" y="321.12" font-size="17" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">是</text>
+  <path d="M755 286 L755 350" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <rect x="739.245" y="302.76" width="31.51" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="755" y="321.12" font-size="17" font-weight="600" fill="#1B7A43" text-anchor="middle" xml:space="preserve">是</text>
+  <text x="1067" y="300" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">虛線：這次沒有走到</text>
+  <rect x="80" y="520" width="624" height="40" rx="0" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="392" y="547" font-size="18" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">需要補考</text>
+  <rect x="704" y="520" width="312" height="40" rx="0" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="860" y="547" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">及格</text>
+  <rect x="1016" y="520" width="104" height="40" rx="0" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.5"/>
+  <text x="1068" y="547" font-size="18" font-weight="700" fill="#1D5FBF" text-anchor="middle" xml:space="preserve">優等</text>
+  <text x="80" y="584" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">0</text>
+  <text x="704" y="584" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">60</text>
+  <text x="1016" y="584" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">90</text>
+  <text x="1120" y="584" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">100</text>
+  <path d="M828.8 486 L828.8 514" fill="none" stroke="#9A6700" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-mail)"/>
+  <text x="828.8" y="478" font-size="18" font-weight="700" fill="#9A6700" text-anchor="middle" xml:space="preserve">72 落在這裡</text>
+  <text x="80" y="478" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">把條件畫成一條線</text>
+  <text x="48" y="620" font-size="18" font-weight="600" fill="#22406B" xml:space="preserve">60 分有等號（&gt;=），所以剛好 60 分也算及格</text>
+</svg>
