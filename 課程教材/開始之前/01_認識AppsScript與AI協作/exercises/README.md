@@ -4,7 +4,19 @@
 
 ## A. 讀程式：預測執行結果
 
-不要執行，先在紙上寫下你預測的 `console.log` 結果，再貼到 Apps Script 執行驗證。
+先在紙上寫下你預測的 `console.log` 結果，再到 Apps Script 執行驗證。
+
+1. 在「單元01」專案新增指令碼，命名為 `practice-a`。
+2. 刪掉原本的文字，貼上下方外框。
+3. 把題目的程式貼到註解那一行的位置並儲存。
+4. 選擇 `practiceA`，按「執行」，核對執行記錄。
+5. 換下一題時，先刪掉大括號裡的舊題目，再貼上新題目。
+
+```javascript
+function practiceA() {
+  // 把題目的程式貼在這裡
+}
+```
 
 **A1.**
 ```javascript
@@ -75,6 +87,8 @@ console.log(check(10));
 3. 修正方式（可以使用 [提示詞 03](../prompts/03-fix-error.md) 請人工智慧（AI）協助）
 
 ## C. 修改程式
+
+執行前先切到空白工作表。改待辦清單時，要先把今天的工作表改名，程式才會重新建立。
 
 以 [`code/03-quote-table.gs`](../code/03-quote-table.gs) 和 [`code/04-todo-template.gs`](../code/04-todo-template.gs) 為基礎，**先試著自己改**，卡住再用 [提示詞 04](../prompts/04-modify-code.md)：
 

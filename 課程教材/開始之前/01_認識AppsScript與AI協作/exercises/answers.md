@@ -29,15 +29,40 @@
 
 **C1.** 把寫入位置從 `(1, 1)` 改成 `(3, 3)`，格式設定的範圍也要一起改：
 ```javascript
-sheet.getRange(3, 3, table.length, table[0].length).setValues(table);
+sheet.getRange(3, 3, rows, cols).setValues(table);
+
+// 標題列、商品欄與金額的格式也從 C3 開始
+sheet.getRange(3, 3, 1, cols)
+  .setFontWeight('bold').setBackground('#cfe2f3');
+sheet.getRange(3, 3, rows, 1)
+  .setFontWeight('bold').setBackground('#cfe2f3');
+sheet.getRange(4, 4, rows - 1, cols - 1)
+  .setNumberFormat('#,##0').setHorizontalAlignment('right');
+sheet.autoResizeColumns(3, cols);
 ```
 
 **C2.** 只要在最上方兩個常數陣列的最後各加一項：`QUANTITIES` 加 `100`、`DISCOUNTS` 加 `0.8`。因為寫入範圍與格式都用 `table.length`、`table[0].length` 計算，不需要改其他地方。這就是「把會變動的值放在最上方常數、範圍不寫死」的好處。
 
 **C3.** 修改最上方的 `TIME_SLOTS` 陣列，加入 `'08:00'` 與 `'18:00'`。
 
-**C4.** 標題列改成 `['完成', '時間', '優先順序', '事項', '備註']`，每列也多一個空字串，欄數改為 5。下拉選單：
+**C4.** 欄位從 4 個變成 5 個，下列位置都要一起改，再加上下拉選單：
 ```javascript
+// 標題列與每一列資料都多一格
+const rows = [['完成', '時間', '優先順序', '事項', '備註']];
+TIME_SLOTS.forEach(function (time) {
+  rows.push([false, time, '', '', '']);
+});
+
+// 寫入範圍與標題格式的欄數改成 5
+sheet.getRange(1, 1, rows.length, 5).setValues(rows);
+sheet.getRange(1, 1, 1, 5)
+  .setFontWeight('bold').setBackground('#d9ead3');
+
+// 事項、備註往右移一欄，欄寬設定也跟著改
+sheet.setColumnWidth(4, 300);
+sheet.setColumnWidth(5, 200);
+
+// 新增：優先順序的下拉選單
 const rule = SpreadsheetApp.newDataValidation()
   .requireValueInList(['高', '中', '低'])
   .build();
