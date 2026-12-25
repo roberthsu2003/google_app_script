@@ -29,7 +29,7 @@ const SAMPLE_KB = [
 function setup09() {
   const ss = getCourseSpreadsheet();
   if (ss.getSheetByName(KB_SHEET)) {
-    SpreadsheetApp.getUi().alert('「知識庫」工作表已存在，沒有覆蓋。');
+    showLineResult('「知識庫」工作表已存在，沒有覆蓋');
     return;
   }
   const sheet = ss.insertSheet(KB_SHEET);
@@ -38,7 +38,7 @@ function setup09() {
   sheet.setFrozenRows(1);
   sheet.setColumnWidth(2, 220);
   sheet.setColumnWidth(3, 480);
-  console.log(`✅ 已建立知識庫（${SAMPLE_KB.length - 1} 則問答）`);
+  showLineResult(`已建立「知識庫」（${SAMPLE_KB.length - 1} 則問答）`);
 }
 
 /**

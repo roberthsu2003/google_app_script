@@ -65,7 +65,11 @@ function sendHumanReply() {
   }
 
   if (userId === 'U_TEST_USER') return ui.alert('這是模擬紀錄，不會送出訊息。');
-  linePush(userId, textMessage(`💬 關於你的問題「${question}」\n\n${answer}\n\n—— 真人客服`));
+  try {
+    linePush(userId, textMessage(`💬 關於你的問題「${question}」\n\n${answer}\n\n—— 真人客服`));
+  } catch (err) {
+    return ui.alert('❌ 沒有送出，處理狀態不變：' + err.message);
+  }
   sheet.getRange(rowNo, 9).setValue('已回覆');
   saveTurn(userId, question, answer);
   ui.alert('✅ 已傳送給使用者');
@@ -79,7 +83,7 @@ function suggestFaqFromLogs() {
   const rows = getLogSheet().getDataRange().getValues().slice(1)
     .filter(r => r[6] === '是' && !String(r[3]).startsWith('（')); // 排除「（使用者主動要求真人客服）」這類紀錄
   if (rows.length === 0) {
-    console.log('沒有需要真人的紀錄');
+    showLineResult('沒有需要真人的紀錄');
     return;
   }
 
@@ -111,7 +115,7 @@ ${questions}`,
   const data = [['類別', '問題', '答案']].concat(result.建議.map(s => [s.類別, s.問題, s.答案]));
   sheet.getRange(1, 1, data.length, 3).setValues(data);
   sheet.getRange(1, 1, 1, 3).setFontWeight('bold').setBackground('#fce5cd');
-  console.log(`已產生 ${result.建議.length} 則建議，請到「知識庫建議」確認後再複製到「知識庫」`);
+  showLineResult(`已產生 ${result.建議.length} 則建議，請到「知識庫建議」確認後再複製到「知識庫」`);
 }
 
 function getDisplayName(userId) {

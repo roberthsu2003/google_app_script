@@ -41,7 +41,15 @@
 
 ## C. 實作
 
-完整程式：[answers-unit09.gs](./answers-unit09.gs)，檔案開頭有整合方式。
+完整程式：[answers-unit09.gs](./answers-unit09.gs)，檔案開頭有整合方式。上傳後執行 `testExtra09`，不用 LINE 與 Gemini 就能核對三題：
+
+| 題目 | 應該看到 |
+|------|----------|
+| C2 | 滿意度：有幫助 |
+| C5 | 名稱：小美，字數上限：100 |
+| C6 | 週一 11 點不加說明，週六 11 點出現「現在是非服務時間」 |
+
+測試會建立「客服設定」工作表。接上 C5 後，AI 會改用這張表的名稱，不需要時刪除工作表即可。
 
 **C1.** 不用寫程式。把系統指示的第 3 條改成：
 ```
@@ -52,14 +60,9 @@
 
 **C2.** 由下往上找該使用者最近一筆已回覆的紀錄，在第 10 欄寫入滿意度。統計「沒幫助」的問題，就知道知識庫哪裡要加強。
 
-**C3.** 用 `r[0] >= weekAgo` 篩選最近 7 天，用物件計數各意圖的數量。觸發器：
-```javascript
-ScriptApp.newTrigger('weeklyChatReport')
-  .timeBased()
-  .onWeekDay(ScriptApp.WeekDay.MONDAY)
-  .atHour(9)
-  .create();
-```
+**C3.** 用 `r[0] >= weekAgo` 篩選最近 7 天，用物件計數各意圖的數量。先用選單模擬幾題，再執行 `weeklyChatReport`，執行記錄應列出問題數與各意圖數量。設定了 `ADMIN_USER_ID` 時會同時推播。
+
+執行 `setupWeeklyChatReport` 安裝觸發器。它會先移除舊的，重複執行也只有一個。練習結束後，到 Apps Script「觸發條件」刪除。
 
 **C4.** 重點：
 - 圖片要從 `https://api-data.line.me/v2/bot/message/{messageId}/content` 下載（注意是 **api-data**，不是 api）
@@ -68,4 +71,4 @@ ScriptApp.newTrigger('weeklyChatReport')
 
 **C5.** 讀取「客服設定」工作表，覆蓋 `CHAT_CONFIG` 的值。在 `buildChatSystem()` 開頭呼叫 `loadChatConfig()`，每次回答前都會讀取最新設定。
 
-**C6.** 用 `Utilities.formatDate(d, 'Asia/Taipei', 'u')` 取得星期幾（1＝週一），`'H'` 取得小時。在轉真人的回覆後面加上 `serviceHoursNote()`。
+**C6.** 用 `Utilities.formatDate(d, 'Asia/Taipei', 'u')` 取得星期幾（1＝週一），`'H'` 取得小時。在「真人客服」指令的回覆後面加上 `serviceHoursNote()`。

@@ -27,7 +27,10 @@ const CHAT_SCHEMA = {
 
 // 系統指示：限制 AI 的角色與回答範圍
 function buildChatSystem() {
+  // AI 不知道今天是哪一天，要告訴它，才能回答「接下來一個月有哪些活動」
+  const today = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd');
   return `你是「${CHAT_CONFIG.botName}」，在 LINE 上回答使用者關於活動的問題。
+今天是 ${today}。
 
 回答規則：
 1. 只能根據下方的【常見問答】與【活動資料】回答，不可以自己編造日期、地點、費用或規定
@@ -103,9 +106,9 @@ function replyOrPush(event, messages) {
   }
 }
 
-// ===== 模擬測試（不用 LINE，結果印在執行記錄）=====
+// ===== 模擬測試（不用 LINE，結果在執行記錄、「對話紀錄」與試算表右下角）=====
 function simulateAiQuestion() {
-  simulateText('線上課程要準備什麼？');
+  simulateAndShow('線上課程要準備什麼？');
 }
 
 function simulateConversation() {
@@ -113,8 +116,29 @@ function simulateConversation() {
   simulateText('接下來一個月有哪些活動？');
   simulateText('第二個在哪裡上課？');   // 要靠記憶才知道「第二個」是指哪個活動
   console.log('記憶內容：' + JSON.stringify(getHistory('U_TEST_USER'), null, 2));
+  showLineResult('兩題都問完了，請看「對話紀錄」最後兩列');
 }
 
 function simulateUnknown() {
-  simulateText('你們有賣咖啡嗎？');     // 知識庫沒有，應該轉真人
+  simulateAndShow('你們有賣咖啡嗎？');  // 知識庫沒有，應該轉真人
+}
+
+// 從選單輸入任何問題來測試
+function simulateCustom() {
+  const ui = SpreadsheetApp.getUi();
+  const res = ui.prompt('模擬提問', '請輸入要測試的問題（不會送到 LINE）：', ui.ButtonSet.OK_CANCEL);
+  const question = res.getResponseText().trim();
+  if (res.getSelectedButton() !== ui.Button.OK || !question) return;
+  simulateAndShow(question);
+}
+
+// 模擬一則提問，再把「對話紀錄」新增的那一列顯示在試算表右下角
+function simulateAndShow(question) {
+  const sheet = getLogSheet();
+  const before = sheet.getLastRow();
+  simulateText(question);
+  const last = sheet.getLastRow();
+  if (last === before) return showLineResult(SIMULATE_DONE);   // 是「活動」這類指令，沒有交給 AI
+  const row = sheet.getRange(last, 1, 1, LOG_HEADER.length).getValues()[0];
+  showLineResult(`第 ${last} 列｜需要真人：${row[6] || '否'}\n${row[5]}`);
 }

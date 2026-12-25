@@ -9,7 +9,10 @@
  *         if (event.message.type === 'image') handleImageMessage(event);
  *         else lineReply(event.replyToken, textMessage('目前只看得懂文字和圖片喔！', MAIN_MENU));
  *   C5：在 03-ai-chat.gs 的 buildChatSystem() 第一行加入：loadChatConfig();
- *   C6：在 05-chat-log.gs 的 requestHuman() 中使用 serviceHoursNote()
+ *   C6：在 04-bot-commands.gs 的「真人客服」指令中，把回覆那一行改成：
+ *         return reply(textMessage('已通知真人客服，我們會盡快回覆你 🙏' + serviceHoursNote()));
+ *
+ * 先執行 testExtra09，不用 LINE 就能核對 C2、C3、C5、C6。
  */
 
 // ===== C2：滿意度回饋 =====
@@ -41,7 +44,7 @@ function weeklyChatReport() {
   const weekAgo = new Date(Date.now() - 7 * 24 * 3600 * 1000);
   const rows = getLogSheet().getDataRange().getValues().slice(1)
     .filter(r => r[0] instanceof Date && r[0] >= weekAgo && !String(r[3]).startsWith('（'));
-  if (rows.length === 0) return console.log('本週沒有對話');
+  if (rows.length === 0) return showLineResult('本週沒有對話');
 
   const byIntent = {};
   rows.forEach(r => { byIntent[r[4]] = (byIntent[r[4]] || 0) + 1; });
@@ -64,6 +67,19 @@ function weeklyChatReport() {
   if (admin) linePush(admin, textMessage(text));
   console.log(text);
   return text;
+}
+
+// 安裝每週一早上 9 點的觸發器，先移除舊的，避免重複發送
+function setupWeeklyChatReport() {
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'weeklyChatReport')
+    .forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('weeklyChatReport')
+    .timeBased()
+    .onWeekDay(ScriptApp.WeekDay.MONDAY)
+    .atHour(9)
+    .create();
+  showLineResult('已安裝：每週一早上 9 點到 10 點之間執行');
 }
 
 // ===== C4：圖片辨識：使用者傳照片，AI 說明內容 =====
@@ -107,8 +123,16 @@ function handleImageMessage(event) {
 
 // ===== C5：客服設定移到工作表，不用改程式 =====
 // 「客服設定」工作表：項目 | 內容，例如 名稱 | 小美；字數上限 | 100；轉真人訊息 | ...
+function createSampleChatConfig() {
+  const ss = getCourseSpreadsheet();
+  if (ss.getSheetByName('客服設定')) return showLineResult('「客服設定」已存在，沒有覆蓋');
+  const rows = [['項目', '內容'], ['名稱', '小美'], ['字數上限', 100], ['轉真人訊息', '這題我幫你轉給同事確認 🙏']];
+  ss.insertSheet('客服設定').getRange(1, 1, rows.length, 2).setValues(rows);
+  showLineResult('已建立「客服設定」，共 3 項');
+}
+
 function loadChatConfig() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('客服設定');
+  const sheet = getCourseSpreadsheet().getSheetByName('客服設定');
   if (!sheet) return;
   const map = { 名稱: 'botName', 字數上限: 'maxChars', 轉真人訊息: 'handoffText' };
   sheet.getDataRange().getValues().slice(1).forEach(([key, value]) => {
@@ -127,4 +151,25 @@ function isServiceHours(date) {
 
 function serviceHoursNote(date) {
   return isServiceHours(date) ? '' : '\n（現在是非服務時間，工作人員會在下一個上班日回覆）';
+}
+
+// ===== 模擬測試：不呼叫 Gemini，也不送出 LINE 訊息 =====
+function testExtra09() {
+  const id = 'U_TEST_USER';
+  const sheet = getLogSheet();
+  // C2：先放一筆已回覆的測試紀錄，再按「有幫助」
+  sheet.appendRow([new Date(), id, '測試使用者', '測試問題', '其他', '草稿', '', '測試回覆', '已回覆']);
+  const rowNo = sheet.getLastRow();
+  handleFeedback({ replyToken: 'TEST', source: { userId: id } }, '👍 有幫助');
+  console.log('C2 滿意度：' + sheet.getRange(rowNo, FEEDBACK_COL).getValue());
+  sheet.deleteRow(rowNo);
+
+  // C5：建立設定表後，名稱應是「小美」
+  createSampleChatConfig();
+  loadChatConfig();
+  console.log(`C5 名稱：${CHAT_CONFIG.botName}，字數上限：${CHAT_CONFIG.maxChars}`);
+
+  // C6：2026-01-05 是週一，2026-01-10 是週六
+  console.log('C6 週一 11 點：' + (serviceHoursNote(new Date('2026-01-05T11:00:00+08:00')) || '服務時間，不加說明'));
+  console.log('C6 週六 11 點：' + serviceHoursNote(new Date('2026-01-10T11:00:00+08:00')));
 }

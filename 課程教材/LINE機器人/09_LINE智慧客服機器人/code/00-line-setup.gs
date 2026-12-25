@@ -19,6 +19,7 @@ function onOpen() {
     .addItem('模擬：問 AI「線上課程要準備什麼？」', 'simulateAiQuestion')
     .addItem('模擬：連續對話（記憶測試）', 'simulateConversation')
     .addItem('模擬：問知識庫沒有的問題', 'simulateUnknown')
+    .addItem('模擬：自己輸入問題', 'simulateCustom')
     .addSeparator()
     .addItem('把選取列的「真人回覆」傳給使用者', 'sendHumanReply')
     .addItem('從對話紀錄產生知識庫建議', 'suggestFaqFromLogs')
@@ -54,6 +55,8 @@ function checkLineSetup() {
     ['COURSE_SPREADSHEET_ID', !!props.getProperty('COURSE_SPREADSHEET_ID')],
     ['LINE_TOKEN', !!props.getProperty('LINE_TOKEN')],
     ['LINE_BOT_USER_ID', !!props.getProperty('LINE_BOT_USER_ID')],
+    ['LINE_RELAY_TOKEN（和 Worker 相同的轉送憑證）', !!props.getProperty('LINE_RELAY_TOKEN')],
+    ['教學直連已關閉', props.getProperty('LINE_LAB_WEBHOOK_ENABLED') !== 'true'],
     ['GEMINI_API_KEY', !!props.getProperty('GEMINI_API_KEY')],
     ['ADMIN_USER_ID（管理員，轉接真人時通知）', !!props.getProperty('ADMIN_USER_ID')],
     ['「活動」工作表', !!SpreadsheetApp.getActiveSpreadsheet().getSheetByName('活動')],

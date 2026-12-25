@@ -10,3 +10,10 @@
 - [`03-ai-chat.gs`](./03-ai-chat.gs)
 - [`04-bot-commands.gs`](./04-bot-commands.gs)
 - [`05-chat-log.gs`](./05-chat-log.gs)
+
+下列是課堂練習的參考程式，做到第 09 章再複製。先複製共用工具，再選一題。
+
+- [共用工具：`30-practice-common.gs`](./practice/30-practice-common.gs)
+- [練習 A：`31-policy.gs`](./practice/31-policy.gs)
+- [練習 B：`32-after-sales.gs`](./practice/32-after-sales.gs)
+- [練習 C：`33-onboarding.gs`](./practice/33-onboarding.gs)
