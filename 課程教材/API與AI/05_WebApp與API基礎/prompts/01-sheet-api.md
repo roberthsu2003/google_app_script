@@ -2,6 +2,8 @@
 
 > 日期占位文字請依執行當天推算，換成 `yyyy-MM-dd` 格式後再送出。
 
+> 這組提示詞用來在**另一份新試算表與專案**做出自己的版本。`event-system` 已有同名函式，不要貼到該專案。新專案先放入 `00-setup.gs`。
+
 > 先執行 `setup05()` 建立「活動」工作表、應用程式介面（API）金鑰並記錄試算表識別碼（ID）。已有範例資料的專案只需執行 `saveCourseSpreadsheetId()`。建議分三步完成。
 
 ## 第 1 步：資料層
@@ -14,6 +16,7 @@ E001	Apps Script 入門工作坊	{今天加 7 天}	台北教室A	30	12	從零開
 
 專案的 00-setup.gs 已提供 getCourseSpreadsheet()，
 它會依儲存的試算表 ID 開啟資料。
+工作表名稱使用 00-setup.gs 的 EVENT_SHEET，不要重複定義。
 請用這個函式寫資料層，讓部署為 Web App 時也能操作試算表：
 1. listEvents(keyword)：回傳物件陣列，keyword 有值時在名稱、地點、說明中搜尋；
    日期轉成 yyyy-MM-dd 文字；每筆加上「剩餘名額」＝名額 − 已報名

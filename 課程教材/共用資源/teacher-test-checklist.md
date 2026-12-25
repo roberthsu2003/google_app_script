@@ -230,6 +230,9 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | `testApiWrite` | 新增 → 修改 → 刪除成功；錯誤金鑰被拒絕；最後仍是 6 筆 |
 | ☐ | `api-tester.html`（瀏覽器直接開啟） | 貼上網址後讀取請求（GET）、提交請求（POST）都正常 |
 | ☐ | `updateRateSheet` | 「匯率」工作表寫入幣別匯率 |
+| ☐ | 🆕 課堂練習 A（新專案 `unit05-practice`）：`createSampleDirectory` → `testSearch` | 搜尋「業務」3 筆；回應沒有「私人手機」；部署後瀏覽器可查詢 |
+| ☐ | 🆕 課堂練習 B：`createSampleStock` → `testGet` → `testShip` | P002 有 `low`；P001 只在第 3 次測試時從 20 變 15；出貨紀錄 1 列 |
+| ☐ | 🆕 課堂練習 C：`createSampleStaff` → `testPunch` → `testToday` | 打卡紀錄 3 列；重複打卡不新增；回應沒有打卡碼 |
 | ☐ | 練習答案 `answers-unit05.gs` | 依檔頭說明修改 ROUTES、重新部署後，`getStats` 等 action 可呼叫 |
 
 ## 單元 06：Gemini API
