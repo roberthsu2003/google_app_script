@@ -6,3 +6,9 @@
 
 - [`03-api.gs`](./03-api.gs)
 - [`06-ai-features.gs`](./06-ai-features.gs)
+
+下列是課堂練習的參考頁面，複製到 `event-web/public/`，不要放進 `event-system`。
+
+- [練習 A：`dashboard.html`](./practice/dashboard.html)
+- [練習 B：`mobile.html`](./practice/mobile.html)
+- [練習 C：`lookup.html`](./practice/lookup.html)

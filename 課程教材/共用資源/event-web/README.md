@@ -4,7 +4,7 @@
 
 ## 1. 在本機跑起來
 
-1. 複製教材的 `課程教材/共用資源/event-web` 資料夾到 `gas-course/event-web`，包含 `.gitignore`、`package-lock.json`，略過 `node_modules`、`.wrangler` 和任何個人設定。不要把它放到 `event-system` 裡。
+1. 複製教材的 `課程教材/共用資源/event-web` 資料夾到 `gas-course/event-web`，包含 `.gitignore`、`package-lock.json`，略過 `node_modules`、`.wrangler` 和任何個人設定。Mac 的 Finder 按 `Command + Shift + .` 可以顯示 `.gitignore`。不要把它放到 `event-system` 裡。
 2. 開啟終端機並切到 `gas-course`，執行以下指令。建議 Node.js 24 LTS，若用 22 系列至少需 22.19。`npm ci` 依鎖定檔安裝 Wrangler，不需全域安裝。
 
 ```sh
@@ -16,12 +16,27 @@ npm test
 npm run db:local
 ```
 
-3. 自行在 `event-web` 建立 `.dev.vars`，每行等號後填入實際值。`GAS_URL` 填單元 07 已部署的完整 HTTPS 網址，結尾為 `/exec`。`EVENTS_API_KEY` 複製自 Google Apps Script（GAS）指令碼屬性 `API_KEY`。`ADMIN_PASSWORD` 使用密碼管理工具產生的長隨機英數密碼，與其他金鑰分開。不要把檔案放進 `public`、提交 Git 或貼給人工智慧（AI）。
+`npm test` 應顯示 `pass 4` 與 `fail 0`。`npm run db:local` 應顯示 `0001_daily_stats.sql` 與 ✅。
+
+3. 自行在 `event-web` 建立 `.dev.vars`。這個檔案以點開頭，用終端機建立最不容易出錯：
+
+| 系統 | 指令 |
+| --- | --- |
+| Mac | `touch .dev.vars`，再執行 `open -e .dev.vars` |
+| Windows 命令提示字元 | `type nul > .dev.vars`，再執行 `notepad .dev.vars` |
+
+貼上下方三行，每行等號後填入實際值，不加引號或空格。`GAS_URL` 填單元 07 已部署的完整 HTTPS 網址，結尾為 `/exec`。`EVENTS_API_KEY` 複製自 Google Apps Script（GAS）指令碼屬性 `API_KEY`。`ADMIN_PASSWORD` 使用密碼管理工具產生的長隨機英數密碼，與其他金鑰分開，也可以用下方指令產生。不要把檔案放進 `public`、提交 Git 或貼給人工智慧（AI）。
 
 ```dotenv
 GAS_URL=
 EVENTS_API_KEY=
 ADMIN_PASSWORD=
+```
+
+產生隨機密碼：
+
+```sh
+node -e "console.log(require('crypto').randomBytes(16).toString('hex'))"
 ```
 
 4. 執行 `npm run dev`，開啟終端機列出的本機網址。另開同站 `/api/events?action=list` 應看到 `ok: true`。若改了設定，用 Ctrl+C 停止後重啟。**本機 Worker 仍會呼叫線上的 GAS**，新增、刪除、寄信都會真的執行。
@@ -56,7 +71,7 @@ npx wrangler whoami
 npx wrangler d1 create event-reports
 ```
 
-1. 在 [wrangler.jsonc](./wrangler.jsonc) 的既有 `d1_databases` 項目，把全零 `database_id` 換成建立結果的 UUID，保留 `binding` 為 `DB`。若詢問是否自動修改設定，選擇手動更新，避免重複綁定。已有資料庫時用 `npx wrangler d1 list` 核對，不必重建。
+1. 在 [wrangler.jsonc](./wrangler.jsonc) 的既有 `d1_databases` 項目，把全零 `database_id` 換成建立結果的 UUID，保留 `binding` 為 `DB`。若詢問是否自動修改設定，選擇手動更新，避免重複綁定。已有資料庫時用 `npx wrangler d1 list` 核對，不必重建。更換 ID 後，本機會使用另一份空的資料庫，請再執行一次 `npm run db:local`。
 2. 執行下列指令。`db:remote` 只套用資料表結構，不會上傳本機資料。首次部署尚無設定時應用程式介面（API）會拒絕管理操作。每個 `secret put` 都會提示輸入值，依本機相同名稱填入。不要將值直接打在指令列。
 
 ```sh

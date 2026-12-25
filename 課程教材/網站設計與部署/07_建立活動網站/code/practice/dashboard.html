@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- 單元 07 課堂練習 A 參考程式：主管儀表板。放在 event-web/public/dashboard.html -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>活動報名儀表板</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 1100px; padding: 1.5rem; font-family: system-ui, "Noto Sans TC", sans-serif;
+      font-size: 1.1rem; background: #f6f8fc; color: #202124; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+    .cards div, section { background: #fff; border-radius: 12px; padding: 1rem; }
+    .cards b { display: block; font-size: 2.2rem; color: #1a73e8; }
+    section { margin-top: 1rem; overflow-x: auto; }
+    .row { display: grid; grid-template-columns: 11rem 1fr 3.5rem; gap: .6rem; align-items: center; margin: .5rem 0; }
+    .track { background: #e8eaed; border-radius: 6px; height: 22px; overflow: hidden; }
+    .fill { height: 100%; background: #1a73e8; }
+    .fill.near { background: #f29900; }
+    .fill.full { background: #d93025; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .5rem; border-bottom: 1px solid #eee; text-align: left; }
+    button { font: inherit; padding: .4rem .8rem; cursor: pointer; }
+    th button { border: 0; background: none; font-weight: bold; padding: 0; }
+    #status.error { color: #d93025; }
+    #status.loading::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .5em;
+      border: 3px solid #1a73e8; border-right-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <h1>活動報名儀表板</h1>
+  <p id="status" aria-live="polite"></p>
+  <button id="retry" hidden>重試</button>
+  <main id="content" hidden>
+    <div class="cards" id="cards"></div>
+    <section><h2>各活動報名率</h2><div id="chart"></div></section>
+    <section><h2>活動明細</h2><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></section>
+  </main>
+
+  <script>
+    const BASE_URL = '/api/events';
+    const NEAR_FULL = 80; // 報名率達到多少算「即將額滿」
+    const COLUMNS = ['名稱', '日期', '地點', '名額', '已報名', '報名率'];
+    const $ = id => document.getElementById(id);
+    let events = [];
+    let sortBy = '日期';
+    let ascending = true;
+
+    // 建立元素。用 textContent 放文字，避免資料被當成網頁程式執行
+    function el(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    // 1. 讀取資料，並計算每場報名率
+    async function load() {
+      $('status').textContent = '讀取中…';
+      $('status').className = 'loading';
+      $('retry').hidden = true;
+      $('content').hidden = true;
+      try {
+        const res = await fetch(BASE_URL + '?action=list');
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error);
+        events = result.data.map(e => ({ ...e, 報名率: Math.round(e.已報名 / e.名額 * 100) }));
+        $('status').textContent = '';
+        $('status').className = '';
+        $('content').hidden = false;
+        render();
+      } catch (err) {
+        $('status').textContent = '讀取失敗：' + err.message;
+        $('status').className = 'error';
+        $('retry').hidden = false;
+      }
+    }
+
+    // 2. 畫出數字卡片、長條圖與表格
+    function render() {
+      const sum = field => events.reduce((total, e) => total + Number(e[field]), 0);
+      const rate = sum('名額') ? Math.round(sum('已報名') / sum('名額') * 100) : 0;
+      $('cards').replaceChildren(...[
+        ['活動總數', events.length],
+        ['總報名人數', sum('已報名')],
+        ['平均報名率', rate + '%'],
+        ['即將額滿', events.filter(e => e.報名率 >= NEAR_FULL).length],
+      ].map(([title, value]) => {
+        const card = el('div', title);
+        card.prepend(el('b', value));
+        return card;
+      }));
+
+      $('chart').replaceChildren(...events.map(e => {
+        const color = e.報名率 >= 100 ? ' full' : e.報名率 >= NEAR_FULL ? ' near' : '';
+        const track = el('div', undefined, 'track');
+        const fill = el('div', undefined, 'fill' + color);
+        fill.style.width = Math.min(e.報名率, 100) + '%';
+        track.append(fill);
+        const row = el('div', undefined, 'row');
+        row.append(el('span', e.名稱), track, el('span', e.報名率 + '%'));
+        return row;
+      }));
+
+      // 數字比大小，文字依字典順序
+      const sorted = [...events].sort((a, b) => {
+        const diff = typeof a[sortBy] === 'number'
+          ? a[sortBy] - b[sortBy]
+          : String(a[sortBy]).localeCompare(String(b[sortBy]), 'zh-Hant');
+        return ascending ? diff : -diff;
+      });
+      $('head').replaceChildren(...COLUMNS.map(name => {
+        const button = el('button', name + (name === sortBy ? (ascending ? ' ▲' : ' ▼') : ''));
+        button.onclick = () => {
+          ascending = name === sortBy ? !ascending : true;
+          sortBy = name;
+          render();
+        };
+        const th = el('th');
+        th.append(button);
+        return th;
+      }));
+      $('body').replaceChildren(...sorted.map(e => {
+        const tr = el('tr');
+        tr.append(...COLUMNS.map(name => el('td', name === '報名率' ? e[name] + '%' : e[name])));
+        return tr;
+      }));
+    }
+
+    $('retry').onclick = load;
+    load();
+  </script>
+</body>
+</html>
