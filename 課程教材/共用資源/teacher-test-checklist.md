@@ -48,7 +48,7 @@ node --test 課程教材/共用資源/event-web/test/worker.test.js
 - [ ] 單元 01 `createQuoteTable`（報價速查表，取代九九乘法表）
 - [ ] 單元 02 全部（成績資料改成業績資料，數字應和舊版完全相同）
 - [ ] 單元 05 `setup05`（活動日期改成依當天推算）
-- [ ] 單元 04 `triggerExamples`、練習 C4 `setupReminderTrigger`（單次觸發器改用未來時間）
+- [ ] 單元 04 練習 C4 `setupReminderTrigger`（單次觸發器改用未來時間）
 - [ ] 單元 07 `testAiFeatures`（日期改用 `daysFromToday`）
 - [ ] 單元 09 `simulateConversation`（問題改成「接下來一個月有哪些活動？」）
 - [ ] clasp 設定與 `npm run new`（單元 02 起改用 clasp，見下方「clasp 課程資料夾」）
@@ -176,12 +176,12 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 
 ## 單元 04：觸發器與 Google 表單 ✉️
 
-新試算表「單元04練習」，把 `code/` 的 7 個檔案加入專案。
+新試算表「單元04報名系統」，把 `code/` 的 10 個檔案加入專案。07～09 是課堂練習的參考程式。
 
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
 | ☐ | 重新整理試算表 | 出現「報名系統」選單 |
-| ☐ | ① 建立報名表單 | 建立表單並連結試算表，工作表改名「報名資料」；執行記錄有填寫網址 |
+| ☐ | 🆕 ① 建立報名表單 | 建立表單並連結試算表，工作表改名「報名資料」；右下角訊息與執行記錄都有填寫網址 |
 | ☐ | `createTodoSheet`，勾選或編輯儲存格 | `onEdit` 自動作用（依 [第 03 章](../辦公自動化/04_觸發器與Google表單/03_簡單觸發器與事件物件.md)） |
 | ☐ | ② 安裝觸發器 | 「觸發條件」頁面只有 `handleFormSubmit`、`dailySummary` 兩個 |
 | ☐ | 再按一次 ② | 觸發器仍然只有兩個（不重複安裝） |
@@ -189,6 +189,9 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | `submitTestResponses` 一次，待四列寫入，核對收件人後執行 `processPending` ✉️ | 共五筆，見下表 |
 | ☐ | 立即寄送每日彙整 ✉️ | 收到彙整信 |
 | ☐ | 🆕 `listTriggers` | 列出目前觸發器 |
+| ☐ | 🆕 練習 A：`setupLeaveForm` → `testLeaveSubmit` → `setupLeaveTrigger` → 真的填一次 ✉️ | 測試收到 4 封，兩列「待審核」；填表再收到 2 封；「報名資料」沒有新增資料 |
+| ☐ | 🆕 練習 B：`createSampleTodos` → `weeklyTodoReminder` → `setupTodoTrigger` ✉️ | 收到測試甲 2 項、測試乙 1 項；測試丙沒有信；觸發器是每週一 |
+| ☐ | 🆕 練習 C：`setupBookingForm` → `testBooking` → `setupBookingTrigger` → 真的填兩次相同時段 ✉️ | 測試結果依序為成功、衝突、成功、成功；填表第一筆成功、第二筆衝突 |
 | ☐ | 移除所有觸發器 | 觸發條件清空 |
 
 一筆手動提交加四筆程式回應補處理的預期結果（每場名額 3、候補上限 2，全部報上午場）：

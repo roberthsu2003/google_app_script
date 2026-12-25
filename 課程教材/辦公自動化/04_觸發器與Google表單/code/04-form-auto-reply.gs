@@ -24,11 +24,15 @@ const WAITLIST_LIMIT = 2;
 function handleFormSubmit(e) {
   console.log('收到表單：' + JSON.stringify(e.namedValues)); // 在「執行項目」中可以看到
 
+  // 同一份試算表可以連結好幾份表單，只處理「報名資料」的回應
+  if (e.range.getSheet().getName() !== REG_CONFIG.sheetName) return;
+
   // 鎖定：同時有多人送出時，一個一個處理，避免名額計算錯誤
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
     processRegistration(e.range.getSheet(), e.range.getRow(), e.namedValues);
+    SpreadsheetApp.flush(); // 確定資料已寫入，才輪到下一個人
   } finally {
     lock.releaseLock();
   }

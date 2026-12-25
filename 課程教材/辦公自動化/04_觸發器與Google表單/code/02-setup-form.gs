@@ -12,11 +12,16 @@ function createRegistrationForm() {
   const props = PropertiesService.getScriptProperties();
   if (props.getProperty('FORM_ID')) {
     const old = FormApp.openById(props.getProperty('FORM_ID'));
-    console.log('表單已經建立過了，填寫網址：' + old.getPublishedUrl());
+    showResult('表單已經建立過了，填寫網址：' + old.getPublishedUrl());
     return;
   }
 
+  // 同名工作表還在時先停止，避免建立了表單卻無法改名
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (ss.getSheetByName(REG_CONFIG.sheetName)) {
+    throw new Error('已有「' + REG_CONFIG.sheetName + '」工作表，請先把它改成別的名稱');
+  }
+
   const form = FormApp.create(REG_CONFIG.formTitle);
   form.setDescription(REG_CONFIG.formDescription);
   form.setConfirmationMessage('報名完成！確認信已寄到您的信箱，請查收。');
@@ -50,29 +55,13 @@ function createRegistrationForm() {
   // 部分帳號建立的表單預設為「未發布」，有提供這個方法就把它發布
   if (typeof form.setPublished === 'function') form.setPublished(true);
 
-  // 連結到試算表：Google 會自動新增一張「表單回應」工作表
-  const before = ss.getSheets().map(s => s.getSheetId());
-  form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
-
-  // 找出新增的工作表並改名（新工作表可能要等一下才出現）
-  let responseSheet = null;
-  for (let i = 0; i < 10 && !responseSheet; i++) {
-    SpreadsheetApp.flush();
-    responseSheet = SpreadsheetApp.openById(ss.getId()).getSheets()
-      .find(s => before.indexOf(s.getSheetId()) === -1);
-    if (!responseSheet) Utilities.sleep(1000);
-  }
-  if (responseSheet) {
-    responseSheet.setName(REG_CONFIG.sheetName);
-    getColumnMap(responseSheet); // 先建立系統欄位
-  } else {
-    console.log('⚠️ 找不到表單回應工作表，請手動把它改名為「' + REG_CONFIG.sheetName + '」');
-  }
+  // 連結到試算表：Google 會自動新增一張回應工作表，再改名為「報名資料」
+  const responseSheet = linkFormToSheet(form, REG_CONFIG.sheetName);
+  if (responseSheet) getColumnMap(responseSheet); // 先建立系統欄位
 
   props.setProperty('FORM_ID', form.getId());
-  console.log('✅ 表單建立完成');
   console.log('編輯網址：' + form.getEditUrl());
-  console.log('填寫網址：' + form.getPublishedUrl());
+  showResult('✅ 表單建立完成，填寫網址：' + form.getPublishedUrl());
 }
 
 // 用 FormApp 讀取表單回應（另一種讀取方式，不透過試算表）
@@ -89,6 +78,6 @@ function demoReadResponses() {
 // 顯示表單網址
 function showFormUrl() {
   const id = PropertiesService.getScriptProperties().getProperty('FORM_ID');
-  if (!id) return console.log('尚未建立表單');
-  console.log('填寫網址：' + FormApp.openById(id).getPublishedUrl());
+  if (!id) return showResult('尚未建立表單');
+  showResult('填寫網址：' + FormApp.openById(id).getPublishedUrl());
 }

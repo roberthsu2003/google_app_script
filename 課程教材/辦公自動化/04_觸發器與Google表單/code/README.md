@@ -11,3 +11,9 @@
 - [`04-form-auto-reply.gs`](./04-form-auto-reply.gs)
 - [`05-daily-summary.gs`](./05-daily-summary.gs)
 - [`06-setup-triggers.gs`](./06-setup-triggers.gs)
+
+以下是第 08 章課堂練習的參考程式，只複製你選的那一題：
+
+- [`07-leave-request.gs`](./07-leave-request.gs)
+- [`08-weekly-todo.gs`](./08-weekly-todo.gs)
+- [`09-room-booking.gs`](./09-room-booking.gs)

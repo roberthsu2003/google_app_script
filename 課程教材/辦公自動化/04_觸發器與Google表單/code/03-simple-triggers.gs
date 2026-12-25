@@ -60,5 +60,5 @@ function createTodoSheet() {
   sheet.getRange('B2:B20').setDataValidation(rule);
   sheet.getRange('C2:C20').setNumberFormat('yyyy-mm-dd hh:mm');
   sheet.setColumnWidth(3, 150);
-  console.log('已建立「待辦事項」，試著修改 B 欄的狀態');
+  showResult('已建立「待辦事項」，試著修改 B 欄的狀態');
 }
