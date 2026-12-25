@@ -45,7 +45,7 @@ npx wrangler d1 execute DB --local --command "SELECT day, events, seats, signups
 
 ## 3. 發布到 Cloudflare
 
-先確認帳號、專案名稱與方案，避免覆蓋既有 Worker。若已有同名網站，先修改 `wrangler.jsonc` 的 `name`。以下遠端操作由學員自行執行。
+先確認帳號、專案名稱與方案，避免覆蓋既有 Worker。若已有同名網站，先修改 `wrangler.jsonc` 的 `name`。以下遠端操作請自行執行。
 
 ```sh
 npx wrangler login

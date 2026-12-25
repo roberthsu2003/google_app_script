@@ -5,7 +5,7 @@
 完成單元 07 後，可把同一個查詢帶到 PostgreSQL。成品是最近兩天的報名率報表。本練習只用結構化查詢語言（SQL）編輯器和假資料，主線仍用 D1，不需要更換 Worker 或複製任何金鑰。
 
 1. 在 [Supabase](https://supabase.com/dashboard) 建立獨立練習專案，先核對[方案限制](https://supabase.com/pricing)。開啟 SQL Editor，建立新查詢。
-2. 老師先指出 `VALUES` 裡每列的欄位，再請學生預測哪天報名率較高。貼上以下 SQL，整段執行。`WITH` 定義的資料只供這次查詢使用。
+2. 先看 `VALUES` 裡每列的欄位，猜猜哪天報名率較高。再貼上以下 SQL，整段執行。`WITH` 定義的資料只供這次查詢使用。
 
 ```sql
 WITH daily_stats(day, seats, signups) AS (

@@ -60,21 +60,18 @@ const ROUTES = {
 
 <a id="area-5"></a>
 
-## 帶做｜讀懂成功與失敗回應
+## 動手做｜讀懂成功與失敗回應
 
-**老師示範**　展示查無活動與查無關鍵字兩種回應。
+1. 分別查詢不存在的活動和不存在的關鍵字，比較兩種回應。
+2. 把下方提示詞貼到 AI 工具。改好後檢查差異，自行執行 `npx clasp push`，再到編輯器測試。
 
-**學生跟做**　將下方提示詞貼到 AI 工具。若有改檔，依練習步驟自行檢查、同步並驗證。
+   ```text
+   在 event-system 新增 routeCheck05，模擬呼叫 doGet，分別查 get 的 E002 與 E999。用 getContentText 讀 JSON，只印 ok 和編號或錯誤，不部署。
+   ```
 
-```text
-在 event-system 新增 routeCheck05，模擬呼叫 doGet，分別查 get 的 E002 與 E999。用 getContentText 讀 JSON，只印 ok 和編號或錯誤，不部署。
-```
-
-**讀懂結果**　`action` 決定要呼叫的函式，`ok` 決定應讀取 `data` 還是 `error`。
-
-**動手修改**　再加一個不存在的 action，由自己同步後在 Apps Script 編輯器執行測試函式。
-
-**驗收**　E002 成功，另兩次都失敗，能說明兩種失敗的原因。
+3. 看懂重點：`action` 決定要呼叫的函式，`ok` 決定應讀取 `data` 還是 `error`。
+4. 再加一個不存在的 action，由自己同步後在 Apps Script 編輯器執行測試函式。
+5. 核對結果：E002 成功，另兩次都失敗，能說明兩種失敗的原因。
 
 **換你試試**　若省略 action，預期看到什麼？
 

@@ -44,21 +44,18 @@ function testMyRegistration() {
 
 <a id="area-2"></a>
 
-## 帶做｜核對同一筆報名的身分
+## 動手做｜核對同一筆報名的身分
 
-**老師示範**　用遮住電子郵件（Email）的畫面對照網頁編號和 LINE 查詢結果。
+1. 對照網頁上的報名編號和 LINE 的查詢結果，確認是同一筆。截圖時遮住電子郵件（Email）。
+2. 把下方提示詞貼到 AI 工具。這一步只看 AI 的說明，不改檔也不上傳。
 
-**學生跟做**　將下方提示詞貼到 AI 工具。若有改檔，依練習步驟自行檢查、同步並驗證。
+   ```text
+   閱讀 event-system 的 bindLine、findRegistrationsByLine 和 handleRegistrationCommands，以假資料說明綁定要核對哪些欄位。不要呼叫 LINE，不輸出真實識別碼。
+   ```
 
-```text
-閱讀 event-system 的 bindLine、findRegistrationsByLine 和 handleRegistrationCommands，以假資料說明綁定要核對哪些欄位。不要呼叫 LINE，不輸出真實識別碼。
-```
-
-**讀懂結果**　報名編號識別紀錄，綁定時還要比對 Email。
-
-**動手修改**　在測試帳號先以錯誤 Email 綁定一筆未綁定的報名，再以正確 Email 測試。
-
-**驗收**　錯誤資料不會建立綁定，成功後「我的報名」能查到該編號。
+3. 看懂重點：報名編號識別紀錄，綁定時還要比對 Email。
+4. 在測試帳號先以錯誤 Email 綁定一筆未綁定的報名，再以正確 Email 測試。
+5. 核對結果：錯誤資料不會建立綁定，成功後「我的報名」能查到該編號。
 
 **換你試試**　取消後應如何核對工作表與 LINE 顯示？
 

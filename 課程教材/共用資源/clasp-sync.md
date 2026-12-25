@@ -8,7 +8,7 @@ clasp 是 Google 官方的工具，可以把 Apps Script 專案**下載到電腦
 
 ![AI 修改電腦上的檔案，檢查後用 clasp push 上傳，用 clasp pull 下載線上版本](./diagrams/clasp-flow.svg)
 
-clasp 需要 Node.js，但**不用學 Node.js**：本機以 npm 安裝 clasp，單元 07 起另在 [event-web](./event-web/README.md) 安裝 Wrangler。clasp 裝在課程資料夾裡，不需要管理員權限，全班版本也一致。
+clasp 需要 Node.js，但**不用學 Node.js**：本機以 npm 安裝 clasp，單元 07 起另在 [event-web](./event-web/README.md) 安裝 Wrangler。clasp 裝在課程資料夾裡，不需要管理員權限，版本也固定。
 
 ## 資料夾結構
 
@@ -30,7 +30,7 @@ clasp 需要 Node.js，但**不用學 Node.js**：本機以 npm 安裝 clasp，�
 | 05 課堂練習 | `unit05-practice` | 網頁應用程式（Web App）練習不能和活動系統放在同一個專案 |
 | 11 | `unit11` | 提示詞 03 改寫的程式，放在新的獨立專案 |
 
-範本檔案在 [`clasp-starter/`](./clasp-starter/README.md)。老師可以直接打包發給學生。
+範本檔案在 [`clasp-starter/`](./clasp-starter/README.md)。整個資料夾可以直接複製使用。
 
 ---
 
@@ -39,7 +39,7 @@ clasp 需要 Node.js，但**不用學 Node.js**：本機以 npm 安裝 clasp，�
 ### 步驟 1：安裝 Node.js 與 AI 工具
 
 1. 到 [nodejs.org](https://nodejs.org) 下載 **LTS** 版安裝檔，一路按「下一步」完成
-2. 安裝老師課堂使用的 AI 工具，並依它的說明登入。工具要能開啟電腦上的資料夾並直接修改檔案，例如 Antigravity、opencode
+2. 安裝你要使用的 AI 工具，並依它的說明登入。工具要能開啟電腦上的資料夾並直接修改檔案，例如 Antigravity、opencode
 
 ### 步驟 2：開啟 Apps Script API
 

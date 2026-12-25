@@ -90,7 +90,7 @@ def skill_scope():
 
 @fig
 def design_skill_flow():
-    d = D('design-skill-flow', 1200, 640, '用設計規範與 Skill 改版', 'AGENTS.md、DESIGN.md 與 SKILL.md 分別記錄專案規則、外觀與工作步驟。AI 依此修改網頁，學生核對功能後自行部署，發現問題再補回規範。', '三份文件各自負責什麼？', '先寫清楚規則，人工智慧（AI）才知道怎麼改')
+    d = D('design-skill-flow', 1200, 640, '用設計規範與 Skill 改版', 'AGENTS.md、DESIGN.md 與 SKILL.md 分別記錄專案規則、外觀與工作步驟。AI 依此修改網頁，你核對功能後自行部署，發現問題再補回規範。', '三份文件各自負責什麼？', '先寫清楚規則，人工智慧（AI）才知道怎麼改')
     for x, n, q, ls, c, ic in [(48, 'AGENTS.md', '在這裡工作要遵守什麼', ['不自行部署', '不讀取金鑰檔'], 'gas', 'folder'), (428, 'DESIGN.md', '網站要長什麼樣子', ['主色 #0F5C5C', '按鈕高度 44px'], 'mail', 'doc'), (808, 'SKILL.md', '改網頁時要怎麼做', ['先列出不能改的 id', '完成後列出核對項目'], 'ai', 'spark')]:
         d.r(x, 120, 344, 190, 14, C[c][1], C[c][2], 1.8); d.tile(ic, x + 18, 138, c); d.t(x + 80, 158, n, 20, 700, C[c][0], mono=True); d.t(x + 80, 186, q, 17, fill=MUTE)
         for i, s in enumerate(ls): d.icon('check', x + 34, 230 + i * 36, 19, C[c][0], 2.4); d.t(x + 56, 236 + i * 36, s, 18)
