@@ -451,3 +451,78 @@ def select_function():
     # 底部提示列
     d.note(48, 514, '貼上新程式後先按儲存（Cmd+S / Ctrl+S），下拉選單才會出現新的函式名稱', 'sheet', 'check')
     return d
+
+
+@fig
+def execution_log():
+    d = D(
+        'execution-log', 1200, 540,
+        '執行 helloPractice 後的執行記錄畫面',
+        '選擇 helloPractice 並執行後，編輯器下方的執行記錄會依序顯示通知開始執行、資訊報表已完成與通知執行完畢。console.log 只印在執行記錄，不會修改試算表。',
+        '執行 helloPractice 後會看到的結果',
+        'console.log() 印出的文字會出現在編輯器下方的「執行記錄」，工作表不會變動',
+    )
+    # 左側編輯器外框
+    d.r(48, 126, 700, 346, 14, '#FFFFFF', C['gas'][2], 1.8)
+    # 工具列底色
+    d.r(48, 126, 700, 54, 14, C['gas'][1], None)
+    d.r(48, 156, 700, 24, 0, C['gas'][1], None)
+    d.raw(f'<path d="M48 180H748" stroke="{LINE}" stroke-width="1.4"/>')
+
+    # 工具列按鈕
+    d.r(68, 136, 66, 34, 8, '#FFFFFF', LINE, 1.4)
+    d.t(101, 159, '儲存', 16, 600, MUTE, 'middle')
+    d.r(148, 136, 94, 34, 8, C['web'][0], None)
+    d.icon('play', 169, 153, 15, '#FFFFFF', 2)
+    d.t(206, 159, '執行', 17, 700, '#FFFFFF', 'middle')
+    d.r(256, 136, 66, 34, 8, '#FFFFFF', LINE, 1.4)
+    d.t(289, 159, '偵錯', 16, 600, MUTE, 'middle')
+
+    # 工具列：helloPractice 下拉選單（高亮 + 徽章 1）
+    d.r(338, 135, 224, 36, 8, C['mail'][1], C['mail'][0], 2.2)
+    d.t(356, 159, 'helloPractice', 16, 700, INK, mono=True)
+    d.t(542, 159, '▾', 16, 700, C['mail'][0], 'middle')
+    d.badge(1, 450, 126, 'mail', 15)
+
+    # 工具列：執行記錄（藍色啟用）
+    d.r(580, 136, 108, 34, 17, C['web'][0], None)
+    d.t(634, 159, '執行記錄', 16, 700, '#FFFFFF', 'middle')
+
+    # 程式碼區
+    d.code(68, 194, 660, [
+        'function helloPractice() {',
+        ("  console.log('報表已完成');", '#F7D774'),
+        '}',
+    ], h=106, size=17, lh=28)
+
+    # 下方執行記錄面板
+    d.raw(f'<path d="M48 312H748" stroke="{LINE}" stroke-width="1.4"/>')
+    d.t(68, 339, '執行記錄', 17, 700, INK)
+    d.t(724, 339, '×', 20, 400, MUTE, 'end')
+
+    # 三列執行記錄
+    rows = [
+        ('20:24:35', '通知', '開始執行', C['web'][1], None, MUTE, False),
+        ('20:24:35', '資訊', '報表已完成', C['sheet'][1], C['sheet'][0], C['sheet'][0], True),
+        ('20:24:36', '通知', '執行完畢', C['web'][1], None, MUTE, False),
+    ]
+    for i, (ts, kind, msg, bg, stroke, fg, hl) in enumerate(rows):
+        y = 352 + i * 38
+        d.r(64, y, 668, 32, 6, bg, stroke, 2.0 if hl else 0)
+        d.t(80, y + 22, ts, 15, 600 if hl else 400, C['web'][0] if not hl else INK, mono=True)
+        d.t(196, y + 22, kind, 15, 700 if hl else 600, C['sheet'][0] if hl else MUTE)
+        d.t(268, y + 22, msg, 16, 700 if hl else 400, fg)
+        if hl:
+            d.badge(2, 718, y + 16, 'sheet', 14)
+
+    # 右側三張說明卡片
+    d.card(786, 126, 366, 104, '1 確認函式與輸出文字', ['選單選 helloPractice，', '括號裡的文字決定印出內容'], 'mail')
+    d.card(786, 246, 366, 104, '2 看「資訊」這一列', ['console.log() 會印在這裡，', '改完文字重跑就會跟著變'], 'sheet')
+    d.card(786, 366, 366, 104, '試算表維持不變', ['沒有呼叫 SpreadsheetApp，', '所以工作表不會被修改'], 'gas')
+
+    # 箭頭從「資訊 報表已完成」列連到卡片 2
+    d.arrow([(736, 406), (766, 406), (766, 298), (780, 298)], c='sheet')
+
+    # 底部提示列
+    d.note(48, 514, '把「報表已完成」改成「週報已完成」並儲存重跑，執行記錄就會變成「週報已完成」', 'sheet', 'check')
+    return d

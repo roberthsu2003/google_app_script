@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">執行 helloPractice 後的執行記錄畫面</title>
+  <desc id="desc">選擇 helloPractice 並執行後，編輯器下方的執行記錄會依序顯示通知開始執行、資訊報表已完成與通知執行完畢。console.log 只印在執行記錄，不會修改試算表。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">執行 helloPractice 後會看到的結果</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">console.log() 印出的文字會出現在編輯器下方的「執行記錄」，工作表不會變動</text>
+  <rect x="48" y="126" width="700" height="346" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="48" y="126" width="700" height="54" rx="14" fill="#E9EEF6"/>
+  <rect x="48" y="156" width="700" height="24" rx="0" fill="#E9EEF6"/>
+  <path d="M48 180H748" stroke="#C5D0DB" stroke-width="1.4"/>
+  <rect x="68" y="136" width="66" height="34" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.4"/>
+  <text x="101" y="159" font-size="16" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">儲存</text>
+  <rect x="148" y="136" width="94" height="34" rx="8" fill="#1D5FBF"/>
+  <g transform="translate(161.5 145.5) scale(0.625)" fill="none" stroke="#FFFFFF" stroke-width="3.68" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></g>
+  <text x="206" y="159" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">執行</text>
+  <rect x="256" y="136" width="66" height="34" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.4"/>
+  <text x="289" y="159" font-size="16" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">偵錯</text>
+  <rect x="338" y="135" width="224" height="36" rx="8" fill="#FFF6DB" stroke="#9A6700" stroke-width="2.2"/>
+  <text x="356" y="159" font-size="16" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">helloPractice</text>
+  <text x="542" y="159" font-size="16" font-weight="700" fill="#9A6700" text-anchor="middle" xml:space="preserve">▾</text>
+  <circle cx="450" cy="126" r="15" fill="#9A6700"/>
+  <text x="450" y="132.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">1</text>
+  <rect x="580" y="136" width="108" height="34" rx="17" fill="#1D5FBF"/>
+  <text x="634" y="159" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">執行記錄</text>
+  <rect x="68" y="194" width="660" height="106" rx="12" fill="#1E2B3A"/>
+  <text x="88" y="227.84" font-size="17" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">function helloPractice() {</text>
+  <text x="88" y="255.84" font-size="17" fill="#F7D774" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">  console.log(&#x27;報表已完成&#x27;);</text>
+  <text x="88" y="283.84" font-size="17" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">}</text>
+  <path d="M48 312H748" stroke="#C5D0DB" stroke-width="1.4"/>
+  <text x="68" y="339" font-size="17" font-weight="700" fill="#1B2B3A" xml:space="preserve">執行記錄</text>
+  <text x="724" y="339" font-size="20" fill="#506274" text-anchor="end" xml:space="preserve">×</text>
+  <rect x="64" y="352" width="668" height="32" rx="6" fill="#E8F0FC"/>
+  <text x="80" y="374" font-size="15" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">20:24:35</text>
+  <text x="196" y="374" font-size="15" font-weight="600" fill="#506274" xml:space="preserve">通知</text>
+  <text x="268" y="374" font-size="16" fill="#506274" xml:space="preserve">開始執行</text>
+  <rect x="64" y="390" width="668" height="32" rx="6" fill="#E6F4EB" stroke="#1B7A43" stroke-width="2.0"/>
+  <text x="80" y="412" font-size="15" font-weight="600" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">20:24:35</text>
+  <text x="196" y="412" font-size="15" font-weight="700" fill="#1B7A43" xml:space="preserve">資訊</text>
+  <text x="268" y="412" font-size="16" font-weight="700" fill="#1B7A43" xml:space="preserve">報表已完成</text>
+  <circle cx="718" cy="406" r="14" fill="#1B7A43"/>
+  <text x="718" y="412.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">2</text>
+  <rect x="64" y="428" width="668" height="32" rx="6" fill="#E8F0FC"/>
+  <text x="80" y="450" font-size="15" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">20:24:36</text>
+  <text x="196" y="450" font-size="15" font-weight="600" fill="#506274" xml:space="preserve">通知</text>
+  <text x="268" y="450" font-size="16" fill="#506274" xml:space="preserve">執行完畢</text>
+  <rect x="786" y="126" width="366" height="104" rx="14" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.8"/>
+  <text x="806" y="158.56" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">1 確認函式與輸出文字</text>
+  <text x="806" y="186.56" font-size="18" fill="#506274" xml:space="preserve">選單選 helloPractice，</text>
+  <text x="806" y="213.56" font-size="18" fill="#506274" xml:space="preserve">括號裡的文字決定印出內容</text>
+  <rect x="786" y="246" width="366" height="104" rx="14" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.8"/>
+  <text x="806" y="278.56" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">2 看「資訊」這一列</text>
+  <text x="806" y="306.56" font-size="18" fill="#506274" xml:space="preserve">console.log() 會印在這裡，</text>
+  <text x="806" y="333.56" font-size="18" fill="#506274" xml:space="preserve">改完文字重跑就會跟著變</text>
+  <rect x="786" y="366" width="366" height="104" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <text x="806" y="398.56" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">試算表維持不變</text>
+  <text x="806" y="426.56" font-size="18" fill="#506274" xml:space="preserve">沒有呼叫 SpreadsheetApp，</text>
+  <text x="806" y="453.56" font-size="18" fill="#506274" xml:space="preserve">所以工作表不會被修改</text>
+  <path d="M736 406 L754 406 Q766 406 766 394 L766 310 Q766 298 773 298 L780 298" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <g transform="translate(49 495) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="514" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">把「報表已完成」改成「週報已完成」並儲存重跑，執行記錄就會變成「週報已完成」</text>
+</svg>
