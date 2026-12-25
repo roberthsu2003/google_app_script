@@ -1,18 +1,18 @@
-# 單元 07：用 Antigravity App、Wrangler 與 D1 建立活動網站
+# 單元 07：用人工智慧（AI）工具、Wrangler 與 D1 建立活動網站
 
 [課程總覽](../../../README.md) › 網站設計與部署 › 單元 07
 
 - **適用情境**　公開活動頁會讀取你在單元 05 建立的資料。先確認原本的 `/exec?action=list` 能回傳活動清單。
 - **先備知識**　完成 [單元 06](../../API與AI/06_在AppsScript使用Gemini/README.md) 的自我檢核。
-- **環境需求**　Google 試算表、Antigravity App 與 [clasp 同步環境](../../共用資源/clasp-sync.md)。
+- **環境需求**　Google 試算表、AI 工具與 [clasp 同步環境](../../共用資源/clasp-sync.md)。
 
-> **自己練習**　先在 Antigravity App 預演，再用章內的提示詞修改指定檔案。請自行檢查差異和實測結果。[練習步驟與除錯提示詞](../../共用資源/ai-prompt-guide.md#練習操作)
+> **自己練習**　先在 AI 工具預演，再用章內的提示詞修改指定檔案。請自行檢查差異和實測結果。[練習步驟與除錯提示詞](../../共用資源/ai-prompt-guide.md#練習操作)
 
 **老師示範**　先開啟活動列表，再儲存今日統計。請全班預測「同一天按兩次，會多兩列嗎？」接著對照試算表的報名明細與 D1 的日報。
 
 **學生跟做**　每節先看老師示範一次，再用自己的測試專案操作。先確認資料正確，再請人工智慧（AI）改一個功能。每次先說出預期畫面，改完自行驗收。
 
-> **跟做方式**　用 Antigravity App 跟做。沿用 Apps Script 專案時，先確認本機沒有未同步的修改，再於專案資料夾執行 `npx clasp pull`，請 AI 只改指定檔案、不執行上傳。自己檢查差異後再執行 `npx clasp push`。網頁範例在 `event-web` 用 `npm run dev` 測試，不用 clasp。
+> **跟做方式**　用 AI 工具跟做。沿用 Apps Script 專案時，先確認本機沒有未同步的修改，再於專案資料夾執行 `npx clasp pull`，請 AI 只改指定檔案、不執行上傳。自己檢查差異後再執行 `npx clasp push`。網頁範例在 `event-web` 用 `npm run dev` 測試，不用 clasp。
 
 ## 章節導覽
 

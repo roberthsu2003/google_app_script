@@ -2,7 +2,7 @@
 
 | 名詞 | 說明 |
 |------|------|
-| 人工智慧（AI） | 本課程使用 Gemini 整理文字、分類回饋與產生草稿 |
+| 人工智慧（AI） | 本課程用來協助寫程式，並在程式中呼叫 Gemini 整理文字、分類回饋與產生草稿 |
 | 常見問題（FAQ） | 整理後的常見提問與核對過的答案 |
 | Google Apps Script（GAS） | Google 提供的雲端 JavaScript 執行環境，可操作 Google 各項服務 |
 | 函式（Function） | 一段有名字、可以重複執行的程式 |
@@ -18,7 +18,7 @@
 | Workers Static Assets | 由 Cloudflare 提供網站的 HTML、CSS 與 JavaScript 檔案 |
 | Worker | 處理網站 API、核對管理權限與驗證 LINE 簽章的程式 |
 | D1 | Cloudflare 提供的 SQL 資料庫，本課程用來保存每日報名統計 |
-| Antigravity App | 用提示詞建立與修改本機網頁檔案，完成後用瀏覽器測試 |
+| AI 工具 | 用提示詞建立與修改本機網頁檔案，完成後用瀏覽器測試 |
 | Gemini API | 讓程式呼叫 Google Gemini 模型的介面 |
 | 提示詞（Prompt） | 給 AI 的指令或問題 |
 | 系統指示（System Instruction） | 設定 AI 角色與規則的提示詞 |

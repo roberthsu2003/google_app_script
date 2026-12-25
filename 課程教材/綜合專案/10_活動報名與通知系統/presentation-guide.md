@@ -28,7 +28,7 @@
 
 ```
 請用 Mermaid 語法畫出我的系統架構圖：
-- 前端：【Antigravity App 報名網頁、管理頁】
+- 前端：【報名網頁、管理頁】
 - 後端：Google Apps Script Web App
 - 資料：Google 試算表（【列出工作表】）
 - 外部服務：Gemini API、LINE Messaging API、Gmail
@@ -43,7 +43,7 @@
 - [ ] 截圖或示範影片（GIF）
 - [ ] 架構圖
 - [ ] 功能清單
-- [ ] 使用的技術：Google Apps Script、Google 試算表、Gemini API、Antigravity App、LINE Messaging API
+- [ ] 使用的技術：Google Apps Script、Google 試算表、Gemini API、Cloudflare Worker、LINE Messaging API
 - [ ] 安裝步驟：需要哪些檔案、設定哪些指令碼屬性（**只寫名稱，不寫值**）
 - [ ] 你學到了什麼
 

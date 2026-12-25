@@ -4,7 +4,7 @@
 
 **本章導覽** ｜ [分清楚三份文件](#area-1) ｜ [安裝課程的 Skill](#area-2) ｜ [帶做｜確認 AI 真的讀到規則](#area-3) ｜ [使用其他 Skill 前先檢查](#area-4)
 
-**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
+**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到人工智慧（AI）工具。
 
 ```text
 請用新進設計師的工作手冊比喻 Skill，說明它和一次性的提示詞有什麼不同。
@@ -20,7 +20,7 @@
 
 ![AGENTS.md、DESIGN.md 與 SKILL.md 各有分工，AI 依規則修改網頁，核對後再自行部署](../../共用資源/diagrams/design-skill-flow.svg)
 
-技能（Skill）是一個資料夾，必備檔案是 `SKILL.md`。Antigravity 先看 Skill 的名稱與說明，判斷和工作有關時才讀取完整內容。
+技能（Skill）是一個資料夾，必備檔案是 `SKILL.md`。支援 Skill 的 AI 工具會先看 Skill 的名稱與說明，判斷和工作有關時才讀取完整內容。
 
 | 檔案 | 回答的問題 | 例子 |
 |---|---|---|
@@ -32,12 +32,12 @@
 
 ## 安裝課程的 Skill
 
-1. 在 Antigravity 開啟 `gas-course`，建立 `.agents` 資料夾，再於裡面建立 `skills`。
+1. 在 AI 工具開啟 `gas-course`，建立 `.agents` 資料夾，再於裡面建立 `skills`。
 2. 從 `gas-course-教材/skills/` 複製整個 `event-web-design` 資料夾到 `.agents/skills/`。需要產生其他風格時，再複製 `design_md`。
 3. 核對路徑是 `gas-course/.agents/skills/event-web-design/SKILL.md`。資料夾不可多包一層。
-4. 開啟新對話，輸入 `/`，確認清單出現 `event-web-design`。
+4. 開啟新對話，輸入 `/`，確認清單出現 `event-web-design`。沒有這份清單的工具，直接問「你可以使用哪些 Skill？」。
 
-> Mac 的 Finder 預設隱藏 `.` 開頭的資料夾，按 `Command + Shift + .` 可切換顯示。介面有變動時，以 [Antigravity Skills 官方文件](https://antigravity.google/docs/skills)為準。
+> Mac 的 Finder 預設隱藏 `.` 開頭的資料夾，按 `Command + Shift + .` 可切換顯示。工具讀不到 `.agents/skills/` 時，依該工具的官方文件改放到它指定的 Skill 資料夾。
 
 <a id="area-3"></a>
 
@@ -45,7 +45,7 @@
 
 **老師示範**　打開 [SKILL.md](../../../skills/event-web-design/SKILL.md)，指出名稱、修改範圍與完成後的回報項目。
 
-**學生跟做**　將下方提示詞貼到 Antigravity App。
+**學生跟做**　將下方提示詞貼到 AI 工具。
 
 ```text
 /event-web-design
@@ -73,7 +73,7 @@
 
 - 讀過 `SKILL.md`，知道它會要求 AI 做什麼
 - 看過附帶的程式，確認會不會連線、刪除檔案或安裝其他工具
-- 確認授權條款、環境需求與 Antigravity 的安裝方式
+- 確認授權條款、環境需求與你的 AI 工具的安裝方式
 - 先用備份頁測試，再決定要不要留下
 
 同時安裝多個設計 Skill，可能讓 AI 收到互相衝突的規則。同一頁先固定使用一個。

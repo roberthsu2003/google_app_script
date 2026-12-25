@@ -28,7 +28,7 @@
 
 做出活動網站，用 Skill 統一外觀，再部署到 Cloudflare Worker。
 
-- [單元 07：用 Antigravity App、Wrangler 與 D1 建立活動網站](./網站設計與部署/07_用Antigravity建立活動網站/README.md)
+- [單元 07：用 AI 工具、Wrangler 與 D1 建立活動網站](./網站設計與部署/07_建立活動網站/README.md)
 - [單元 07A（選修）：用 Skill 設計活動網站](./網站設計與部署/07A_用Skill設計活動網站/README.md)
 
 ## LINE機器人
@@ -57,7 +57,7 @@
 - [JavaScript 基本觀念速查](./共用資源/js-concepts.md)
 - [常見錯誤與除錯](./共用資源/troubleshooting.md)
 - [名詞解釋](./共用資源/glossary.md)
-- [用 Antigravity + clasp 管理 Apps Script 專案](./共用資源/clasp-sync.md)
+- [用 AI 工具 + clasp 管理 Apps Script 專案](./共用資源/clasp-sync.md)
 - [Cloudflare Wrangler 操作指南與網站範本](./共用資源/event-web/README.md)
 - [課堂實作紀錄表](./共用資源/practice-record.md)
 - [逐單元授課表](./共用資源/teaching-guide.md)

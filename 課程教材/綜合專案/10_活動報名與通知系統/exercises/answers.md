@@ -30,7 +30,7 @@
 | 04 | 時間觸發器：每日彙整、活動提醒；LockService |
 | 05 | 網頁應用程式（Web App）應用程式介面（API）、ROUTES、text/plain、指令碼屬性 |
 | 06 | Gemini 共用模組：人工智慧（AI）客服、活動介紹 |
-| 07 | Antigravity App 報名頁與管理頁、環境變數與伺服器端轉送 |
+| 07 | 報名頁與管理頁、環境變數與伺服器端轉送 |
 | 08 | LINE 指令、推播提醒、使用者名單 |
 | 09 | AI 客服依據知識庫回答報名問題 |
 
@@ -53,7 +53,7 @@
 
 **C3.** 用「已寄問卷」欄避免重複寄送。每天執行一次，找出「昨天」的活動。問卷回覆在表單連結的試算表中，可以把單元 06 的 `analyzeFeedback` 的工作表名稱改成問卷回覆的工作表。
 
-**C4.** 在 Apps Script 新增需要金鑰的提交請求（POST） action（例如 `attendance`），統計每個活動的「已報名」與「有簽到時間」的筆數；請 Antigravity App 在 Worker src/index.js 新增伺服器端路由轉送，管理頁呼叫該路由。
+**C4.** 在 Apps Script 新增需要金鑰的提交請求（POST） action（例如 `attendance`），統計每個活動的「已報名」與「有簽到時間」的筆數；請 AI 工具在 Worker src/index.js 新增伺服器端路由轉送，管理頁呼叫該路由。
 
 **C5.** 參考單元 06 的 `generateInsightReport`，把統計數字組成提示詞，用 `askGemini` 產生報告，再用 `DocumentApp.create()` 建立文件寫入內容。報告是**草稿**，由管理者修改後才對外使用。
 

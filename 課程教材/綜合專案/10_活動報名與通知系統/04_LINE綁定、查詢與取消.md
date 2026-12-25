@@ -4,7 +4,7 @@
 
 **本章導覽** ｜ [測試綁定與取消](#area-1) ｜ [核對同一筆報名的身分](#area-2)
 
-**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
+**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到人工智慧（AI）工具。
 
 ```text
 請寫 bindLine 與 cancelRegistration 的測試流程，使用假編號 R0001、假信箱 test@example.com。先試錯誤信箱，再試正確信箱、查詢、取消和重複取消。
@@ -17,7 +17,7 @@
 
 ## 測試綁定與取消
 
-**里程碑二**。用剛才的報名編號和 Email 測試綁定，再用「我的報名」確認可找到同一筆。可以用僅限教學的 LINE 測試帳號，或請 Antigravity 的人工智慧（AI）把下列函式加進 `event-system` 的新檔案，換成自己的測試資料後 push，再執行 `testMyRegistration`：
+**里程碑二**。用剛才的報名編號和 Email 測試綁定，再用「我的報名」確認可找到同一筆。可以用僅限教學的 LINE 測試帳號，或請人工智慧（AI）工具把下列函式加進 `event-system` 的新檔案，換成自己的測試資料後 push，再執行 `testMyRegistration`：
 
 ```javascript
 function testMyRegistration() {
@@ -48,7 +48,7 @@ function testMyRegistration() {
 
 **老師示範**　用遮住電子郵件（Email）的畫面對照網頁編號和 LINE 查詢結果。
 
-**學生跟做**　將下方提示詞貼到 Antigravity App。若有改檔，依練習步驟自行檢查、同步並驗證。
+**學生跟做**　將下方提示詞貼到 AI 工具。若有改檔，依練習步驟自行檢查、同步並驗證。
 
 ```text
 閱讀 event-system 的 bindLine、findRegistrationsByLine 和 handleRegistrationCommands，以假資料說明綁定要核對哪些欄位。不要呼叫 LINE，不輸出真實識別碼。

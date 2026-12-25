@@ -5,7 +5,7 @@
 ## 1. 在本機跑起來
 
 1. 複製教材的 `課程教材/共用資源/event-web` 資料夾到 `gas-course/event-web`，包含 `.gitignore`、`package-lock.json`，略過 `node_modules`、`.wrangler` 和任何個人設定。不要把它放到 `event-system` 裡。
-2. 在 Antigravity App 開啟 `gas-course` 的終端機，執行以下指令。建議 Node.js 24 LTS，若用 22 系列至少需 22.19。`npm ci` 依鎖定檔安裝 Wrangler，不需全域安裝。
+2. 開啟終端機並切到 `gas-course`，執行以下指令。建議 Node.js 24 LTS，若用 22 系列至少需 22.19。`npm ci` 依鎖定檔安裝 Wrangler，不需全域安裝。
 
 ```sh
 cd event-web

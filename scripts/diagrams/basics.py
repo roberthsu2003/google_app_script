@@ -68,9 +68,9 @@ def error_message():
 
 @fig
 def clasp_flow():
-    d = D('clasp-flow', 1200, 600, '用 clasp 同步電腦與 Apps Script', 'Antigravity 的 AI 修改電腦上的 gs 檔，學生檢查差異後執行 clasp push 上傳。線上編輯器的修改用 clasp pull 下載。網頁應用程式另外需要更新部署。', '用 clasp 同步電腦與雲端的程式', '從單元 02 起，人工智慧（AI）直接修改電腦上的檔案')
+    d = D('clasp-flow', 1200, 600, '用 clasp 同步電腦與 Apps Script', 'AI 工具修改電腦上的 gs 檔，學生檢查差異後執行 clasp push 上傳。線上編輯器的修改用 clasp pull 下載。網頁應用程式另外需要更新部署。', '用 clasp 同步電腦與雲端的程式', '從單元 02 起，人工智慧（AI）直接修改電腦上的檔案')
     d.panel(48, 126, 400, 350, '電腦上的 gas-course', 'web', 'folder')
-    d.code(68, 176, 360, ['unit02/', '  .clasp.json', '  00-sample-data.gs', ('  03-sales-report.gs　已修改', '#F7D774')], 'Antigravity')
+    d.code(68, 176, 360, ['unit02/', '  .clasp.json', '  00-sample-data.gs', ('  03-sales-report.gs　已修改', '#F7D774')], 'AI 工具')
     d.card(68, 352, 360, 104, 'AI 修改，你檢查差異', ['確認後再自己執行上傳'], 'ai', 'spark')
     d.panel(752, 126, 400, 350, 'Google 雲端', 'gas', 'cloud')
     d.card(772, 180, 360, 108, 'Apps Script 專案', ['在編輯器執行與查看記錄'], 'gas', 'code')

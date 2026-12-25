@@ -4,7 +4,7 @@
 
 **本章導覽** ｜ [建立金鑰並測試連線](#area-1) ｜ [⚠️ 金鑰安全與資料隱私](#area-2)
 
-**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
+**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到人工智慧（AI）工具。
 
 ```text
 請列出如何安全設定 GEMINI_API_KEY 與手動測試連線，區分指令碼 ID 和 Gemini 金鑰。只說明設定位置與常見錯誤，別索取任何實際值。
@@ -21,7 +21,7 @@
 2. 選擇或建立專案，建立並複製金鑰。請勿貼進人工智慧（AI）對話。
 3. 建立新試算表「單元06 AI 分析」，從「擴充功能」開啟 Apps Script。
 4. 在「專案設定」複製指令碼識別碼（Script ID）。
-5. 在 Antigravity 的 `gas-course` 終端機執行 `npm run new -- unit06 "指令碼ID"`，引號內換成剛才複製的值。
+5. 在終端機切到 `gas-course`，執行 `npm run new -- unit06 "指令碼ID"`，引號內換成剛才複製的值。
 6. 把教材 `課程教材/API與AI/06_在AppsScript使用Gemini/code/` 的 6 個 `.gs` 檔複製到 `unit06`。
 7. 執行 `cd unit06`，檢查檔案後自行執行 `npx clasp push`（[步驟說明](../../共用資源/clasp-sync.md#每個單元開始時)）
 8. 重新整理試算表 → 選單「**AI 工具 → ① 設定 Gemini 金鑰**」→ 貼上金鑰

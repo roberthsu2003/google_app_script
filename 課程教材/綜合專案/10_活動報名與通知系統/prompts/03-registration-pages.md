@@ -1,4 +1,4 @@
-# 提示詞 03：用 Antigravity App 做報名頁與管理頁
+# 提示詞 03：用人工智慧（AI）工具做報名頁與管理頁
 
 > 先完成單元 07。開始前把 Apps Script 部署為新版本，並用瀏覽器測試 `?action=list`。
 > 參考網頁：[`code/register-page.html`](../code/register-page.html)

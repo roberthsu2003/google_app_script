@@ -4,10 +4,10 @@
 
 **本章導覽** ｜ [步驟](#area-1) ｜ [用戶端金鑰的安全](#area-2) ｜ [沒有快速設定時](#area-3)
 
-**練習提示詞**　先用模擬資料預演，再依正文操作。將以下提示詞（Prompt）貼到 Antigravity App。
+**練習提示詞**　先用模擬資料預演，再依正文操作。將以下提示詞（Prompt）貼到人工智慧（AI）工具。
 
 ```text
-我準備讓 Antigravity 連接 Google Workspace。請整理建立 OAuth 用戶端前的檢查清單，包含代理用途核取項目、最小權限和用戶端金鑰的保存位置。不要求我貼上任何憑證。
+我準備讓【你使用的 AI 工具】連接 Google Workspace。請整理建立 OAuth 用戶端前的檢查清單，包含代理用途核取項目、最小權限和用戶端金鑰的保存位置。不要求我貼上任何憑證。
 這一步只在對話模擬，不使用工具、不連接帳號、不改檔。
 ```
 
@@ -22,7 +22,7 @@
 1. 開啟[官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers)，找到「**Quick setup for personal use**」，點進 **Personal mode onboarding** 頁面
 2. 選擇 Google Cloud 專案（或建立新專案）
 3. 輸入用戶端名稱，例如 `課程 MCP 練習`
-4. 應用程式類型保持 **Web application**，在「已授權的重新導向 URI」加入 Antigravity 的網址：`https://antigravity.google/oauth-callback`（以官方指南為準）
+4. 應用程式類型保持 **Web application**，在「已授權的重新導向 URI」加入你的 AI 工具提供的回呼網址。每種工具的網址不同，請查該工具的 MCP 官方文件，逐字複製
 
 5. 確認 **「Use this client for an AI-powered agent」已勾選**
 6. 同意資料使用政策後建立，複製 **用戶端 ID（Client ID）** 與 **用戶端金鑰（Client Secret）**
@@ -37,7 +37,7 @@
 
 | 規則 | 說明 |
 |------|------|
-| 只放在 Antigravity 的 MCP 設定中 | 不要貼進對話內容、程式碼、GitHub、截圖 |
+| 只放在 AI 工具的 MCP 設定中 | 不要貼進對話內容、程式碼、GitHub、截圖 |
 | 外洩就**立刻刪除** | 到 Google Cloud Console →「Google Auth Platform → 用戶端」刪除後重新建立 |
 | 不分享給同學 | 每個人建立自己的用戶端 |
 

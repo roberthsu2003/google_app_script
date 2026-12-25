@@ -6,7 +6,7 @@
 - [JavaScript 基本觀念速查](./js-concepts.md)
 - [常見錯誤與除錯](./troubleshooting.md)
 - [名詞解釋](./glossary.md)
-- [用 Antigravity + clasp 管理 Apps Script 專案](./clasp-sync.md)
+- [用人工智慧（AI）工具 + clasp 管理 Apps Script 專案](./clasp-sync.md)
 - [Cloudflare Wrangler 操作指南與網站範本](./event-web/README.md)
 - [課堂實作紀錄表](./practice-record.md)
 - [逐單元授課表](./teaching-guide.md)

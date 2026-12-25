@@ -9,9 +9,9 @@
 - 每個單元都要有實作成品，並可讓學生自學（步驟完整、附自我檢核）
 - 教材同時是**上課講義**，學員多為上班族：範例與練習優先使用職場情境（報表、催款、請假、會議、客服…）
 - 每個單元都有「課堂練習（三選一）」：3 題職場情境，學生上課選 1 題做；每題含情境、要做出、AI 提示詞、完成標準；原有 `exercises/` 為課後練習
-- 單元 00～01 用複製貼上；**單元 02 起一律用 Antigravity + clasp**，見 `課程教材/共用資源/clasp-sync.md`。課程資料夾 `gas-course` 是 Node.js 小專案（只為安裝 clasp，範本在 `課程教材/共用資源/clasp-starter/`），用 `npm run new -- <資料夾> <指令碼ID>` 建立專案資料夾（本機副檔名維持 `.gs`）。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`、`unit11`；單元 05、07～10 共用 `event-system`；單元 05 課堂練習用 `unit05-practice`。單元 README 的建立專案步驟寫成「建立試算表 → 複製指令碼 ID → `npm run new` → 複製 `.gs` → `clasp push`」；沿用專案時先 `clasp pull` 再複製檔案。AI 不可自行 `clasp push`；push 不等於部署
-- AI 工具：單元 00～01 用 Gemini 對話產生程式；單元 02 起用 Google Antigravity 的 AI 直接修改檔案，Antigravity 也是單元 11 的 MCP 用戶端。教材不使用、不提及 Claude 等其他 AI 產品
-- 必須整合 Antigravity App 與 Cloudflare（event-web 獨立安裝 Wrangler，Static Assets 搭配 Worker 轉送 GAS，D1 儲存每日統計）與 LINE（Messaging API，LINE Notify 已停止服務）
+- 單元 00～01 用複製貼上；**單元 02 起一律用 AI 工具 + clasp**，見 `課程教材/共用資源/clasp-sync.md`。課程資料夾 `gas-course` 是 Node.js 小專案（只為安裝 clasp，範本在 `課程教材/共用資源/clasp-starter/`），用 `npm run new -- <資料夾> <指令碼ID>` 建立專案資料夾（本機副檔名維持 `.gs`）。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`、`unit11`；單元 05、07～10 共用 `event-system`；單元 05 課堂練習用 `unit05-practice`。單元 README 的建立專案步驟寫成「建立試算表 → 複製指令碼 ID → `npm run new` → 複製 `.gs` → `clasp push`」；沿用專案時先 `clasp pull` 再複製檔案。AI 不可自行 `clasp push`；push 不等於部署
+- AI 工具**不指定品牌**：老師上課會使用多種工具（例如 Antigravity、opencode）。教材一律寫「AI 工具」，操作步驟寫成通用做法，工具專屬的設定請學生查該工具的官方文件。單元 00～01 用對話產生程式；單元 02 起用能直接修改本機檔案的工具；單元 11 的工具另需支援遠端 MCP 與 OAuth 登入。只有 `clasp-sync.md` 的安裝步驟可以舉例工具名稱。單元 06 起程式呼叫的 Gemini API 是成品功能，不在此限
+- 必須整合 Cloudflare（event-web 獨立安裝 Wrangler，Static Assets 搭配 Worker 轉送 GAS，D1 儲存每日統計）與 LINE（Messaging API，LINE Notify 已停止服務）
 
 - 授課採老師講解示範、學生用 AI 跟做、核對結果、再獨立練習，見 `課程教材/共用資源/teaching-guide.md`
 
@@ -22,7 +22,7 @@
 - `課程教材/<部>/<編號_單元>/README.md` 是單元入口，標題下方放一行麵包屑「課程總覽 › 部 › 單元」，只有課程總覽可點選。單元須涵蓋核心觀念、實作、課堂練習、常見問題與自我檢核。課後練習只在自我檢核下方放一行連結。
 - 單元資料夾下的 `prompts/`、`code/`、`exercises/` 分別存放提示詞、參考程式碼（`.gs`）與課後練習。
 - `課程教材/共用資源/` 存放共用圖解、提示詞指南、JavaScript 觀念速查、除錯指南、名詞解釋、`clasp-starter` 與 `event-web` 範本。
-- `skills/` 存放可複製到 `gas-course/.agents/skills/` 的 Antigravity Skill。`event-web-design` 規範活動網站的修改範圍，`design_md` 協助產生設計規範。
+- `skills/` 存放可複製到 `gas-course/.agents/skills/` 的 Skill。`event-web-design` 規範活動網站的修改範圍，`design_md` 協助產生設計規範。
 
 ## 教學文件撰寫與設計規範
 
@@ -129,7 +129,7 @@
 
 以下兩類名稱保留原文，方便學生對照操作畫面。
 
-- **產品與品牌名稱**。例如 Google Apps Script、Gemini、Antigravity、Cloudflare、LINE、Supabase 與 GitHub。首次介紹時可補充產品用途。
+- **產品與品牌名稱**。例如 Google Apps Script、Gemini、Cloudflare、LINE、Supabase 與 GitHub。首次介紹時可補充產品用途。
 - **操作時需要逐字比對的內容**。介面按鈕、節點名稱、模型代號、指令、程式碼欄位與錯誤訊息保留原文，並在旁加上中文說明。例如「按下 `Get API key` 取得金鑰」或「`400 Bad Request` 表示請求有誤」。
 
 ### 七、初學者易讀性與教學節奏
@@ -172,6 +172,6 @@
 ## Workspace MCP 慣例（單元 11，選修）
 - 使用 Google 官方 Workspace MCP 伺服器（`https://<產品>mcp.googleapis.com/mcp/v1`），以官方設定指南為準：https://developers.google.com/workspace/guides/configure-mcp-servers
 - 本單元**不修改**單元 05～10 的 Apps Script 專案；改寫成程式的練習放在新專案，函式名稱加 `11` 結尾（如 `draftReminders11`）
-- OAuth 用戶端必須勾選「Use this client for an AI-powered agent」；用戶端金鑰只由學生自己貼進 Antigravity 的 MCP 設定，不可出現在對話、程式碼或教材範例
+- OAuth 用戶端必須勾選「Use this client for an AI-powered agent」；用戶端金鑰只由學生自己貼進 AI 工具的 MCP 設定，不可出現在對話、程式碼或教材範例
 - 練習一律用試算表副本與測試資料；權限最小化（Gmail 只給讀取與建立草稿），對外動作只建立草稿，並教提示詞注入的防範
 - 設定畫面與配額變動快，教材不寫死畫面細節與價格，提醒以官方文件為準

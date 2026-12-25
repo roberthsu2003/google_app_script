@@ -4,7 +4,7 @@
 
 **本章導覽** ｜ [先確認可以做哪一段](#area-1) ｜ [統一 LINE 卡片的顏色](#area-2) ｜ [帶做｜讓報名頁使用同一套設計](#area-3)
 
-**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
+**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到人工智慧（AI）工具。
 
 ```text
 請比較一般網頁和 LINE Flex Message 使用品牌色的方式。網頁可以使用 CSS 變數，Flex Message 使用 JSON。
@@ -32,7 +32,7 @@
 Flex Message 是 LINE 的卡片訊息，用 JSON 描述版面。它不能直接使用網頁的 HTML 和 CSS，但可以沿用 `DESIGN.md` 的色碼。
 
 1. 在 `event-system` 執行 `npx clasp pull`，取得線上版本。
-2. 將下方提示詞貼到 Antigravity App。
+2. 將下方提示詞貼到 AI 工具。
 
 ```text
 /event-web-design
@@ -55,7 +55,7 @@ Flex Message 是 LINE 的卡片訊息，用 JSON 描述版面。它不能直接�
 
 **老師示範**　從 LINE 的報名連結開啟網頁，請學生比較兩邊的主色與活動狀態。
 
-**學生跟做**　在 `event-web` 執行 `npm run dev`，將下方提示詞貼到 Antigravity App。
+**學生跟做**　在 `event-web` 執行 `npm run dev`，將下方提示詞貼到 AI 工具。
 
 ```text
 /event-web-design

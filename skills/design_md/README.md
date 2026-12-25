@@ -4,7 +4,7 @@
 
 ## 安裝
 
-把整個 `design_md` 資料夾（含 `references`）複製到 `gas-course/.agents/skills/`，再開啟新的 Antigravity 對話。
+把整個 `design_md` 資料夾（含 `references`）複製到 `gas-course/.agents/skills/`，再在 AI 工具開啟新對話。
 
 ## 使用
 

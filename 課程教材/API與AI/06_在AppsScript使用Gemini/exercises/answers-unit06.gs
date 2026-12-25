@@ -112,7 +112,7 @@ function generateEventCopy() {
   };
   const result = askGeminiJson(
     `為以下活動寫 3 種風格（專業、活潑、溫馨）的社群宣傳文案：
-活動：Antigravity App 介面設計
+活動：網頁介面設計
 日期：${Utilities.formatDate(new Date(Date.now() + 30 * 86400000), Session.getScriptTimeZone(), "yyyy-MM-dd")} 線上
 說明：用 AI 生成網頁介面，不需要會寫程式`,
     schema,

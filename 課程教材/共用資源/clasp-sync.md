@@ -1,10 +1,10 @@
-# 用 Antigravity + clasp 管理 Apps Script 專案（單元 02 起使用）
+# 用人工智慧（AI）工具 + clasp 管理 Apps Script 專案（單元 02 起使用）
 
 > 單元 00～01 先用「複製貼上」熟悉 Apps Script 編輯器。**完成單元 01 後照本頁設定一次**，單元 02 起每個單元都用這個方式：人工智慧（AI）直接修改電腦上的檔案，你確認後用一個指令上傳。
 
 ## 這是什麼？
 
-clasp 是 Google 官方的工具，可以把 Apps Script 專案**下載到電腦**，讓 Antigravity 的 AI 直接修改檔案，再**一個指令上傳**回去。
+clasp 是 Google 官方的工具，可以把 Apps Script 專案**下載到電腦**，讓 AI 工具直接修改檔案，再**一個指令上傳**回去。
 
 ![AI 修改電腦上的檔案，檢查後用 clasp push 上傳，用 clasp pull 下載線上版本](./diagrams/clasp-flow.svg)
 
@@ -34,12 +34,12 @@ clasp 需要 Node.js，但**不用學 Node.js**：本機以 npm 安裝 clasp，�
 
 ---
 
-## 第一部分：手動準備（先不用開 Antigravity）
+## 第一部分：手動準備（先不用開 AI 工具）
 
-### 步驟 1：安裝 Node.js 與 Antigravity
+### 步驟 1：安裝 Node.js 與 AI 工具
 
 1. 到 [nodejs.org](https://nodejs.org) 下載 **LTS** 版安裝檔，一路按「下一步」完成
-2. 安裝 Google Antigravity，用課程的 Google 帳號登入
+2. 安裝老師課堂使用的 AI 工具，並依它的說明登入。工具要能開啟電腦上的資料夾並直接修改檔案，例如 Antigravity、opencode
 
 ### 步驟 2：開啟 Apps Script API
 
@@ -60,17 +60,17 @@ clasp 需要 Node.js，但**不用學 Node.js**：本機以 npm 安裝 clasp，�
 
 ---
 
-## 第二部分：在 Antigravity 設定課程資料夾
+## 第二部分：在 AI 工具設定課程資料夾
 
 ### 步驟 5：開啟資料夾並設定安全規則
 
-1. 開啟 Antigravity →「開啟資料夾」→ 選擇 `gas-course`
-2. **設定終端機指令需要確認**：在 Antigravity 的設定中，讓 AI 執行終端機指令前都要先詢問你（設定名稱以目前版本的畫面為準）
-3. 確認 AI 會參考 `AGENTS.md` 的規則：在對話中問「請說明你在這個資料夾要遵守哪些規則」。沒有讀到時，把 `AGENTS.md` 的內容貼到 Antigravity 的規則（Rules）設定中
+1. 用你的 AI 工具開啟 `gas-course`。有視窗介面的工具選「開啟資料夾」，在終端機執行的工具先 `cd` 到 `gas-course` 再啟動
+2. **設定終端機指令需要確認**：在工具的權限設定中，讓 AI 執行終端機指令前都要先詢問你（設定名稱與位置以該工具的官方文件為準）
+3. 確認 AI 會參考 `AGENTS.md` 的規則：在對話中問「請說明你在這個資料夾要遵守哪些規則」。沒有讀到時，把 `AGENTS.md` 的內容放進該工具的規則設定
 
 ### 步驟 6：安裝 clasp 並登入
 
-在 Antigravity 開啟終端機，執行：
+開啟終端機並切到 `gas-course`，執行：
 
 ```bash
 npm install        # 安裝 clasp（只要做一次）
@@ -94,11 +94,11 @@ npm run new -- unit01 "貼上指令碼ID"
 
 ### 步驟 8：第一次用 AI 修改並上傳
 
-在 Antigravity 的 AI 對話中輸入：
+在 AI 工具的對話中輸入：
 
 ```
 請看 unit01 資料夾中的 Apps Script 程式。
-新增一個函式 sayHello()，在執行記錄印出「Hello from Antigravity」和今天的日期。
+新增一個函式 sayHello()，在執行記錄印出「Hello from AI」和今天的日期。
 不要修改其他函式，也不要執行 clasp push，改完告訴我改了哪裡。
 ```
 
@@ -120,7 +120,7 @@ npx clasp push
 以單元 02 為例（其他單元把 `unit02` 換成上面表格的資料夾）：
 
 1. 建立單元要求的試算表 →「擴充功能 → Apps Script」→「⚙️ 專案設定」→ 複製指令碼 ID
-2. 在 Antigravity 終端機回到 `gas-course`，執行 `npm run new -- unit02 "指令碼ID"`
+2. 在終端機回到 `gas-course`，執行 `npm run new -- unit02 "指令碼ID"`
 3. 把 `gas-course-教材/課程教材/辦公自動化/02_Google試算表自動化/code/` 中的 00、01、02、04、05 號 `.gs` 檔複製到 `unit02`。先保留 `03-sales-report.gs` 當作解答，等[第 06 章](../辦公自動化/02_Google試算表自動化/06_業績自動整理與統計.md)自己產生報表後再比對。
 4. 上傳：
 
@@ -140,7 +140,7 @@ npx clasp push
 ```
 ① cd 到要改的子資料夾
 ② npx clasp pull          ← 先把線上的最新版本拉下來
-③ 請 Antigravity 的 AI 修改（一次一件事）
+③ 請 AI 工具修改（一次一件事）
 ④ 檢查 AI 改了什麼
 ⑤ npx clasp push          ← 由你自己上傳
 ⑥ 到 Apps Script 編輯器執行測試；有錯誤就把訊息貼回給 AI
@@ -181,7 +181,7 @@ clasp 官方說明：預設的登入用戶端將在 **2027 年 3 月 1 日**停�
 ## 常見問題
 
 **Q：`npm` 或 `npx` 找不到指令？**
-A：Node.js 沒有安裝成功，或安裝後沒有重新開啟 Antigravity。重新安裝 Node.js 後，完全關閉 Antigravity 再開啟。
+A：Node.js 沒有安裝成功，或安裝後沒有重新開啟終端機。重新安裝 Node.js 後，完全關閉終端機與 AI 工具再開啟。
 
 **Q：出現「User has not enabled the Apps Script API」？**
 A：回到步驟 2 開啟 Apps Script API，等幾分鐘再試。

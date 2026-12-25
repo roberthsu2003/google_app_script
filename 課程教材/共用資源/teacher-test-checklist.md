@@ -23,7 +23,7 @@ node --test 課程教材/共用資源/event-web/test/worker.test.js
 | Gemini API 金鑰 | 單元 06 起需要（依單元 06 的指南取得） |
 | LINE 測試官方帳號 | 單元 08 起需要，手機要能加好友 |
 | 瀏覽器 | Chrome，建議另開一個設定檔，避免授權時選錯帳號 |
-| Antigravity、Node.js | 單元 02 起需要（clasp），單元 11 也用 Antigravity 當 MCP 用戶端；用同一個測試帳號登入 |
+| 課堂使用的 AI 工具、Node.js | 單元 02 起需要（clasp），工具要能修改本機檔案；單元 11 另需支援遠端 MCP 與 OAuth 登入。每種工具各測一次 |
 | Google Cloud 專案 | 單元 11 需要，可沿用單元 06 的專案 |
 
 **符號說明：** 🆕 = 這次改版修改過，優先測試；🔍 = 畫面或規格可能改版，要對照官方文件確認教材；✉️ = 會寄信；📅 = 會建立日曆活動；📁 = 會在雲端硬碟建立檔案；📣 = 會用掉 LINE 推播額度。
@@ -64,7 +64,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
 | ☐ | 依 clasp 教學步驟 1～4 準備 `gas-course` | 有 `package.json`、`AGENTS.md`、`scripts/new-project.js` |
-| ☐ | 🔍 Antigravity 設定「終端機指令需要確認」 | 記下實際的設定名稱，補進教材 |
+| ☐ | 🔍 在課堂使用的 AI 工具設定「終端機指令需要確認」 | 記下各工具實際的設定名稱，上課時說明 |
 | ☐ | 🔍 問人工智慧（AI）「你在這個資料夾要遵守哪些規則」 | 回答包含 `AGENTS.md` 的規則（不能自行 push 等） |
 | ☐ | `npm install`、`npx clasp login` | 安裝成功；瀏覽器登入後顯示已授權 |
 | ☐ | `npm run new -- unit01 "指令碼ID"` | `unit01` 有 `.clasp.json`（含 `scriptExtensions`）、`appsscript.json`、`程式碼.gs`，**沒有** `.js` |
@@ -209,7 +209,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 🆕 `setup05` | 「活動」6 筆；**E001 日期 = 今天 + 7 天**，E002～E006 依序為 +14、+21、+35、+49、+63 天；日期欄格式 `yyyy-mm-dd` |
 | ☐ | 查看指令碼屬性 | 有 `API_KEY`、`COURSE_SPREADSHEET_ID` |
 | ☐ | 再執行一次 `setup05` | 日期重新依當天推算；`API_KEY` 不變 |
-| ☐ | `testService` | `6 筆活動`；線上活動 `AI 提示詞實戰`、`Antigravity App 介面設計`；印出 E003 |
+| ☐ | `testService` | `6 筆活動`；線上活動 `AI 提示詞實戰`、`網頁介面設計`；印出 E003 |
 | ☐ | `testDoGet` | 線上活動 2 筆；E999 回傳 `找不到活動：E999` |
 | ☐ | `testDoPost` | 回傳「日期」必填的錯誤；活動仍是 6 筆 |
 | ☐ | 部署為 Web App（存取權：所有人） | 取得 `/exec` 網址 |
@@ -239,9 +239,9 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 清除分析結果 | 分析欄位清空 |
 | ☐ | 金鑰改成錯的再測試 | 出現中文錯誤訊息「Gemini 金鑰無效」類型的提示 |
 
-## 單元 07：Antigravity App 前端（沿用單元 05 專案）
+## 單元 07：網頁前端（沿用單元 05 專案）
 
-依 [第 01 章](../網站設計與部署/07_用Antigravity建立活動網站/01_準備後端.md)取代 `03-api.gs`、新增 `06-ai-features.gs`，並確認專案已有單元 06 的 `01-gemini.gs` 與 `GEMINI_API_KEY`。
+依 [第 01 章](../網站設計與部署/07_建立活動網站/01_準備後端.md)取代 `03-api.gs`、新增 `06-ai-features.gs`，並確認專案已有單元 06 的 `01-gemini.gs` 與 `GEMINI_API_KEY`。
 
 | ☐ | 執行 | 預期結果 |
 |---|------|---------
@@ -261,7 +261,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 部署新版本，開 `/exec?action=stats` | 6 個活動、270 名額、122 人報名 |
 | ☐ | 在 `event-web` 執行 `npm ci`、`npm run db:local`、設定 `.dev.vars`、`npm run dev` | 統計卡片 6／270／122／45%；LINE 機器人開發「已額滿」；搜尋「線上」剩 2 個 |
 | ☐ | 前端路徑改錯一個字 | 顯示錯誤訊息，不是空白畫面 |
-| ☐ | Antigravity App 用提示詞 02 產生頁面 | 同上的檢查項目都通過 |
+| ☐ | AI 工具用提示詞 02 產生頁面 | 同上的檢查項目都通過 |
 | ☐ | 本機、遠端各儲存兩次 D1 日報 | 各自只有一筆當日統計，錯誤管理密碼回傳 403 |
 
 ## 單元 08：LINE Messaging API（沿用同一專案）📣
@@ -332,8 +332,8 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 |---|------|---------|
 | ☐ | 🔍 開啟官方設定指南，找「Quick setup for personal use」與 Personal mode onboarding | 名稱與教材相同；不同時記到問題記錄 |
 | ☐ | 🔍 建立用戶端：Web application、勾選「Use this client for an AI-powered agent」 | 選項存在、名稱與教材相同 |
-| ☐ | 🔍 重新導向 URI 填 `https://antigravity.google/oauth-callback` | 和官方指南列出的 Antigravity 網址一致 |
-| ☐ | 🔍 在 Antigravity 加入試算表 MCP 伺服器（設定檔位置、格式） | 記下實際的設定位置與格式，補進教材 |
+| ☐ | 🔍 重新導向 URI 填課堂使用的 AI 工具所提供的回呼網址 | 和該工具官方文件列出的網址一致 |
+| ☐ | 🔍 在課堂使用的 AI 工具加入試算表 MCP 伺服器（設定檔位置、格式） | 記下各工具實際的設定位置與格式，上課時說明 |
 | ☐ | 登入授權後問「你可以使用哪些 Google 試算表工具？」 | 列出試算表工具 |
 | ☐ | 加入 Gmail、日曆，執行第 04 章「連線測試」提示詞 | 三個服務的工具都列出；沒有執行任何工具 |
 | ☐ | 🔍 授權畫面的權限 | Gmail 可以只給讀取與建立草稿；記下畫面上的權限名稱 |
@@ -373,7 +373,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
 | ☐ | 用提示詞 1 判斷「每週一整理報名人數寄給主管」 | 建議用 Apps Script |
-| ☐ | script.google.com 建立新專案，`npm run new -- unit11 "指令碼ID"`；用提示詞 2 請 Antigravity 的 AI 寫在 `unit11`，自己 push | 有 `draftReminders11`、`setupTriggers11`、`savePracticeSpreadsheetId11`；用 `getValues()` 批次讀取；用 `GmailApp.createDraft` |
+| ☐ | script.google.com 建立新專案，`npm run new -- unit11 "指令碼ID"`；用提示詞 2 請 AI 工具寫在 `unit11`，自己 push | 有 `draftReminders11`、`setupTriggers11`、`savePracticeSpreadsheetId11`；用 `getValues()` 批次讀取；用 `GmailApp.createDraft` |
 | ☐ | 執行 `savePracticeSpreadsheetId11`，填入副本的 ID | 指令碼屬性出現 `PRACTICE_SPREADSHEET_ID` |
 | ☐ | 把副本某場活動日期改成明天，執行 `draftReminders11` ✉️ | 每位未取消的報名者各一封草稿；沒有寄出；已取消的沒有草稿 |
 | ☐ | 執行 `setupTriggers11` 兩次 | 只有一個每天早上 8 點的觸發器 |
