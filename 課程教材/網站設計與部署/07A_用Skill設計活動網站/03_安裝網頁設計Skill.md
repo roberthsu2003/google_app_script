@@ -33,7 +33,7 @@
 ## 安裝課程的 Skill
 
 1. 在 AI 工具開啟 `gas-course`，建立 `.agents` 資料夾，再於裡面建立 `skills`。
-2. 從 `gas-course-教材/skills/` 複製整個 `event-web-design` 資料夾到 `.agents/skills/`。需要產生其他風格時，再複製 `design_md`。
+2. 開啟教材最外層的 `skills` 資料夾（和「課程教材」同一層），從 `gas-course-教材/skills/` 複製整個 `event-web-design` 資料夾到 `.agents/skills/`。需要產生其他風格時，再複製 `design_md`。
 3. 核對路徑是 `gas-course/.agents/skills/event-web-design/SKILL.md`。資料夾不可多包一層。
 4. 開啟新對話，輸入 `/`，確認清單出現 `event-web-design`。沒有這份清單的工具，直接問「你可以使用哪些 Skill？」。
 
@@ -59,7 +59,11 @@
 4. 在 `.agents/skills/event-web-design/SKILL.md` 的「外觀規則」加入一條自己的規定，例如「日期寫在活動名稱下方」。開啟新對話，再問一次外觀規則。
 5. 核對結果：AI 的回答包含你新增的規則，`event-web` 的檔案沒有變動。
 
+回答沒有提到 Skill 的內容時，先核對檔案路徑，再確認已開啟新對話。仍然讀不到，就在提示詞第一行改寫「請先讀取 `.agents/skills/event-web-design/SKILL.md`」。
+
 **換你試試**　把「這次卡片改成綠色」寫進 Skill，以後會造成什麼困擾？
+
+答案：之後每次改版，AI 都會把卡片改成綠色，也可能和 `DESIGN.md` 的顏色衝突。只用一次的要求寫在提示詞；決定長期使用時，才更新 `DESIGN.md`。
 
 > Skill 是給 AI 的工作說明，不能取代權限設定。終端機指令仍要維持「執行前先詢問」，修改後也要自己看差異。
 

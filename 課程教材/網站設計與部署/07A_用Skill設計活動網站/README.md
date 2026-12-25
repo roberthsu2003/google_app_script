@@ -29,3 +29,4 @@
 - [design_md Skill](../../../skills/design_md/README.md)
 - [設計規範範例](./examples/DESIGN.md)
 - [活動頁參考成品](./examples/index.html)
+- 課堂練習 B、C 的參考成品，連結放在第 07 章

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- 單元 07A 課堂練習 B 參考成品：會議室投影看板。複製為 event-web/public/board.html 使用。 -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>活動報名看板</title>
+  <style>
+    /* 數值來自 DESIGN.md，其他位置只引用變數 */
+    :root {
+      --primary: #0F5C5C;
+      --on-primary: #FFFFFF;
+      --surface-card: #FFFFFF;
+      --text: #1F2A2E;
+      --border: #D5DCDA;
+      --success: #1B6E3C;
+      --danger: #B3261E;
+      --radius-sm: 6px;
+    }
+    * { box-sizing: border-box; }
+    /* 字級隨螢幕寬度放大，投影時後排也看得清楚 */
+    body { margin: 0; font-family: "Noto Sans TC", system-ui, sans-serif;
+      font-size: clamp(16px, 2.2vw, 44px); line-height: 1.4; color: var(--text); background: var(--surface-card); }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      padding: .5em 1em; background: var(--primary); color: var(--on-primary); }
+    h1 { margin: 0; font-size: 1.3em; }
+    main { padding: .3em 1em; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { display: grid; grid-template-columns: 1fr auto 6em; gap: 1em; align-items: center;
+      padding: .5em 0; border-bottom: 2px solid var(--border); }
+    .name { font-weight: 700; }
+    .left { font-weight: 700; text-align: right; color: var(--success); }
+    .left.full, .error { color: var(--danger); }
+    button { min-height: 44px; padding: 0 1em; font: inherit; font-size: 18px; cursor: pointer;
+      color: var(--primary); background: var(--surface-card); border: 0; border-radius: var(--radius-sm); }
+    :focus-visible { outline: 3px solid var(--on-primary); outline-offset: 2px; }
+    /* 手機寬度：名稱獨立一行 */
+    @media (max-width: 600px) { li { grid-template-columns: 1fr auto; } .name { grid-column: 1 / -1; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>活動報名看板</h1>
+    <button id="reload">更新資料</button>
+  </header>
+  <main>
+    <p id="status" aria-live="polite"></p>
+    <ul id="list"></ul>
+  </main>
+
+  <script>
+    const BASE_URL = '/api/events';
+    const $ = id => document.getElementById(id);
+
+    // 用 textContent 放文字，試算表內容不會被當成網頁程式執行
+    function el(tag, text, className) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    async function load() {
+      $('status').className = '';
+      $('status').textContent = '載入中…';
+      $('list').replaceChildren();
+      try {
+        const res = await fetch(BASE_URL + '?action=list');
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error);
+        $('status').textContent = result.data.length ? '' : '目前沒有活動';
+        $('list').replaceChildren(...result.data.map(e => {
+          const full = e.剩餘名額 === 0;
+          const row = document.createElement('li');
+          row.append(
+            el('span', e.名稱, 'name'),
+            el('span', e.日期),
+            el('span', full ? '已額滿' : `剩 ${e.剩餘名額} 位`, full ? 'left full' : 'left'));
+          return row;
+        }));
+      } catch (err) {
+        $('status').className = 'error';
+        $('status').textContent = '讀取失敗：' + err.message + '。請按「更新資料」重試';
+      }
+    }
+
+    $('reload').onclick = load;
+    load();
+  </script>
+</body>
+</html>
