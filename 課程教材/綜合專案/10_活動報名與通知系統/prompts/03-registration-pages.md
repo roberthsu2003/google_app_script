@@ -1,7 +1,7 @@
 # 提示詞 03：用人工智慧（AI）工具做報名頁與管理頁
 
 > 先完成單元 07。開始前把 Apps Script 部署為新版本，並用瀏覽器測試 `?action=list`。
-> 參考網頁：[`code/register-page.html`](../code/register-page.html)
+> 參考網頁：[`code/register-page.html`](../code/register-page.html)、[`code/roster-page.html`](../code/roster-page.html)
 
 ## 報名網頁（公開）
 
@@ -43,7 +43,8 @@ API：
   以及 LINE 綁定說明：「加入官方帳號後傳送：綁定 報名編號 Email」
 - 失敗時顯示 error 的內容
 - 頁面下方有「取消報名」區塊（報名編號、Email）
-- 網址有 ?event=E001 時，自動開啟該活動的報名表
+- 網址有 ?event=E001 時，自動開啟該活動的報名表。
+  只在第一次載入時開啟，報名成功後重新讀取活動，不可以清掉成功訊息
 - 這個網站只使用公開 API，程式中不可以出現任何 API 金鑰
 ```
 
@@ -52,9 +53,10 @@ API：
 ```
 沿用單元 07 的 event-web/src/index.js，
 每次讀取名單都要在伺服器端驗證管理密碼。
-請擴充「管理」頁面（需要輸入管理密碼，密碼存於環境變數 ADMIN_PASSWORD）。
+請新增「報名名單」頁面 event-web/public/roster.html
+（需要輸入管理密碼，密碼存於環境變數 ADMIN_PASSWORD）。
 報名名單需要 API 金鑰，金鑰存於環境變數 EVENTS_API_KEY，
-只修改 public/index.html，沿用 POST /api/events，
+不修改其他檔案，沿用 POST /api/events，
 標頭 X-Admin-Password 使用當次輸入，Worker 自動加入 key，瀏覽器只送：
   { "action": "registrations", "eventId": "E001"（選填） }
   回傳 data 為陣列：
@@ -65,7 +67,8 @@ API：
 管理頁內容：
 - 上方：用 GET ?action=stats 的資料顯示統計卡片與各活動報名率長條圖
 - 下拉選單選擇活動，顯示報名名單表格；已取消的列用灰色
-- 「匯出 CSV」按鈕
+- 「匯出 CSV」按鈕，Excel 開啟時中文要正常，
+  = + - @ 開頭的內容前面加單引號，避免變成公式
 - 金鑰不可以傳到瀏覽器
 ```
 

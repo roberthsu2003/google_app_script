@@ -38,6 +38,7 @@ function registerForEvent(data) {
     };
     getRegSheet().appendRow(REG_HEADER.map(h => reg[h]));
     changeRegisteredCount(event, +1);
+    SpreadsheetApp.flush(); // 先把資料真正寫入，再釋放鎖，下一個人才會讀到最新名額
   } finally {
     lock.releaseLock();
   }
@@ -68,6 +69,7 @@ function cancelRegistration(regId, email) {
     getRegSheet().getRange(reg._row, COL['狀態'] + 1).setValue('已取消');
     const event = readEvents().find(e => e['編號'] === reg['活動編號']);
     if (event) changeRegisteredCount(event, -1);
+    SpreadsheetApp.flush();
     reg['狀態'] = '已取消';
     return toPublicRegistration(reg, event);
   } finally {
@@ -82,6 +84,7 @@ function cancelRegistration(regId, email) {
 function bindLine(regId, email, userId) {
   const reg = readRegistrations().find(r => r['報名編號'] === String(regId).toUpperCase());
   if (!reg || reg['Email'] !== String(email).trim().toLowerCase()) throw new Error('報名編號或 Email 不正確');
+  if (reg['狀態'] === '已取消') throw new Error('這筆報名已經取消了');
   getRegSheet().getRange(reg._row, COL['LINE userId'] + 1).setValue(userId);
   reg['LINE userId'] = userId;
   return reg;
@@ -116,6 +119,8 @@ function validateRegistration(data) {
   if (!eventId) errors.push('請選擇活動');
   if (!name) errors.push('請填寫姓名');
   if (name.length > 30) errors.push('姓名太長');
+  // 任何人都能送出報名。= + - @ 開頭的文字會被試算表當成公式，所以不接受
+  if (/^[=+\-@]/.test(name) || /^[=+\-@]/.test(email)) errors.push('姓名與 Email 不能用 = + - @ 開頭');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Email 格式不正確');
   if (errors.length) throw new Error(errors.join('；'));
   return { name, email, eventId };

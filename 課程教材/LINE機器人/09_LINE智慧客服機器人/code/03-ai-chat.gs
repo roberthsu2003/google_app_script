@@ -138,7 +138,7 @@ function simulateAndShow(question) {
   const before = sheet.getLastRow();
   simulateText(question);
   const last = sheet.getLastRow();
-  if (last === before) return showLineResult(SIMULATE_DONE);   // 是「活動」這類指令，沒有交給 AI
+  if (last === before) return showLineResult('模擬回覆：' + lastTestReply);   // 是「活動」這類指令，沒有交給 AI
   const row = sheet.getRange(last, 1, 1, LOG_HEADER.length).getValues()[0];
   showLineResult(`第 ${last} 列｜需要真人：${row[6] || '否'}\n${row[5]}`);
 }

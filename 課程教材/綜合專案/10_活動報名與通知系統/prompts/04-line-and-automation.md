@@ -1,6 +1,8 @@
 # 提示詞 04：LINE 報名指令與自動化
 
 > 參考答案：[`code/12-line-registration.gs`](../code/12-line-registration.gs)、[`code/11-notify.gs`](../code/11-notify.gs)
+>
+> 專案中已有同名函式。寫自己的版本時，請 AI 把函式名稱加上 `10x` 結尾並放在新檔案，避免重複定義。
 
 ## LINE 指令
 
@@ -14,7 +16,8 @@ findRegistrationsByLine(userId)、cancelRegistration(報名編號, email)。
 處理以下指令，處理了回傳 true，不是這些指令回傳 false：
 1. 「報名 E001」：活動還有名額時，
    回覆報名網址（指令碼屬性 SITE_URL 加上 ?event=E001）
-2. 「綁定 R0001 me@gmail.com」：報名編號與 Email 都正確才綁定
+2. 「綁定 R0001 me@gmail.com」：報名編號與 Email 都正確才綁定，
+   已取消的報名不能綁定
 3. 「我的報名」：列出綁定在這個 LINE 帳號、狀態為已報名的報名
 4. 「取消 R0001」：先用快速回覆確認（確定取消 R0001 / 不用了），
    按「確定取消」才真的取消；

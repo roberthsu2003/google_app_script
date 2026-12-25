@@ -20,13 +20,18 @@ const LINE_API = 'https://api.line.me/v2/bot';
 function showLineResult(message) {
   console.log(message);
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (ss) ss.toast(message, 'LINE 機器人', 15);
+  try {
+    if (ss) ss.toast(message, 'LINE 機器人', 15);
+  } catch (err) { /* 由觸發器執行時沒有開啟試算表，略過右下角訊息 */ }
 }
+
+let lastTestReply = ''; // 最近一次模擬回覆的文字，讓選單可以顯示
 
 function lineReply(replyToken, messages) {
   const list = normalizeMessages(messages);
   if (replyToken === 'TEST') {   // 模擬測試（simulate 函式）用：只印出來，不真的送出
     console.log('【模擬回覆】' + JSON.stringify(list, null, 2));
+    lastTestReply = list.map(m => m.text || m.altText).join('\n');
     return;
   }
   callLineApi('/message/reply', 'post', { replyToken: replyToken, messages: list });

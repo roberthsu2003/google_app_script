@@ -85,9 +85,13 @@ function handleRegistrationCommands(event, text) {
 }
 
 // ===== 模擬測試 =====
+// 用自己的信箱報名 E005，再模擬綁定與查詢。重複執行會沿用同一筆報名。
 function simulateRegister() {
-  const result = registerForEvent({ eventId: 'E004', name: '測試學員', email: Session.getEffectiveUser().getEmail() });
-  console.log('報名結果：' + JSON.stringify(result, null, 2));
-  simulateText(`綁定 ${result.報名編號} ${Session.getEffectiveUser().getEmail()}`);
+  const email = Session.getEffectiveUser().getEmail().toLowerCase();
+  const old = readRegistrations().find(r =>
+    r['活動編號'] === 'E005' && r['Email'] === email && r['狀態'] === '已報名');
+  const id = old ? old['報名編號'] : registerForEvent({ eventId: 'E005', name: '測試學員', email: email })['報名編號'];
+  simulateText(`綁定 ${id} ${email}`);
   simulateText('我的報名');
+  showLineResult((old ? '沿用原本的報名\n' : '') + lastTestReply);
 }

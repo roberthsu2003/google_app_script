@@ -69,6 +69,7 @@
   const $ = id => document.getElementById(id);
   let events = [];
   let current = null;
+  let autoOpened = false; // 網址的 ?event= 只在第一次載入時開啟表單
 
   // GET：讀取資料
   async function apiGet(action) {
@@ -100,7 +101,8 @@
       render();
       // 網址有 ?event=E001 時，直接開啟報名表
       const id = new URLSearchParams(location.search).get('event');
-      if (id) openForm(id.toUpperCase());
+      if (id && !autoOpened) openForm(id.toUpperCase());
+      autoOpened = true;
     } catch (err) {
       $('status').innerHTML = `❌ 讀取失敗：${esc(err.message)}<br>請確認 Worker 的 GAS_URL 設定，並用瀏覽器直接開啟 <code>網址?action=list</code> 測試。`;
     }
@@ -159,12 +161,15 @@
 
   $('cancelBtn').onclick = async () => {
     if (!confirm('確定要取消報名嗎？')) return;
+    $('cancelBtn').disabled = true;
     try {
       const r = await apiPost({ action: 'cancel', id: $('cancelId').value, email: $('cancelEmail').value });
       $('cancelMsg').innerHTML = `<div class="msg ok">已取消「${esc(r['活動名稱'])}」的報名。</div>`;
       loadEvents();
     } catch (err) {
       $('cancelMsg').innerHTML = `<div class="msg err">❌ ${esc(err.message)}</div>`;
+    } finally {
+      $('cancelBtn').disabled = false;
     }
   };
 

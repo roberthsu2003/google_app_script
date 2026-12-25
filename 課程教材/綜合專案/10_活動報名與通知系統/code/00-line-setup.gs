@@ -121,7 +121,7 @@ function setup10() {
     ].filter(row => existing.indexOf(row[1]) === -1);
     if (additions.length) kb.getRange(kb.getLastRow() + 1, 1, additions.length, 3).setValues(additions);
   }
-  console.log('✅ 報名系統設定完成');
+  showLineResult('報名系統設定完成，請確認「報名」工作表');
 }
 
 // 活動網站網址（網站部署後的 HTTPS 網址，或放參考網頁的網址）

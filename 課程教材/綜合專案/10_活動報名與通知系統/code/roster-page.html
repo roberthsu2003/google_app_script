@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>報名名單</title>
+<!--
+  單元 10 ｜ 參考管理頁：報名統計與名單
+  - 使用方式：複製為 event-web/public/roster.html，開啟 /roster
+  - 管理密碼由操作者輸入，Worker 核對後才加入 API 金鑰。這個檔案不可以出現金鑰
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Noto Sans TC", sans-serif; background: #f5f7fb; color: #222; }
+  header { background: #1a73e8; color: #fff; padding: 16px 20px; }
+  h1 { margin: 0; font-size: 1.4rem; }
+  main { max-width: 960px; margin: 0 auto; padding: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+  .stat, .panel { background: #fff; border-radius: 12px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  .stat b { display: block; font-size: 1.5rem; color: #1a73e8; }
+  .panel { margin-top: 16px; }
+  .rate { display: grid; grid-template-columns: 9em 1fr 3.5em; gap: 8px; align-items: center; margin: 6px 0; }
+  .bar { height: 12px; background: #e8eaed; border-radius: 6px; overflow: hidden; }
+  .bar div { height: 100%; background: #188038; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+  input, select, button { font: inherit; padding: 10px; border: 1px solid #ccc; border-radius: 8px; max-width: 100%; }
+  button { background: #1a73e8; color: #fff; border: 0; cursor: pointer; }
+  button:disabled { background: #bbb; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; white-space: nowrap; }
+  th, td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; }
+  tr.cancelled { color: #767676; }
+</style>
+</head>
+<body>
+<header><h1>📋 報名名單</h1></header>
+<main>
+  <div id="stats" class="stats"></div>
+  <section class="panel"><h2>各活動報名率</h2><div id="rates">載入中…</div></section>
+  <section class="panel">
+    <div class="tools">
+      <label>管理密碼<br><input id="password" type="password" autocomplete="off"></label>
+      <label>活動<br><select id="event"><option value="">全部活動</option></select></label>
+      <button id="load">讀取名單</button>
+      <button id="csv" disabled>匯出 CSV</button>
+    </div>
+    <p id="msg" aria-live="polite">輸入管理密碼後讀取名單。</p>
+    <div class="scroll"><table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+</main>
+<script>
+  const BASE_URL = '/api/events';
+  const FIELDS = ['報名編號', '報名時間', '活動名稱', '姓名', 'Email', '已綁定LINE', '狀態'];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const show = (r, f) => f === '已綁定LINE' ? (r[f] ? '是' : '否') : r[f];
+  let rows = [];
+
+  async function readJson(res) {
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error);
+    return json.data;
+  }
+
+  // 統計是公開資料，不需要密碼
+  async function loadStats() {
+    try {
+      const s = await readJson(await fetch(BASE_URL + '?action=stats'));
+      $('stats').innerHTML = ['活動數', '總名額', '總報名人數', '整體報名率', '額滿活動數']
+        .map(k => `<div class="stat"><b>${esc(s[k])}${k === '整體報名率' ? '%' : ''}</b>${k}</div>`).join('');
+      $('rates').innerHTML = s.各活動.map(e => `<div class="rate"><span>${esc(e.名稱)}</span>
+        <div class="bar"><div style="width:${Math.min(100, e.報名率)}%"></div></div><span>${e.報名率}%</span></div>`).join('');
+      if ($('event').options.length === 1) {
+        s.各活動.forEach(e => $('event').add(new Option(`${e.編號} ${e.名稱}`, e.編號)));
+      }
+    } catch (err) {
+      $('rates').textContent = '❌ ' + err.message;
+    }
+  }
+
+  // 名單含個資，每次都送出管理密碼給 Worker 核對
+  $('load').onclick = async () => {
+    $('load').disabled = true;
+    $('msg').textContent = '讀取中…';
+    try {
+      rows = await readJson(await fetch(BASE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8', 'X-Admin-Password': $('password').value },
+        body: JSON.stringify({ action: 'registrations', eventId: $('event').value }),
+      }));
+      const active = rows.filter(r => r.狀態 === '已報名').length;
+      $('msg').textContent = `共 ${rows.length} 筆，其中已報名 ${active} 筆`;
+    } catch (err) {
+      rows = [];
+      $('msg').textContent = '❌ ' + err.message;
+    } finally {
+      $('load').disabled = false;
+    }
+    $('csv').disabled = rows.length === 0;
+    $('rows').innerHTML = rows.map(r => `<tr class="${r.狀態 === '已取消' ? 'cancelled' : ''}">` +
+      FIELDS.map(f => `<td>${esc(show(r, f))}</td>`).join('') + '</tr>').join('');
+  };
+
+  // 匯出 CSV：開頭的 BOM（\uFEFF）讓 Excel 正確顯示中文，= + - @ 開頭的文字加上單引號，避免變成公式
+  $('csv').onclick = () => {
+    const cell = v => '"' + String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+    const text = [FIELDS, ...rows.map(r => FIELDS.map(f => show(r, f)))].map(r => r.map(cell).join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\uFEFF' + text], { type: 'text/csv;charset=utf-8' }));
+    a.download = '報名名單.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  $('head').innerHTML = FIELDS.map(f => `<th>${f}</th>`).join('');
+  loadStats();
+</script>
+</body>
+</html>
