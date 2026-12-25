@@ -102,6 +102,25 @@ def course_folders():
 
 
 @fig
+def project_types():
+    d = D('project-types', 1200, 640, '綁定專案與獨立專案', '從試算表選單開啟的綁定專案屬於那一份試算表，用 getActiveSpreadsheet 取得它。獨立專案在 script.google.com 建立，不屬於任何試算表。兩種專案都能用 openById 開啟其他有權限的試算表。', '程式放在哪裡？兩種 Apps Script 專案', '綁定專案跟著一份試算表，獨立專案自己存在雲端硬碟')
+    d.panel(48, 122, 500, 440, '綁定專案（Container-bound）', 'sheet', 'sheet')
+    s = d.sheet(76, 178, [120, 90, 90], [['品名', '數量', '單價'], ['鉛筆', '3', '12']], '單元01練習')
+    d.code(76, 404, 444, [('getActiveSpreadsheet()', '#F7D774'), '// 取得綁定的這份試算表'], '專案「單元01」')
+    d.arrow([(170, s['end'] + 6), (170, 398)], '擴充功能 → Apps Script', 'gas', both=True, at=(290, 360))
+    d.panel(652, 122, 500, 186, '獨立專案（Standalone）', 'gas', 'code')
+    d.code(680, 178, 444, [("openById('試算表ID')", '#F7D774'), '// 用 ID 指定要開啟的試算表'], '在 script.google.com 建立')
+    for x, n, v in [(680, '訂單', 'A001'), (916, '報名', 'R0001')]:
+        t = d.sheet(x, 404, [104, 104], [['編號', '狀態'], [v, '完成']], n, letters=False, rh=40)
+        d.arrow([(x + 150, 314), (x + 150, 436)], c='sheet')
+    d.t(948, 366, '有權限就能讀寫', 18, 600, C['sheet'][0], 'middle')
+    d.arrow([(526, 460), (674, 460)], 'openById()', 'sheet', dash=True, at=(600, 436), size=16, mono=True)
+    d.t(680, 552, '這兩份試算表不屬於上面的獨立專案', 18, fill=MUTE)
+    d.note(48, 606, '綁定專案也能用 openById() 開啟其他試算表，一個專案可以操作好幾份', 'sheet')
+    return d
+
+
+@fig
 def sheet_hierarchy():
     d = D('sheet-hierarchy', 1200, 640, '試算表的階層', '程式先取得試算表，再依名稱找到業績工作表，接著選取 B2 範圍，最後取得林志明這個值。', '程式一層一層找到儲存格', '從整份試算表開始，直到取得「林志明」')
     d.r(48, 126, 560, 440, 16, C['sheet'][1], C['sheet'][2], 2)
