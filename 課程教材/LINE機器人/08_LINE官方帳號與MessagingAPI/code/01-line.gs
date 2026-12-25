@@ -8,12 +8,20 @@
  *   lineGetBotInfo()                  取得機器人自己的資訊
  *   lineQuota()                       查詢本月推播額度與用量
  *   textMessage(text, quickReplies)   產生文字訊息（可附快速回覆按鈕）
+ *   showLineResult(message)           在執行記錄與試算表右下角顯示結果
  *
  * messages 可以是一則訊息物件、文字，或陣列（每次最多 5 則）。
  * Channel access token 存在指令碼屬性 LINE_TOKEN。
  */
 
 const LINE_API = 'https://api.line.me/v2/bot';
+
+// 從選單執行時看不到執行記錄，所以同時在試算表右下角顯示
+function showLineResult(message) {
+  console.log(message);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (ss) ss.toast(message, 'LINE 機器人', 15);
+}
 
 function lineReply(replyToken, messages) {
   const list = normalizeMessages(messages);

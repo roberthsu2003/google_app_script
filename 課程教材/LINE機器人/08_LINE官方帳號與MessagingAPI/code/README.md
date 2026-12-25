@@ -12,3 +12,9 @@
 - [`05-flex.gs`](./05-flex.gs)
 - [`06-users.gs`](./06-users.gs)
 - [`07-push-notify.gs`](./07-push-notify.gs)
+
+下列是課堂練習的參考程式，做到第 05 章再複製需要的檔案。
+
+- [練習 A：`21-announcement.gs`](./practice/21-announcement.gs)
+- [練習 B：`22-extension.gs`](./practice/22-extension.gs)
+- [練習 C：`23-morning.gs`](./practice/23-morning.gs)

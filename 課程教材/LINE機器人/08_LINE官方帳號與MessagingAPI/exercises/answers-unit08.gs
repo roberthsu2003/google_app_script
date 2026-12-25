@@ -63,11 +63,22 @@ function remindTomorrowEvents() {
   if (events.length === 0) return console.log('明天沒有活動');
 
   getSubscribers().forEach(u => {
-    linePush(u.userId, [textMessage(`⏰ 提醒：明天（${key}）有 ${events.length} 個活動`), eventCarousel(events)]);
+    try {
+      linePush(u.userId, [
+        textMessage(`⏰ 提醒：明天（${key}）有 ${events.length} 個活動`),
+        eventCarousel(events),
+      ]);
+    } catch (err) {
+      console.error(`提醒 ${u.顯示名稱} 失敗：${err.message}`);
+    }
   });
 }
 
+// 安裝每天早上 9 點的觸發器。先移除舊的，避免重複提醒
 function setupReminderTrigger() {
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'remindTomorrowEvents')
+    .forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('remindTomorrowEvents').timeBased().everyDays(1).atHour(9).create();
 }
 
@@ -106,4 +117,14 @@ function eventDetailFlex(e) {
       },
     },
   };
+}
+
+// ===== 不用 LINE 也能測試：只印出回覆，不送出 =====
+// 需要先在 handleTextMessage() 加入 handleExtraCommands 那一行
+function testExtra08() {
+  // C1、C2、C5，以及非管理員傳「統計」時應顯示使用說明
+  ['我的訂閱', '熱門', '查詢 E002', '統計'].forEach(text => {
+    console.log('傳送：' + text);
+    simulateText(text);
+  });
 }

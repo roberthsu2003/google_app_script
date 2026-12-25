@@ -97,8 +97,17 @@ function simulateText(text) {
     message: { type: 'text', text: text },
   });
 }
-function simulateList() { simulateText('活動'); }
-function simulateSearch() { simulateText('查詢 線上'); }
+// 給選單使用：模擬後提醒到哪裡看結果
+const SIMULATE_DONE = '模擬完成，沒有送出訊息。內容請看 Apps Script 左側的「執行項目」';
+function simulateList() {
+  simulateText('活動');
+  showLineResult(SIMULATE_DONE);
+}
+function simulateSearch() {
+  simulateText('查詢 線上');
+  showLineResult(SIMULATE_DONE);
+}
 function simulateFollow() {
   handleLineEvent({ type: 'follow', replyToken: 'TEST', source: { type: 'user', userId: 'U_TEST_USER' } });
+  showLineResult(SIMULATE_DONE);
 }

@@ -4,7 +4,8 @@
 
 **A1.**
 ```
-使用者的 LINE → LINE 平台 → Webhook（POST 到 Apps Script 的 /exec 網址）
+使用者的 LINE → LINE 平台 → Webhook（POST 到 Worker 的 /api/line，核對簽章）
+→ Worker 加上轉送憑證，轉給 Apps Script 的 /exec 網址
 → doPost → handleLineWebhook → handleTextMessage → listEvents（讀取試算表）
 → eventCarousel（組成卡片）→ lineReply（呼叫 LINE 的 reply API）
 → LINE 平台 → 使用者的 LINE
@@ -34,7 +35,7 @@ return handleRequest('POST', body); // 網頁 API
 **A6.** Apps Script 的文字回應可能經過轉址。對照 LINE 後台與 Apps Script「執行項目」確認何處失敗。正式入口須通過 Verify 並測試實際回覆。
 
 **A7.**
-- **完全沒有紀錄**：檢查Worker 轉送憑證、收件帳號、Webhook 網址（URL）、部署版本與「Use webhook」。即使請求有送達，憑證不符時也會在寫入紀錄前結束。
+- **完全沒有紀錄**：檢查 Worker 轉送憑證、收件帳號、Webhook 網址（URL）、部署版本與「Use webhook」。即使請求有送達，憑證不符時也會在寫入紀錄前結束。
 - **有紀錄但沒回覆**：程式收到了，但處理或回覆時出錯。看紀錄的「備註」欄，或 Apps Script 的「執行項目」中的錯誤訊息（例如權杖（Token）錯誤、Flex 格式錯誤）。
 
 **A8.** `destination` 核對收件帳號。`doPost(e)` 讀不到簽章標頭，正式服務要讓能讀取原始請求內容與標頭的入口先驗簽，通過後才處理事件。
@@ -53,7 +54,7 @@ return handleRequest('POST', body); // 網頁 API
 
 ## C. 實作
 
-完整程式：[answers-unit08.gs](./answers-unit08.gs)。在 `handleTextMessage()` 最前面加入 `if (handleExtraCommands(event, text)) return;` 即可使用。
+完整程式：[answers-unit08.gs](./answers-unit08.gs)。在 `handleTextMessage()` 最前面加入 `if (handleExtraCommands(event, text)) return;` 即可使用。上傳後執行 `testExtra08`，可以一次核對 C1、C2、C5 的模擬回覆。
 
 **C1.** 從「使用者」工作表找到該 userId 的列，依「訂閱」欄回覆，快速回覆按鈕給相反的動作。
 
@@ -61,7 +62,7 @@ return handleRequest('POST', body); // 網頁 API
 
 **C3.** LINE Official Account Manager →「圖文選單」→ 建立 → 選擇版型（例如 3 格）→ 每一格的動作選「文字」，分別填入「活動」、「訂閱」、「說明」→ 上傳圖片（可以用 Canva 或簡報軟體製作）→ 儲存。不需要寫程式，因為按下按鈕等於使用者傳出那段文字。
 
-**C4.** 用 `Utilities.formatDate` 把明天的日期轉成 `yyyy-MM-dd`，和活動的「日期」比對。記得安裝時間觸發器。可以暫時把試算表中某個活動的日期改成明天來測試。
+**C4.** 用 `Utilities.formatDate` 把明天的日期轉成 `yyyy-MM-dd`，和活動的「日期」比對。記得安裝時間觸發器。可以暫時把試算表中某個活動的日期改成明天來測試，再執行 `remindTomorrowEvents`。沒有明天的活動時，執行記錄會顯示「明天沒有活動」。測完改回日期，並到「觸發條件」刪除練習用的觸發器。
 
 **C5.** 進度條是兩層 box：外層灰色、內層彩色，內層的 `width` 設為報名百分比。注意寬度不能是 0%，所以至少設為 1%。
 

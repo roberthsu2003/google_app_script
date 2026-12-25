@@ -47,6 +47,8 @@ function checkLineSetup() {
     ['COURSE_SPREADSHEET_ID', !!props.getProperty('COURSE_SPREADSHEET_ID')],
     ['LINE_TOKEN', !!props.getProperty('LINE_TOKEN')],
     ['LINE_BOT_USER_ID', !!props.getProperty('LINE_BOT_USER_ID')],
+    ['LINE_RELAY_TOKEN（和 Worker 相同的轉送憑證）', !!props.getProperty('LINE_RELAY_TOKEN')],
+    ['教學直連已關閉', props.getProperty('LINE_LAB_WEBHOOK_ENABLED') !== 'true'],
     ['「活動」工作表', !!SpreadsheetApp.getActiveSpreadsheet().getSheetByName('活動')],
   ];
   const lines = checks.map(([name, ok]) => `${ok ? '✅' : '❌'} ${name}`);

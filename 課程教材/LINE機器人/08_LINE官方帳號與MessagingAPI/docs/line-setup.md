@@ -50,18 +50,42 @@
 
 ## ⑤ 用 Cloudflare Worker 驗證 LINE 簽章
 
-1. 沿用單元 07 的 Worker。確認 Google Apps Script（GAS）已更新 `02-webhook.gs`、`03-api.gs` 並部署新版本。移除舊的 `LINE_LAB_WEBHOOK_ENABLED` 直連開關。
-2. 自行產生一組獨立的長隨機密碼，存入 GAS 指令碼屬性 `LINE_RELAY_TOKEN`。在 `event-web` 執行 `npx wrangler secret put LINE_RELAY_TOKEN`，提示時貼入相同值。GAS 會拒絕缺少此憑證的 Webhook。
+> 先完成單元 07 第 04 章的部署，網站要能用 HTTPS 網址開啟。LINE 無法連到 `localhost`。
+
+1. 沿用單元 07 的 Worker。確認 Google Apps Script（GAS）已更新 `02-webhook.gs`、`03-api.gs` 並部署新版本：選「部署 → 管理部署作業 → 編輯 → 版本：**新版本** → 部署」，網址不變。如果指令碼屬性中有舊的 `LINE_LAB_WEBHOOK_ENABLED`，請刪除。
+2. 用下列指令產生一組獨立的長隨機密碼，存入 GAS「⚙️ 專案設定 → 指令碼屬性」，名稱是 `LINE_RELAY_TOKEN`。
+
+   ```sh
+   node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"
+   ```
+
+   在 `event-web` 執行 `npx wrangler secret put LINE_RELAY_TOKEN`，提示時貼入相同值。GAS 會拒絕缺少此憑證的 Webhook。
 3. 在 LINE Developers 的 Channel 基本設定取得 Channel secret，執行 `npx wrangler secret put LINE_CHANNEL_SECRET` 並自行輸入。Channel access token 仍只放在 GAS 的 `LINE_TOKEN`，兩者用途不同。
-4. 在 LINE Developers 的 Messaging API 設定 Webhook 網址（URL）為網站 HTTPS 網址加 `/api/line`。開啟 Use webhook，課堂測試先關閉重送。按 Verify，應成功。若遇到 401 檢查 Channel secret，502 檢查轉送憑證、Bot ID、GAS 網址與版本。
+4. 在 LINE Developers 的 Messaging API 設定 Webhook 網址（URL）為網站 HTTPS 網址加 `/api/line`。開啟 Use webhook，課堂測試先關閉重送。按 Verify，應成功。
+
+   | Verify 的結果 | 檢查項目 |
+   | --- | --- |
+   | 401 | `LINE_CHANNEL_SECRET` 是否貼錯，有沒有多餘的空格 |
+   | 404 | 網址結尾是否為 `/api/line` |
+   | 502 | 兩邊的 `LINE_RELAY_TOKEN` 是否相同，`LINE_BOT_USER_ID` 是否已設定，GAS 是否部署新版本 |
+   | 503 | Worker 少了 `LINE_CHANNEL_SECRET` 或 `LINE_RELAY_TOKEN` |
+
 5. Worker 依[官方驗簽方法](https://developers.line.biz/en/docs/messaging-api/verify-webhook-signature/)先核對原始內容和簽章，再轉送。Verify 的空事件不會新增訊息紀錄。真人測試需另傳「活動」。正式服務還需處理重送去重與回應逾時。
 
 ## ⑥ 加入好友，開始測試
 
 1. Developers Console 的「Messaging API」分頁上方有 **QR code**，用手機 LINE 掃描加入好友
 2. 機器人應該會傳來歡迎訊息
-3. 傳「活動」、「查詢 線上」、「訂閱」試試看
-4. 回到試算表查看「**LINE紀錄**」與「**使用者**」工作表
+3. 依序傳送下列文字
+
+   | 傳送 | 應該收到 |
+   | --- | --- |
+   | 活動 | 5 張活動卡片，可以左右滑動 |
+   | 查詢 線上 | 2 張卡片：E002、E005 |
+   | 查詢 E003 | 1 張紅色的「已額滿」卡片 |
+   | 訂閱 | 已訂閱！有新活動時會通知你 |
+
+4. 回到試算表查看「**LINE紀錄**」與「**使用者**」工作表，應有你的紀錄，訂閱欄是「是」
 
 練習結束後若暫停使用，關閉 Use webhook。
 
@@ -76,5 +100,5 @@
 - [ ] 試算表選單「② 檢查設定」全部打勾
 - [ ] Worker 與 GAS 的 `LINE_RELAY_TOKEN` 相同，直連關閉
 - [ ] 「LINE紀錄」工作表有沒有出現紀錄？
-  - **沒有紀錄**：先檢查Worker 設定與 Bot ID，再確認 Webhook URL、部署版本、存取權
+  - **沒有紀錄**：先檢查 Worker 設定與 Bot ID，再確認 Webhook URL、部署版本、存取權
   - **有紀錄但沒回覆**：程式有收到但回覆失敗 → 看備註欄的錯誤訊息，或 Apps Script「執行項目」

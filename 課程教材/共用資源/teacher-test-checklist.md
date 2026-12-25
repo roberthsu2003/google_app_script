@@ -305,7 +305,11 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 推播測試訊息給訂閱者 📣 | 手機收到推播 |
 | ☐ | 查詢本月推播額度 | 顯示已使用則數 |
 | ☐ | 新增一筆活動 → 立即檢查新活動並通知 📣 | 訂閱者收到新活動通知；再執行不重複通知 |
-| ☐ | 練習答案 `answers-unit08.gs` | 依檔頭加入 `handleExtraCommands` 後，「我的訂閱」等指令可用 |
+| ☐ | 練習答案 `answers-unit08.gs` | 依檔頭加入 `handleExtraCommands` 後，執行 `testExtra08`，「我的訂閱」等指令有正確回覆 |
+| ☐ | 🆕 手機傳「查詢 E003」 | 紅色的「已額滿」卡片 |
+| ☐ | 🆕 練習 A：建立範例 → 預覽 → 從選單推播 📣 | 測試模式只有自己收到；狀態變「已測試」；不會重複發送 |
+| ☐ | 🆕 練習 B：`createSampleContacts08` → `testExtension08` | 業務部只列 5 筆並提示共 6 筆；查無時有說明 |
+| ☐ | 🆕 練習 C：`createSampleTodo08` → `previewBriefing08` → `morningBriefing08` 📣 | 平日有 2 項待辦；週六不推播；觸發器只有一個 |
 
 ## 單元 09：LINE × Gemini 客服（沿用同一專案）
 
