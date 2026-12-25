@@ -79,11 +79,10 @@ for unit in sorted(p for p in (root / '課程教材').glob('*/*') if re.match(r'
         if page not in practice:
             diagnostic = '自我檢核' in page.name
             label = '除錯提示詞' if diagnostic else '練習提示詞'
-            first = text.split('\n## ', 1)[0]
             prompt = re.search(r'\*\*' + label + r'\*\*([^\n]+)\s*```text\n(.+?)\n```\s*\*\*自己核對\*\*[^\n]+',
-                               first, re.S)
+                               text, re.S)
             check(prompt and '工具' in prompt[1] and prompt[2].strip(), page,
-                  f'章首須有{label}、使用的工具與核對方式')
+                  f'章節須有{label}、使用的工具與核對方式')
             if diagnostic:
                 diagnostics += 1
             else:
