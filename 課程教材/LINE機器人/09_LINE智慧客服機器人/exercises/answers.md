@@ -54,7 +54,11 @@
 
 **C3.** 用 `r[0] >= weekAgo` 篩選最近 7 天，用物件計數各意圖的數量。觸發器：
 ```javascript
-ScriptApp.newTrigger('weeklyChatReport').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(9).create();
+ScriptApp.newTrigger('weeklyChatReport')
+  .timeBased()
+  .onWeekDay(ScriptApp.WeekDay.MONDAY)
+  .atHour(9)
+  .create();
 ```
 
 **C4.** 重點：

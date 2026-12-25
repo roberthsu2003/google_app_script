@@ -11,7 +11,8 @@
 以下是我的 Google Apps Script Web App 程式。
 請幫我整理成一份 API 規格文件（Markdown），包含：
 1. 網址格式
-2. 每個 action：方法（GET/POST）、參數、是否需要金鑰、成功與失敗的回應範例（JSON）
+2. 每個 action：
+   方法（GET/POST）、參數、是否需要金鑰、成功與失敗的回應範例（JSON）
 3. 前端呼叫範例（JavaScript fetch），POST 使用 Content-Type: text/plain
 4. 錯誤訊息一覽
 
@@ -24,14 +25,17 @@
 網址：https://script.google.com/macros/s/【部署 ID】/exec
 
 GET ?action=list[&keyword=關鍵字]
-  → { "ok": true, "data": [ { "編號": "E001", "名稱": "...", "日期": "{今天加 7 天}",
-       "地點": "...", "名額": 30, "已報名": 12, "說明": "...", "剩餘名額": 18 } ] }
+  → { "ok": true, "data": [
+     { "編號": "E001", "名稱": "...", "日期": "{今天加 7 天}",
+       "地點": "...", "名額": 30, "已報名": 12,
+       "說明": "...", "剩餘名額": 18 } ] }
 
 GET ?action=get&id=E001
   → { "ok": true, "data": { ...單一活動... } }
 
 POST（Content-Type: text/plain，內容為 JSON 字串，需要 key）
-  { "action": "add", "key": "金鑰", "data": { "名稱": "...", "日期": "{今天加 30 天}", "名額": 10 } }
+  { "action": "add", "key": "金鑰",
+    "data": { "名稱": "...", "日期": "{今天加 30 天}", "名額": 10 } }
   { "action": "update", "key": "金鑰", "id": "E001", "data": { "名額": 40 } }
   { "action": "delete", "key": "金鑰", "id": "E001" }
 

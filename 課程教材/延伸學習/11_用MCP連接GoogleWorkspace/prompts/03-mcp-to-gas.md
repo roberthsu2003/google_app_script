@@ -23,12 +23,14 @@
 3. 為每位報名者建立 Gmail 草稿，內容包含姓名、活動名稱、日期、地點
 
 請改寫成 Google Apps Script，只放在本單元獨立的 unit11 專案：
-- 試算表用 SpreadsheetApp.openById() 開啟，ID 存在指令碼屬性 PRACTICE_SPREADSHEET_ID（我的「單元11 MCP 練習」副本）
+- 試算表用 SpreadsheetApp.openById() 開啟，
+  ID 存在指令碼屬性 PRACTICE_SPREADSHEET_ID（我的「單元11 MCP 練習」副本）
 - 另外寫一個 savePracticeSpreadsheetId11(id) 函式，讓我設定這個指令碼屬性
 - 用 getValues() 一次讀取整張表，不要一格一格讀
 - 先只建立 Gmail 草稿（GmailApp.createDraft），不要直接寄出
 - 函式名稱用 draftReminders11，避免和其他單元的函式重複
-- 加上建立每天早上 8 點執行的觸發器函式 setupTriggers11，執行多次也只會有一個觸發器
+- 加上建立每天早上 8 點執行的觸發器函式 setupTriggers11，
+  執行多次也只會有一個觸發器
 - 加上繁體中文註解
 ```
 

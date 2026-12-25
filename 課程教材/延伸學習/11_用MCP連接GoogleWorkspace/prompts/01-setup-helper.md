@@ -8,7 +8,8 @@
 ```
 我要把 Google Workspace 官方的 MCP 伺服器（試算表、Gmail、日曆）
 連接到 {你使用的 AI 工具}，使用的是 {個人 Gmail / 學校 Workspace} 帳號。
-官方設定指南：https://developers.google.com/workspace/guides/configure-mcp-servers
+官方設定指南：
+https://developers.google.com/workspace/guides/configure-mcp-servers
 
 請一次只給我一個步驟，等我回報畫面後再給下一步。
 每一步請告訴我：
@@ -43,8 +44,10 @@
 - 讀取日曆、建立活動
 
 請根據 https://developers.google.com/workspace/guides/mcp-server-tools
-告訴我在 Google Auth Platform 的「資料存取」中，最少需要加入哪些權限範圍（scope），
-並說明每個範圍允許什麼。如果某個功能一定要較大的權限，請特別標示出來。
+告訴我在 Google Auth Platform 的「資料存取」中，
+最少需要加入哪些權限範圍（scope），
+並說明每個範圍允許什麼。
+如果某個功能一定要較大的權限，請特別標示出來。
 ```
 
 > ⚠️ AI 的訓練資料可能比官方文件舊，可能說出已經改名的選單或不存在的設定。

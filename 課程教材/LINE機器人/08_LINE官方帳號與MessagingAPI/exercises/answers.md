@@ -6,7 +6,8 @@
 ```
 使用者的 LINE → LINE 平台 → Webhook（POST 到 Apps Script 的 /exec 網址）
 → doPost → handleLineWebhook → handleTextMessage → listEvents（讀取試算表）
-→ eventCarousel（組成卡片）→ lineReply（呼叫 LINE 的 reply API）→ LINE 平台 → 使用者的 LINE
+→ eventCarousel（組成卡片）→ lineReply（呼叫 LINE 的 reply API）
+→ LINE 平台 → 使用者的 LINE
 ```
 
 **A2.**

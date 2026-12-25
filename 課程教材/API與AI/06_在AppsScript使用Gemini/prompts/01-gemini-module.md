@@ -9,13 +9,15 @@
    POST https://generativelanguage.googleapis.com/v1beta/models/{模型}:generateContent
    金鑰放在 x-goog-api-key 標頭，從指令碼屬性 GEMINI_API_KEY 讀取
 2. 模型名稱從指令碼屬性 GEMINI_MODEL 讀取，沒有設定時使用 'gemini-flash-latest'
-3. askGemini(prompt, options)：回傳文字。options 可以有 system（系統指示）、
+3. askGemini(prompt, options)：回傳文字。
+   options 可以有 system（系統指示）、
    history（[{role:'user'|'model', text}] 對話紀錄）
 4. askGeminiJson(prompt, schema, options)：使用 generationConfig 的
    responseMimeType: 'application/json' 與 responseJsonSchema，回傳解析好的物件
 5. 從 candidates[0].content.parts 取出文字時，略過 thought 為 true 的部分
 6. 遇到 429 或 5xx 時等待後重試，含首次請求最多嘗試 3 次
-7. 把 400（金鑰錯誤）、404（模型不存在）、429（超過限制）翻譯成清楚的繁體中文錯誤訊息
+7. 把 400（金鑰錯誤）、404（模型不存在）、
+   429（超過限制）翻譯成清楚的繁體中文錯誤訊息
 8. listGeminiModels()：列出支援 generateContent 的模型
 請加上繁體中文註解。
 ```

@@ -5,7 +5,9 @@
 **練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到人工智慧（AI）工具。
 
 ```text
-請比較瀏覽器查活動、LINE 傳「活動」兩種請求，說明 Worker、doPost、destination、events、lineReply 的角色，並指出哪裡負責驗證簽章。
+請比較瀏覽器查活動、LINE 傳「活動」兩種請求，
+說明 Worker、doPost、destination、events、lineReply 的角色，
+並指出哪裡負責驗證簽章。
 先在對話中給出範例與檢查方式，不改檔、不執行指令。
 ```
 

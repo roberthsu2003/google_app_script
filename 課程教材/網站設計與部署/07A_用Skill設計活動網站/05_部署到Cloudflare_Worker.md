@@ -7,7 +7,9 @@
 **練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到人工智慧（AI）工具。
 
 ```text
-網站的本機版本已改好。請說明只修改 public/index.html 時，部署到 Cloudflare Worker 前後各要檢查什麼。
+網站的本機版本已改好。
+請說明只修改 public/index.html 時，
+部署到 Cloudflare Worker 前後各要檢查什麼。
 說明 clasp push 與 wrangler deploy 分別更新哪個服務。
 先在對話中回答，不改檔、不執行指令。
 ```

@@ -28,6 +28,7 @@
 
 ```
 請幫我寫一個 testHandleFormSubmit() 函式，
-用「報名資料」工作表的最後一列，模擬出表單送出事件物件 e（包含 range 與 namedValues），
+用「報名資料」工作表的最後一列，
+模擬出表單送出事件物件 e（包含 range 與 namedValues），
 再呼叫 handleFormSubmit(e)，讓我可以在編輯器中直接測試。
 ```

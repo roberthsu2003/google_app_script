@@ -7,7 +7,9 @@
 **練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到人工智慧（AI）工具。
 
 ```text
-請寫 bindLine 與 cancelRegistration 的測試流程，使用假編號 R0001、假信箱 test@example.com。先試錯誤信箱，再試正確信箱、查詢、取消和重複取消。
+請寫 bindLine 與 cancelRegistration 的測試流程，
+使用假編號 R0001、假信箱 test@example.com。
+先試錯誤信箱，再試正確信箱、查詢、取消和重複取消。
 先在對話中給出範例與檢查方式，不改檔、不執行指令。
 ```
 
@@ -50,7 +52,10 @@ function testMyRegistration() {
 2. 把下方提示詞貼到 AI 工具。這一步只看 AI 的說明，不改檔也不上傳。
 
    ```text
-   閱讀 event-system 的 bindLine、findRegistrationsByLine 和 handleRegistrationCommands，以假資料說明綁定要核對哪些欄位。不要呼叫 LINE，不輸出真實識別碼。
+   閱讀 event-system 的 bindLine、
+   findRegistrationsByLine 和 handleRegistrationCommands，
+   以假資料說明綁定要核對哪些欄位。
+   不要呼叫 LINE，不輸出真實識別碼。
    ```
 
 3. 看懂重點：報名編號識別紀錄，綁定時還要比對 Email。

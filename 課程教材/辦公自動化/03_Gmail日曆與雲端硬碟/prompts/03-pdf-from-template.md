@@ -3,7 +3,8 @@
 ## 範本
 
 ```
-我想用 Google Apps Script 依照 Google 文件範本，為試算表「通知名單」中的每個人產生 PDF。
+我想用 Google Apps Script 依照 Google 文件範本，
+為試算表「通知名單」中的每個人產生 PDF。
 範本文件中有 {{姓名}}、{{金額}}、{{截止日}}、{{開立日期}} 等佔位符，
 範本文件 ID 存在指令碼屬性 TEMPLATE_ID。
 

@@ -19,11 +19,13 @@
 ## 方法 2：直接描述
 
 ```
-請用 LINE Flex Message 設計一張【用途，例如：報名成功通知】卡片，回傳 Google Apps Script 的物件：
+請用 LINE Flex Message 設計一張【用途，例如：報名成功通知】卡片，
+回傳 Google Apps Script 的物件：
 - 頂部：【顏色】底色、白字標題「【標題】」
 - 內容：【列出要顯示的欄位】
 - 底部：一個按鈕「【文字】」，按下後【傳出文字 / 開啟網址】
-altText 要有意義的文字。請遵守 Flex Message 的規則（按鈕文字最多 20 字、text 不能是空字串）。
+altText 要有意義的文字。
+請遵守 Flex Message 的規則（按鈕文字最多 20 字、text 不能是空字串）。
 ```
 
 > 💡 Flex Message 出錯時，LINE 會回傳 400 錯誤，訊息中會指出哪個欄位有問題。把錯誤訊息貼給 AI 修正。

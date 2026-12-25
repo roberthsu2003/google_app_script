@@ -40,7 +40,10 @@ npx wrangler d1 execute DB --local --command "SELECT day, events, seats, signups
 **AI 提示詞**
 
 ```text
-只修改 event-web/public/index.html。在每日統計加一欄報名率，使用 signups / seats，四捨五入到整數百分比。名額為零顯示「尚無名額」。保留管理驗證、查詢與儲存功能，不讀取金鑰檔或部署。
+只修改 event-web/public/index.html。
+在每日統計加一欄報名率，使用 signups / seats，四捨五入到整數百分比。
+名額為零顯示「尚無名額」。
+保留管理驗證、查詢與儲存功能，不讀取金鑰檔或部署。
 ```
 
 ## 3. 發布到 Cloudflare

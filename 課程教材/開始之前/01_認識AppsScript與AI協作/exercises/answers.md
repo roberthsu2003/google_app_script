@@ -46,7 +46,8 @@ sheet.getRange(2, 3, TIME_SLOTS.length, 1).setDataValidation(rule);
 
 **C5.** 在內層迴圈中判斷，或寫入後再用迴圈檢查每一格：
 ```javascript
-// table[0] 是標題列，所以資料從 table[1] 開始；第 0 欄是商品名稱，金額從第 1 欄開始
+// table[0] 是標題列，所以資料從 table[1] 開始；
+// 第 0 欄是商品名稱，金額從第 1 欄開始
 for (let i = 1; i < table.length; i++) {
   for (let j = 1; j < table[i].length; j++) {
     if (table[i][j] > 10000) {

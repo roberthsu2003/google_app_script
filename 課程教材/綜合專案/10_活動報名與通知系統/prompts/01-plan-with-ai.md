@@ -5,7 +5,8 @@
 ## 第 1 步：從想法到使用者故事
 
 ```
-我想用 Google Apps Script、Google 試算表、Cloudflare Worker（網頁前端）、Gemini API 和 LINE 官方帳號
+我想用 Google Apps Script、Google 試算表、
+Cloudflare Worker（網頁前端）、Gemini API 和 LINE 官方帳號
 做一個【專案主題，例如：社區教室預約系統】。
 使用者有：【例如：住戶、管理員】。
 
@@ -33,7 +34,8 @@
 - 每個 action 的方法（GET/POST）、參數、回傳範例
 - 哪些需要 API 金鑰，哪些是公開的，並說明理由
 - 公開的 API 不能回傳其他人的個資
-格式和這個一樣：GET ?action=list 回傳 { ok: true, data: [...] }；POST 以 text/plain 傳送 JSON 字串。
+格式和這個一樣：GET ?action=list 回傳 { ok: true, data: [...] }；
+POST 以 text/plain 傳送 JSON 字串。
 
 【貼上資料表設計】
 ```

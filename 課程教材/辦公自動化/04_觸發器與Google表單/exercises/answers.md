@@ -11,7 +11,10 @@
 **A2.** 簡單觸發器在「沒有授權」的狀態下執行，不能使用寄信等需要授權的服務。
 解法：把函式改成別的名稱（例如 `handleEdit`），再安裝一個**可安裝的編輯觸發器**：
 ```javascript
-ScriptApp.newTrigger('handleEdit').forSpreadsheet(SpreadsheetApp.getActive()).onEdit().create();
+ScriptApp.newTrigger('handleEdit')
+  .forSpreadsheet(SpreadsheetApp.getActive())
+  .onEdit()
+  .create();
 ```
 注意不要同時保留 `onEdit` 這個名稱，否則會執行兩次。
 

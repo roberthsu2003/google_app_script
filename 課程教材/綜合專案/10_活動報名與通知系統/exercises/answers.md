@@ -5,7 +5,8 @@
 **A1.**
 ```
 網頁 fetch POST（text/plain）→ doPost → handleRequest → ROUTES.POST.register
-→ registerForEvent：validateRegistration → 取得鎖 → readEvents（檢查名額）→ readRegistrations（檢查重複）
+→ registerForEvent：validateRegistration → 取得鎖
+→ readEvents（檢查名額）→ readRegistrations（檢查重複）
   → appendRow 寫入「報名」→ changeRegisteredCount 更新「活動」→ 釋放鎖
 → sendConfirmation → MailApp 寄出確認信
 → 回傳 { ok: true, data: 報名結果 } → 網頁顯示報名編號
@@ -72,5 +73,6 @@ function checkRateLimit(email) {
   if (cache.get(key)) throw new Error('操作太頻繁，請 1 分鐘後再試');
   cache.put(key, '1', 60);
 }
-// 在 registerForEvent 的 validateRegistration 之後呼叫 checkRateLimit(input.email)
+// 在 registerForEvent 的 validateRegistration 之後
+// 呼叫 checkRateLimit(input.email)
 ```

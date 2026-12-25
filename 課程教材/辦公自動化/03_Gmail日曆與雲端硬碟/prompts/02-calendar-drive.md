@@ -20,7 +20,8 @@
 
 ```
 請用 Google Apps Script 寫：
-1. getOrCreateFolder(name, parent)：取得資料夾，不存在就建立；parent 省略時為根目錄
+1. getOrCreateFolder(name, parent)：取得資料夾，不存在就建立；
+   parent 省略時為根目錄
 2. organizeByMonth(folderName)：把指定資料夾中的檔案，依建立年月（yyyy-MM）
    移到對應的子資料夾
 請說明為什麼 DriveApp 要用 hasNext() / next() 取出檔案。

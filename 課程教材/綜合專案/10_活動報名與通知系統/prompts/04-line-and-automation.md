@@ -5,14 +5,19 @@
 ## LINE 指令
 
 ```
-我的 LINE 機器人（Google Apps Script）已經有 lineReply、textMessage(text, quickReplies)、listEvents，
-以及報名服務 bindLine(報名編號, email, userId)、findRegistrationsByLine(userId)、cancelRegistration(報名編號, email)。
+我的 LINE 機器人（Google Apps Script）已經有 lineReply、
+textMessage(text, quickReplies)、listEvents，
+以及報名服務 bindLine(報名編號, email, userId)、
+findRegistrationsByLine(userId)、cancelRegistration(報名編號, email)。
 
-請寫 handleRegistrationCommands(event, text)，處理以下指令，處理了回傳 true，不是這些指令回傳 false：
-1. 「報名 E001」：活動還有名額時，回覆報名網址（指令碼屬性 SITE_URL 加上 ?event=E001）
+請寫 handleRegistrationCommands(event, text)，
+處理以下指令，處理了回傳 true，不是這些指令回傳 false：
+1. 「報名 E001」：活動還有名額時，
+   回覆報名網址（指令碼屬性 SITE_URL 加上 ?event=E001）
 2. 「綁定 R0001 me@gmail.com」：報名編號與 Email 都正確才綁定
 3. 「我的報名」：列出綁定在這個 LINE 帳號、狀態為已報名的報名
-4. 「取消 R0001」：先用快速回覆確認（確定取消 R0001 / 不用了），按「確定取消」才真的取消；
+4. 「取消 R0001」：先用快速回覆確認（確定取消 R0001 / 不用了），
+   按「確定取消」才真的取消；
    只能取消綁定在自己 LINE 帳號的報名
 請加上繁體中文註解。
 ```
@@ -21,7 +26,9 @@
 
 ```
 請寫 dailySummary()：統計過去 24 小時新增的報名與取消數、LINE 綁定率，
-以及每個活動的報名率（我已經有 getDashboardStats()，回傳 { 總名額, 總報名人數, 整體報名率, 各活動: [{編號, 名稱, 日期, 報名率}] }），
+以及每個活動的報名率（我已經有 getDashboardStats()，
+回傳 { 總名額, 總報名人數, 整體報名率,
+  各活動: [{編號, 名稱, 日期, 報名率}] }），
 寄 Email 給指令碼屬性 ADMIN_EMAIL（沒有設定時寄給自己）。
 ```
 

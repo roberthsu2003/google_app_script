@@ -7,7 +7,8 @@
 **練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到人工智慧（AI）工具。
 
 ```text
-請比較一般網頁和 LINE Flex Message 使用品牌色的方式。網頁可以使用 CSS 變數，Flex Message 使用 JSON。
+請比較一般網頁和 LINE Flex Message 使用品牌色的方式。
+網頁可以使用 CSS 變數，Flex Message 使用 JSON。
 各舉一個設定按鈕顏色的簡短例子，並說明為何不能把 HTML 貼進 LINE 卡片。
 先在對話中回答，不改檔、不執行指令。
 ```
@@ -58,7 +59,8 @@ Flex Message 是 LINE 的卡片訊息，用 JSON 描述版面。它不能直接�
 
    ```text
    /event-web-design
-   請依 event-web/DESIGN.md 修改 event-web/public/register.html 的外觀，與 index.html 一致。
+   請依 event-web/DESIGN.md 修改 event-web/public/register.html 的外觀，
+   與 index.html 一致。
    保留網址參數 event、報名、取消、防止重複送出與日曆連結功能。
    姓名和 Email 的標籤要一直看得見，錯誤訊息放在表單附近。
    不修改後端，不執行部署。

@@ -5,7 +5,8 @@
 ## 外觀
 
 ```
-請把整體配色改成【品牌色，例如深藍 #1a3c6e 搭配橘色 #ff8c00】，標題字體加大，卡片加上圓角陰影。
+請把整體配色改成【品牌色，例如深藍 #1a3c6e 搭配橘色 #ff8c00】，
+標題字體加大，卡片加上圓角陰影。
 ```
 ```
 請新增深色模式切換按鈕，並記住使用者的選擇。
@@ -31,8 +32,10 @@
 請幫我找出原因並修正。
 ```
 ```
-呼叫 API 時出現 CORS 錯誤。請確認 POST 使用 Content-Type: text/plain;charset=utf-8，
-確認網頁透過 Wrangler 開啟並使用同站 /api/events，管理操作保留 X-Admin-Password。
+呼叫 API 時出現 CORS 錯誤。
+請確認 POST 使用 Content-Type: text/plain;charset=utf-8，
+確認網頁透過 Wrangler 開啟並使用同站 /api/events，
+管理操作保留 X-Admin-Password。
 ```
 
 ## 用截圖指出修改位置
