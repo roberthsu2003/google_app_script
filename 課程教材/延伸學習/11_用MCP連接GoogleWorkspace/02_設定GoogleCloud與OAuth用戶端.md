@@ -2,7 +2,7 @@
 
 # 02 設定 Google Cloud 與開放授權（OAuth）用戶端
 
-**本章導覽** ｜ [步驟](#area-1) ｜ [用戶端金鑰的安全](#area-2) ｜ [沒有快速設定時](#area-3)
+**本章導覽** ｜ [步驟](#area-1) ｜ [完成後的樣子](#area-4) ｜ [用戶端金鑰的安全](#area-2) ｜ [沒有快速設定時](#area-3)
 
 **練習提示詞**　先用模擬資料預演，再依正文操作。將以下提示詞（Prompt）貼到人工智慧（AI）工具。
 
@@ -22,15 +22,44 @@
 
 ## 步驟
 
-1. 開啟[官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers)，找到「**Quick setup for personal use**」，點進 **Personal mode onboarding** 頁面
-2. 選擇 Google Cloud 專案（或建立新專案）
-3. 輸入用戶端名稱，例如 `課程 MCP 練習`
-4. 應用程式類型保持 **Web application**，在「已授權的重新導向 URI」加入你的 AI 工具提供的回呼網址。每種工具的網址不同，請查該工具的 MCP 官方文件，逐字複製
+**先找到回呼網址（Callback URL）**　登入完成後，Google 會把你送回這個網址，讓 AI 工具接手。每種工具的網址不同，在下列位置查找，並逐字複製：
 
-5. 確認 **「Use this client for an AI-powered agent」已勾選**
-6. 同意資料使用政策後建立，複製 **用戶端 ID（Client ID）** 與 **用戶端金鑰（Client Secret）**
+- AI 工具的 MCP 官方文件，搜尋 `callback`、`redirect URI` 或「重新導向」
+- AI 工具新增 MCP 伺服器的畫面，有些工具會直接顯示
+- [官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers)的「Configure your AI application」段落，已列出部分工具的網址
 
-快速設定會自動啟用需要的應用程式介面（API）與模型情境協定（MCP）服務。
+**建立用戶端**
+
+1. 用練習帳號登入瀏覽器，開啟上方的官方設定指南。
+2. 找到「**Quick setup for personal use**」，按下「**Set up personal mode**」，會開啟 Google Cloud 的設定頁。
+3. 在「Select Project」選擇專案，或按「Create a new project」建立新專案。
+4. 在「Name」輸入用戶端名稱，例如 `課程 MCP 練習`。
+5. 「Application type」保持 **Web application**。只有工具文件明確要求桌面程式類型時，才改選 Desktop app。
+6. 在「Authorized redirect URIs」按「+ Add URI」，貼上剛才找到的回呼網址。
+7. 確認「**Use this client for an AI-powered agent**」已勾選。
+8. 閱讀並同意資料使用政策，按「Continue」。
+9. 畫面出現 **用戶端識別碼（Client ID）** 與 **用戶端金鑰（Client Secret）**。先不要關閉頁面，直接貼到 AI 工具的 MCP 設定（第 04 章步驟 1），或存進密碼管理工具。金鑰可能只完整顯示這一次。
+
+快速設定會自動啟用需要的應用程式介面（API）與模型情境協定（MCP）服務。它建立的用戶端只給你自己的帳號使用，不必另外送審。
+
+<a id="area-4"></a>
+
+## 完成後的樣子
+
+到 Google Cloud Console 的「Google Auth Platform → 用戶端」，逐項核對：
+
+| 項目 | 應看到的內容 |
+|------|------|
+| 用戶端名稱 | `課程 MCP 練習`，類型是 Web application |
+| 用戶端識別碼 | 結尾是 `.apps.googleusercontent.com` |
+| 重新導向 URI | 和 AI 工具提供的網址完全相同，包含結尾有沒有斜線 |
+| AI 代理人選項 | 已勾選 |
+
+| 卡住的畫面 | 處理方式 |
+|------|------|
+| `You do not have the required "resourcemanager.projects.create" permission` | 這個帳號不能建立專案。改選既有專案，或改用個人 Gmail 帳號 |
+| 之後登入時出現 `redirect_uri_mismatch` | 回呼網址不一致。回到用戶端頁面，貼上工具提供的完整網址並儲存，稍等再試 |
+| 忘記複製金鑰 | 到用戶端頁面新增一組金鑰，或刪除用戶端後重新建立 |
 
 <a id="area-2"></a>
 
@@ -52,7 +81,7 @@
 
 1. 啟用各產品的 MCP 服務與 API（例如 `gmailmcp.googleapis.com` 與 `gmail.googleapis.com`）
 2. 在「Google Auth Platform → 品牌」設定應用程式名稱；對象選「外部」時，把自己加入**測試使用者**
-3. 在「資料存取」加入需要的權限範圍（scope），見第 04 章
+3. 在「資料存取」加入需要的權限範圍（scope），見第 04 章的權限表
 4. 在「用戶端」建立 Web application 用戶端，加入重新導向 URI，並勾選 AI 代理人選項
 
 步驟卡住時，把畫面上的文字或錯誤訊息貼給 AI，用[提示詞 01](./prompts/01-setup-helper.md) 請它帶你一步一步完成。

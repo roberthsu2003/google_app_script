@@ -43,6 +43,7 @@ for (const test of [true, false]) {
     const calls = [];
     const context = {
       getHistory: () => [], getKnowledgeText: () => '',
+      Utilities: { formatDate: () => '2026-01-05' }, // 系統指示會寫入今天日期
       askGeminiJson: () => ({ 回答: '未審草稿', 需要真人: handoff }),
       textMessage: text => text,
       lineLoading: () => calls.push('動畫'),

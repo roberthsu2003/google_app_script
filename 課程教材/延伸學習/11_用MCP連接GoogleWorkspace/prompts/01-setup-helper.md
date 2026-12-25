@@ -1,6 +1,6 @@
 # 提示詞 01：請人工智慧（AI）帶你完成模型情境協定（MCP）設定
 
-> Google Cloud 的設定畫面常常改版，教材的截圖和步驟可能和你看到的不一樣。
+> Google Cloud 的設定畫面常常改版，教材的步驟可能和你看到的不一樣。
 > 卡住時，用下面的提示詞請 AI 一步一步帶你做。**不要把用戶端金鑰貼進對話。**
 
 ## 1. 一步一步帶我設定
@@ -23,7 +23,7 @@ https://developers.google.com/workspace/guides/configure-mcp-servers
 
 ```
 我在連接 Google Workspace MCP 伺服器時出現錯誤：
-{貼上錯誤訊息，記得先刪掉任何金鑰、金鑰或權杖}
+{貼上錯誤訊息，記得先刪掉任何金鑰、授權碼或權杖}
 
 我的設定狀況：
 - AI 工具：{工具名稱與版本}
@@ -40,15 +40,18 @@ https://developers.google.com/workspace/guides/configure-mcp-servers
 ```
 我只想讓 AI 代理人做這些事：
 - 讀取和編輯我指定的試算表
-- 讀取 Gmail、建立草稿（不能直接寄信或刪信）
+- 讀取 Gmail、建立草稿（不要直接寄信或刪信）
 - 讀取日曆、建立活動
 
 請根據 https://developers.google.com/workspace/guides/mcp-server-tools
 告訴我在 Google Auth Platform 的「資料存取」中，
 最少需要加入哪些權限範圍（scope），
 並說明每個範圍允許什麼。
-如果某個功能一定要較大的權限，請特別標示出來。
+如果某個範圍允許的動作比我需要的多，請特別標示出來，
+並說明如何改用工具清單或伺服器網址限制。
 ```
+
+**自己核對**　Gmail 建立草稿使用 `gmail.compose`，它同時允許寄信，AI 應該標示出來。限制方式是把 Gmail 伺服器改用 `/mcp/v1self`，工具清單中就沒有寄信、回覆與轉寄。AI 說「只給草稿權限就寄不出去」時，請它重新核對官方文件。
 
 > ⚠️ AI 的訓練資料可能比官方文件舊，可能說出已經改名的選單或不存在的設定。
 > 和畫面對不上時，把官方文件的網址和畫面文字一起貼給它，請它以文件為準。

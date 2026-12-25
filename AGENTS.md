@@ -183,5 +183,7 @@ GitHub 的程式碼區塊不會自動換行，過長的行只能左右捲動。�
 - 使用 Google 官方 Workspace MCP 伺服器（`https://<產品>mcp.googleapis.com/mcp/v1`），以官方設定指南為準：https://developers.google.com/workspace/guides/configure-mcp-servers
 - 本單元**不修改**單元 05～10 的 Apps Script 專案；改寫成程式的練習放在新專案，函式名稱加 `11` 結尾（如 `draftReminders11`）
 - OAuth 用戶端必須勾選「Use this client for an AI-powered agent」；用戶端金鑰只由學生自己貼進 AI 工具的 MCP 設定，不可出現在對話、程式碼或教材範例
-- 練習一律用試算表副本與測試資料；權限最小化（Gmail 只給讀取與建立草稿），對外動作只建立草稿，並教提示詞注入的防範
+- Gmail 使用 `https://gmailmcp.googleapis.com/mcp/v1self`，這個端點沒有寄信、回覆與轉寄工具。`gmail.compose` 權限包含寄信，不可寫成「只給草稿權限就寄不出去」
+- 登入前就看得到工具清單，連線成功以能讀出副本的工作表名稱為準
+- 練習一律用試算表副本與測試資料；權限最小化，對外動作只建立草稿，並教提示詞注入的防範
 - 設定畫面與配額變動快，教材不寫死畫面細節與價格，提醒以官方文件為準

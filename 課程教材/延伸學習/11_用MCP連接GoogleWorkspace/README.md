@@ -4,7 +4,7 @@
 
 - **適用情境**　你能在人工智慧（AI）工具的對話中直接查詢試算表、草擬 Gmail、建立日曆活動，並判斷一件工作該交給 AI 代理（Agent）還是寫成 Apps Script。
 - **先備知識**　完成 [單元 10](../../綜合專案/10_活動報名與通知系統/README.md) 的自我檢核。
-- **環境需求**　AI 工具、Google Cloud 與練習用 Google 帳號。
+- **環境需求**　AI 工具、Google Cloud 與練習用 Google 帳號。第 06 章另需單元 02 建立的 `gas-course` 資料夾。
 - **完成標準**　副本的報名資料整理正確，提醒信只存成草稿，原始資料沒有變動。
 
 > 本單元是**選修延伸**，不會改動單元 05～10 的 Apps Script 專案。請先完成單元 10。
@@ -12,14 +12,17 @@
 > **操作方式**　全程只用測試副本。先看 AI 的操作計畫，確認範圍和權限後才讓它執行。操作方式與除錯提示詞見 [AI 提示詞撰寫指南](../../共用資源/ai-prompt-guide.md#練習操作)。
 
 ## 開始前的條件
+
 | 項目 | 需求 | 檢查 |
 |------|------|------|
 | Google 帳號 | 建議用**個人 Gmail 帳號**。學校或公司帳號要由管理員開放 AI 代理人與開放授權（OAuth）存取 | 用學校帳號設定失敗時，先問 IT 管理員 |
-| Google Cloud 專案 | 可以沿用單元 06 取得 Gemini 金鑰時建立的專案，或新建一個 | 能開啟 [Google Cloud Console](https://console.cloud.google.com) |
+| Google Cloud 專案 | 可以沿用單元 06 取得 Gemini 金鑰時建立的專案，或新建一個 | 用同一個 Google 帳號能開啟 [Google Cloud Console](https://console.cloud.google.com) |
 | MCP 用戶端 | 支援遠端 MCP 伺服器與 OAuth 登入的 AI 工具 | 已安裝，並在該工具的官方文件找到 MCP 設定方式與回呼網址 |
 | 練習資料 | 單元 10 試算表的**副本** | 見第 03 章 |
 
-> ⚠️ MCP 伺服器、設定畫面與配額都還在快速變動。本單元的步驟以[官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers)為準，畫面不同時請以官方文件為主，或用[提示詞 01](./prompts/01-setup-helper.md) 請 AI 協助。
+> 手邊的 AI 工具不支援遠端 MCP 時，仍可完成第 01、03、06 章。第 05、07 章改把虛構資料貼進對話，請 AI 只列出結果，不建立草稿與日曆活動。
+
+> ⚠️ MCP 伺服器、設定畫面與配額都還在快速變動。本單元的步驟以[官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers)為準，畫面不同時請以官方文件為主，或用[提示詞 01](./prompts/01-setup-helper.md) 請 AI 協助。第 06 章的程式可對照[參考程式](./code/README.md)。
 
 ## 章節導覽
 
