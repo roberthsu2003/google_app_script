@@ -21,6 +21,7 @@
 |:---:|------|---------|
 | 00 | [課前準備](./課程教材/開始之前/00_課前準備/README.md) | 帳號、工具與 AI 助手就緒 |
 | 01 | [認識 Apps Script 與 AI 協作寫程式](./課程教材/開始之前/01_認識AppsScript與AI協作/README.md) | 用 AI 寫出第一支自動化程式 |
+| 設定 | [設定 clasp，同步 Apps Script 專案](./課程教材/共用資源/clasp-sync.md) | 用 AI 工具改檔並上傳第一支程式，開始單元 02 前完成 |
 
 ### 辦公自動化
 
@@ -42,6 +43,7 @@
 | 單元 | 主題 | 實作成品 |
 |:---:|------|---------|
 | 07 | [用 AI 工具、Wrangler 與 D1 建立活動網站](./課程教材/網站設計與部署/07_建立活動網站/README.md) | Worker、靜態網站與 D1 日報 |
+| 設定 | [設定 Wrangler，啟動與部署網站](./課程教材/共用資源/event-web/README.md) | 本機開啟活動網站並部署到 Cloudflare，單元 07 第 02 章起搭配使用 |
 | 07A | [用 Skill 設計活動網站](./課程教材/網站設計與部署/07A_用Skill設計活動網站/README.md)（選修） | 設計規範 `DESIGN.md`、改版後的活動網站 |
 
 ### LINE機器人
@@ -68,9 +70,7 @@
 ## 共用資源
 
 - [課程 Skill](./skills/README.md)：活動網站設計與設計規範產生
-- [Cloudflare Wrangler 操作指南與網站範本](./課程教材/共用資源/event-web/README.md)：本機測試、D1 建表、機密設定、部署驗收
 - [AI 提示詞撰寫指南](./課程教材/共用資源/ai-prompt-guide.md)：如何向 AI 描述需求、要求修改、請它除錯
 - [JavaScript 基本觀念速查](./課程教材/共用資源/js-concepts.md)：看得懂 AI 程式碼所需的最少觀念
 - [常見錯誤與除錯](./課程教材/共用資源/troubleshooting.md)：權限、部署、LINE Webhook 等常見問題
 - [名詞解釋](./課程教材/共用資源/glossary.md)
-- [用 AI 工具 + clasp 管理 Apps Script 專案](./課程教材/共用資源/clasp-sync.md)：完成單元 01 後設定一次，單元 02 起都用這個方式
