@@ -1,6 +1,12 @@
+[課程總覽](../../README.md) › [共用資源](./README.md) › AI 提示詞撰寫指南
+
 # 人工智慧（AI）提示詞撰寫指南
 
+**本頁導覽** ｜ [練習操作](#area-1) ｜ [好提示詞的五個要素](#area-2) ｜ [常用提示詞範本](#area-3) ｜ [檢查 AI 程式的清單](#area-4) ｜ [注意事項](#area-5)
+
 > 本課程大部分程式碼由 AI 產生。會「問」、會「檢查」，比會背語法更重要。
+
+<a id="area-1"></a>
 
 ## 練習操作
 
@@ -18,7 +24,7 @@
 | --- | --- |
 | 00～01 | 在 AI 工具產生資料或程式。資料貼到空白工作表，程式只貼程式碼本身，儲存後選取指定函式執行。 |
 | 02～06 | 用 AI 工具開啟 `gas-course`。依[同步指南](./clasp-sync.md#每個單元開始時)準備子資料夾，沿用專案時先保留未同步修改，再自行執行 `npx clasp pull`。 |
-| 07～10 | Apps Script 沿用 `event-system`，網站在 `event-web` 用 Wrangler 測試。兩者分開操作，不在網站資料夾執行 clasp。 |
+| 07～10（含選修 07A） | Apps Script 沿用 `event-system`，網站在 `event-web` 用 Wrangler 測試。兩者分開操作，不在網站資料夾執行 clasp。 |
 | 11 | 用 AI 工具和測試副本。先預覽工具操作與範圍，確認後才允許指定操作。程式練習只放在 `unit11`。 |
 
 **讓 AI 工具實際改檔**
@@ -38,6 +44,34 @@
 1. 檢查修改只涉及 `unit02/selfCheck02.gs`，確認沒有寫入試算表或寄信的程式。
 2. 在 `unit02` 自行執行 `npx clasp push`。重新整理 Apps Script 編輯器，選 `selfCheck02` 並執行。同步不會自動執行程式，也不等於更新部署。
 3. 執行記錄應有林志明、255、85。改查陳美華，重複上一步，應得到 195、65。這次不需修改原始業績資料。
+4. 把姓名改成名單中沒有的「王大明」再試一次，應印出找不到的原因，而不是紅色錯誤。
+
+<details>
+<summary>參考程式：selfCheck02</summary>
+
+先刪除 AI 產生的同名函式，再貼到 `selfCheck02.gs`。
+
+```javascript
+function selfCheck02() {
+  const target = '林志明';                      // 改這一行，就會查另一位
+  const months = ['10月', '11月', '12月'];
+  const values = SpreadsheetApp.getActiveSpreadsheet()
+    .getSheetByName('業績').getDataRange().getValues(); // 一次讀取整張表
+  const header = values[0];
+  // 先確認需要的欄位都在
+  const missing = ['姓名', ...months].filter(n => !header.includes(n));
+  if (missing.length > 0) {
+    return console.log(`缺少欄位：${missing.join('、')}`);
+  }
+  const row = values.find(r => r[header.indexOf('姓名')] === target);
+  if (!row) return console.log(`找不到：${target}`);
+  // 依欄名取出三個月，再加總
+  const total = months.reduce((sum, m) => sum + row[header.indexOf(m)], 0);
+  console.log(`${target}｜季合計 ${total}｜月平均 ${total / months.length}`);
+}
+```
+
+</details>
 
 **結果不符時**
 
@@ -52,6 +86,18 @@
 最後告訴我怎麼用原條件重測。
 ```
 
+填好後會像這樣：
+
+```text
+我正在做單元 02 第 04 章的 selfCheck02。
+預期林志明的季合計是 255、月平均是 85，
+實際記錄顯示「找不到：林志明」，沒有錯誤行號。
+```
+
+這時 AI 應先請你檢查姓名前後有沒有空白、欄名是否為「姓名」，而不是直接重寫整支程式。
+
+<a id="area-2"></a>
+
 ## 好提示詞的五個要素
 
 1. **環境**：「我正在使用 Google Apps Script，綁定在 Google 試算表」
@@ -59,6 +105,28 @@
 3. **要做的事**：用條列方式寫出步驟，一條一件事
 4. **輸出要求**：寫到哪裡、回傳什麼格式（例如 JavaScript 物件表示法（JSON））
 5. **教學要求**：「加上繁體中文註解」、「說明用到哪些觀念」
+
+用同一個需求比較看看：
+
+| 寫法 | AI 可能怎麼做 |
+| --- | --- |
+| 「幫我算業績」 | 自己猜工作表名稱與欄位，產生的程式找不到資料 |
+| 下方寫法 | 依真實欄位讀取，你也知道去哪裡核對 |
+
+```text
+我正在使用 Google Apps Script，綁定在 Google 試算表。
+「業績」工作表第 1 列是標題：員編、姓名、10月、11月、12月，
+第 2 列起是資料，例如 1、林志明、85、92、78。
+請寫一個函式 listLowSales：
+1. 計算每個人的三個月平均
+2. 找出平均低於 60 的人，由低到高排列
+只印在執行記錄，不改試算表。
+加上繁體中文註解，並說明哪一行控制 60 這個門檻。
+```
+
+**自己核對**　名單應有 4 人，依序是鄭家豪 52、張家傑 52.3、劉建宏 55、黃志豪 57.7。
+
+<a id="area-3"></a>
 
 ## 常用提示詞範本
 
@@ -71,12 +139,16 @@
 | 出現錯誤或結果不對 | [提示詞 03](../開始之前/01_認識AppsScript與AI協作/prompts/03-fix-error.md) |
 | 在現有程式加功能 | [提示詞 04](../開始之前/01_認識AppsScript與AI協作/prompts/04-modify-code.md) |
 
+<a id="area-4"></a>
+
 ## 檢查 AI 程式的清單
 
 - [ ] 工作表名稱、欄位位置與我的試算表一致嗎？
 - [ ] 金鑰、權杖（Token）是從指令碼屬性讀取，而不是直接寫在程式碼裡嗎？
 - [ ] 會寄信、刪除、推播的程式，有沒有先用少量資料或只寄給自己測試？
 - [ ] 我能用一句話說明每個函式在做什麼嗎？
+
+<a id="area-5"></a>
 
 ## 注意事項
 
