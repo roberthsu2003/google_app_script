@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">單擊儲存格再貼上，資料才會分欄</title>
+  <desc id="desc">左側單擊 A1 後貼上，品名、數量、單價各在一欄，可以計算小計。右側點兩下 A1 進入編輯後貼上，全部文字擠在同一格，無法計算。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">同樣的資料，為什麼貼上後不一樣？</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">差別在於貼上前，是單擊 A1，還是點兩下進入編輯</text>
+  <rect x="48" y="126" width="209.639" height="33" rx="16.5" fill="#1B7A43"/>
+  <text x="152.819" y="148.98" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">正確：單擊 A1 再貼上</text>
+  <rect x="48" y="186" width="128.04" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(59.5 193.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="86" y="209" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">文具採購</text>
+  <rect x="48" y="224" width="498" height="196" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="48" y="224" width="498" height="28" rx="4" fill="#EEF2F0"/>
+  <text x="151" y="244" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">A</text>
+  <text x="271" y="244" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">B</text>
+  <text x="381" y="244" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">C</text>
+  <text x="491" y="244" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">D</text>
+  <rect x="48" y="252" width="38" height="168" rx="0" fill="#EEF2F0"/>
+  <rect x="86" y="252" width="460" height="42" rx="0" fill="#DCEFE3"/>
+  <text x="67" y="278" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="151" y="279.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">品名</text>
+  <text x="271" y="279.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">數量</text>
+  <text x="381" y="279.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">單價</text>
+  <text x="491" y="279.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">小計</text>
+  <text x="67" y="320" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="151" y="321.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">鉛筆</text>
+  <text x="271" y="321.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="381" y="321.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">12</text>
+  <rect x="436" y="294" width="110" height="42" rx="0" fill="#E6F4EB"/>
+  <text x="491" y="321.48" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">36</text>
+  <text x="67" y="362" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="151" y="363.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">資料夾</text>
+  <text x="271" y="363.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">10</text>
+  <text x="381" y="363.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">25</text>
+  <text x="67" y="404" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">4</text>
+  <text x="151" y="405.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">便利貼</text>
+  <text x="271" y="405.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">5</text>
+  <text x="381" y="405.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">30</text>
+  <path d="M48 252h498M48 294h498M48 336h498M48 378h498M86 224v196M216 224v196M326 224v196M436 224v196" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <g transform="translate(49 455) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="474" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">資料分成三欄，D2 可以用 =B2*C2 算出 36</text>
+  <rect x="660" y="126" width="228.179" height="33" rx="16.5" fill="#B3261E"/>
+  <text x="774.089" y="148.98" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">錯誤：點兩下 A1 再貼上</text>
+  <rect x="660" y="186" width="128.04" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(671.5 193.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="698" y="209" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">文具採購</text>
+  <rect x="660" y="224" width="478" height="196" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="660" y="224" width="478" height="28" rx="4" fill="#EEF2F0"/>
+  <text x="863" y="244" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">A</text>
+  <text x="1083" y="244" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">B</text>
+  <rect x="660" y="252" width="38" height="168" rx="0" fill="#EEF2F0"/>
+  <text x="679" y="278" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">1</text>
+  <rect x="698" y="252" width="330" height="42" rx="0" fill="#FCEBE9"/>
+  <text x="863" y="279.48" font-size="18" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">品名 數量 單價 鉛筆 3 12 資料夾…</text>
+  <text x="679" y="320" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="679" y="362" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="679" y="404" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">4</text>
+  <path d="M660 252h478M660 294h478M660 336h478M660 378h478M698 224v196M1028 224v196" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <g transform="translate(661 455) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <text x="694" y="474" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">整份資料擠在 A1，無法計算</text>
+  <g transform="translate(49 507) scale(1.000)" fill="none" stroke="#1D5FBF" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="526" font-size="19" font-weight="600" fill="#1D5FBF" xml:space="preserve">貼錯時按 Ctrl+Z（Mac 為 Command+Z）復原，再單擊 A1 貼上</text>
+</svg>
