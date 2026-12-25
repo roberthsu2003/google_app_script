@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Google 授權時的未驗證應用程式警告畫面</title>
+  <desc id="desc">第一次執行讀寫試算表的程式時，Google 會顯示未驗證應用程式警告。先確認開發人員是自己的帳號，不要按返回安全頁面，而是點選進階後按前往「單元01」(不安全)繼續授權。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#B3261E"/></marker><marker id="m-mail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#9A6700"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">遇到「未經 Google 驗證」怎麼點？</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">自己寫的程式未送 Google 審核，第一次授權時會看到這個畫面</text>
+  <rect x="48" y="122" width="630" height="456" rx="14" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <rect x="48" y="122" width="630" height="48" rx="14" fill="#E8F0FC"/>
+  <rect x="48" y="148" width="630" height="22" rx="0" fill="#E8F0FC"/>
+  <circle cx="74" cy="146" r="6" fill="#E9A9A4"/>
+  <circle cx="94" cy="146" r="6" fill="#E6CB7A"/>
+  <circle cx="114" cy="146" r="6" fill="#93CBA8"/>
+  <text x="138" y="153" font-size="16" font-weight="700" fill="#1D5FBF" xml:space="preserve">登入 - Google 帳戶</text>
+  <text x="656" y="153" font-size="14" fill="#506274" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">accounts.google.com</text>
+  <path d="M48 170H678" stroke="#C5D0DB" stroke-width="1.2"/>
+  <path d="M108 190L132 232H84Z" fill="#B3261E"/>
+  <text x="108" y="225" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">!</text>
+  <text x="148" y="224" font-size="26" font-weight="700" fill="#1B2B3A" xml:space="preserve">這個應用程式未經 Google 驗證</text>
+  <text x="84" y="268" font-size="17" fill="#506274" xml:space="preserve">這個應用程式要求存取您 Google 帳戶中的部分私密資訊。</text>
+  <text x="84" y="304" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">開發人員：</text>
+  <rect x="180" y="279" width="200" height="34" rx="8" fill="#FFF6DB" stroke="#9A6700" stroke-width="1.8"/>
+  <text x="194" y="303" font-size="18" font-weight="700" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">you@gmail.com</text>
+  <circle cx="398" cy="296" r="15" fill="#9A6700"/>
+  <text x="398" y="302.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">1</text>
+  <rect x="84" y="332" width="558" height="146" rx="12" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.6"/>
+  <circle cx="114" cy="364" r="12" fill="#B3261E"/>
+  <text x="114" y="370" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">!</text>
+  <text x="138" y="371" font-size="18" font-weight="600" fill="#B3261E" xml:space="preserve">除非您瞭解相關風險並信任開發人員</text>
+  <text x="138" y="401" font-size="17" font-weight="600" fill="#B3261E" xml:space="preserve">(you@gmail.com)，否則請勿繼續操作。</text>
+  <rect x="130" y="417" width="292" height="42" rx="8" fill="#FFFFFF" stroke="#1B7A43" stroke-width="2.2" stroke-dasharray="7 6"/>
+  <text x="144" y="445" font-size="19" font-weight="700" fill="#B3261E" xml:space="preserve">前往「單元01」(不安全)</text>
+  <path d="M144 450H406" stroke="#B3261E" stroke-width="1.6"/>
+  <circle cx="440" cy="438" r="15" fill="#1B7A43"/>
+  <text x="440" y="444.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">2</text>
+  <rect x="456" y="504" width="186" height="48" rx="24" fill="#1D5FBF"/>
+  <text x="549" y="535" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">返回安全頁面</text>
+  <circle cx="440" cy="528" r="15" fill="#B3261E"/>
+  <text x="440" y="534.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">3</text>
+  <rect x="736" y="196" width="416" height="108" rx="14" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.8"/>
+  <text x="756" y="230.56" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">1 確認開發人員是自己</text>
+  <text x="756" y="258.56" font-size="18" fill="#506274" xml:space="preserve">信箱應是你的 Google 帳號，</text>
+  <text x="756" y="285.56" font-size="18" fill="#506274" xml:space="preserve">專案名稱也與你命名的一致</text>
+  <rect x="736" y="336" width="416" height="108" rx="14" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.8"/>
+  <text x="756" y="370.56" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">2 點這裡繼續授權</text>
+  <text x="756" y="398.56" font-size="18" fill="#506274" xml:space="preserve">先點「進階」展開紅框區塊，</text>
+  <text x="756" y="425.56" font-size="18" fill="#506274" xml:space="preserve">再點「前往『單元01』(不安全)」</text>
+  <rect x="736" y="476" width="416" height="102" rx="14" fill="#FFFFFF" stroke="#E9A9A4" stroke-width="1.8"/>
+  <text x="756" y="507.56" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">3 不要按「返回安全頁面」</text>
+  <text x="756" y="535.56" font-size="18" fill="#506274" xml:space="preserve">按這個藍色按鈕會取消授權，</text>
+  <text x="756" y="562.56" font-size="18" fill="#506274" xml:space="preserve">程式就無法執行</text>
+  <path d="M416 296 L690 296 Q702 296 702 284 L702 262 Q702 250 714 250 L730 250" fill="none" stroke="#9A6700" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-mail)"/>
+  <path d="M458 438 L690 438 Q702 438 702 426 L702 402 Q702 390 714 390 L730 390" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <path d="M646 528 L730 528" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
+  <g transform="translate(49 595) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="614" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">下一步會列出權限清單，按「繼續」或「允許」即完成。同專案授權一次後不會再跳出</text>
+</svg>

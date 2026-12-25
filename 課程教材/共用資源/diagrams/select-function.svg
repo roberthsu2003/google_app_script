@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">在工具列選對函式再按執行</title>
+  <desc id="desc">同一個檔案裡有多個函式時，按執行前要先展開上方工具列的函式下拉選單，勾選要執行的函式名稱（例如 helloSheet），再按執行。選成 hello 只會印出記錄，不會寫入試算表。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-mail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#9A6700"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">按「執行」前，先確認選對函式</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">同一個檔案有多個函式時，工具列下拉選單決定會執行哪一個</text>
+  <rect x="48" y="126" width="680" height="344" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="48" y="126" width="680" height="54" rx="14" fill="#E9EEF6"/>
+  <rect x="48" y="156" width="680" height="24" rx="0" fill="#E9EEF6"/>
+  <path d="M48 180H728" stroke="#C5D0DB" stroke-width="1.4"/>
+  <rect x="68" y="136" width="66" height="34" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.4"/>
+  <text x="101" y="159" font-size="16" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">儲存</text>
+  <rect x="152" y="136" width="98" height="34" rx="8" fill="#1D5FBF"/>
+  <g transform="translate(166.5 145.5) scale(0.625)" fill="none" stroke="#FFFFFF" stroke-width="3.68" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></g>
+  <text x="212" y="159" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">執行</text>
+  <circle cx="201" cy="126" r="15" fill="#1D5FBF"/>
+  <text x="201" y="132.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">2</text>
+  <rect x="262" y="136" width="66" height="34" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.4"/>
+  <text x="295" y="159" font-size="16" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">偵錯</text>
+  <rect x="344" y="135" width="198" height="36" rx="8" fill="#FFF6DB" stroke="#9A6700" stroke-width="2.4"/>
+  <text x="362" y="159" font-size="17" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">helloSheet</text>
+  <text x="520" y="159" font-size="16" font-weight="700" fill="#9A6700" text-anchor="middle" xml:space="preserve">▴</text>
+  <circle cx="443" cy="126" r="15" fill="#9A6700"/>
+  <text x="443" y="132.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">1</text>
+  <rect x="562" y="136" width="104" height="34" rx="17" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.2"/>
+  <text x="614" y="159" font-size="16" font-weight="600" fill="#1D5FBF" text-anchor="middle" xml:space="preserve">執行記錄</text>
+  <rect x="66" y="196" width="644" height="190" rx="12" fill="#1E2B3A"/>
+  <text x="86" y="228.28" font-size="16" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">function hello() {</text>
+  <text x="86" y="254.28" font-size="16" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">  Logger.log(&#x27;Hello!&#x27;);</text>
+  <text x="86" y="280.28" font-size="16" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">}</text>
+  <text x="86" y="332.28" font-size="16" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">function helloSheet() {</text>
+  <text x="86" y="358.28" font-size="16" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">  sheet.getRange(&#x27;A1:A2&#x27;).setValues(...);</text>
+  <text x="86" y="384.28" font-size="16" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">}</text>
+  <rect x="344" y="176" width="198" height="104" rx="10" fill="#FFFFFF" stroke="#9A6700" stroke-width="2"/>
+  <text x="443" y="212" font-size="18" fill="#506274" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">hello</text>
+  <path d="M358 228H528" stroke="#C5D0DB" stroke-width="1"/>
+  <rect x="352" y="234" width="182" height="38" rx="7" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.4"/>
+  <g transform="translate(363 244) scale(0.750)" fill="none" stroke="#1B7A43" stroke-width="3.68" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="390" y="259" font-size="17" font-weight="700" fill="#1B7A43" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">helloSheet</text>
+  <path d="M48 400H728" stroke="#C5D0DB" stroke-width="1.4"/>
+  <rect x="49" y="401" width="678" height="68" rx="12" fill="#F4F7FA"/>
+  <text x="68" y="428" font-size="16" font-weight="700" fill="#1B2B3A" xml:space="preserve">執行記錄</text>
+  <text x="68" y="454" font-size="15" fill="#506274" xml:space="preserve">開始執行  →  執行完畢（若選成 hello，試算表不會改變）</text>
+  <rect x="766" y="126" width="386" height="104" rx="14" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.8"/>
+  <text x="786" y="158.56" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">1 展開函式下拉選單</text>
+  <text x="786" y="186.56" font-size="18" fill="#506274" xml:space="preserve">從 hello 改選 helloSheet，</text>
+  <text x="786" y="213.56" font-size="18" fill="#506274" xml:space="preserve">上方顯示哪個就執行哪個</text>
+  <rect x="766" y="246" width="386" height="104" rx="14" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <text x="786" y="278.56" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">2 再按「執行」</text>
+  <text x="786" y="306.56" font-size="18" fill="#506274" xml:space="preserve">只會執行目前選中的函式，</text>
+  <text x="786" y="333.56" font-size="18" fill="#506274" xml:space="preserve">其他函式不會跟著跑</text>
+  <rect x="766" y="366" width="386" height="104" rx="14" fill="#FFFFFF" stroke="#E9A9A4" stroke-width="1.8"/>
+  <text x="786" y="398.56" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">試算表沒出現內容？</text>
+  <text x="786" y="426.56" font-size="18" fill="#506274" xml:space="preserve">先檢查是不是還停在 hello，</text>
+  <text x="786" y="453.56" font-size="18" fill="#506274" xml:space="preserve">或貼上程式後忘了先儲存</text>
+  <path d="M546 253 L730 253 Q742 253 742 241 L742 190 Q742 178 751 178 L760 178" fill="none" stroke="#9A6700" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-mail)"/>
+  <g transform="translate(49 495) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="514" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">貼上新程式後先按儲存（Cmd+S / Ctrl+S），下拉選單才會出現新的函式名稱</text>
+</svg>
