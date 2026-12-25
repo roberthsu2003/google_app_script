@@ -32,4 +32,4 @@ sheet.getRange(1, 1, table.length, table[0].length).setValues(table);
 （在這裡貼上程式）
 ```
 
-> 💡 第三個範本把 AI 變成你的家教。自學時非常好用。
+> 💡 第三個範本把 AI 變成你的家教。課後練習時非常好用。

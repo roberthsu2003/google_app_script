@@ -8,7 +8,7 @@
 
 **本章導覽** ｜ [迭代器：hasNext() 與 next()](#area-1) ｜ [盤點雲端硬碟檔案](#area-2)
 
-**自學提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
+**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
 
 ```text
 請產生 Apps Script 範例，列出指定測試資料夾第一層的檔名與數量。再解釋建立、搜尋、移動、分享分別可能改變哪些資料。不要加入刪除或分享操作。
@@ -51,7 +51,7 @@ while (files.hasNext()) {      // 還有下一個嗎？
 
 **老師示範**　展示專用練習資料夾中兩個不同名稱的檔案。
 
-**學生跟做**　將下方提示詞貼到 Antigravity App。若有改檔，依[自學步驟](../../共用資源/ai-prompt-guide.md#自學操作)自行檢查、同步並驗證。
+**學生跟做**　將下方提示詞貼到 Antigravity App。若有改檔，依[練習步驟](../../共用資源/ai-prompt-guide.md#練習操作)自行檢查、同步並驗證。
 
 ```text
 閱讀 unit03 的 demoListFiles，新增 countFiles03，只計算指定練習資料夾第一層檔案數，不移動、不分享、不列檔名。

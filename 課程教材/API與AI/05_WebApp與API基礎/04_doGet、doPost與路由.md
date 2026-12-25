@@ -8,7 +8,7 @@
 
 **本章導覽** ｜ [入口函式](#area-1) ｜ [路由表](#area-2) ｜ [回應格式](#area-3) ｜ [不用部署就能測試](#area-4) ｜ [讀懂成功與失敗回應](#area-5)
 
-**自學提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
+**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
 
 ```text
 請產生一段路由範例，把讀取活動的 doGet 與寫入的 doPost 分開。模擬查詢 E002、查無編號、未知操作，統一回傳 ok 和 data 或 error，不新增第二個同名入口。
@@ -70,7 +70,7 @@ const ROUTES = {
 
 **老師示範**　展示查無活動與查無關鍵字兩種回應。
 
-**學生跟做**　將下方提示詞貼到 Antigravity App。若有改檔，依[自學步驟](../../共用資源/ai-prompt-guide.md#自學操作)自行檢查、同步並驗證。
+**學生跟做**　將下方提示詞貼到 Antigravity App。若有改檔，依[練習步驟](../../共用資源/ai-prompt-guide.md#練習操作)自行檢查、同步並驗證。
 
 ```text
 在 event-system 新增 routeCheck05，模擬呼叫 doGet，分別查 get 的 E002 與 E999。用 getContentText 讀 JSON，只印 ok 和編號或錯誤，不部署。

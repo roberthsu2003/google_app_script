@@ -4,7 +4,7 @@
 
 # 02 JavaScript 物件表示法（JSON）
 
-**自學提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
+**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
 
 ```text
 請用活動編號 E002、名稱「線上課程」、剩餘名額 2 寫四個 JavaScript 小例子，示範物件轉 JSON、還原、讀取剩餘名額，以及依專案時區把今天日期轉成 yyyy-MM-dd。

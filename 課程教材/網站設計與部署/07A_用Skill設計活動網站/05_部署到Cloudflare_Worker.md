@@ -8,7 +8,7 @@
 
 **本章導覽** ｜ [部署前檢查](#area-1) ｜ [部署並用手機核對](#area-2) ｜ [帶做｜確認正式網站沒有公開規範檔](#area-3)
 
-**自學提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
+**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
 
 ```text
 網站的本機版本已改好。請說明只修改 public/index.html 時，部署到 Cloudflare Worker 前後各要檢查什麼。

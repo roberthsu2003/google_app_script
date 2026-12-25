@@ -8,7 +8,7 @@
 
 **本章導覽** ｜ [模組裡做了哪些事？](#area-1) ｜ [模型名稱](#area-2) ｜ [確認模型連線](#area-3)
 
-**自學提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
+**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
 
 ```text
 請沿用 01-gemini.gs 的 askGemini 寫一個函式，要求 Gemini 用一句話向新進員工介紹雲端硬碟。逐行解釋提示詞和回傳文字，不重寫共用模組。
@@ -58,7 +58,7 @@ Gemini 的模型更新很快，名稱也會改變。模組預設使用 `gemini-f
 
 **老師示範**　展示 `testGemini` 的一行回應，區分指令和結果。
 
-**學生跟做**　將下方提示詞貼到 Antigravity App。若有改檔，依[自學步驟](../../共用資源/ai-prompt-guide.md#自學操作)自行檢查、同步並驗證。
+**學生跟做**　將下方提示詞貼到 Antigravity App。若有改檔，依[練習步驟](../../共用資源/ai-prompt-guide.md#練習操作)自行檢查、同步並驗證。
 
 ```text
 在 unit06 新增 greeting06，沿用 askGemini，請它用繁體中文寫一句課程開場白。只印文字，不讀出金鑰，不另建 API 模組。

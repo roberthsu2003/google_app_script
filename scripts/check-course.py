@@ -72,7 +72,7 @@ for unit in sorted(p for p in (root / '課程教材').glob('*/*') if re.match(r'
         text = docs[page]
         if page not in practice:
             diagnostic = '自我檢核' in page.name
-            label = '除錯提示詞' if diagnostic else '自學提示詞'
+            label = '除錯提示詞' if diagnostic else '練習提示詞'
             tool = 'Gemini' if unit.name.startswith('01_') else 'Antigravity App'
             first = text.split('\n## ', 1)[0]
             prompt = re.search(r'\*\*' + label + r'\*\*([^\n]+)\s*```text\n(.+?)\n```\s*\*\*自己核對\*\*[^\n]+',
@@ -111,6 +111,6 @@ for path in images:
           path, '底層缺少背景矩形')
 
 print(f'{len(docs)} 份文件、{chapters} 章、{links} 個本機連結、{len(images)} 張圖')
-print(f'自學提示詞 {examples} 章、除錯提示詞 {diagnostics} 章、課堂練習 {exercises} 題')
+print(f'練習提示詞 {examples} 章、除錯提示詞 {diagnostics} 章、課堂練習 {exercises} 題')
 if errors:
     sys.exit('\n'.join(errors))

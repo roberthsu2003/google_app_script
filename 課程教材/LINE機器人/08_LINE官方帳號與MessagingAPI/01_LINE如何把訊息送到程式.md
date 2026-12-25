@@ -4,7 +4,7 @@
 
 # 01 LINE 如何把訊息送到程式
 
-**自學提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
+**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
 
 ```text
 請比較瀏覽器查活動、LINE 傳「活動」兩種請求，說明 Worker、doPost、destination、events、lineReply 的角色，並指出哪裡負責驗證簽章。

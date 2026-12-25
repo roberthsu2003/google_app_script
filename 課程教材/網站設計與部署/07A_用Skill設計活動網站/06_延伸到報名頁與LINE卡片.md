@@ -8,7 +8,7 @@
 
 **本章導覽** ｜ [先確認可以做哪一段](#area-1) ｜ [統一 LINE 卡片的顏色](#area-2) ｜ [帶做｜讓報名頁使用同一套設計](#area-3)
 
-**自學提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
+**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到 Antigravity App。
 
 ```text
 請比較一般網頁和 LINE Flex Message 使用品牌色的方式。網頁可以使用 CSS 變數，Flex Message 使用 JSON。

@@ -8,7 +8,7 @@
 
 **本章導覽** ｜ [步驟](#area-1) ｜ [用戶端金鑰的安全](#area-2) ｜ [沒有快速設定時](#area-3)
 
-**自學提示詞**　先用模擬資料預演，再依正文操作。將以下提示詞（Prompt）貼到 Antigravity App。
+**練習提示詞**　先用模擬資料預演，再依正文操作。將以下提示詞（Prompt）貼到 Antigravity App。
 
 ```text
 我準備讓 Antigravity 連接 Google Workspace。請整理建立 OAuth 用戶端前的檢查清單，包含代理用途核取項目、最小權限和用戶端金鑰的保存位置。不要求我貼上任何憑證。
