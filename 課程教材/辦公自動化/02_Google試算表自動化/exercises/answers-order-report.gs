@@ -1,6 +1,6 @@
 /**
  * 單元 02 ｜ 練習題 C 參考答案：訂單資料整理
- * 需要同一個專案中有 00-sample-data.gs（範例資料）與 02-rows-to-objects.gs（getRecords）。
+ * 需要同一個專案中有 00-sample-data.gs（範例資料與 writeSampleSheet）與 02-rows-to-objects.gs（getRecords）。
  */
 
 // C1：計算金額，寫入 H 欄
@@ -30,9 +30,9 @@ function listUnpaid() {
   });
   rows.push(['合計', unpaid.length + ' 筆', total]);
 
-  const sheet = getOrCreateSheet('未付款');
-  sheet.getRange(1, 1, rows.length, 3).setValues(rows);
-  sheet.getRange(1, 1, 1, 3).setFontWeight('bold');
+  // writeSampleSheet 在 00-sample-data.gs：建立或清空工作表，再一次寫入
+  writeSampleSheet('未付款', rows);
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('未付款');
   sheet.getRange(rows.length, 1, 1, 3).setFontWeight('bold');
 }
 
@@ -51,9 +51,7 @@ function productSummary() {
     .sort((a, b) => b[2] - a[2]);
   rows.unshift(['商品', '數量', '金額']); // 標題加在最前面
 
-  const sheet = getOrCreateSheet('商品統計');
-  sheet.getRange(1, 1, rows.length, 3).setValues(rows);
-  sheet.getRange(1, 1, 1, 3).setFontWeight('bold');
+  writeSampleSheet('商品統計', rows);
 }
 
 // C4：金額前三名，印在執行記錄

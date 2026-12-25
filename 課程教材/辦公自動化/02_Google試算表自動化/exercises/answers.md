@@ -43,7 +43,7 @@ function onOpen() {
 ## C. 實作：訂單資料整理
 
 完整程式：[answers-order-report.gs](./answers-order-report.gs)
-（需與 `00-sample-data.gs`、`02-rows-to-objects.gs`、`03-sales-report.gs` 放在同一個專案，因為用到了 `getRecords` 與 `getOrCreateSheet`）
+（需與 `00-sample-data.gs`、`02-rows-to-objects.gs` 放在同一個專案，因為用到了 `writeSampleSheet` 與 `getRecords`）
 
 **C1.** 金額欄的前幾筆：A001 = 450、A002 = 600、A003 = 600……全部合計 9670。
 

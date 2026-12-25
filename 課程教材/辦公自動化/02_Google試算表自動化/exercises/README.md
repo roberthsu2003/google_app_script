@@ -10,7 +10,7 @@
 **A2.** `sheet.getRange('B3:D3').getValues()` 回傳的陣列有幾列、幾欄？請寫出它的樣子（用 `[[...]]` 表示）。
 
 **A3.** 對「業績」工作表執行 `const values = sheet.getDataRange().getValues();` 後：
-- `values[0][4]` 是什麼？
+- `values[0][4]` 是什麼？（這裡的資料是產生報表前的 A1:E13）
 - `values[5][1]` 是什麼？
 - `values[12][4]` 是什麼？
 
@@ -39,7 +39,9 @@ sheet.getRange(1, 1, 2, 2).setValues([
 ## C. 實作：訂單資料整理
 
 使用「訂單」工作表（欄位：訂單編號 | 日期 | 客戶 | 商品 | 數量 | 單價 | 付款狀態）。
-每題都請先用 [提示詞 01](../prompts/01-describe-sheet.md) 描述資料，再請人工智慧（AI）協助。
+1. 先用 [提示詞 01](../prompts/01-describe-sheet.md) 描述資料，再請人工智慧（AI）把程式寫在 `unit02` 的新檔案。
+2. 自己執行 `npx clasp push`，重新整理編輯器後執行指定的函式。
+3. 用答案頁的數字核對。改用參考程式時，先刪除自己寫的同名函式。
 
 **C1.** 寫函式 `calcAmount()`：在 H 欄新增「金額」＝數量 × 單價。
 
