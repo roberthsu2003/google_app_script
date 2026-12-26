@@ -1,5 +1,6 @@
 """在專案根目錄執行 python3 scripts/check-course.py，無須安裝套件。"""
 from pathlib import Path
+import json
 import re
 import runpy
 import sys
@@ -114,6 +115,26 @@ for path in images:
     first = next(child for child in svg if child.tag.split('}')[-1] not in ('title', 'desc', 'defs'))
     check(first.tag.endswith('}rect') and first.get('fill') not in (None, 'none', 'transparent'),
           path, '底層缺少背景矩形')
+
+# 學生分次建立的 package.json 與 AGENTS.md，要和 clasp-starter 的完成版一致。
+starter = root / '課程教材/共用資源/clasp-starter'
+page = root / '課程教材/共用資源/clasp/02_安裝clasp.md'
+check(json.loads(re.search(r'```json\n(.+?)\n```', docs[page], re.S)[1])
+      == json.loads((starter / 'package.json').read_text(encoding='utf-8')), page, 'package.json 和完成版不同')
+
+
+def rules(text):
+    return {re.sub(r'\s', '', r) for r in re.findall(r'^ *- (.+(?:\n +[^-\s`#].*)*)', text, re.M)}
+
+
+taught = set()
+for path, text in docs.items():
+    for block in re.findall(r'```text\n(.+?)```', text, re.S):
+        if re.search(r'AGENTS\.md 的最後|建立 AGENTS\.md', block):
+            taught |= rules(block)
+complete = rules((starter / 'AGENTS.md').read_text(encoding='utf-8'))
+for rule in taught ^ complete:
+    check(False, starter / 'AGENTS.md', f'規則和章節不一致：{rule}')
 
 for path, message in runpy.run_path(str(root / 'scripts/build-downloads.py'))['problems']():
     check(False, path, message)

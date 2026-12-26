@@ -47,6 +47,8 @@
 | 應用程式介面（API） | 讓程式之間互相溝通的介面 |
 | JavaScript 物件表示法（JSON） | 程式之間交換資料的文字格式 |
 | 網頁應用程式（Web App） | 部署成網址的 Apps Script，可以接收網路請求 |
+| AGENTS.md | 放在資料夾裡的規則檔，AI 工具開始工作前會先讀 |
+| package.json | 資料夾的工具清單，記錄要安裝的工具與指令簡稱 |
 | HtmlService | Apps Script 回傳網頁的服務，讓人直接操作，適合個人或內部小工具 |
 | ContentService | Apps Script 回傳資料的服務，給網站、LINE 等程式讀取 |
 | 部署（Deployment） | 把目前的程式固定成一個版本並取得網址，改程式後要更新版本才會生效 |

@@ -2,7 +2,7 @@
 
 # 03 安裝網頁設計 Skill
 
-**本章導覽** ｜ [分清楚三份文件](#area-1) ｜ [安裝課程的 Skill](#area-2) ｜ [動手做｜確認 AI 真的讀到規則](#area-3) ｜ [使用其他 Skill 前先檢查](#area-4)
+**本章導覽** ｜ [分清楚三份文件](#area-1) ｜ [安裝課程的 Skill](#area-2) ｜ [把規則加進 AGENTS.md](#area-rule) ｜ [動手做｜確認 AI 真的讀到規則](#area-3) ｜ [使用其他 Skill 前先檢查](#area-4)
 
 **本章檔案** ｜ [下載 unit07A-03.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07A-03.zip)　內有 `event-web-design` 和 `design_md` 兩個 Skill。
 
@@ -48,6 +48,31 @@
 4. 開啟新對話，輸入 `/`，確認清單出現 `event-web-design`。沒有這份清單的工具，直接問「你可以使用哪些 Skill？」。
 
 > Mac 的 Finder 預設隱藏 `.` 開頭的資料夾，按 `Command + Shift + .` 可切換顯示。工具讀不到 `.agents/skills/` 時，依該工具的官方文件改放到它指定的 Skill 資料夾。
+
+<a id="area-rule"></a>
+
+## 動手做｜把規則加進 AGENTS.md
+
+有些工具不會自動使用 Skill。在 `AGENTS.md` 寫明要先讀哪兩份文件，就不用每次提醒。把這條規則加進 `gas-course` 的 `AGENTS.md`，以後就不用每次提醒 AI。
+
+1. 用 AI 工具開啟 `gas-course`，貼上下列提示詞並送出。想自己加入時，把 `##` 開始的文字貼到 `AGENTS.md` 最後，再存檔。
+
+   ```text
+   請把下列規則加到 gas-course/AGENTS.md 的最後。
+   不要修改其他規則，也不要修改其他檔案。
+   已經有相同的規則時，不要重複加入。
+
+   ## 網頁外觀
+
+   - 修改 event-web 的外觀前，先讀
+     .agents/skills/event-web-design/SKILL.md
+     和 event-web/DESIGN.md，並依照內容修改。
+   ```
+
+2. 打開 `AGENTS.md`，確認最後多了這條規則，原本的內容沒有改變。
+3. 開新對話，問 AI：「我要改活動頁的按鈕顏色，你會先讀哪些檔案？」
+
+✅ **檢查**　AI 說出 `SKILL.md` 和 `DESIGN.md`。
 
 <a id="area-3"></a>
 

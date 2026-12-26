@@ -40,7 +40,7 @@ node --test 課程教材/共用資源/event-web/test/worker.test.js
 | 05、07、08、09、10 | 同一份「單元05活動API」試算表，逐單元加入／取代檔案 | `event-system` |
 | 11 | 單元 10 試算表的副本「單元11 MCP 練習」；提示詞 03 的程式放在新的獨立專案 | `unit11` |
 
-單元 02 起依 clasp 教學的[每個單元的操作](./clasp/05_每個單元的操作.md)建立專案：`npm run new` → 下載該章檔案並放入 → `npx clasp push`。
+單元 02 起依 clasp 教學的[每個單元的操作](./clasp/06_每個單元的操作.md)建立專案：`npm run new` → 下載該章檔案並放入 → `npx clasp push`。
 
 ---
 
@@ -48,7 +48,7 @@ node --test 課程教材/共用資源/event-web/test/worker.test.js
 
 下列項目無法在本機檢查，要用真實帳號與裝置確認。每次開課前先測，有問題先修正教材：
 
-- [ ] 🔍 clasp 登入。依 clasp 教學第 03 章，用新帳號建立個人模式用戶端並登入，計入課堂安排
+- [ ] 🔍 clasp 登入。依 clasp 教學第 04 章，用新帳號建立個人模式用戶端並登入，計入課堂安排
 - [ ] 🔍 單元 01、03 的授權畫面文字與按鈕位置
 - [ ] ✉️ 單元 03、04、10 的實際寄信，確認收件人都是測試信箱
 - [ ] 🔍 單元 06 的模型與免費額度，執行 `listGeminiModels`
@@ -67,19 +67,20 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
 | ☐ | 🆕 用未登入 GitHub 的瀏覽器下載 `gas-course.zip`、`unit02-01.zip` 和 `event-web.zip`，在 Windows 和 Mac 各解壓縮一次 | 按連結直接下載；各得到一個同名資料夾，打開就是檔案，`event-web` 含 `.gitignore` |
-| ☐ | 依 clasp 教學第 01 章準備 `gas-course` | 有 `package.json`、`AGENTS.md`、`scripts/new-project.js` |
-| ☐ | 🆕🔍 依 clasp 教學第 02 章，用課堂的每一種 AI 工具開啟 `gas-course`，貼上安裝提示詞 | AI 說得出不能自行 push；執行指令前會詢問；回報 clasp 版本是 3 開頭。Windows 另外確認內建終端機能執行 `npx` |
+| ☐ | 依 clasp 教學第 01 章準備 `gas-course` | 只有 `scripts/new-project.js` 和 `.gitignore`，沒有 `package.json`、`AGENTS.md` |
+| ☐ | 🆕🔍 依 clasp 教學第 02 章，用課堂的每一種 AI 工具開啟 `gas-course`，依提示詞建立 `package.json` 並安裝 | 內容和教材相同；執行指令前會詢問；回報 clasp 版本是 3 開頭。Windows 另外確認內建終端機能執行 `npx` |
 | ☐ | 🔍 在課堂使用的 AI 工具設定「終端機指令需要確認」 | 記下各工具實際的設定名稱，上課時說明 |
-| ☐ | 🔍 問人工智慧（AI）「你在這個資料夾要遵守哪些規則」 | 回答包含 `AGENTS.md` 的規則（不能自行 push 等） |
+| ☐ | 🔍 依 clasp 教學第 03 章建立 `AGENTS.md`，開新對話問人工智慧（AI）要遵守哪些規則 | 回答包含 `AGENTS.md` 的規則（不能自行 push 等） |
 | ☐ | `npm install` | 安裝成功，出現 `node_modules` |
-| ☐ | 🆕🔍 依 clasp 教學第 03 章建立個人模式的 Desktop app 用戶端，啟用兩個服務，執行 `npx clasp login --creds ../clasp-creds.json` | `npx clasp show-authorized-user` 顯示測試信箱，沒有 `google-provided`；能 pull 與 push。記下畫面文字與教材不同之處 |
+| ☐ | 🆕🔍 依 clasp 教學第 04 章建立個人模式的 Desktop app 用戶端，啟用兩個服務，執行 `npx clasp login --creds ../clasp-creds.json` | `npx clasp show-authorized-user` 顯示測試信箱，沒有 `google-provided`；能 pull 與 push。記下畫面文字與教材不同之處 |
 | ☐ | 🔍 一週後再執行 `npx clasp pull` | 不用重新登入 |
 | ☐ | `npm run new -- unit01 "指令碼ID"` | `unit01` 有 `.clasp.json`（含 `scriptExtensions`）、`appsscript.json`、`程式碼.gs`，**沒有** `.js` |
 | ☐ | 貼編輯器網址代替指令碼 ID 再建一次（另一個資料夾名稱） | 一樣成功 |
 | ☐ | 對已有檔案的資料夾再執行一次 | 顯示「已經有檔案」，不會覆蓋 |
-| ☐ | clasp 教學第 04 章：AI 新增 `sayHello`，自己 `npx clasp push` | AI 沒有自己 push；線上看得到 `sayHello` |
+| ☐ | clasp 教學第 05 章：AI 新增 `sayHello`，自己 `npx clasp push` | AI 沒有自己 push；線上看得到 `sayHello` |
 | ☐ | 在線上編輯器改一行 → 本機 `npx clasp pull` | 改動下載成 `.gs`，沒有多出 `.js` |
-| ☐ | 單元 02：依 clasp 教學第 05 章建立 `unit02` 並 push | 線上有 5 個課程檔案，加上原本的「程式碼」 |
+| ☐ | 🆕🔍 單元 02～09、11 各章「把規則加進 AGENTS.md」的提示詞 | 只在最後新增規則，沒有改到其他內容；開新對話提問，回答符合教材 |
+| ☐ | 單元 02：依 clasp 教學第 06 章建立 `unit02` 並 push | 線上有 5 個課程檔案，加上原本的「程式碼」 |
 | ☐ | 單元 05：建立 `event-system`，放入 `unit05-03.zip` 的 6 個 `.gs` | 線上沒有 `api-tester.html` |
 | ☐ | 單元 07：`event-system` 先 pull，再放入 `unit07-01.zip` 的檔案（03-api.gs 覆蓋）並 push | 線上只有一個 `03-api`；其他檔案都還在 |
 

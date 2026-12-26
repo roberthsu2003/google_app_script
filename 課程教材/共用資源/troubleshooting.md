@@ -79,7 +79,7 @@
 
 這兩類問題有專門的說明，依出現錯誤的位置查找：
 
-- 執行 `npm`、`npx clasp` 時出錯，看[clasp 常見問題](./clasp/06_常見問題.md)
+- 執行 `npm`、`npx clasp` 時出錯，看[clasp 常見問題](./clasp/07_常見問題.md)
 - 執行 `npx wrangler` 或網站出現 403、502，看[網站排查表](./event-web/README.md#area-4)
 
 <a id="area-6"></a>

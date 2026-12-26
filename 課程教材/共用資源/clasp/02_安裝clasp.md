@@ -2,9 +2,9 @@
 
 # 02 用人工智慧（AI）工具安裝 clasp
 
-**本章導覽** ｜ [用 AI 工具開啟 gas-course](#area-1) ｜ [確認 AI 讀到規則](#area-2) ｜ [請 AI 安裝 clasp](#area-3) ｜ [開啟終端機](#area-4)
+**本章導覽** ｜ [用 AI 工具開啟 gas-course](#area-1) ｜ [建立 package.json](#area-2) ｜ [請 AI 安裝 clasp](#area-3) ｜ [開啟終端機](#area-4)
 
-之後寫程式都會請 AI 工具幫忙。這一章用它開啟 `gas-course`，再請它安裝 clasp。只要做一次。
+之後寫程式都會請 AI 工具幫忙。這一章用它開啟 `gas-course`，建立 `package.json`，再安裝 clasp。只要做一次。
 
 <a id="area-1"></a>
 
@@ -21,21 +21,65 @@
 3. 詢問是否信任這個資料夾時，確認是 `gas-course` 再同意。
 4. 在工具的權限設定中，選擇「執行終端機指令前先詢問」。設定名稱請查該工具的官方文件。
 
-✅ **檢查**　工具的檔案清單第一層看得到 `package.json` 和 `AGENTS.md`。沒有檔案清單時，問 AI「這個資料夾裡有哪些檔案？」
+✅ **檢查**　工具的檔案清單第一層看得到 `scripts` 資料夾。沒有檔案清單時，問 AI「這個資料夾裡有哪些檔案？」
 
-> 要開啟的是 `gas-course`，不是「文件」，也不是裡面的 `scripts`。開錯資料夾，AI 就讀不到課程的規則。
+> 要開啟的是 `gas-course`，不是「文件」，也不是裡面的 `scripts`。開錯資料夾，後面的檔案會建立在錯的位置。
 
 <a id="area-2"></a>
 
-## 步驟 2：確認 AI 讀到規則
+## 步驟 2：建立 package.json
 
-`gas-course` 裡的 `AGENTS.md` 寫了 AI 要遵守的規則，例如不能自己上傳程式。在對話中輸入：
+`package.json` 是這個資料夾的**工具清單**。電腦看了它，才知道要安裝哪些工具。內容如下：
 
-```text
-請說明你在這個資料夾要遵守哪些規則。
+```json
+{
+  "name": "gas-course",
+  "private": true,
+  "scripts": {
+    "new": "node scripts/new-project.js"
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.4.1"
+  }
+}
 ```
 
-✅ **檢查**　回答提到不能自行執行 `npx clasp push`。沒有提到時，把 `AGENTS.md` 的內容貼到該工具的規則設定，再問一次。
+| 內容 | 用途 | 沒有它會怎樣 |
+| --- | --- | --- |
+| `name` | 資料夾的名稱 | 看不出是哪個專案 |
+| `private` | 避免不小心公開到網路上 | 可能誤把資料夾發布出去 |
+| `scripts` | 幫長指令取簡短的名字 | 不能用 `npm run new` 建立單元資料夾 |
+| `devDependencies` | 要安裝的工具和版本 | 不知道要安裝 clasp |
+
+`^3.4.1` 的意思是使用 3 開頭的版本，不會自動換成 4。下面兩種做法選一種。
+
+**做法 A：請 AI 建立**
+
+把下列提示詞（Prompt）貼到 AI 工具並送出。
+
+```text
+請在目前的 gas-course 資料夾建立 package.json。
+先確認資料夾裡有 scripts/new-project.js，
+沒有的話就停止，告訴我開錯資料夾。
+已經有 package.json 時也先停止，不要覆蓋。
+
+內容需要：
+1. 名稱是 gas-course，private 設為 true。
+2. 指令 new 會執行 node scripts/new-project.js。
+3. devDependencies 只有 @google/clasp，版本 ^3.4.1。
+
+不要加入其他欄位或套件，先不要安裝。
+完成後顯示檔案內容，用白話說明每一項的用途。
+```
+
+**做法 B：自己建立**
+
+1. 在 AI 工具或文字編輯器新增檔案，貼上上方的內容。
+2. 存在 `gas-course` 裡，檔名是 `package.json`，全部小寫。
+
+> 用 Windows 記事本存檔時，「存檔類型」選「所有檔案」，否則會變成 `package.json.txt`。
+
+✅ **檢查**　`package.json` 和 `scripts` 在同一層，內容和上方相同。引號和逗號都是半形，最後一項後面沒有逗號。
 
 <a id="area-3"></a>
 
@@ -46,7 +90,7 @@
    ```text
    請幫我在目前的 gas-course 資料夾安裝 clasp。
    1. 先確認目前資料夾有 package.json，名稱是 gas-course。
-      不是的話就停止，告訴我開錯資料夾。
+      沒有的話就停止，先告訴我。
    2. 執行 node -v，確認版本是 22 以上。
       不符合就停止，請我先更新 Node.js。
    3. 執行 npm install。
@@ -82,7 +126,7 @@
 
 > **Windows 出現「因為這個系統上已停用指令碼執行」？** 你開啟的是 PowerShell。在內建終端機的「＋」旁邊改選 `Command Prompt`，或改用電腦的「命令提示字元」。
 
-終端機先不要關，下一章登入時會繼續使用。
+終端機先不要關，第 04 章登入時會繼續使用。
 
 <details>
 <summary>手動安裝：不用 AI，自己切換資料夾並輸入指令</summary>
@@ -97,7 +141,7 @@
 
 3. 把 `gas-course` 資料夾拖進終端機視窗，路徑會自動填上。
 4. 按 Enter，游標前面的文字應出現 `gas-course`。
-5. 還沒安裝 clasp 時，輸入下列指令，按 Enter，等到可以再次輸入文字。
+5. 還沒安裝 clasp 時，先確認已經完成步驟 2，再輸入下列指令，按 Enter，等到可以再次輸入文字。
 
    ```bash
    npm install
@@ -107,4 +151,4 @@
 
 ---
 
-[⬅️ 上一章](./01_準備電腦與資料夾.md) ｜ [下一章 ➔](./03_建立用戶端並登入.md)
+[⬅️ 上一章](./01_準備電腦與資料夾.md) ｜ [下一章 ➔](./03_建立AGENTS_md.md)

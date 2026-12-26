@@ -63,6 +63,6 @@ function renameJsToGs(current) {
 renameJsToGs(dir);
 
 console.log(`\n完成！${folder} 已經對應到這個 Apps Script 專案。接下來：`);
-console.log(`1. 把課程的 .gs 檔複製到 ${folder} 資料夾（只複製 .gs）`);
+console.log(`1. 把本章檔案放進 ${folder} 資料夾`);
 console.log(`2. cd ${folder}`);
 console.log('3. npx clasp push');

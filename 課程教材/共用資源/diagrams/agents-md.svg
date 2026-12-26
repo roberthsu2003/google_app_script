@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">AGENTS.md 的作用</title>
+  <desc id="desc">左邊沒有 AGENTS.md，人工智慧改完程式就自己上傳，線上程式在你檢查前被換掉。右邊有 AGENTS.md，人工智慧先讀規則，列出修改內容，等你確認後自己上傳。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#B3261E"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">同一句話，有沒有 AGENTS.md 差在哪裡？</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">人工智慧（AI）開始工作前會先讀 AGENTS.md，知道哪些事不能自己做</text>
+  <rect x="48" y="122" width="528" height="462" rx="16" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <g transform="translate(69 138) scale(1.083)" fill="none" stroke="#B3261E" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <text x="106" y="158" font-size="20" font-weight="700" fill="#B3261E" xml:space="preserve">沒有 AGENTS.md</text>
+  <rect x="224" y="176" width="328" height="52" rx="14" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.5"/>
+  <text x="242" y="209" font-size="19" font-weight="600" fill="#1D5FBF" xml:space="preserve">你：幫我修改報價程式</text>
+  <rect x="624" y="122" width="528" height="462" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <g transform="translate(645 138) scale(1.083)" fill="none" stroke="#1B7A43" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="682" y="158" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">有 AGENTS.md</text>
+  <rect x="800" y="176" width="328" height="52" rx="14" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.5"/>
+  <text x="818" y="209" font-size="19" font-weight="600" fill="#1D5FBF" xml:space="preserve">你：幫我修改報價程式</text>
+  <rect x="72" y="252" width="400" height="86" rx="14" fill="#F1EBFB" stroke="#C1A9E8" stroke-width="1.5"/>
+  <text x="90" y="288" font-size="19" font-weight="600" fill="#6B3FB5" xml:space="preserve">AI：改好了，</text>
+  <text x="90" y="318" font-size="19" font-weight="600" fill="#6B3FB5" xml:space="preserve">也已經執行 npx clasp push。</text>
+  <path d="M272 344 L272 398" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
+  <rect x="72" y="406" width="480" height="100" rx="14" fill="#FFFFFF" stroke="#E9A9A4" stroke-width="1.8"/>
+  <rect x="88" y="432" width="48" height="48" rx="12" fill="#B3261E"/>
+  <g transform="translate(98.08 442.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19a4.8 4.8 0 0 1-.6-9.6 6 6 0 0 1 11.5 1.3A4.2 4.2 0 0 1 17.5 19z"/></g>
+  <text x="150" y="450.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">線上程式已經被換掉</text>
+  <text x="150" y="478.06" font-size="18" fill="#506274" xml:space="preserve">你還沒看過它改了什麼</text>
+  <text x="72" y="550" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">出錯時，很難找回原本的程式</text>
+  <rect x="648" y="252" width="480" height="62" rx="10" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <g transform="translate(663 270) scale(1.083)" fill="none" stroke="#22406B" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
+  <text x="700" y="290" font-size="18" font-weight="600" fill="#22406B" xml:space="preserve">AGENTS.md：不要自行執行 npx clasp push</text>
+  <rect x="648" y="330" width="400" height="86" rx="14" fill="#F1EBFB" stroke="#C1A9E8" stroke-width="1.5"/>
+  <text x="666" y="366" font-size="19" font-weight="600" fill="#6B3FB5" xml:space="preserve">AI：改好了，修改了 1 個檔案。</text>
+  <text x="666" y="396" font-size="19" font-weight="600" fill="#6B3FB5" xml:space="preserve">請確認後自己上傳。</text>
+  <path d="M848 422 L848 440" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <rect x="648" y="446" width="480" height="84" rx="14" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.8"/>
+  <rect x="664" y="464" width="48" height="48" rx="12" fill="#1B7A43"/>
+  <g transform="translate(674.08 474.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.8" r="4.3"/><path d="M3.8 21c.6-4.6 4-6.8 8.2-6.8s7.6 2.2 8.2 6.8"/></g>
+  <text x="726" y="482.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">你檢查後，才自己上傳</text>
+  <text x="726" y="510.06" font-size="18" fill="#506274" xml:space="preserve">線上程式由你決定何時更新</text>
+  <text x="648" y="562" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">每次開新對話都有效，不用重新交代</text>
+</svg>
