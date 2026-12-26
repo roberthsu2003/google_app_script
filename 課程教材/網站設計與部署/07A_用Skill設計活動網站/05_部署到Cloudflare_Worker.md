@@ -4,17 +4,7 @@
 
 **本章導覽** ｜ [部署前檢查](#area-1) ｜ [部署並用手機核對](#area-2) ｜ [動手做｜確認正式網站沒有公開規範檔](#area-3)
 
-**練習提示詞**　先用對話預演，再對照下方範例。將以下提示詞（Prompt）貼到人工智慧（AI）工具。
-
-```text
-網站的本機版本已改好。
-請說明只修改 public/index.html 時，
-部署到 Cloudflare Worker 前後各要檢查什麼。
-說明 clasp push 與 wrangler deploy 分別更新哪個服務。
-先在對話中回答，不改檔、不執行指令。
-```
-
-**自己核對**　clasp 同步 Apps Script，Wrangler 部署網站與 Worker。這次只改網頁，不需要執行 clasp。
+新版網頁目前只有你的電腦看得到。這一章把它部署到正式網址，讓同事用手機也能開啟。
 
 <a id="area-1"></a>
 
@@ -26,6 +16,24 @@
 - [ ] 已完成單元 07 的遠端 D1 與 Secrets 設定
 
 第一次部署時，先完成[網站操作指南](../../共用資源/event-web/README.md)第 3 節。
+
+**分清楚要執行哪個指令**
+
+**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具說明部署前後的檢查，以及兩個指令的差別。只看回答，還不要部署。
+
+```text
+網站的本機版本已改好。
+請說明只修改 public/index.html 時，
+部署到 Cloudflare Worker 前後各要檢查什麼。
+說明 clasp push 與 wrangler deploy 分別更新哪個服務。
+先在對話中回答，不改檔、不執行指令。
+```
+
+**自己核對**　`clasp push` 更新 Apps Script，`wrangler deploy` 更新網站與 Worker。這次只改網頁，不需要執行 `clasp push`。
+
+1. 複製上方的提示詞，貼到 AI 工具並送出。
+2. 把它列出的部署前檢查和上方清單比較，看看有沒有漏掉的項目。
+3. 確認部署後的檢查包含用手機開啟正式網址。
 
 <a id="area-2"></a>
 
