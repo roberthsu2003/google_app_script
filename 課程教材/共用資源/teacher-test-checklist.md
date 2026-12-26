@@ -13,6 +13,7 @@
 python3 scripts/check-course.py
 node scripts/check-examples.mjs
 node --test 課程教材/共用資源/event-web/test/worker.test.js
+node --test 課程教材/網站設計與部署/07_建立型錄網站/code/web/test/worker.test.js
 ```
 
 第一項核對相對連結、章節順序與圖檔結構。第二項檢查指令碼語法、共用專案名稱、表單寫入及客服審核。第三項測試網站轉送與每日統計。通過後，仍須依下表核對實際授權、試算表與手機畫面。
@@ -37,7 +38,8 @@ node --test 課程教材/共用資源/event-web/test/worker.test.js
 | 01 | 新試算表，複製貼上 | 設定完成後下載成 `unit01` |
 | 02、03、04、06 | 各自一份新試算表 | `unit02`、`unit03`、`unit04`、`unit06` |
 | 05A（選修） | 「單元05A用品領用」，練習另用一份 | `unit05A`、`unit05A-practice` |
-| 05、07、08、09、10 | 同一份「單元05活動API」試算表，逐單元加入／取代檔案 | `event-system` |
+| 07 | 新試算表「單元07商品型錄」 | `catalog/gas`、`catalog/web` |
+| 05、08、09、10 | 同一份「單元05活動API」試算表，逐單元加入／取代檔案 | `event-system` |
 | 11 | 單元 10 試算表的副本「單元11 MCP 練習」；提示詞 03 的程式放在新的獨立專案 | `unit11` |
 
 單元 02 起依 clasp 教學的[每個單元的操作](./clasp/06_每個單元的操作.md)建立專案：`npm run new` → 下載該章檔案並放入 → `npx clasp push`。
@@ -52,8 +54,8 @@ node --test 課程教材/共用資源/event-web/test/worker.test.js
 - [ ] 🔍 單元 01、03 的授權畫面文字與按鈕位置
 - [ ] ✉️ 單元 03、04、10 的實際寄信，確認收件人都是測試信箱
 - [ ] 🔍 單元 06 的模型與免費額度，執行 `listGeminiModels`
-- [ ] 🔍 單元 07 發布到 Cloudflare、填入 Secrets，遠端儲存一次日報
-- [ ] 🔍 單元 07 練習參考頁 `/lookup` 能直接讀取 Apps Script
+- [ ] 🔍 單元 07 型錄發布到 Cloudflare、填入 Secrets，用手機送出一筆詢價
+- [ ] 🔍 活動網站發布到 Cloudflare、填入 Secrets，遠端儲存一次日報
 - [ ] 📣 單元 08～10 的手機收發，包含 Webhook 的 Verify、綁定與取消
 - [ ] 單元 09 的 AI 回答，確認查無資料時沒有編造
 - [ ] 🔍 單元 11 的授權畫面，以及 Gmail 工具清單沒有 `send_message`
@@ -82,7 +84,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 🆕🔍 單元 02～09、11 各章「把規則加進 AGENTS.md」的提示詞 | 只在最後新增規則，沒有改到其他內容；開新對話提問，回答符合教材 |
 | ☐ | 單元 02：依 clasp 教學第 06 章建立 `unit02` 並 push | 線上有 5 個課程檔案，加上原本的「程式碼」 |
 | ☐ | 單元 05：建立 `event-system`，放入 `unit05-03.zip` 的 6 個 `.gs` | 線上沒有 `api-tester.html` |
-| ☐ | 單元 07：`event-system` 先 pull，再放入 `unit07-01.zip` 的檔案（03-api.gs 覆蓋）並 push | 線上只有一個 `03-api`；其他檔案都還在 |
+| ☐ | 活動網站：`event-system` 先 pull，再放入 `event-web-gas.zip` 的檔案（03-api.gs 覆蓋）並 push | 線上只有一個 `03-api`；其他檔案都還在 |
 
 ---
 
@@ -288,36 +290,51 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 🆕 練習 C：`setupInquiryLab` → 手動加標籤 → `draftInquiryReplies` ✉️ | 收到 2 封測試信；建立 2 封草稿，**沒有寄出**；標籤改為「AI已草擬」 |
 | ☐ | 金鑰改成錯的再測試 | 出現中文錯誤訊息「Gemini 金鑰無效」類型的提示 |
 
-## 單元 07：網頁前端（沿用單元 05 專案）
+## 單元 07：商品型錄（新專案 `catalog`）
 
-依 [第 01 章](../網站設計與部署/07_建立活動網站/01_準備後端.md)取代 `03-api.gs`、新增 `06-ai-features.gs`，並確認專案已有單元 06 的 `01-gemini.gs` 與 `GEMINI_API_KEY`。
+| ☐ | 執行 | 預期結果 |
+|---|------|---------|
+| ☐ | 🆕 開啟 `unit07-01.zip` 的 `index.html` | 6 張卡片；「電腦周邊」2 張；只顯示有庫存 5 張 |
+| ☐ | 🆕🔍 第 02 章只部署靜態網頁 | 手機能開啟，`/wrangler.jsonc` 看不到設定檔 |
+| ☐ | 🆕 `npm run new -- catalog/gas <指令碼ID>`，再 `npx clasp push` | 檔案上傳到新專案，沒有動到 `event-system` |
+| ☐ | 🆕 `setup07` 執行兩次 | 第一次建立 6 筆；第二次停止，不覆蓋 |
+| ☐ | 🆕 無痕視窗開 `/exec?action=list` | 6 筆商品，沒有「成本」 |
+| ☐ | 🆕 改試算表的價格，重新整理本機網站 | 價格更新 |
+| ☐ | 🆕 送出詢價，改價後再送出一次 | D1 有兩筆，各自是當時的單價 |
+| ☐ | 🆕 `/admin` 輸入錯誤和正確的密碼 | 403；列出詢價單 |
+| ☐ | 🆕🔍 第 07 章部署並設定 Secrets | 手機送出詢價，`--remote` 查得到 |
+| ☐ | 🆕 課堂練習 C 依提示詞完成 | 回應沒有保管人，商品和詢價仍正常 |
+
+---
+
+## 活動網站（單元 08～10 使用）
+
+依 [操作指南](./event-web/README.md)更新 `event-system` 並準備 `event-web`。
 
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
 | ☐ | 🆕 `testAiFeatures` | 印出儀表板統計 JavaScript 物件表示法（JSON），以及一段約 30 天後活動的 AI 介紹 |
 | ☐ | 部署新版本，開 `/exec?action=stats` | 6 個活動、270 名額、122 人報名 |
 | ☐ | 在 `event-web` 執行 `npm ci`、`npm run db:local`、設定 `.dev.vars`、`npm run dev` | 統計卡片 6／270／122／45%；LINE 機器人開發「已額滿」；搜尋「線上」剩 2 個 |
-| ☐ | 🆕 練習參考頁 `/dashboard`、`/mobile` | 卡片 6／122／45%／2；篩選「下週」1 場、「還有名額」5 場 |
-| ☐ | 🆕🔍 練習參考頁 `/lookup` 填入單元 05 分機 API 網址 | 「業務」3 筆；網頁能直接讀取 Apps Script，沒有跨來源錯誤 |
 | ☐ | 🆕 填入遠端 `database_id` 後，重新執行 `npm run db:local` | 本機日報可再次儲存 |
 | ☐ | 前端路徑改錯一個字 | 顯示錯誤訊息，不是空白畫面 |
-| ☐ | AI 工具用提示詞 02 產生頁面 | 同上的檢查項目都通過 |
 | ☐ | 本機、遠端各儲存兩次 D1 日報 | 各自只有一筆當日統計，錯誤管理密碼回傳 403 |
 
 ---
 
-## 單元 07A（選修）：用 Skill 設計活動網站
+## 單元 07A（選修）：用 Skill 設計型錄網站
 
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
-| ☐ | 🔍 把 `unit07A-03.zip` 的 `event-web-design` 放進 `gas-course/.agents/skills/`，開新對話輸入 `/` | 清單出現 `event-web-design` |
-| ☐ | 依[第 03 章](../網站設計與部署/07A_用Skill設計活動網站/03_安裝網頁設計Skill.md)詢問修改範圍 | 回答包含只改 `public`、不讀 `.dev.vars`、不部署 |
-| ☐ | 依[第 04 章](../網站設計與部署/07A_用Skill設計活動網站/04_套用設計並核對功能.md)套用設計 | 只改 `public/index.html`，七項核對全部通過 |
-| ☐ | 以[參考成品](../網站設計與部署/07A_用Skill設計活動網站/examples/index.html)取代首頁再測一次 | 活動、管理與日報功能正常 |
+| ☐ | 🔍 把 `unit07A-03.zip` 的 `catalog-web-design` 放進 `gas-course/.agents/skills/`，開新對話輸入 `/` | 清單出現 `catalog-web-design` |
+| ☐ | 依[第 03 章](../網站設計與部署/07A_用Skill設計型錄網站/03_安裝網頁設計Skill.md)詢問修改範圍 | 回答包含只改 `public`、不讀 `.dev.vars`、不部署 |
+| ☐ | 依[第 04 章](../網站設計與部署/07A_用Skill設計型錄網站/04_套用設計並核對功能.md)套用設計 | 只改 `public/index.html`，七項核對全部通過 |
+| ☐ | 以[參考成品](../網站設計與部署/07A_用Skill設計型錄網站/examples/index.html)取代首頁再測一次 | 搜尋、庫存篩選與詢價正常 |
 | ☐ | 部署後開啟 `/DESIGN.md` | 顯示「找不到路徑」，看不到設計規範 |
-| ☐ | 🆕 練習 B：參考看板 `/board`，用教室投影機 | 六場在同一畫面；後排看得清楚；額滿有文字 |
+| ☐ | 🆕 練習 B：參考看板 `/board`，用教室投影機 | 六項在同一畫面；後排看得清楚；缺貨有文字 |
 | ☐ | 🆕🔍 練習 C：安裝 `company-notice`，故意不給日期 | AI 先詢問日期，沒有建立檔案 |
-| ☐ | 🆕 第 06 章（單元 08 後）：`simulateList`、`simulateFull07A` | 標題底色分別是 `#0F5C5C`、`#B3261E` |
+| ☐ | 🆕 第 06 章：查詢頁換外觀後，用錯誤和正確的密碼各查一次 | 403；列出詢價單 |
+| ☐ | 🆕 第 06 章：首頁另存為 PDF | 沒有搜尋框和按鈕，缺貨有文字，卡片沒有跨頁 |
 
 ---
 

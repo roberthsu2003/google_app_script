@@ -13,7 +13,7 @@
 ```text
 /design_md 請以「公共服務風」為公司內部活動報名網站建立設計規範。
 使用者多半在手機上查看活動和報名。
-請存成 event-web/DESIGN.md，不要修改其他檔案。
+請存成 catalog/web/DESIGN.md，不要修改其他檔案。
 ```
 
 ## 檔案

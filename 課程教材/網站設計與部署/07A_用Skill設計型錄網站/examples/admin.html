@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- 單元 07A 參考成品：套用 DESIGN.md 後的詢價單查詢頁。放在 catalog/web/public/admin.html。 -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>詢價單</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <style>
+    /* 數值來自 DESIGN.md，其他位置只引用變數 */
+    :root {
+      --primary: #0F5C5C;
+      --primary-hover: #0B4646;
+      --on-primary: #FFFFFF;
+      --surface: #F5F7F6;
+      --surface-alt: #E3EFED;
+      --surface-card: #FFFFFF;
+      --text: #1F2A2E;
+      --text-muted: #55636A;
+      --border: #D5DCDA;
+      --border-input: #7A888C;
+      --success: #1B6E3C;
+      --success-bg: #E4F3E9;
+      --danger: #B3261E;
+      --danger-bg: #FBE9E7;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-full: 999px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Noto Sans TC", system-ui, sans-serif;
+      line-height: 1.7; background: var(--surface); color: var(--text); }
+    header { background: var(--primary); color: var(--on-primary); padding: 16px; }
+    header h1 { max-width: 968px; margin: 0 auto; font-size: 24px; line-height: 1.3; }
+    main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+    button { min-height: 44px; padding: 8px 16px; font: inherit; font-weight: 500;
+      cursor: pointer; color: var(--on-primary); background: var(--primary);
+      border: 1px solid var(--primary); border-radius: var(--radius-sm);
+      transition: background-color 150ms; }
+    button:hover { background: var(--primary-hover); }
+    button:disabled { opacity: .6; cursor: wait; }
+    input { font: inherit; min-height: 44px; padding: 8px 12px; color: var(--text);
+      background: var(--surface-card); border: 1px solid var(--border-input);
+      border-radius: var(--radius-sm); }
+    :focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px 16px;
+      align-items: center; margin-bottom: 16px; }
+    .toolbar label { display: grid; gap: 4px; }
+    .toolbar button { align-self: end; }
+    .scroll { overflow-x: auto; border: 1px solid var(--border);
+      border-radius: var(--radius-md); }
+    table { width: 100%; min-width: 760px; border-collapse: collapse;
+      background: var(--surface-card); }
+    td, th { padding: 8px 12px; text-align: left;
+      border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-alt); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header><h1>詢價單</h1></header>
+  <main>
+    <form class="toolbar" id="login">
+      <label>管理密碼
+        <input id="password" type="password" autocomplete="off" required>
+      </label>
+      <button type="submit">查看詢價單</button>
+    </form>
+    <p id="message" role="status"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>編號</th><th>時間</th><th>商品</th><th>單價</th>
+        <th>數量</th><th>公司</th><th>電子郵件</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    function el(tag, text, className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+
+    function render(list) {
+      $('message').textContent = list.length ? `共 ${list.length} 筆` : '目前沒有詢價單';
+      $('rows').replaceChildren(...list.map(q => {
+        const row = el('tr', '');
+        row.append(...[q.id, q.created_at, q.product_name, q.unit_price,
+          q.quantity, q.company, q.email].map(value => el('td', value)));
+        return row;
+      }));
+    }
+
+    // 密碼放在標頭送給 Worker，不存在網頁裡。
+    $('login').onsubmit = async e => {
+      e.preventDefault();
+      $('message').textContent = '讀取中…';
+      try {
+        const res = await fetch('/api/inquiries', {
+          headers: { 'X-Admin-Password': $('password').value },
+        });
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error);
+        render(result.data);
+      } catch (err) {
+        render([]);
+        $('message').textContent = '讀取失敗：' + err.message;
+      }
+    };
+  </script>
+</body>
+</html>

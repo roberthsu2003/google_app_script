@@ -45,7 +45,7 @@
 
 ## event-system
 
-- event-system 由單元 05、07～10 共用。
+- event-system 由單元 05、08～10 共用。
   函式和常數名稱不可和其他檔案重複。
 - 在 event-system 練習時，程式放在新檔案，
   函式名稱加上單元編號結尾，例如 08。
@@ -66,18 +66,18 @@
 - 由 Gemini 產生、要給別人看的內容，只能存成草稿，
   由我確認後再寄出。
 
-## event-web
+## 網站
 
-- event-web 是獨立的 Cloudflare 專案，
+- catalog/web 和 event-web 是 Cloudflare 專案，
   不要在裡面執行 clasp。
-- 不讀取 event-web 的 .dev.vars，
-  不自行部署，也不修改線上的資料庫。
+- 不讀取 .dev.vars，不自行部署，
+  也不修改線上的資料庫。
 
 ## 網頁外觀
 
-- 修改 event-web 的外觀前，先讀
-  .agents/skills/event-web-design/SKILL.md
-  和 event-web/DESIGN.md，並依照內容修改。
+- 修改 catalog/web 的外觀前，先讀
+  .agents/skills/catalog-web-design/SKILL.md
+  和 catalog/web/DESIGN.md，並依照內容修改。
 
 ## LINE
 

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- 單元 07：詢價單查詢頁。網頁本身是公開的，資料由 Worker 檢查密碼後才回傳。 -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>詢價單</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, "Noto Sans TC", sans-serif;
+      background: #f6f8fc; color: #202124; }
+    header { background: #174ea6; color: #fff; padding: 1rem 1.5rem; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    main { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+    input, button { font: inherit; padding: .6rem; border-radius: 8px;
+      border: 1px solid #80868b; }
+    button { background: #174ea6; color: #fff; cursor: pointer; }
+    button:disabled { background: #dadce0; color: #5f6368; cursor: default; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: .8rem;
+      align-items: center; margin-bottom: 1rem; }
+    .toolbar input[type=search] { flex: 1; min-width: 200px; }
+    .grid { display: grid; gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .card { background: #fff; border-radius: 12px; padding: 1rem;
+      box-shadow: 0 1px 3px #0003; }
+    .card h2 { margin: .5rem 0; font-size: 1.15rem; }
+    .card p { margin: .3rem 0; }
+    .price { font-size: 1.2rem; font-weight: 700; }
+    .badge { display: inline-block; padding: .1rem .6rem; border-radius: 10px;
+      font-size: .85rem; background: #e6f4ea; color: #137333; }
+    .badge.out { background: #fce8e6; color: #b3261e; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    td, th { padding: .5rem; border-bottom: 1px solid #dadce0; text-align: left; }
+    .scroll { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header><h1>詢價單</h1></header>
+  <main>
+    <form class="toolbar" id="login">
+      <label>管理密碼
+        <input id="password" type="password" autocomplete="off" required>
+      </label>
+      <button type="submit">查看詢價單</button>
+    </form>
+    <p id="message" role="status"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>編號</th><th>時間</th><th>商品</th><th>單價</th>
+        <th>數量</th><th>公司</th><th>電子郵件</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    function el(tag, text, className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+
+    function render(list) {
+      $('message').textContent = list.length ? `共 ${list.length} 筆` : '目前沒有詢價單';
+      $('rows').replaceChildren(...list.map(q => {
+        const row = el('tr', '');
+        row.append(...[q.id, q.created_at, q.product_name, q.unit_price,
+          q.quantity, q.company, q.email].map(value => el('td', value)));
+        return row;
+      }));
+    }
+
+    // 密碼放在標頭送給 Worker，不存在網頁裡。
+    $('login').onsubmit = async e => {
+      e.preventDefault();
+      $('message').textContent = '讀取中…';
+      try {
+        const res = await fetch('/api/inquiries', {
+          headers: { 'X-Admin-Password': $('password').value },
+        });
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error);
+        render(result.data);
+      } catch (err) {
+        render([]);
+        $('message').textContent = '讀取失敗：' + err.message;
+      }
+    };
+  </script>
+</body>
+</html>

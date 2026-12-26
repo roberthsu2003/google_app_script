@@ -50,9 +50,9 @@
 
 ## ⑤ 用 Cloudflare Worker 驗證 LINE 簽章
 
-> 先完成單元 07 第 04 章的部署，網站要能用 HTTPS 網址開啟。LINE 無法連到 `localhost`。
+> 先依活動網站操作指南第 3 節部署 `event-web`，網站要能用 HTTPS 網址開啟。LINE 無法連到 `localhost`。
 
-1. 沿用單元 07 的 Worker。確認 Google Apps Script（GAS）已更新 `02-webhook.gs`、`03-api.gs` 並部署新版本：選「部署 → 管理部署作業 → 編輯 → 版本：**新版本** → 部署」，網址不變。如果指令碼屬性中有舊的 `LINE_LAB_WEBHOOK_ENABLED`，請刪除。
+1. 沿用活動網站 `event-web` 的 Worker。確認 Google Apps Script（GAS）已更新 `02-webhook.gs`、`03-api.gs` 並部署新版本：選「部署 → 管理部署作業 → 編輯 → 版本：**新版本** → 部署」，網址不變。如果指令碼屬性中有舊的 `LINE_LAB_WEBHOOK_ENABLED`，請刪除。
 2. 用下列指令產生一組獨立的長隨機密碼，存入 GAS「⚙️ 專案設定 → 指令碼屬性」，名稱是 `LINE_RELAY_TOKEN`。
 
    ```sh

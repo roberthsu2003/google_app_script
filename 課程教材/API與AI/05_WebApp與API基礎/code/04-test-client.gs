@@ -26,7 +26,7 @@ function callGet(params) {
 function callPost(body) {
   const res = UrlFetchApp.fetch(getWebAppUrl(), {
     method: 'post',
-    contentType: 'text/plain;charset=utf-8', // 與瀏覽器前端相同的寫法（見單元 07）
+    contentType: 'text/plain;charset=utf-8', // 與瀏覽器前端相同的寫法
     payload: JSON.stringify(body),
     muteHttpExceptions: true,                // 發生錯誤時不要直接中斷，讓我們自己處理
   });

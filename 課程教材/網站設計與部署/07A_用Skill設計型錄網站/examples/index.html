@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<!-- 單元 07A 參考成品：套用 DESIGN.md 後的型錄。放在 catalog/web/public/index.html。 -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商品型錄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <style>
+    /* 數值來自 DESIGN.md，其他位置只引用變數 */
+    :root {
+      --primary: #0F5C5C;
+      --primary-hover: #0B4646;
+      --on-primary: #FFFFFF;
+      --surface: #F5F7F6;
+      --surface-alt: #E3EFED;
+      --surface-card: #FFFFFF;
+      --text: #1F2A2E;
+      --text-muted: #55636A;
+      --border: #D5DCDA;
+      --border-input: #7A888C;
+      --success: #1B6E3C;
+      --success-bg: #E4F3E9;
+      --danger: #B3261E;
+      --danger-bg: #FBE9E7;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-full: 999px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Noto Sans TC", system-ui, sans-serif;
+      line-height: 1.7; background: var(--surface); color: var(--text); }
+    header { background: var(--primary); color: var(--on-primary); padding: 16px; }
+    header h1 { max-width: 968px; margin: 0 auto; font-size: 24px; line-height: 1.3; }
+    main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+    button { min-height: 44px; padding: 8px 16px; font: inherit; font-weight: 500;
+      cursor: pointer; color: var(--on-primary); background: var(--primary);
+      border: 1px solid var(--primary); border-radius: var(--radius-sm);
+      transition: background-color 150ms; }
+    button:hover { background: var(--primary-hover); }
+    button:disabled { opacity: .6; cursor: wait; }
+    input { font: inherit; min-height: 44px; padding: 8px 12px; color: var(--text);
+      background: var(--surface-card); border: 1px solid var(--border-input);
+      border-radius: var(--radius-sm); }
+    :focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px 16px;
+      align-items: center; margin-bottom: 16px; }
+    .toolbar label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+    .toolbar input[type=search] { flex: 1; min-width: 200px; }
+    input[type=checkbox] { width: 20px; min-height: 20px; accent-color: var(--primary); }
+    .grid { display: grid; gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+    .card { display: flex; flex-direction: column; gap: 8px; padding: 16px;
+      background: var(--surface-card); border: 1px solid var(--border);
+      border-radius: var(--radius-md); }
+    .card h2 { margin: 0; font-size: 18px; line-height: 1.4; }
+    .card p { margin: 0; }
+    .card h2 + p { color: var(--text-muted); font-size: 14px; }
+    .card .price { margin-top: auto; font-size: 24px; font-weight: 700;
+      line-height: 1.3; color: var(--primary); }
+    .badge { align-self: flex-start; padding: 2px 12px; font-weight: 700;
+      border-radius: var(--radius-full);
+      background: var(--success-bg); color: var(--success); }
+    .badge.out { background: var(--danger-bg); color: var(--danger); }
+    dialog { width: min(420px, 90vw); padding: 24px; color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius-md); }
+    dialog h2 { margin: 0; font-size: 18px; }
+    form { display: grid; gap: 16px; }
+    form label { display: grid; gap: 4px; }
+    #closeDialog { color: var(--primary); background: var(--surface-card); }
+    #closeDialog:hover { background: var(--surface-alt); }
+    #formError { margin: 0; color: var(--danger); }
+    #message { margin: 0 0 16px; font-weight: 700; color: var(--success); }
+    #message:empty, #formError:empty { display: none; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header><h1>商品型錄</h1></header>
+  <main>
+    <div class="toolbar">
+      <input type="search" id="keyword" aria-label="搜尋商品"
+        placeholder="搜尋名稱、分類、說明">
+      <label><input type="checkbox" id="inStock"> 只顯示有庫存</label>
+    </div>
+    <p id="message" role="status"></p>
+    <div class="grid" id="list"></div>
+
+    <dialog id="dialog">
+      <form id="inquiryForm">
+        <h2 id="inquiryTitle"></h2>
+        <label>數量
+          <input name="quantity" type="number" min="1" max="999" value="1" required>
+        </label>
+        <label>公司名稱<input name="company" maxlength="50" required></label>
+        <label>電子郵件
+          <input name="email" type="email" maxlength="100" required>
+        </label>
+        <p id="formError" role="alert"></p>
+        <button type="submit">送出詢價</button>
+        <button type="button" id="closeDialog">取消</button>
+      </form>
+    </dialog>
+  </main>
+  <script>
+    // 商品資料。一開始是空的，由 load 讀取後放進來。
+    let products = [];
+
+    const $ = id => document.getElementById(id);
+
+    // 建立一個元素。用 textContent 放文字，資料不會被當成網頁語法。
+    function el(tag, text, className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+
+    // 依搜尋文字和勾選框篩選，再把結果畫成卡片。
+    function renderList() {
+      const keyword = $('keyword').value.trim().toLowerCase();
+      const shown = products.filter(p =>
+        [p.名稱, p.分類, p.說明].join(' ').toLowerCase().includes(keyword) &&
+        (!$('inStock').checked || p.庫存 > 0));
+
+      $('list').replaceChildren(...shown.map(p => {
+        const card = el('article', '', 'card');
+        const button = el('button', '詢價');
+        button.onclick = () => openInquiry(p);
+        card.append(
+          p.庫存 > 0 ? el('span', `庫存 ${p.庫存}`, 'badge')
+            : el('span', '缺貨', 'badge out'),
+          el('h2', p.名稱),
+          el('p', p.分類),
+          el('p', p.說明),
+          el('p', `NT$ ${p.價格.toLocaleString()}`, 'price'),
+          button);
+        return card;
+      }));
+      if (!shown.length) $('list').append(el('p', '沒有符合的商品'));
+    }
+
+    $('keyword').oninput = renderList;
+    $('inStock').onchange = renderList;
+
+    // 向 Worker 要商品，成功後畫出卡片，失敗時顯示原因。
+    async function load() {
+      $('list').replaceChildren(el('p', '讀取中…'));
+      try {
+        const res = await fetch('/api/products');
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error);
+        products = result.data;
+        renderList();
+      } catch (err) {
+        $('list').replaceChildren(el('p', '讀取失敗：' + err.message));
+      }
+    }
+    load();
+
+    // ===== 詢價 =====
+    let selected = null;
+
+    function openInquiry(product) {
+      selected = product;
+      $('inquiryTitle').textContent = '詢價：' + product.名稱;
+      $('formError').textContent = '';
+      $('dialog').showModal();
+    }
+
+    $('closeDialog').onclick = () => $('dialog').close();
+
+    $('inquiryForm').onsubmit = async e => {
+      e.preventDefault();
+      const form = e.target;
+      const button = form.querySelector('[type=submit]');
+      button.disabled = true;   // 避免連按兩次，送出兩筆
+      try {
+        const res = await fetch('/api/inquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            productId: selected.編號,
+            quantity: Number(form.quantity.value),
+            company: form.company.value,
+            email: form.email.value,
+          }),
+        });
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error);
+        $('message').textContent = `已收到詢價，編號 ${result.data.id}`;
+        form.reset();
+        $('dialog').close();
+      } catch (err) {
+        $('formError').textContent = '送出失敗：' + err.message;
+      } finally {
+        button.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

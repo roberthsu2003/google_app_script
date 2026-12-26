@@ -1,6 +1,6 @@
 # 提示詞 03：用人工智慧（AI）工具做報名頁與管理頁
 
-> 先完成單元 07。開始前把 Apps Script 部署為新版本，並用瀏覽器測試 `?action=list`。
+> 先準備好活動網站 `event-web`。開始前把 Apps Script 部署為新版本，並用瀏覽器測試 `?action=list`。
 > 參考網頁：[`code/register-page.html`](../code/register-page.html)、[`code/roster-page.html`](../code/roster-page.html)
 
 ## 報名網頁（公開）
@@ -51,7 +51,7 @@ API：
 ## 管理頁（需要金鑰，經由伺服器端）
 
 ```
-沿用單元 07 的 event-web/src/index.js，
+沿用活動網站的 event-web/src/index.js，
 每次讀取名單都要在伺服器端驗證管理密碼。
 請新增「報名名單」頁面 event-web/public/roster.html
 （需要輸入管理密碼，密碼存於環境變數 ADMIN_PASSWORD）。

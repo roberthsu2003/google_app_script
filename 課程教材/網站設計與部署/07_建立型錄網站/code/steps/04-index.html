@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- 單元 07 第 04 章：商品來自試算表，用 npm run dev 開啟。 -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商品型錄</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, "Noto Sans TC", sans-serif;
+      background: #f6f8fc; color: #202124; }
+    header { background: #174ea6; color: #fff; padding: 1rem 1.5rem; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    main { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+    input, button { font: inherit; padding: .6rem; border-radius: 8px;
+      border: 1px solid #80868b; }
+    button { background: #174ea6; color: #fff; cursor: pointer; }
+    button:disabled { background: #dadce0; color: #5f6368; cursor: default; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: .8rem;
+      align-items: center; margin-bottom: 1rem; }
+    .toolbar input[type=search] { flex: 1; min-width: 200px; }
+    .grid { display: grid; gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .card { background: #fff; border-radius: 12px; padding: 1rem;
+      box-shadow: 0 1px 3px #0003; }
+    .card h2 { margin: .5rem 0; font-size: 1.15rem; }
+    .card p { margin: .3rem 0; }
+    .price { font-size: 1.2rem; font-weight: 700; }
+    .badge { display: inline-block; padding: .1rem .6rem; border-radius: 10px;
+      font-size: .85rem; background: #e6f4ea; color: #137333; }
+    .badge.out { background: #fce8e6; color: #b3261e; }
+  </style>
+</head>
+<body>
+  <header><h1>商品型錄</h1></header>
+  <main>
+    <div class="toolbar">
+      <input type="search" id="keyword" aria-label="搜尋商品"
+        placeholder="搜尋名稱、分類、說明">
+      <label><input type="checkbox" id="inStock"> 只顯示有庫存</label>
+    </div>
+    <div class="grid" id="list"></div>
+  </main>
+  <script>
+    // 商品資料。一開始是空的，由 load 讀取後放進來。
+    let products = [];
+
+    const $ = id => document.getElementById(id);
+
+    // 建立一個元素。用 textContent 放文字，資料不會被當成網頁語法。
+    function el(tag, text, className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+
+    // 依搜尋文字和勾選框篩選，再把結果畫成卡片。
+    function renderList() {
+      const keyword = $('keyword').value.trim().toLowerCase();
+      const shown = products.filter(p =>
+        [p.名稱, p.分類, p.說明].join(' ').toLowerCase().includes(keyword) &&
+        (!$('inStock').checked || p.庫存 > 0));
+
+      $('list').replaceChildren(...shown.map(p => {
+        const card = el('article', '', 'card');
+        card.append(
+          p.庫存 > 0 ? el('span', `庫存 ${p.庫存}`, 'badge')
+            : el('span', '缺貨', 'badge out'),
+          el('h2', p.名稱),
+          el('p', p.分類),
+          el('p', p.說明),
+          el('p', `NT$ ${p.價格.toLocaleString()}`, 'price'));
+        return card;
+      }));
+      if (!shown.length) $('list').append(el('p', '沒有符合的商品'));
+    }
+
+    $('keyword').oninput = renderList;
+    $('inStock').onchange = renderList;
+
+    // 向 Worker 要商品，成功後畫出卡片，失敗時顯示原因。
+    async function load() {
+      $('list').replaceChildren(el('p', '讀取中…'));
+      try {
+        const res = await fetch('/api/products');
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error);
+        products = result.data;
+        renderList();
+      } catch (err) {
+        $('list').replaceChildren(el('p', '讀取失敗：' + err.message));
+      }
+    }
+    load();
+  </script>
+</body>
+</html>

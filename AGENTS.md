@@ -4,14 +4,14 @@
 
 ## 課程原則
 - 全部使用繁體中文
-- 由淺至深：單元 00 → 10 為主線，後面單元會重複使用前面單元的共用函式（`gemini.gs`、`line.gs`）；單元 05A（用 HtmlService 做內部小工具）、單元 07A（用 Skill 設計活動網站）與單元 11 為選修延伸，Supabase PostgreSQL 為單元 07 後的選修實驗
+- 由淺至深：單元 00 → 10 為主線，後面單元會重複使用前面單元的共用函式（`gemini.gs`、`line.gs`）；單元 05A（用 HtmlService 做內部小工具）、單元 07A（用 Skill 設計型錄網站）與單元 11 為選修延伸，Supabase PostgreSQL 為單元 07 後的選修實驗
 - 學生不需要會 JavaScript，但要懂基本觀念；範例程式以「AI 產生 → 學生讀懂、修改」的方式教學，每個實作都附 AI 提示詞
 - 每個單元都要有實作成品，步驟完整，讀者可自行完成並核對（附自我檢核）
 - 教材同時是**上課講義**，學員多為上班族：範例與練習優先使用職場情境（報表、催款、請假、會議、客服…）
 - 每個單元都有「課堂練習（三選一）」：3 題職場情境，學生上課選 1 題做；每題含情境、要做出、AI 提示詞、完成標準；原有 `exercises/` 為課後練習
-- 單元 00～01 用複製貼上；**單元 02 起一律用 AI 工具 + clasp**，見 `課程教材/共用資源/clasp-sync.md`（入口）與 `clasp/` 各章。課程資料夾 `gas-course` 是 Node.js 小專案（只為安裝 clasp），用 `npm run new -- <資料夾> <指令碼ID>` 建立專案資料夾（本機副檔名維持 `.gs`）。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`、`unit11`；單元 05、07～10 共用 `event-system`；單元 05 課堂練習用 `unit05-practice`；單元 05A 用 `unit05A`，課堂練習用 `unit05A-practice`。單元 README 的建立專案步驟寫成「建立試算表 → 複製指令碼 ID → `npm run new` → 放入本章檔案 → `clasp push`」；沿用專案時先 `clasp pull` 再放入檔案。clasp 一律用學生自己建立的用戶端登入（`npx clasp login --creds clasp-creds.json`），不教內建用戶端的 `npx clasp login`，它在 2027 年 3 月 1 日停用。AI 不可自行 `clasp push`；push 不等於部署
+- 單元 00～01 用複製貼上；**單元 02 起一律用 AI 工具 + clasp**，見 `課程教材/共用資源/clasp-sync.md`（入口）與 `clasp/` 各章。課程資料夾 `gas-course` 是 Node.js 小專案（只為安裝 clasp），用 `npm run new -- <資料夾> <指令碼ID>` 建立專案資料夾（本機副檔名維持 `.gs`）。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`、`unit11`；單元 05、08～10 共用 `event-system`；單元 07 是獨立專案 `catalog`，Apps Script 放 `catalog/gas`（clasp），網站放 `catalog/web`（Wrangler）；單元 05 課堂練習用 `unit05-practice`；單元 05A 用 `unit05A`，課堂練習用 `unit05A-practice`。單元 README 的建立專案步驟寫成「建立試算表 → 複製指令碼 ID → `npm run new` → 放入本章檔案 → `clasp push`」；沿用專案時先 `clasp pull` 再放入檔案。clasp 一律用學生自己建立的用戶端登入（`npx clasp login --creds clasp-creds.json`），不教內建用戶端的 `npx clasp login`，它在 2027 年 3 月 1 日停用。AI 不可自行 `clasp push`；push 不等於部署
 - AI 工具**不指定品牌**：老師上課會使用多種工具（例如 Antigravity、opencode）。教材一律寫「AI 工具」，操作步驟寫成通用做法，工具專屬的設定請學生查該工具的官方文件。單元 00～01 用對話產生程式；單元 02 起用能直接修改本機檔案的工具；單元 11 的工具另需支援遠端 MCP 與 OAuth 登入。只有 `共用資源/clasp/02_安裝clasp.md` 可以舉例工具名稱。單元 06 起程式呼叫的 Gemini API 是成品功能，不在此限
-- 必須整合 Cloudflare（event-web 獨立安裝 Wrangler，Static Assets 搭配 Worker 轉送 GAS，D1 儲存每日統計）與 LINE（Messaging API，LINE Notify 已停止服務）
+- 必須整合 Cloudflare（`catalog/web` 與 `event-web` 各自安裝 Wrangler，Static Assets 搭配 Worker 轉送 GAS；型錄的 D1 儲存詢價單，活動網站的 D1 儲存每日統計）與 LINE（Messaging API，LINE Notify 已停止服務）
 
 - 教材以「你」為對象，寫成讀者自己照著做的步驟。內文不用「老師示範」「學生跟做」「全班驗收」等分工標籤，也不用「自學」一詞。給老師看的授課安排只放在 `課程教材/共用資源/teaching-guide.md` 與 `teacher-test-checklist.md`
 
@@ -24,7 +24,7 @@
 - `課程教材/共用資源/` 存放共用圖解、提示詞指南、JavaScript 觀念速查、除錯指南、名詞解釋、`clasp-starter` 與 `event-web` 範本。
 - 學生不下載整個 repo。需要檔案的章節，在「本章導覽」下方放一行「**本章檔案**」連結，下載 `downloads/<單元>-<章>.zip`，課後練習用「**練習檔案**」。每個 zip 只放該章要用的檔案，清單在 `scripts/build-downloads.py`。修改 `.gs`、`.html`、範本或 Skill 後執行它重新打包，不要直接編輯 zip。單元 01 用複製貼上，不提供 zip。
 - `gas-course.zip` 只含 `scripts/` 與 `.gitignore`。`package.json` 與 `AGENTS.md` 由學生自己建立，說明每一項的用途，並同時提供「請 AI 建立」的提示詞與手動做法。單元 02～09、11 學到新觀念時，在該章用「動手做｜把規則加進 AGENTS.md」補上規則，先說明原因，再給提示詞、手動做法與核對問題；單元 10 整理一次。`clasp-starter/` 的 `package.json` 與 `AGENTS.md` 是對照用的完成版，修改章節中的規則時要同步更新，`check-course.py` 會比對。
-- `skills/` 存放可複製到 `gas-course/.agents/skills/` 的 Skill。`event-web-design` 規範活動網站的修改範圍，`design_md` 協助產生設計規範。
+- `skills/` 存放可複製到 `gas-course/.agents/skills/` 的 Skill。`catalog-web-design` 規範型錄網站的修改範圍，`design_md` 協助產生設計規範。
 
 ## 教學文件撰寫與設計規範
 
@@ -174,9 +174,16 @@ GitHub 的程式碼區塊不會自動換行，過長的行只能左右捲動。�
 - 結構化輸出用 `responseMimeType` + `responseJsonSchema`；不使用 `temperature` 等取樣參數（新模型已棄用）
 - 提醒免費方案資料可能被用於改善產品；對外發送的 AI 內容遵守「人在迴圈中」
 
+## 型錄網站慣例（單元 07）
+- 各部可以使用自己的範例。單元 07 使用新的試算表，不依賴單元 05、06 的檔案
+- 每章只加入一樣新東西：靜態網頁 → 部署 → 商品 API → Worker → D1 → 管理密碼 → 完整部署
+- 商品只放試算表，詢價單只放 D1。API 以 `PUBLIC_FIELDS` 列出可公開的欄位，不回傳成本
+- 完成版在 `07_建立型錄網站/code/web`，階段版本在 `code/steps`，修改時兩邊一起更新
+- 活動網站 `event-web` 由 `共用資源/event-web/README.md` 準備，Apps Script 檔案在 `共用資源/event-web-gas/`
+
 ## 網頁設計與 Skill 慣例（單元 07A，選修）
-- 設計規範存成 `event-web/DESIGN.md`，不可放進 `public/`。網頁以 CSS 變數對應規範中的顏色，LINE 卡片沿用同一組色碼
-- Skill 只處理外觀，修改範圍限於 `event-web/public/`。不改 Worker、GAS、D1 與金鑰，也不執行部署
+- 設計規範存成 `catalog/web/DESIGN.md`，不可放進 `public/`。網頁以 CSS 變數對應規範中的顏色，查詢頁與列印版沿用同一組設定
+- Skill 只處理外觀，修改範圍限於 `catalog/web/public/`。不改 Worker、GAS、D1 與金鑰，也不執行部署
 - 改外觀後一律重測單元 07 的範例數字。`npm test` 只檢查 Worker，不能代替畫面驗收
 - 引用第三方 Skill 前先讀內容、確認授權並實測，不以網路排名當作選用依據
 
@@ -184,7 +191,7 @@ GitHub 的程式碼區塊不會自動換行，過長的行只能左右捲動。�
 - 單元 05 起，Web App 的資料層使用 `getCourseSpreadsheet()`，依指令碼屬性 `COURSE_SPREADSHEET_ID` 開啟試算表。更新既有專案可執行 `saveCourseSpreadsheetId` 保留資料
 - 一律使用 `課程教材/LINE機器人/08_LINE官方帳號與MessagingAPI/code/01-line.gs` 共用模組（`lineReply`、`linePush`、`lineLoading`、`textMessage`…），Token 存指令碼屬性 `LINE_TOKEN`
 - 同一個 `doPost` 以 `destination` + `events` 分辨 LINE Webhook 與網頁 API；Apps Script 讀不到標頭，教學直連需手動設 `LINE_LAB_WEBHOOK_ENABLED=true`，`LINE_BOT_USER_ID` 只核對收件帳號。主線透過 Worker 驗證 LINE 簽章，GAS 核對 LINE_RELAY_TOKEN，保持直連關閉
-- 單元 05～10 的檔案會放進同一個 Apps Script 專案：**檔名與全域函式／常數名稱不可重複**；後面單元要改前面的檔案時，提供同名「取代」版本並在 README 標明
+- 單元 05、08～10 與活動網站的檔案會放進同一個 Apps Script 專案：**檔名與全域函式／常數名稱不可重複**；後面單元要改前面的檔案時，提供同名「取代」版本並在 README 標明
 - `replyToken` 為 `'TEST'` 時只印出不送出，用於模擬測試
 
 ## Workspace MCP 慣例（單元 11，選修）

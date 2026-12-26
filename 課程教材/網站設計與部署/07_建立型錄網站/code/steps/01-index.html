@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- 單元 07 第 01 章：靜態型錄。商品直接寫在網頁裡，用瀏覽器就能開啟。 -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商品型錄</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, "Noto Sans TC", sans-serif;
+      background: #f6f8fc; color: #202124; }
+    header { background: #174ea6; color: #fff; padding: 1rem 1.5rem; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    main { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+    input, button { font: inherit; padding: .6rem; border-radius: 8px;
+      border: 1px solid #80868b; }
+    button { background: #174ea6; color: #fff; cursor: pointer; }
+    button:disabled { background: #dadce0; color: #5f6368; cursor: default; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: .8rem;
+      align-items: center; margin-bottom: 1rem; }
+    .toolbar input[type=search] { flex: 1; min-width: 200px; }
+    .grid { display: grid; gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .card { background: #fff; border-radius: 12px; padding: 1rem;
+      box-shadow: 0 1px 3px #0003; }
+    .card h2 { margin: .5rem 0; font-size: 1.15rem; }
+    .card p { margin: .3rem 0; }
+    .price { font-size: 1.2rem; font-weight: 700; }
+    .badge { display: inline-block; padding: .1rem .6rem; border-radius: 10px;
+      font-size: .85rem; background: #e6f4ea; color: #137333; }
+    .badge.out { background: #fce8e6; color: #b3261e; }
+  </style>
+</head>
+<body>
+  <header><h1>商品型錄</h1></header>
+  <main>
+    <div class="toolbar">
+      <input type="search" id="keyword" aria-label="搜尋商品"
+        placeholder="搜尋名稱、分類、說明">
+      <label><input type="checkbox" id="inStock"> 只顯示有庫存</label>
+    </div>
+    <div class="grid" id="list"></div>
+  </main>
+  <script>
+    // 商品資料。欄位名稱和試算表的標題相同。
+    let products = [
+      { 編號: 'P001', 名稱: '人體工學椅', 分類: '辦公家具',
+        價格: 4800, 庫存: 12, 說明: '可調整椅背與扶手高度' },
+      { 編號: 'P002', 名稱: '電動升降桌', 分類: '辦公家具',
+        價格: 12800, 庫存: 3, 說明: '桌面寬 140 公分，可記憶高度' },
+      { 編號: 'P003', 名稱: '27 吋螢幕', 分類: '電腦周邊',
+        價格: 6500, 庫存: 0, 說明: '可旋轉直立，附 USB-C 接頭' },
+      { 編號: 'P004', 名稱: '無線滑鼠', 分類: '電腦周邊',
+        價格: 690, 庫存: 45, 說明: '靜音按鍵，可連接兩台電腦' },
+      { 編號: 'P005', 名稱: 'A4 影印紙', 分類: '文具耗材',
+        價格: 550, 庫存: 80, 說明: '一箱 5 包，每包 500 張' },
+      { 編號: 'P006', 名稱: '白板筆組', 分類: '文具耗材',
+        價格: 180, 庫存: 26, 說明: '黑、藍、紅、綠各一支' },
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    // 建立一個元素。用 textContent 放文字，資料不會被當成網頁語法。
+    function el(tag, text, className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+
+    // 依搜尋文字和勾選框篩選，再把結果畫成卡片。
+    function renderList() {
+      const keyword = $('keyword').value.trim().toLowerCase();
+      const shown = products.filter(p =>
+        [p.名稱, p.分類, p.說明].join(' ').toLowerCase().includes(keyword) &&
+        (!$('inStock').checked || p.庫存 > 0));
+
+      $('list').replaceChildren(...shown.map(p => {
+        const card = el('article', '', 'card');
+        card.append(
+          p.庫存 > 0 ? el('span', `庫存 ${p.庫存}`, 'badge')
+            : el('span', '缺貨', 'badge out'),
+          el('h2', p.名稱),
+          el('p', p.分類),
+          el('p', p.說明),
+          el('p', `NT$ ${p.價格.toLocaleString()}`, 'price'));
+        return card;
+      }));
+      if (!shown.length) $('list').append(el('p', '沒有符合的商品'));
+    }
+
+    $('keyword').oninput = renderList;
+    $('inStock').onchange = renderList;
+    renderList();
+  </script>
+</body>
+</html>

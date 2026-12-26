@@ -23,6 +23,47 @@ def course_architecture():
 
 
 @fig
+def catalog_architecture():
+    d = D('catalog-architecture', 1200, 560, '商品型錄網站的架構', '客戶用手機開啟網站，Worker 向 Apps Script 讀取試算表的商品，並把詢價單存進 D1。同事只修改試算表。', '同事改試算表，客戶看到新的型錄', '網站部署在 Cloudflare，商品資料放在 Google 試算表')
+    d.browser(48, 130, 320, 250, '你的網站'); d.t(70, 208, '無線滑鼠', 21, 700); d.t(70, 240, 'NT$ 690', 20); d.pill(70, 256, '庫存 45', 'sheet', 16)
+    d.r(70, 310, 110, 44, 8, C['web'][0], None); d.t(125, 339, '詢價', 18, 700, '#FFFFFF', 'middle')
+    d.card(480, 150, 270, 100, 'Worker', ['傳遞資料、檢查密碼'], 'cf', 'shield'); d.card(480, 376, 270, 100, 'D1', ['保存詢價單'], 'cf', 'db')
+    d.arrow([(374, 200), (474, 200)], c='web', both=True); d.arrow([(615, 256), (615, 370)], '詢價單', 'cf', at=(615, 312))
+    d.card(862, 150, 290, 100, 'Apps Script', ['只回傳公開的欄位'], 'gas', 'code'); d.arrow([(756, 200), (856, 200)], '商品', 'gas', both=True, at=(806, 172))
+    d.sheet(862, 340, [80, 120, 88], [['編號', '名稱', '價格'], ['P004', '無線滑鼠', '690']], letters=False, rh=44, size=18)
+    d.arrow([(1007, 256), (1007, 334)], c='sheet', both=True); d.t(862, 462, 'Google 試算表，由同事修改', 18, fill=MUTE)
+    d.note(48, 524, '商品只放在試算表，詢價單只放在 D1', 'sheet')
+    return d
+
+
+@fig
+def catalog_sheet_d1():
+    d = D('catalog-sheet-d1', 1200, 560, '商品與詢價單分開存放', '商品的現在價格放在試算表，由同事修改。詢價單放在 D1，記錄詢價當時的單價，調價後舊紀錄不變。', '調價之後，舊的詢價單不會改變', '試算表放現在的價格，D1 記下詢價當時的價格')
+    d.t(48, 152, '試算表：商品', 21, 700, C['sheet'][0]); d.t(48, 182, '同事直接修改', 18, fill=MUTE)
+    d.sheet(48, 204, [90, 150, 110], [['編號', '名稱', '價格'], ['P004', '無線滑鼠', '590']], letters=False, rh=48, size=19, hl={(1, 2)}, hc='mail')
+    d.t(48, 336, '價格從 690 改成 590', 18, 600, C['mail'][0])
+    d.t(600, 152, 'D1 資料庫：詢價單', 21, 700, C['cf'][0]); d.t(600, 182, '客戶送出後，由 Worker 新增', 18, fill=MUTE)
+    d.sheet(600, 204, [60, 150, 130, 100], [['id', 'product_name', 'unit_price', 'quantity'], ['1', '無線滑鼠', '690', '2'], ['2', '無線滑鼠', '590', '1']], letters=False, rh=48, size=18, hl={(1, 2), (2, 2)}, hc='cf')
+    d.arrow([(404, 276), (594, 276)], '詢價時記下單價', 'cf', at=(499, 246))
+    d.t(600, 386, '第 1 筆在調價前送出，仍是 690', 18); d.t(600, 418, '第 2 筆在調價後送出，記下 590', 18)
+    d.note(48, 508, '同一種資料只放一個地方，就不會兩邊不一致', 'sheet')
+    return d
+
+
+@fig
+def catalog_update():
+    d = D('catalog-update', 1200, 560, '改了不同地方，更新方式也不同', '改試算表只要重新整理網頁。改 gs 檔要 clasp push 並部署新版本。改網站要執行 npm run deploy。', '改了什麼，就更新什麼', '三種修改，對應三種做法')
+    for x, a, c in [(48, '改商品價格', 'sheet'), (426, '改 catalog/gas', 'gas'), (804, '改 catalog/web', 'cf')]:
+        d.r(x, 122, 348, 348, 16, '#FFFFFF', C[c][0], 2); d.t(x + 20, 160, a, 21, 700, C[c][0])
+    d.sheet(68, 184, [170, 120], [['名稱', '價格'], ['無線滑鼠', '590']], letters=False, rh=44, size=18, hl={(1, 1)}, hc='mail')
+    d.arrow([(222, 284), (222, 340)], c='sheet'); d.t(222, 380, '重新整理網頁', 22, 700, a='middle'); d.t(222, 414, '不用上傳', 18, fill=MUTE, a='middle')
+    d.code(446, 184, 308, ['npx clasp push'], '終端機', 18); d.arrow([(600, 284), (600, 340)], c='gas'); d.t(600, 380, '管理部署作業', 22, 700, a='middle'); d.t(600, 414, '版本選「新版本」', 18, fill=MUTE, a='middle')
+    d.code(824, 184, 308, ['npm run deploy'], '終端機', 18); d.arrow([(978, 284), (978, 340)], c='cf'); d.t(978, 380, '開啟正式網址', 22, 700, a='middle'); d.t(978, 414, '用手機核對', 18, fill=MUTE, a='middle')
+    d.note(48, 522, '在自己的資料夾執行指令，兩個工具不會互相影響', 'sheet')
+    return d
+
+
+@fig
 def key_proxy():
     d = D('key-proxy', 1200, 640, '由伺服器端保管金鑰', '金鑰放在網頁時，任何人按 F12 就看得到。改由 Cloudflare Worker 檢查管理密碼並加入金鑰，瀏覽器就看不到金鑰。', '金鑰放在哪裡，別人才看不到？', '網頁中的所有內容，使用者都能打開來看')
     d.r(48, 118, 1104, 214, 16, C['bad'][1], C['bad'][2]); d.icon('cross', 82, 152, 24, C['bad'][0], 3); d.t(106, 159, '金鑰寫在網頁', 21, 700, C['bad'][0])
@@ -73,18 +114,18 @@ def d1_daily_stats():
 
 @fig
 def skill_scope():
-    d = D('skill-scope', 1200, 620, '設計 Skill 的修改範圍', '設計 Skill 依 DESIGN.md 修改 public 資料夾的網頁。Cloudflare Worker、Apps Script、試算表與金鑰保持不變。', '設計技能（Skill）只修改網頁外觀', '活動資料和後端程式保持不變')
+    d = D('skill-scope', 1200, 620, '設計 Skill 的修改範圍', '設計 Skill 依 DESIGN.md 修改 public 資料夾的網頁。Cloudflare Worker、Apps Script、試算表與金鑰保持不變。', '設計技能（Skill）只修改網頁外觀', '商品資料和後端程式保持不變')
     d.panel(48, 120, 520, 432, '這次可以修改', 'sheet', 'check')
     d.card(68, 176, 220, 90, 'DESIGN.md', ['顏色與規則'], 'mail', 'doc', 19, 17); d.card(328, 176, 220, 90, '設計 Skill', ['步驟與限制'], 'ai', 'spark', 19, 17); d.arrow([(294, 221), (322, 221)], c='mail')
-    d.browser(68, 318, 480, 214, 'event-web/public/index.html'); d.arrow([(438, 272), (438, 312)], '修改', 'ai', at=(484, 292))
-    d.r(70, 361, 476, 38, 0, '#0F5C5C', None); d.t(86, 387, '活動平台', 18, 700, '#FFFFFF')
-    for i, (a, s, c) in enumerate([('AI 提示詞實戰', '剩 2 位', 'sheet'), ('LINE 機器人開發', '已額滿', 'bad')]):
-        x = 86 + i * 228; d.r(x, 414, 212, 102, 10, '#FFFFFF', LINE); d.pill(x + 12, 424, s, c, 14); d.t(x + 14, 484, a, 18, 700); d.r(x + 14, 498, 184, 7, 3.5, '#D9E1E9', None); d.r(x + 14, 498, 176 if i == 0 else 184, 7, 3.5, C[c][0], None)
+    d.browser(68, 318, 480, 214, 'catalog/web/public/index.html'); d.arrow([(438, 272), (438, 312)], '修改', 'ai', at=(484, 292))
+    d.r(70, 361, 476, 38, 0, '#0F5C5C', None); d.t(86, 387, '商品型錄', 18, 700, '#FFFFFF')
+    for i, (a, s, c) in enumerate([('無線滑鼠', '庫存 45', 'sheet'), ('27 吋螢幕', '缺貨', 'bad')]):
+        x = 86 + i * 228; d.r(x, 414, 212, 102, 10, '#FFFFFF', LINE); d.pill(x + 12, 424, s, c, 14); d.t(x + 14, 484, a, 18, 700); d.t(x + 14, 508, ('NT$ 690', 'NT$ 6,500')[i], 17)
     d.panel(692, 120, 460, 432, '保持不變', 'none', 'lock')
-    d.card(712, 172, 420, 74, 'Cloudflare Worker', ['src/index.js、金鑰'], 'cf', 'shield', 20, 17); d.card(712, 294, 420, 74, 'Apps Script', ['活動與報名規則'], 'gas', 'code', 20, 17); d.card(712, 416, 420, 74, 'Google 試算表', ['活動資料'], 'sheet', 'sheet', 20, 17)
-    d.arrow([(922, 251), (922, 289)], c='none', both=True); d.arrow([(922, 373), (922, 411)], c='none', both=True); d.t(712, 528, 'LINE 訊息也經過同一個 Worker', 17, fill=MUTE)
-    d.arrow([(554, 390), (630, 390), (630, 209), (706, 209)], '/api/events', 'web', both=True, at=(630, 304), size=16, mono=True)
-    d.note(48, 594, '改完外觀後，仍要重測搜尋、額滿標示與管理功能', 'mail', 'bell')
+    d.card(712, 172, 420, 74, 'Cloudflare Worker', ['src/index.js、金鑰'], 'cf', 'shield', 20, 17); d.card(712, 294, 420, 74, 'Apps Script', ['讀取商品'], 'gas', 'code', 20, 17); d.card(712, 416, 420, 74, 'Google 試算表', ['商品與價格'], 'sheet', 'sheet', 20, 17)
+    d.arrow([(922, 251), (922, 289)], c='none', both=True); d.arrow([(922, 373), (922, 411)], c='none', both=True); d.t(712, 528, '詢價單仍由 Worker 存進 D1', 17, fill=MUTE)
+    d.arrow([(554, 390), (630, 390), (630, 209), (706, 209)], '/api/products', 'web', both=True, at=(630, 304), size=14, mono=True)
+    d.note(48, 594, '改完外觀後，仍要重測搜尋、缺貨標示與詢價功能', 'mail', 'bell')
     return d
 
 
@@ -95,7 +136,7 @@ def design_skill_flow():
         d.r(x, 120, 344, 190, 14, C[c][1], C[c][2], 1.8); d.tile(ic, x + 18, 138, c); d.t(x + 80, 158, n, 20, 700, C[c][0], mono=True); d.t(x + 80, 186, q, 17, fill=MUTE)
         for i, s in enumerate(ls): d.icon('check', x + 34, 230 + i * 36, 19, C[c][0], 2.4); d.t(x + 56, 236 + i * 36, s, 18)
     d.arrow([(220, 316), (220, 346), (220, 392)], c='gas'); d.arrow([(600, 316), (600, 352), (240, 352), (240, 392)], c='mail', r=8); d.arrow([(980, 316), (980, 368), (260, 368), (260, 392)], c='ai', r=8)
-    S = [(48, '1 AI 修改網頁', '只改指定檔案', 'ai', 'code'), (428, '2 你核對功能', '搜尋、額滿、手機', 'sheet', 'check'), (808, '3 你執行部署', '更新正式網站', 'cf', 'cloud')]
+    S = [(48, '1 AI 修改網頁', '只改指定檔案', 'ai', 'code'), (428, '2 你核對功能', '搜尋、缺貨、手機', 'sheet', 'check'), (808, '3 你執行部署', '更新正式網站', 'cf', 'cloud')]
     for i, (x, a, b, c, ic) in enumerate(S):
         d.card(x, 398, 344, 100, a, [b], c, ic)
         if i < 2: d.arrow([(x + 350, 448), (x + 374, 448)], c='gas')
@@ -106,18 +147,17 @@ def design_skill_flow():
 
 @fig
 def design_tokens():
-    d = D('design-tokens', 1200, 600, '同一個設計設定用在網頁與 LINE', 'DESIGN.md 的主色、成功色與錯誤色，分別套用到網頁按鈕、名額標籤與 LINE 卡片。', '在一處決定顏色，網頁與 LINE 一起使用', '每個顏色都有固定用途，不只是裝飾')
+    d = D('design-tokens', 1200, 600, '同一份設計規範用在三個地方', 'DESIGN.md 的主色、成功色與錯誤色，套用到型錄網頁與詢價單查詢頁。列印版保留狀態文字，黑白列印也看得懂。', '在一處決定顏色，每個頁面一起使用', '每個顏色都有固定用途，不只是裝飾')
     d.t(48, 142, 'DESIGN.md', 20, 700, mono=True); d.r(48, 158, 330, 344, 14, '#F4F7FA', LINE)
-    for i, (n, h, u) in enumerate([('primary', '#0F5C5C', '頁首、主要按鈕'), ('success', '#1B6E3C', '還有名額'), ('danger', '#B3261E', '額滿、錯誤')]):
+    for i, (n, h, u) in enumerate([('primary', '#0F5C5C', '頁首、按鈕、價格'), ('success', '#1B6E3C', '有庫存'), ('danger', '#B3261E', '缺貨、錯誤')]):
         y = 178 + i * 106; d.r(66, y, 294, 92, 10, '#FFFFFF', LINE); d.r(80, y + 16, 60, 60, 10, h, None); d.t(156, y + 34, n, 19, 700, mono=True); d.t(156, y + 58, h, 17, fill=MUTE, mono=True); d.t(156, y + 82, u, 16, fill=MUTE)
-    d.t(462, 142, '網頁使用 CSS', 20, 700, C['web'][0]); d.browser(462, 158, 354, 344, '活動網站'); d.r(464, 201, 350, 46, 0, '#0F5C5C', None); d.t(482, 231, '活動平台', 19, 700, '#FFFFFF')
-    for i, (a, b, s, col, bg, bt) in enumerate([('AI 提示詞實戰', '線上', '剩 2 位', '#1B6E3C', '#E4F3E9', '#0F5C5C'), ('LINE 機器人開發', '台中教室B', '已額滿', '#B3261E', '#FBE9E7', '#7A888C')]):
-        y = 260 + i * 118; d.r(480, y, 318, 108, 10, '#FFFFFF', LINE); d.r(494, y + 12, 84, 28, 14, bg, None); d.t(536, y + 32, s, 16, 700, col, 'middle'); d.t(494, y + 66, a, 19, 700); d.t(494, y + 92, b, 16, fill=MUTE); d.r(690, y + 60, 94, 36, 7, bt, None); d.t(737, y + 84, '查看', 17, 700, '#FFFFFF', 'middle')
-    d.t(900, 142, 'LINE 卡片使用 JSON', 20, 700, C['line'][0]); d.r(900, 158, 252, 344, 24, '#DCE7F1', None)
-    d.r(916, 178, 220, 304, 14, '#FFFFFF', None); d.r(916, 178, 220, 74, 14, '#0F5C5C', None); d.r(916, 230, 220, 22, 0, '#0F5C5C', None); d.t(932, 206, 'E002', 16, fill='#DCE9E9'); d.t(932, 236, 'AI 提示詞實戰', 19, 700, '#FFFFFF')
-    d.t(932, 286, '日期　14 天後', 16, fill=MUTE); d.t(932, 314, '地點　線上', 16, fill=MUTE); d.t(932, 354, '剩餘 2 / 50 位', 18, 700, '#1B6E3C'); d.r(932, 416, 188, 46, 8, '#0F5C5C', None); d.t(1026, 446, '查看這個活動', 18, 700, '#FFFFFF', 'middle')
-    d.arrow([(384, 224), (456, 224)], c='web'); d.arrow([(822, 224), (894, 224)], c='line')
-    d.note(48, 556, '狀態同時寫出「已額滿」與使用紅色，看不清顏色的人也能理解', 'bad', 'user')
+    d.t(462, 142, '型錄網頁', 20, 700, C['web'][0]); d.browser(462, 158, 330, 344, '你的網站'); d.r(464, 201, 326, 46, 0, '#0F5C5C', None); d.t(482, 231, '商品型錄', 19, 700, '#FFFFFF')
+    for i, (a, b, s, w, col, bg) in enumerate([('無線滑鼠', 'NT$ 690', '庫存 45', 84, '#1B6E3C', '#E4F3E9'), ('27 吋螢幕', 'NT$ 6,500', '缺貨', 60, '#B3261E', '#FBE9E7')]):
+        y = 260 + i * 118; d.r(480, y, 294, 108, 10, '#FFFFFF', LINE); d.r(494, y + 12, w, 28, 14, bg, None); d.t(494 + w / 2, y + 32, s, 16, 700, col, 'middle'); d.t(494, y + 66, a, 19, 700); d.t(494, y + 94, b, 18, 700, '#0F5C5C'); d.r(672, y + 58, 88, 38, 7, '#0F5C5C', None); d.t(716, y + 83, '詢價', 17, 700, '#FFFFFF', 'middle')
+    d.t(876, 142, '詢價單查詢頁', 20, 700, C['web'][0]); d.browser(876, 158, 276, 160, '你的網站/admin'); d.r(878, 201, 272, 42, 0, '#0F5C5C', None); d.t(894, 229, '詢價單', 18, 700, '#FFFFFF'); d.t(894, 272, '1　無線滑鼠　690', 17); d.t(894, 300, '2　無線滑鼠　590', 17)
+    d.t(876, 356, '列印的型錄', 20, 700); d.r(876, 370, 276, 132, 4, '#FFFFFF', INK); d.t(894, 400, '商品型錄', 18, 700); d.raw(f'<path d="M894 412h240" stroke="{INK}" stroke-width="2"/>'); d.t(894, 444, '無線滑鼠　NT$ 690', 16); d.t(894, 476, '27 吋螢幕　缺貨', 16)
+    d.arrow([(384, 330), (456, 330)], c='web'); d.arrow([(798, 238), (870, 238)], c='web'); d.arrow([(798, 436), (870, 436)], c='none')
+    d.note(48, 556, '同時寫出「缺貨」並使用紅色，看不清顏色的人也能理解', 'bad', 'user')
     return d
 
 

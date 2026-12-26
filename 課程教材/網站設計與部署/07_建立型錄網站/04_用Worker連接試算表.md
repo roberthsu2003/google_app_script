@@ -1,0 +1,134 @@
+[課程總覽](../../../README.md) › [單元 07 用 clasp 與 Wrangler 建立商品型錄網站](./README.md) › 04 用Worker連接試算表
+
+# 04 用 Worker 連接試算表
+
+**本章導覽** ｜ [Worker 負責什麼](#area-1) ｜ [加入 Worker 與網頁](#area-2) ｜ [設定商品網址](#area-3) ｜ [看懂資料怎麼走](#area-4) ｜ [動手做｜改價格，看網頁更新](#area-5)
+
+**本章檔案** ｜ [下載 unit07-04.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07-04.zip)　內有 `src/index.js` 和參考用的 `public/index.html`。
+
+網頁和商品 API 都做好了，這一章把兩邊接起來。中間由 **Worker** 負責傳遞，它是在 Cloudflare 上執行的程式。
+
+<a id="area-1"></a>
+
+## Worker 負責什麼
+
+網頁可以直接讀取 Apps Script，但後面兩章需要一個能保管密碼、寫入 D1 的地方。網頁的程式任何人都看得到，不能做這些事，所以交給 Worker。
+
+| 網址 | 由誰處理 | 結果 |
+| --- | --- | --- |
+| `/` | `public/index.html` | 顯示網頁 |
+| `/api/products` | `src/index.js` | 向 Apps Script 要商品 |
+
+<a id="area-2"></a>
+
+## 加入 Worker 與網頁
+
+1. 先把 `web/public/index.html` 複製一份到 `catalog` 備份，命名為 `index-static.html`。
+2. 把 `unit07-04.zip` 解壓縮，將裡面的 `src` 資料夾放進 `catalog/web`。
+3. 打開 `wrangler.jsonc`，換成下列內容。新增的是 `main` 和 `run_worker_first`：
+
+   ```json
+   {
+     "$schema": "./node_modules/wrangler/config-schema.json",
+     "name": "catalog-web",
+     "compatibility_date": "2026-10-01",
+     "main": "src/index.js",
+     "assets": {
+       "directory": "./public",
+       "run_worker_first": ["/api/*"]
+     }
+   }
+   ```
+
+   第 02 章改過 `name` 的人，保留自己的名稱。
+
+   | 設定 | 用途 |
+   | --- | --- |
+   | `main` | Worker 程式的位置 |
+   | `run_worker_first` | `/api/` 開頭的網址都交給 Worker |
+
+4. 請 AI 把寫在網頁裡的商品，換成向 Worker 讀取。
+
+**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具只改資料來源，保留你的外觀。
+
+```text
+只修改 catalog/web/public/index.html，保留外觀和搜尋功能。
+1. 把 products 改成空陣列
+2. 開啟網頁時，用 fetch 讀取 /api/products
+   成功的回應是 { "ok": true, "data": [ 商品 ] }
+   失敗的回應是 { "ok": false, "error": "原因" }
+   商品欄位是編號、名稱、分類、價格、庫存、說明
+3. 讀取時顯示「讀取中…」
+4. 失敗時顯示「讀取失敗：」和原因
+不要加入 Apps Script 的網址，不要部署。
+```
+
+**自己核對**　在 `index.html` 搜尋「人體工學椅」，應該找不到。搜尋 `/api/products`，應該找得到。做不出來時，用本章檔案的 `public/index.html` 取代。
+
+<a id="area-3"></a>
+
+## 設定商品網址
+
+Worker 需要知道 Apps Script 的網址。這個設定放在 `web` 的 `.dev.vars`，只在你的電腦使用。
+
+1. 在 `catalog/web` 建立檔案。檔名以點開頭，用終端機建立最不容易出錯：
+
+   | 系統 | 指令 |
+   | --- | --- |
+   | Mac | `touch .dev.vars`，再執行 `open -e .dev.vars` |
+   | Windows 命令提示字元 | `type nul > .dev.vars`，再執行 `notepad .dev.vars` |
+
+2. 貼上這一行，等號後面填入上一章的 `/exec` 網址，不加引號、空格和 `?action=list`：
+
+   ```dotenv
+   GAS_URL=
+   ```
+
+3. 存檔後執行 `npm run dev`。原本已經在執行時，先按 Ctrl+C 停止。
+4. 開啟 `http://localhost:8787/api/products`，應看到 `"ok":true` 和 6 筆商品。
+5. 開啟 `http://localhost:8787`，應看到 6 張商品卡片。
+
+| 看到的狀況 | 處理方法 |
+| --- | --- |
+| 請檢查 GAS_URL 與 Apps Script 部署 | 核對 `.dev.vars` 的網址，改完要重新啟動 |
+| 找不到路徑 | 核對網址是 `/api/products` |
+| `/api/products` 正常，網頁沒有卡片 | 請 AI 核對欄位名稱，或改用參考網頁 |
+
+<a id="area-4"></a>
+
+## 看懂資料怎麼走
+
+打開 `src/index.js`，找到這一段：
+
+```javascript
+async function getProducts(env) {
+  const res = await fetch(env.GAS_URL + '?action=list');
+  const result = await res.json();
+  if (!result.ok) throw new Error(result.error);
+  return result.data;
+}
+```
+
+- `env.GAS_URL` 讀取剛才的設定，程式裡看不到網址。
+- `fetch` 向 Apps Script 要資料，`await` 表示等資料回來再繼續。
+- Apps Script 回報失敗時，`throw` 會停止處理，由下方的 `catch` 回傳錯誤訊息。
+
+所以資料的路線是：試算表 → Apps Script → Worker → 網頁。
+
+<a id="area-5"></a>
+
+## 動手做｜改價格，看網頁更新
+
+1. 在試算表把 P004 無線滑鼠的價格從 690 改成 590。
+2. 等一下，再重新整理 `http://localhost:8787`。
+3. 核對結果：網頁顯示 NT$ 590。你沒有改程式，也沒有上傳任何檔案。
+4. 把 P003 的庫存改成 5，重新整理，「缺貨」應變成庫存 5。
+5. 測完改回 690 和 0。
+
+**換你試試**　現在用手機開啟第 02 章的網址，會看到試算表的價格嗎？
+
+答案：不會。線上仍是第 02 章部署的靜態網頁。Worker 和新網頁還在你的電腦，第 07 章才一起部署。
+
+---
+
+[⬅️ 上一章](./03_用clasp建立商品API.md) ｜ [下一章 ➔](./05_用D1儲存詢價單.md)

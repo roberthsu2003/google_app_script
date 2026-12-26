@@ -1,5 +1,5 @@
 /**
- * 單元 08 ｜ 活動 API ＋ LINE Webhook（取代單元 07 的 03-api.gs）
+ * 單元 08 ｜ 活動 API ＋ LINE Webhook（取代活動網站的 03-api.gs）
  *
  * 一個 Apps Script 專案只能有一個 doPost，所以同一個網址要同時處理：
  *   1. 網頁前端的 API 請求（單元 05、07）

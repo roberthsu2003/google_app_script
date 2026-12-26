@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- 單元 07 課堂練習 B 參考成品：手機快速查價。放在 catalog/web/public/mobile.html。 -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>快速查價</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, "Noto Sans TC", sans-serif;
+      background: #f6f8fc; color: #202124; }
+    header { background: #174ea6; color: #fff; padding: 1rem 1.5rem; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    main { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+    input, button { font: inherit; padding: .6rem; border-radius: 8px;
+      border: 1px solid #80868b; }
+    button { background: #174ea6; color: #fff; cursor: pointer; }
+    button:disabled { background: #dadce0; color: #5f6368; cursor: default; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: .8rem;
+      align-items: center; margin-bottom: 1rem; }
+    .toolbar input[type=search] { flex: 1; min-width: 200px; }
+    .grid { display: grid; gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .card { background: #fff; border-radius: 12px; padding: 1rem;
+      box-shadow: 0 1px 3px #0003; }
+    .card h2 { margin: .5rem 0; font-size: 1.15rem; }
+    .card p { margin: .3rem 0; }
+    .price { font-size: 1.2rem; font-weight: 700; }
+    .badge { display: inline-block; padding: .1rem .6rem; border-radius: 10px;
+      font-size: .85rem; background: #e6f4ea; color: #137333; }
+    .badge.out { background: #fce8e6; color: #b3261e; }
+    #keyword { width: 100%; font-size: 1.1rem; }
+    #tabs { display: flex; gap: .5rem; overflow-x: auto; margin: 1rem 0; }
+    #tabs button { min-height: 44px; white-space: nowrap;
+      background: #fff; color: #174ea6; }
+    #tabs button[aria-pressed=true] { background: #174ea6; color: #fff; }
+  </style>
+</head>
+<body>
+  <header><h1>快速查價</h1></header>
+  <main>
+    <input type="search" id="keyword" aria-label="搜尋商品" placeholder="輸入商品名稱">
+    <div id="tabs"></div>
+    <div class="grid" id="list"></div>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    function el(tag, text, className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+    let products = [];
+    let category = '全部';
+
+    function render() {
+      const names = ['全部', ...new Set(products.map(p => p.分類))];
+      $('tabs').replaceChildren(...names.map(name => {
+        const button = el('button', name);
+        button.setAttribute('aria-pressed', name === category);
+        button.onclick = () => { category = name; render(); };
+        return button;
+      }));
+
+      const keyword = $('keyword').value.trim().toLowerCase();
+      const shown = products.filter(p =>
+        p.名稱.toLowerCase().includes(keyword) &&
+        (category === '全部' || p.分類 === category));
+      $('list').replaceChildren(...shown.map(p => {
+        const card = el('article', '', 'card');
+        card.append(el('h2', p.名稱),
+          el('p', `NT$ ${p.價格.toLocaleString()}`, 'price'),
+          p.庫存 > 0 ? el('span', `庫存 ${p.庫存}`, 'badge')
+            : el('span', '缺貨', 'badge out'));
+        return card;
+      }));
+      if (!shown.length) $('list').append(el('p', '沒有符合的商品'));
+    }
+
+    $('keyword').oninput = render;
+
+    async function load() {
+      $('list').replaceChildren(el('p', '讀取中…'));
+      try {
+        const result = await (await fetch('/api/products')).json();
+        if (!result.ok) throw new Error(result.error);
+        products = result.data;
+        render();
+      } catch (err) {
+        $('list').replaceChildren(el('p', '讀取失敗：' + err.message));
+      }
+    }
+    load();
+  </script>
+</body>
+</html>

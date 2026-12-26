@@ -2,15 +2,31 @@
 
 # 用 Wrangler 建立活動網站與 D1 日報
 
-**本頁導覽** ｜ [在本機跑起來](#area-1) ｜ [讀懂 D1 日報](#area-2) ｜ [發布到 Cloudflare](#area-3) ｜ [排查問題](#area-4)
+**本頁導覽** ｜ [更新 Apps Script](#area-0) ｜ [在本機跑起來](#area-1) ｜ [讀懂 D1 日報](#area-2) ｜ [發布到 Cloudflare](#area-3) ｜ [排查問題](#area-4)
 
-你將維護兩個並列的資料夾。在 `gas-course/event-system` 用 clasp 同步 Apps Script，在 `gas-course/event-web` 用 Wrangler 管理網站、Worker 和 D1。兩個 npm 專案分開安裝。只用測試活動與假資料。
+**本頁檔案** ｜ [下載 event-web-gas.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/event-web-gas.zip)　3 個 `.gs` 檔 ｜ [下載 event-web.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/event-web.zip)　活動網站
+
+這是單元 08～10 使用的活動報名網站，和單元 07 的型錄是不同的專案。它沿用單元 05 的 `event-system`，再加上放在 `gas-course/event-web` 的網站。Wrangler 的基本用法已在單元 07 學過，這裡直接使用做好的範本。只用測試活動與假資料。
+
+<a id="area-0"></a>
+
+## 更新 Apps Script
+
+1. 在終端機切到 `gas-course/event-system`，執行 `npx clasp pull`。
+2. 把 `event-web-gas.zip` 的 3 個檔案放進去：取代 `03-api.gs`，新增 `01-gemini.gs` 與 `06-ai-features.gs`。
+3. 執行 `npx clasp push`，重新整理編輯器，確認左側有這 3 個檔案。
+4. 在「⚙️ 專案設定 → 指令碼屬性」新增 `GEMINI_API_KEY`，值和單元 06 相同。確認 `API_KEY` 與 `COURSE_SPREADSHEET_ID` 也在清單中。
+5. 執行 `testAiFeatures`，執行記錄應印出統計，以及含有「說明」與「標語」的物件。
+6. 選「部署 → 管理部署作業」，按鉛筆圖示，版本選「**新版本**」後部署。
+7. 開啟 `/exec?action=stats`，應看到 6 個活動、270 個名額、122 人報名與 45%。數字不同時，可執行 `setup05` 重建範例，這會清空「活動」工作表。
+
+已經開始單元 08 以後的內容時，不要用這裡的 `03-api.gs` 取代新版本。
 
 <a id="area-1"></a>
 
 ## 1. 在本機跑起來
 
-1. 下載 [event-web.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/event-web.zip) 並解壓縮，把 `event-web` 資料夾移到 `gas-course` 裡，和 `event-system` 放在同一層。打開它，第一層就要看得到 `package.json`。它和你在 `gas-course` 建立的檔案用途相同，列出要安裝的工具和指令簡稱，例如 `npm run dev`。範本已經寫好，不用修改。
+1. 把 `event-web.zip` 解壓縮，把 `event-web` 資料夾移到 `gas-course` 裡，和 `event-system` 放在同一層。打開它，第一層就要看得到 `package.json`。它和你在 `gas-course` 建立的檔案用途相同，列出要安裝的工具和指令簡稱，例如 `npm run dev`。範本已經寫好，不用修改。
 2. 開啟終端機並切到 `gas-course`，執行以下指令。建議 Node.js 24 LTS，若用 22 系列至少需 22.19。`npm ci` 依鎖定檔安裝 Wrangler，不需全域安裝。
 
 ```sh
@@ -24,6 +40,8 @@ npm run db:local
 
 `npm test` 應顯示 `pass 4` 與 `fail 0`。`npm run db:local` 詢問是否繼續時按 `y`，最後應顯示 `0001_daily_stats.sql` 與 ✅。安裝時出現的 `npm warn` 可以略過。
 
+![金鑰由 Cloudflare Worker 保管，瀏覽器看不到](../diagrams/key-proxy.svg)
+
 3. 自行在 `event-web` 建立 `.dev.vars`。這個檔案以點開頭，用終端機建立最不容易出錯：
 
 | 系統 | 指令 |
@@ -31,7 +49,7 @@ npm run db:local
 | Mac | `touch .dev.vars`，再執行 `open -e .dev.vars` |
 | Windows 命令提示字元 | `type nul > .dev.vars`，再執行 `notepad .dev.vars` |
 
-貼上下方三行，每行等號後填入實際值，不加引號或空格。`GAS_URL` 填單元 07 已部署的完整 HTTPS 網址，結尾為 `/exec`。`EVENTS_API_KEY` 複製自 Google Apps Script（GAS）指令碼屬性 `API_KEY`。`ADMIN_PASSWORD` 使用密碼管理工具產生的長隨機英數密碼，與其他金鑰分開，也可以用下方指令產生。不要把檔案放進 `public`、提交 Git 或貼給人工智慧（AI）。
+貼上下方三行，每行等號後填入實際值，不加引號或空格。`GAS_URL` 填上一節已部署的完整 HTTPS 網址，結尾為 `/exec`。`EVENTS_API_KEY` 複製自 Google Apps Script（GAS）指令碼屬性 `API_KEY`。`ADMIN_PASSWORD` 使用密碼管理工具產生的長隨機英數密碼，與其他金鑰分開，也可以用下方指令產生。不要把檔案放進 `public`、提交 Git 或貼給人工智慧（AI）。
 
 ```dotenv
 GAS_URL=
@@ -51,6 +69,8 @@ node -e "console.log(require('crypto').randomBytes(16).toString('hex'))"
 <a id="area-2"></a>
 
 ## 2. 讀懂 D1 日報
+
+![同一天再次儲存會更新原有紀錄，隔天儲存才新增一列](../diagrams/d1-daily-stats.svg)
 
 試算表是活動、報名、取消與剩餘名額的唯一依據。D1 保存按下按鈕時的全站統計，方便比較不同日期。沒有儲存的日期不會自動補齊。`daily_stats` 的 `day` 是主鍵，台北時間同一天再次寫入時，`ON CONFLICT` 會更新該列。歷史頁只查 D1，沒有報名者個資。查看[建表語法](./migrations/0001_daily_stats.sql)和 [Worker 的 report 函式](./src/index.js)。
 
@@ -110,6 +130,8 @@ npx wrangler secret put ADMIN_PASSWORD
 <a id="area-4"></a>
 
 ## 4. 排查問題
+
+![依序檢查 Apps Script、Worker 與網頁，從第一個不正常的地方開始處理](../diagrams/debug-backend.svg)
 
 | 現象 | 排查方式 |
 |---|---|

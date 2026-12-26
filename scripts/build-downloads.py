@@ -17,8 +17,8 @@ U04 = '辦公自動化/04_觸發器與Google表單'
 U05 = 'API與AI/05_WebApp與API基礎'
 U05A = 'API與AI/05A_用HtmlService做內部小工具'
 U06 = 'API與AI/06_在AppsScript使用Gemini'
-U07 = '網站設計與部署/07_建立活動網站'
-U07A = '網站設計與部署/07A_用Skill設計活動網站'
+U07 = '網站設計與部署/07_建立型錄網站'
+U07A = '網站設計與部署/07A_用Skill設計型錄網站'
 U08 = 'LINE機器人/08_LINE官方帳號與MessagingAPI'
 U09 = 'LINE機器人/09_LINE智慧客服機器人'
 U10 = '綜合專案/10_活動報名與通知系統'
@@ -29,7 +29,9 @@ U11 = '延伸學習/11_用MCP連接GoogleWorkspace'
 ZIPS = {
     'gas-course': ('共用資源', 'clasp/01_準備電腦與資料夾.md', 
                    'clasp-starter/.gitignore > gas-course/.gitignore', 'clasp-starter/scripts/ > gas-course/scripts'),
-    'event-web': (U07, '02_做出公開活動頁.md', '../共用資源/event-web/ > .'),
+    'event-web': ('共用資源', 'event-web/README.md', 'event-web/ > .'),
+    'event-web-gas': ('共用資源', 'event-web/README.md', f'../{U06}/code/01-gemini.gs',
+                      'event-web-gas/03-api.gs', 'event-web-gas/06-ai-features.gs'),
     'unit02-01': (U02, '01_準備範例資料.md', 'code/00-sample-data.gs', 'code/01-sheet-basics.gs',
                   'code/02-rows-to-objects.gs', 'code/04-custom-functions.gs', 'code/05-batch-vs-loop.gs'),
     'unit02-06': (U02, '06_業績自動整理與統計.md', 'code/03-sales-report.gs'),
@@ -61,12 +63,23 @@ ZIPS = {
                   'code/03-analyze-feedback.gs', 'code/04-custom-function.gs', 'code/05-reply-drafts.gs'),
     'unit06-09': (U06, '09_課堂練習.md', 'code/06-complaints.gs', 'code/07-meeting-summary.gs', 'code/08-inquiry-drafts.gs'),
     'unit06-exercise': (U06, 'exercises/README.md', 'exercises/answers-unit06.gs'),
-    'unit07-01': (U07, '01_準備後端.md', f'../{U06}/code/01-gemini.gs', 'code/03-api.gs', 'code/06-ai-features.gs'),
-    'unit07-06': (U07, '06_課堂練習.md', 'code/practice/dashboard.html', 'code/practice/mobile.html', 'code/practice/lookup.html'),
+    'unit07-01': (U07, '01_做出靜態型錄.md', 'code/steps/01-index.html > index.html'),
+    'unit07-02': (U07, '02_用Wrangler部署網頁.md', 'code/web/package.json > web/package.json',
+                  'code/web/package-lock.json > web/package-lock.json', 'code/web/.gitignore > web/.gitignore'),
+    'unit07-03': (U07, '03_用clasp建立商品API.md', 'code/gas/00-setup.gs', 'code/gas/01-catalog-api.gs'),
+    'unit07-04': (U07, '04_用Worker連接試算表.md', 'code/steps/04-worker.js > src/index.js',
+                  'code/steps/04-index.html > public/index.html'),
+    'unit07-05': (U07, '05_用D1儲存詢價單.md', 'code/web/migrations/ > migrations',
+                  'code/steps/05-worker.js > src/index.js', 'code/web/public/index.html > public/index.html'),
+    'unit07-06': (U07, '06_用密碼保護詢價單.md', 'code/web/src/index.js > src/index.js',
+                  'code/web/public/admin.html > public/admin.html', 'code/web/test/ > test'),
+    'unit07-09': (U07, '09_課堂練習.md', 'code/practice/dashboard.html', 'code/practice/mobile.html'),
+    'catalog-web': (U07, '10_常見問題與自我檢核.md', 'code/web/ > web'),
     'unit07A-02': (U07A, '02_用DESIGN_md定義風格.md', 'examples/DESIGN.md'),
-    'unit07A-03': (U07A, '03_安裝網頁設計Skill.md', '../../skills/event-web-design/ > event-web-design',
+    'unit07A-03': (U07A, '03_安裝網頁設計Skill.md', '../../skills/catalog-web-design/ > catalog-web-design',
                    '../../skills/design_md/ > design_md'),
     'unit07A-04': (U07A, '04_套用設計並核對功能.md', 'examples/index.html'),
+    'unit07A-06': (U07A, '06_延伸到詢價單頁與列印型錄.md', 'examples/admin.html'),
     'unit07A-07': (U07A, '07_課堂練習.md', 'examples/board.html', 'examples/company-notice/ > company-notice'),
     'unit08-02': (U08, '02_準備專案並模擬活動.md', 'code/00-line-setup.gs', 'code/01-line.gs', 'code/02-webhook.gs', 'code/03-api.gs',
                   'code/04-bot-commands.gs', 'code/05-flex.gs', 'code/06-users.gs', 'code/07-push-notify.gs'),

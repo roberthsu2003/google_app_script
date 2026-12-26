@@ -70,7 +70,7 @@ ScriptApp.newTrigger('handleNewFeedback')
   .create();
 ```
 
-**C4.** Schema 的最外層必須是物件，所以用 `{ versions: [...] }` 包住陣列。產生的文案在單元 07 可以拿來當作網頁內容。
+**C4.** Schema 的最外層必須是物件，所以用 `{ versions: [...] }` 包住陣列。產生的文案可以拿來當作網頁內容。
 
 **C5.** 重用 `generateInsightReport()` 的回傳值，組成超文字標記語言（HTML）後用 `MailApp.sendEmail` 寄出。
 

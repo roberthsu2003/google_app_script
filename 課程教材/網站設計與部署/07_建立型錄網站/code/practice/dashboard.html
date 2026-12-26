@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- 單元 07 課堂練習 A 參考成品：詢價儀表板。放在 catalog/web/public/dashboard.html。 -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>詢價儀表板</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, "Noto Sans TC", sans-serif;
+      background: #f6f8fc; color: #202124; }
+    header { background: #174ea6; color: #fff; padding: 1rem 1.5rem; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    main { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+    input, button { font: inherit; padding: .6rem; border-radius: 8px;
+      border: 1px solid #80868b; }
+    button { background: #174ea6; color: #fff; cursor: pointer; }
+    button:disabled { background: #dadce0; color: #5f6368; cursor: default; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: .8rem;
+      align-items: center; margin-bottom: 1rem; }
+    .toolbar input[type=search] { flex: 1; min-width: 200px; }
+    .grid { display: grid; gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .card { background: #fff; border-radius: 12px; padding: 1rem;
+      box-shadow: 0 1px 3px #0003; }
+    .card h2 { margin: .5rem 0; font-size: 1.15rem; }
+    .card p { margin: .3rem 0; }
+    .price { font-size: 1.2rem; font-weight: 700; }
+    .badge { display: inline-block; padding: .1rem .6rem; border-radius: 10px;
+      font-size: .85rem; background: #e6f4ea; color: #137333; }
+    .badge.out { background: #fce8e6; color: #b3261e; }
+    .bar { height: 22px; background: #174ea6; border-radius: 4px; }
+    .item { margin: .8rem 0; }
+    .stat { font-size: 1.6rem; font-weight: 700; margin: 0; }
+  </style>
+</head>
+<body>
+  <header><h1>詢價儀表板</h1></header>
+  <main>
+    <form class="toolbar" id="login">
+      <label>管理密碼
+        <input id="password" type="password" autocomplete="off" required>
+      </label>
+      <button type="submit">查看詢價單</button>
+    </form>
+    <p id="message" role="status"></p>
+    <div class="grid" id="stats"></div>
+    <h2>各商品詢價金額</h2>
+    <div id="chart"></div>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    function el(tag, text, className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+
+    function render(list) {
+      $('message').textContent = list.length ? '' : '目前沒有詢價單';
+      // 金額＝詢價當時的單價 × 數量，依商品加總。
+      const totals = {};
+      list.forEach(q => {
+        totals[q.product_name] = (totals[q.product_name] || 0)
+          + q.unit_price * q.quantity;
+      });
+      const sum = Object.values(totals).reduce((a, b) => a + b, 0);
+
+      $('stats').replaceChildren(...[
+        ['詢價筆數', list.length],
+        ['總數量', list.reduce((n, q) => n + q.quantity, 0)],
+        ['總金額', 'NT$ ' + sum.toLocaleString()],
+      ].map(([name, value]) => {
+        const card = el('div', '', 'card');
+        card.append(el('p', name), el('p', value, 'stat'));
+        return card;
+      }));
+
+      const sorted = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+      $('chart').replaceChildren(...sorted.map(([name, total]) => {
+        const item = el('div', '', 'item');
+        const bar = el('div', '', 'bar');
+        bar.style.width = total / sorted[0][1] * 100 + '%';
+        item.append(el('div', `${name}　NT$ ${total.toLocaleString()}`), bar);
+        return item;
+      }));
+    }
+
+    // 密碼放在標頭送給 Worker，不存在網頁裡。
+    $('login').onsubmit = async e => {
+      e.preventDefault();
+      $('message').textContent = '讀取中…';
+      try {
+        const res = await fetch('/api/inquiries', {
+          headers: { 'X-Admin-Password': $('password').value },
+        });
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error);
+        render(result.data);
+      } catch (err) {
+        render([]);
+        $('message').textContent = '讀取失敗：' + err.message;
+      }
+    };
+  </script>
+</body>
+</html>
