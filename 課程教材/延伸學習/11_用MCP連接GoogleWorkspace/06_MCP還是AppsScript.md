@@ -29,9 +29,47 @@
 | 單元11 MCP 練習 | 第 03 章建立，提供活動與報名資料 |
 
 1. 建立空白試算表「單元11 程式練習」，從「擴充功能」開啟 Apps Script。在「專案設定」複製指令碼識別碼（Script ID）。
-2. 在終端機切到 `gas-course`，執行 `npm run new -- unit11 "指令碼ID"`，引號內換成新專案的值。完成後應出現 `unit11` 資料夾。
-3. 依下方「動手做」在 `unit11` 產生 `.gs` 檔。若沿用練習專案，先保留本機修改並在該資料夾執行 `npx clasp pull`。
-4. 檢查函式名稱都以 `11` 結尾，再自行於 `unit11` 執行 `npx clasp push`，在編輯器執行 `previewReminders11` 並核對記錄。
+2. 用 AI 工具開啟 `gas-course`，貼上下列提示詞，把【貼上指令碼ID】換成剛才複製的值再送出。它會安裝上傳程式用的 clasp，並記住這個資料夾對應哪一個線上專案。
+
+   ```text
+   我要開始單元 11，請幫我準備專案資料夾 unit11，
+   讓我能用 clasp 下載和上傳 Apps Script 程式。
+
+   如果 unit11 已經有檔案，請先停下來告訴我，
+   不要蓋掉。
+
+   請在 gas-course 裡建立 unit11，放入兩個檔案：
+   1. package.json：
+      - 名稱 unit11，private 設為 true
+      - devDependencies 只放 "@google/clasp": "3.4.1"
+      - 加一個 "//" 欄位，用繁體中文說明 clasp 的用途
+   2. .clasp.json，內容照這樣寫：
+      {
+        "scriptId": "【貼上指令碼ID】",
+        "rootDir": "",
+        "scriptExtensions": [".gs", ".js"]
+      }
+
+   接著在 unit11 裡執行 npm install，
+   再用 npx clasp --version 確認裝好了。
+
+   gas-course 最外層不要建立 package.json，
+   也不要全域安裝。
+   不要執行 clasp pull 或 clasp push，我會自己來。
+   如果 Windows 的 PowerShell 擋下指令，
+   請改用 cmd /c 執行。
+   ```
+
+3. 開啟終端機（Terminal）並切到 `gas-course`，下載線上的專案：
+
+   ```sh
+   cd unit11
+   npx clasp pull
+   ```
+
+   ✅ `unit11` 裡有 `package.json`、`.clasp.json`、`appsscript.json` 和 `程式碼.gs`（英文介面是 `Code.gs`）。出現 `Not logged in.` 或 `invalid_grant` 時，執行 `npx clasp login --creds ../clasp-creds.json` 重新登入。
+
+4. 依下方「動手做」請 AI 在 `unit11` 寫程式。檢查函式名稱都以 `11` 結尾，再自行於 `unit11` 執行 `npx clasp push`，在編輯器執行 `previewReminders11` 並核對記錄。
 
 常見的工作方式：**先用 MCP 做一次 → 確認流程正確 → 請人工智慧（AI）把流程寫成 Apps Script**。先完成下方的「動手做」，再練習把任務 2 的提醒信流程改寫成程式。
 
@@ -122,7 +160,7 @@ function previewReminders11() {
 這次讀取「單元11 MCP 練習」，替明天的活動建立草稿。
 
 1. 在練習試算表把 E001 的日期 `C2` 改成 `=TODAY()+1`，讓它變成明天的活動。
-2. 開啟[提示詞 03](./prompts/03-mcp-to-gas.md)，用其中的第 2 段請 AI 在 `unit11` 寫程式。也可以直接把本章檔案的 [`02-draft-reminders.gs`](./code/02-draft-reminders.gs) 放進 `unit11`。
+2. 開啟[提示詞 03](./prompts/03-mcp-to-gas.md)，用其中的第 2 段請 AI 在 `unit11` 寫程式。做不出來時，對照本章檔案的 [`02-draft-reminders.gs`](./code/02-draft-reminders.gs)。
 3. 開啟程式，找到 `savePracticeSpreadsheetId11`，把「在這裡貼上練習試算表網址」換成練習試算表的網址。
 4. 在 `unit11` 執行 `npx clasp push`，重新整理編輯器。
 5. 依下表由上往下執行。第一次會要求授權存取試算表與 Gmail，確認是自己的專案再同意。

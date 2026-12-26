@@ -1,6 +1,6 @@
 # 提示詞 02：人工智慧（AI）分析回饋（本單元實作）
 
-> 先建立範例回饋資料，並確認 `testGemini()` 可以正常執行。
+> 先完成第 06 章的步驟 1，並確認 `testGemini()` 可以正常執行。
 
 ## 第 1 步：逐筆分析
 
@@ -38,7 +38,20 @@ askGeminiJson(prompt, schema, options)，
 options.system 可以放系統指示。
 請直接使用，不要重複寫。
 
-檔案裡原本的常數和函式名稱都要留著，
+另外寫這兩個函式：
+- getFeedbackSheet()：取得「回饋」工作表，
+  沒有就提醒先建立範例資料
+- clearAnalysis()：清除五個分析欄位和底色
+
+下面這些寫成常數，之後的練習也會用到：
+- FEEDBACK_SCHEMA：回答的欄位
+- FEEDBACK_SYSTEM：系統指示
+- REQUEST_INTERVAL_MS：每筆等待的時間，4000
+- TIME_LIMIT_MS：4.5 分鐘，換算成毫秒
+最後用 showResult 顯示，數字用算的：
+完成：分析 10 筆、略過 0 筆、失敗 0 筆
+
+檔案裡原本的兩個常數要留著，
 不要多出同名的函式。
 不要上傳，我會自己來。
 請加上繁體中文註解。
@@ -62,6 +75,7 @@ options.system 可以放系統指示。
 只能根據回饋的內容，不要自己編。
 一樣不要送出姓名和 Email。
 
+每一種最多 3 點。
 把結果寫到「AI 報告」工作表。
 原本的 analyzeFeedback 不要改。
 ```

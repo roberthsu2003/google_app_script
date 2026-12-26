@@ -1,7 +1,7 @@
 # 提示詞 03：報修網頁與管理頁
 
-> 先完成第 03 章，確認 `http://localhost:8787/api/equipment` 看得到設備。
-> 參考網頁：[`index.html`](../code/web/public/index.html)、[`admin.html`](../code/web/public/admin.html)
+> 第 03 章做報修網頁，第 04 章做管理頁。先用人工智慧（AI）工具開啟 `gas-course` 再貼上。
+> 做不出來時，對照完成檔：[`index.html`](../code/web/public/index.html)、[`admin.html`](../code/web/public/admin.html)
 
 ## 報修網頁（公開）
 
@@ -23,7 +23,7 @@
 - 用編號和 Email 查進度，
   「待處理」的才會出現取消按鈕
 
-網頁要用的 API 已經做好了：
+網頁要用的應用程式介面（API）已經做好了：
 1. GET /api/equipment
    回傳 { "ok": true, "data": [
      { "編號": "EQ01", "名稱": "投影機", "地點": "3樓會議室" } ] }

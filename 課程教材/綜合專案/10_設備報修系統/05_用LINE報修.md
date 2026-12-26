@@ -2,11 +2,73 @@
 
 # 05 用 LINE 報修
 
-**本章導覽** ｜ [接上 LINE 帳號](#area-1) ｜ [用手機報修](#area-2) ｜ [綁定網頁的報修](#area-3) ｜ [動手做｜核對綁定的條件](#area-4)
+**本章導覽** ｜ [請 AI 加上 LINE 入口](#area-code) ｜ [接上 LINE 帳號](#area-1) ｜ [用手機報修](#area-2) ｜ [綁定網頁的報修](#area-3) ｜ [動手做｜核對綁定的條件](#area-4)
 
 同事站在壞掉的印表機前面，拿出手機傳一句話就能報修，修好了也會收到通知。這一章把 LINE 接到同一套報修規則。
 
 沒有 LINE 測試帳號時，可以用「模擬測試 → 自己輸入訊息」完成大部分的練習。
+
+<a id="area-code"></a>
+
+## 請 AI 加上 LINE 入口
+
+LINE 的指令第 02 章已經寫好，還少了網路上的入口。任何人都能傳假訊息到你的網址，所以 Worker 要核對簽章，確認真的來自 LINE 才轉送。
+
+1. 在人工智慧（AI）工具貼上下列提示詞（Prompt）：
+
+   ```text
+   我要讓報修網站也能接收 LINE 的訊息。
+   請先看 repair/web 和 repair/gas 現有的檔案，
+   再做這三件事。
+
+   【修改 repair/web/src/index.js】
+   新增 POST /api/line，處理的順序是：
+   1. 沒有設定 LINE_CHANNEL_SECRET
+      或 LINE_RELAY_TOKEN，回傳 503
+   2. 先讀取原始內容，用 LINE_CHANNEL_SECRET
+      計算 HMAC-SHA256，和標頭 x-line-signature
+      的 Base64 簽章比對，用 crypto.subtle.verify。
+      沒有或不符合就回傳 401，不要轉送
+   3. 簽章正確才解析 JSON。
+      沒有 destination 或 events 不是陣列，回傳 400
+   4. 用現有的共用函式，把 destination、events
+      和 relayToken 送到 Apps Script，
+      relayToken 的值是 env.LINE_RELAY_TOKEN
+   5. Apps Script 回傳文字 OK，才回傳 200 和 OK。
+      其他情況回傳 502
+   原本的功能不要改。
+
+   【修改 repair/web/test/worker.test.js】
+   再加一個測試：
+   - 沒有簽章、內容被更動：401，沒有轉送
+   - 簽章和內容相符：200，有正確的 relayToken
+   - 沒有設定 LINE_RELAY_TOKEN：503
+
+   【在 repair/gas/10-setup.gs 加上四個函式】
+   1. saveLineToken()：用對話框貼上 Token，
+      存到指令碼屬性 LINE_TOKEN，
+      再用 lineGetBotInfo() 把機器人的 userId
+      存到 LINE_BOT_USER_ID，並顯示機器人的名稱
+   2. saveAdminId()：用對話框貼上管理員的 userId，
+      存到 ADMIN_USER_ID
+   3. checkRepairSetup()：用 ✅ 和 ❌ 顯示三張工作表、
+      COURSE_SPREADSHEET_ID、API_KEY、LINE_TOKEN、
+      LINE_BOT_USER_ID、LINE_RELAY_TOKEN、
+      GEMINI_API_KEY、ADMIN_USER_ID 有沒有準備好，
+      以及 LINE_LAB_WEBHOOK_ENABLED 不是 true。
+      只顯示有沒有，不要顯示內容
+   4. showQuota()：顯示本月已用的推播則數和上限
+
+   機密我會自己設定，不要寫在程式裡或印出來，
+   也不要打開 .dev.vars。
+   不要執行 clasp push，也不要部署。
+   請加上繁體中文註解。
+   ```
+
+2. 確認 `src/index.js` 核對簽章的程式，在解析 JSON 和轉送**之前**。
+3. 在 `repair/web` 執行 `npm test`，應顯示 `pass 4` 和 `fail 0`。這部分負責安全，所以再用 `unit10-03.zip` 裡的 `test/worker.test.js` 取代後測一次。「LINE 簽章正確才轉送」這一項一定要通過。其他項目沒通過時，把訊息貼給 AI，請它先說明是規則不同，還是寫法不同。
+4. 執行 `npm run deploy`，更新線上的網站。
+5. 到 `repair/gas` 執行 `npx clasp push`，重新整理試算表，再到 Apps Script 部署新版本。
 
 <a id="area-1"></a>
 
@@ -79,7 +141,7 @@ LINE 的訊息先由 Worker 核對簽章，確認真的來自 LINE，才轉給 A
 
 ## 動手做｜核對綁定的條件
 
-**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具從程式找答案。只看回答，不改檔。
+**練習提示詞**　這段提示詞請 AI 工具從程式找答案。只看回答，不改檔。
 
 ```text
 我擔心有人亂猜編號，把別人的報修綁到自己的 LINE。
@@ -98,8 +160,6 @@ LINE 的訊息先由 Worker 核對簽章，確認真的來自 LINE，才轉給 A
 
 1. 先自己回答三個問題，再和 AI 的說明比較。
 2. 用「模擬測試 → 自己輸入訊息」綁定一筆已完成的報修，應顯示「不用綁定」。
-
-想自己寫 LINE 指令時，用[提示詞 04](./prompts/04-line-and-automation.md)。
 
 **換你試試**　只核對報修編號，不核對 Email，會有什麼問題？
 

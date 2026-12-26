@@ -23,10 +23,21 @@
 | 順序 | 章節 | 完成後 |
 | :---: | --- | --- |
 | 1 | [準備電腦與資料夾](./clasp/01_準備電腦與資料夾.md) | 「文件」裡有 `gas-course` |
-| 2 | [用 AI 工具安裝 clasp](./clasp/02_安裝clasp.md) | `gas-course` 裡有自己建立的 `package.json`，AI 回報 clasp 版本號 |
+| 2 | [用 AI 工具安裝 clasp](./clasp/02_安裝clasp.md) | `gas-course/unit01` 裡裝好 clasp，看得到版本號 |
 | 3 | [建立 AGENTS.md](./clasp/03_建立AGENTS_md.md) | AI 說得出要遵守的規則，而且不會自己上傳 |
 | 4 | [建立用戶端並登入](./clasp/04_建立用戶端並登入.md) | 終端機（Terminal）顯示你的課程信箱 |
 | 5 | [第一次下載與上傳](./clasp/05_第一次下載與上傳.md) | 線上的專案多了 `sayHello.gs`，而且可以執行 |
+
+### 為什麼每個專案各裝一次 clasp
+
+`gas-course` 只是放課程專案的資料夾，最外層不安裝任何工具。每個專案資料夾有自己的工具清單 `package.json`：
+
+| 資料夾 | 安裝的工具 |
+| --- | --- |
+| `unit01`、`unit02`、`catalog/gas` 等 Apps Script 專案 | clasp |
+| `catalog/web`、`lunch/worker`、`repair/web` 等 Cloudflare 專案 | Wrangler |
+
+這樣在哪個資料夾，就用哪個工具，不會弄錯。登入只要做一次，所有專案都能使用。
 
 ## 需要時再看
 

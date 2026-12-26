@@ -20,7 +20,9 @@
 - 「寄送狀態」是空白的才寄
 - 用 MailApp 寄 HTML 格式的信，
   寄件者名稱是「總務處」
-- 主旨和信件範本放在程式最上面，方便我修改，
+- 設定放在最上面的常數 NOTIFY_CONFIG，方便我修改，
+  裡面有 sheetName、senderName、
+  subject、htmlTemplate。主旨和信件範本
   用 {{姓名}}、{{金額}}、{{截止日}} 標出要填的地方
 - 寄之前用 MailApp.getRemainingDailyQuota()
   看今天還可以寄幾封，不夠就不要寄
@@ -36,6 +38,10 @@
 
 請先看 unit03/02-template.gs，
 直接使用裡面的 fillTemplate，不要重複寫。
+讀名單的部分請寫成 getNotifyRecords()，
+每一筆回傳 { row: 第幾列, data: 這一列的資料 }，
+寄一封信的部分寫成 sendOne(to, data)。
+這些之後做 PDF 和練習時還會用到。
 不要上傳，我會自己來。
 請加上繁體中文註解。
 ```

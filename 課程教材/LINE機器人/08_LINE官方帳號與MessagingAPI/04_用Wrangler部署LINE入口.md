@@ -4,7 +4,7 @@
 
 **本章導覽** ｜ [為什麼要多一個 Worker](#area-1) ｜ [請 AI 安裝 Wrangler](#area-2) ｜ [在電腦測試 Worker](#area-3) ｜ [部署 Apps Script](#area-4) ｜ [部署 Worker 並設定機密](#area-5) ｜ [接上 LINE](#area-6) ｜ [用手機訂便當](#area-7) ｜ [動手做｜提醒還沒訂的人](#area-8)
 
-**本章檔案** ｜ [下載 unit08-04.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit08-04.zip)　內有 `src` 和 `test` 資料夾，放著 LINE 入口的程式與測試，裝好 Wrangler 後使用。
+**本章檔案** ｜ [下載 unit08-04.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit08-04.zip)　`src` 和 `test` 的完成檔，只用來對照。這兩個檔案由你請 AI 寫。
 
 模擬都正常後，就能接上真正的 LINE。機器人的網址放在網路上，任何人都能傳假訊息過來，所以先做一個入口，只讓 LINE 送來的訊息通過。
 
@@ -106,7 +106,7 @@ node_modules/
 - 不要全域安裝，也不要多裝其他套件
 - 不要執行 npm audit fix
 - 不要登入 Cloudflare，也不要部署
-- 不要寫 Worker 程式，我等一下會自己放進去
+- 先不要寫 Worker 程式，後面再請你寫
 - 不要建立 Wrangler 的設定檔，下一步再做
 
 如果 Windows 的 PowerShell 擋下指令，
@@ -148,7 +148,7 @@ Wrangler 裝好了，但它還不知道入口叫什麼名字、程式放在哪�
 我的需求是：
 - 名字叫 lunch-bot
 - 用 main 指定 Worker 程式在 src/index.js，
-  這個檔案我等一下會自己放進去，不用幫我寫
+  這個檔案下一步再請你寫
 - Cloudflare 的規則日期用 2026-10-01
 - 讓編輯器能提示有哪些設定可以用，
   設定說明在 node_modules/wrangler/config-schema.json
@@ -184,14 +184,78 @@ Wrangler 裝好了，但它還不知道入口叫什麼名字、程式放在哪�
 
 ## 在電腦測試 Worker
 
-1. 把 `unit08-04.zip` 解壓縮，將 `src` 和 `test` 資料夾移到 `lunch/worker` 裡。
+1. 請 AI 寫出入口的程式。它像公司的警衛，只放行 LINE 送來的訊息。貼上下列提示詞：
+
+   ```text
+   我要寫 LINE 機器人的入口，放在 Cloudflare Worker。
+   它要確認訊息真的來自 LINE，才轉給 Apps Script。
+
+   請新增 lunch/worker/src/index.js：
+   1. GET / 回傳文字「LINE 入口運作中」
+   2. /api/line 只接受 POST，其他方法回傳 405
+   3. 其他路徑回傳 404
+
+   POST /api/line 的處理順序：
+   1. env 少了 GAS_URL、LINE_CHANNEL_SECRET
+      或 LINE_RELAY_TOKEN，就回傳 503
+   2. 先讀取原始內容，不要先解析 JSON。
+      用 LINE_CHANNEL_SECRET 計算 HMAC-SHA256，
+      和標頭 x-line-signature 的 Base64 簽章比對。
+      請用 crypto.subtle.verify，
+      沒有簽章或不符合就回傳 401，不要轉送
+   3. 簽章正確才解析 JSON。
+      沒有 destination 或 events 不是陣列，回傳 400
+   4. 確認 GAS_URL 是 https://script.google.com
+      開頭、/exec 結尾，不是就回傳 502
+   5. 用 POST 轉送 destination、events，
+      再加上 relayToken，值是 env.LINE_RELAY_TOKEN。
+      Content-Type 用 text/plain;charset=utf-8
+   6. Apps Script 回傳的文字是 OK，才回傳 200。
+      其他情況和連線失敗都回傳 502
+
+   機密的值我會自己設定，不要寫在程式裡，
+   也不要印出來。不要安裝套件，也不要部署。
+   請加上繁體中文註解。
+   ```
+
+   打開 `src/index.js`，確認核對簽章的程式在 `JSON.parse` 和 `fetch` **之前**。
+
+   再請 AI 寫測試，用假的訊息試試看警衛有沒有認真檢查：
+
+   ```text
+   我想用程式檢查 LINE 入口會不會擋下假訊息。
+
+   請新增 lunch/worker/test/worker.test.js，
+   只用 Node.js 內建的 node:test、node:assert
+   和 node:crypto，不要安裝套件。
+   機密用假的值，fetch 也用假的，不要連到外面。
+
+   請寫剛好三個測試：
+   1. 只有簽章正確的事件會轉送，依序送三次：
+      - 沒有簽章：401，沒有轉送
+      - 有簽章，但內容被更動：401，沒有轉送
+      - 簽章和內容相符：200，轉送 1 次，
+        內容有正確的 relayToken
+   2. 這三種情況不可以回報成功：
+      - Apps Script 回傳 ignored：502
+      - 沒有設定機密：503
+      - GAS_URL 是別的網站：502
+   3. 首頁是 200，用 GET 開 /api/line 是 405，
+      其他路徑是 404
+
+   沒有通過時，先告訴我是哪一條規則，
+   不要直接改測試的答案。
+   只新增這個檔案，也不要部署。
+   請加上繁體中文註解。
+   ```
+
 2. 在 `lunch/worker` 執行：
 
    ```sh
    npm test
    ```
 
-   應顯示 `pass 3` 和 `fail 0`。測試使用假機密和模擬回應，不會連到 LINE。
+   應顯示 `pass 3` 和 `fail 0`。測試使用假機密和模擬回應，不會連到 LINE。這個檔案負責安全，所以再解壓縮 `unit08-04.zip`，用裡面的 `test/worker.test.js` 取代後測一次，也應該全部通過。
 
 3. 請 Wrangler 檢查設定檔。`--dry-run` 是試跑，不會真的部署：
 
@@ -218,7 +282,7 @@ Wrangler 裝好了，但它還不知道入口叫什麼名字、程式放在哪�
 也不要改檔案或部署。
 ```
 
-**自己核對**　對照測試中的 `assert.equal`。
+**自己核對**　對照測試中的 `assert`。
 
 | 請求 | 狀態碼 | 有沒有轉送 |
 | --- | :---: | --- |

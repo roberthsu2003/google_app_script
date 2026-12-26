@@ -27,8 +27,6 @@ U11 = '延伸學習/11_用MCP連接GoogleWorkspace'
 # zip 檔名: (使用的單元, 頁面, 檔案)。檔案是單元資料夾內的路徑，../ 開頭表示從「課程教材」算起。
 # 用「來源 > 名稱」改名。來源以 / 結尾時收整個資料夾，名稱是 . 表示直接放在最外層。
 ZIPS = {
-    'gas-course': ('共用資源', 'clasp/01_準備電腦與資料夾.md', 
-                   'clasp-starter/.gitignore > gas-course/.gitignore', 'clasp-starter/scripts/ > gas-course/scripts'),
     'unit02-01': (U02, '01_準備範例資料.md', 'code/00-sample-data.gs', 'code/01-sheet-basics.gs',
                   'code/02-rows-to-objects.gs', 'code/04-custom-functions.gs', 'code/05-batch-vs-loop.gs'),
     'unit02-06': (U02, '06_業績自動整理與統計.md', 'code/03-sales-report.gs'),
@@ -138,8 +136,7 @@ def problems():
             yield path, '和教材的檔案不同，請執行 python3 scripts/build-downloads.py'
         page = ROOT / '課程教材' / unit / page
         text = page.read_text(encoding='utf-8')
-        # gas-course 是設定步驟的一部分，連結放在步驟 3，其他章放在開頭。
-        if f']({URL}{name}.zip)' not in (text if name == 'gas-course' else text[:1200]):
+        if f']({URL}{name}.zip)' not in text[:1200]:
             yield page, f'缺少 {name}.zip 的下載連結'
     for path in FOLDER.glob('*'):
         if path.stem not in ZIPS:

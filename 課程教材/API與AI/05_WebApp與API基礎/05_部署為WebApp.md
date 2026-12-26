@@ -4,7 +4,7 @@
 
 **本章導覽** ｜ [第一次部署](#area-1) ｜ [測試 GET](#area-2) ｜ [網址也可以回傳網頁](#area-6) ｜ [測試 POST](#area-3) ｜ [修改程式後要更新版本](#area-4) ｜ [確認部署版本可被查詢](#area-5)
 
-**本章檔案** ｜ [下載 unit05-05.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit05-05.zip)　內有測試網頁 `api-tester.html`，測試 POST 時會用到。
+**本章檔案** ｜ [下載 unit05-05.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit05-05.zip)　測試網頁 `api-tester.html` 的完成檔，只用來對照。
 
 到目前為止，只有你能在編輯器裡執行程式。這一章把活動查詢服務放到網路上，取得一個網址，讓網頁和 LINE 都能使用。
 
@@ -67,7 +67,44 @@
 
 ## 測試提交請求（POST）
 
+瀏覽器的網址列只能送出 GET，不能送出 POST。所以要請人工智慧（AI）做測試工具，確認新增、修改和刪除都正常。
+
 **方法 1：在編輯器測試**
+
+貼上下列提示詞，請 AI 寫一支程式，假裝自己是外面的使用者：
+
+```text
+我的活動服務部署好了，想用程式測試新增、
+修改和刪除能不能用。
+
+請先看 event-system 的 03-api.gs，
+再新增檔案 04-test-client.gs，
+用 UrlFetchApp 呼叫我部署的網址。
+網址從指令碼屬性 WEBAPP_URL 讀取，沒有時顯示
+「請先把部署網址存入指令碼屬性 WEBAPP_URL」
+
+1. testApiGet()，依序測試並印出：
+   - hello，名字是小明
+   - list，印出「共 6 筆活動」，數字用算的
+   - list 搜尋「線上」，印出活動名稱
+   - get 查 E999，印出錯誤
+2. testApiWrite()，依序測試，每次都印出結果：
+   - 新增：API 測試活動，日期是 30 天後，
+     地點線上，名額 15
+   - 修改：把剛才那一場的名額改成 25
+   - 刪除：刪掉剛才那一場
+   - 金鑰錯誤：用假的金鑰刪除 E001，應該失敗
+
+POST 的內容用 JSON 文字，
+contentType 用 text/plain;charset=utf-8。
+正確的金鑰從指令碼屬性 API_KEY 讀取，不要印出來。
+請加上 muteHttpExceptions，才看得到錯誤內容。
+
+其他檔案不要動，也不要執行 clasp push 或部署。
+請加上繁體中文註解。
+```
+
+上傳前，確認金鑰是用 `getProperty('API_KEY')` 讀取，而且只刪除自己新增的那一場。接著執行 `npx clasp push`。這支程式在編輯器執行，不用更新部署。
 
 1. 點選 `04-test-client.gs`，執行 `testApiGet`。這次會多要求一項「連線到外部服務」的權限。
 2. 執行記錄應有「你好，小明！」、「共 6 筆活動」、兩個線上活動，以及「找不到活動：E999」。
@@ -84,7 +121,38 @@
 
 **方法 2：在瀏覽器測試**
 
-1. 把本章開頭下載的 `unit05-05.zip` 解壓縮，按兩下 `api-tester.html`，用瀏覽器開啟。
+1. 之後的網站也會從瀏覽器呼叫這個網址，所以再做一個網頁測試。貼上下列提示詞：
+
+   ```text
+   我想做一個簡單的網頁，
+   測試我的活動服務能不能從瀏覽器使用。
+
+   請在 gas-course 最外層新增 api-tester.html，
+   不要放進 event-system，它不用上傳。
+   HTML、CSS 和 JavaScript 都寫在這個檔案，
+   不要安裝任何套件：
+
+   1. 設定區有兩個輸入框：
+      Web App 網址、API 金鑰（用密碼欄位）
+   2. GET 區有下拉選單、一個參數輸入框，
+      和「送出 GET」按鈕。選項是：
+      - list 活動列表（參數是 keyword）
+      - get 單一活動（參數是 id）
+      - hello 打招呼（參數是 name）
+   3. POST 區有可以修改 JSON 的文字框，
+      和「送出 POST」按鈕。預設內容是新增一場活動：
+      名稱「瀏覽器新增的活動」、日期 30 天後、
+      地點線上、名額 20。
+      送出時自動加上金鑰 key
+   4. 下方顯示回應，JSON 要排好方便看，
+      用 textContent 顯示。失敗時顯示原因
+
+   POST 的 Content-Type 用 text/plain;charset=utf-8，
+   否則瀏覽器會被 Apps Script 擋下來。
+   不要把我的網址和金鑰寫在檔案裡，也不要儲存。
+   ```
+
+   按兩下 `api-tester.html`，用瀏覽器開啟。
 2. 貼上 `/exec` 網址，選「list 活動列表」，按「送出 GET」，回應應有 6 筆。
 3. 從指令碼屬性複製 `API_KEY`，貼到「API 金鑰」。
 4. 按「送出 POST」，試算表應多一筆「瀏覽器新增的活動」。

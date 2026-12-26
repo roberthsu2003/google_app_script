@@ -2,7 +2,7 @@
 
 # 07 UrlFetchApp：主動呼叫其他應用程式介面（API）
 
-**本章導覽** ｜ [延伸實作：匯率](#area-1) ｜ [驗算匯率換算方向](#area-2)
+**本章導覽** ｜ [請 AI 寫程式](#area-code) ｜ [延伸實作：匯率](#area-1) ｜ [驗算匯率換算方向](#area-2)
 
 `doGet` / `doPost` 是「別人呼叫我」；`UrlFetchApp` 是「我呼叫別人」。
 
@@ -17,11 +17,61 @@ res.getResponseCode();         // 狀態碼：200 成功
 JSON.parse(res.getContentText()); // 回應內容
 ```
 
+<a id="area-code"></a>
+
+## 動手做｜請 AI 寫 05-fetch-open-data.gs
+
+**為什麼需要它**　財務同事每天上網查匯率，再抄到試算表。這支程式直接向提供匯率的網站要資料，不會抄錯，也學會呼叫別人的 API。
+
+1. 用人工智慧（AI）工具開啟 `gas-course`，貼上這段提示詞（Prompt）並送出。
+
+   ```text
+   我們每天都要上網查匯率，再抄到試算表，
+   我想讓程式自動更新。
+
+   請在 event-system 新增檔案 05-fetch-open-data.gs，
+   使用這個不用金鑰的網址：
+   https://open.er-api.com/v6/latest/TWD
+   它回傳的 JSON 裡：
+   - result 是 "success" 才算成功
+   - rates 是「1 新台幣可以換多少外幣」
+   - time_last_update_utc 是更新時間
+
+   1. fetchRates()
+      - 用 UrlFetchApp 取得資料，
+        狀態碼不是 200 就說明原因並停止
+      - 用 CacheService 把結果存 6 小時。
+        有存過就直接用，並印出「使用快取資料」
+   2. updateRateSheet()
+      - 換算成「1 外幣 = ? 新台幣」，取 4 位小數
+      - 寫到「匯率」工作表，欄位是：
+        幣別、名稱、1 外幣 = ? 新台幣、更新時間
+      - 幣別有 USD 美元、JPY 日圓、EUR 歐元、
+        KRW 韓元、CNY 人民幣、HKD 港幣
+      - 完成後印出「匯率已更新」
+   其他檔案不要動，也不要執行 clasp push，
+   我檢查後會自己上傳。
+   請加上繁體中文註解。
+   ```
+
+2. 上傳前，先打開 `event-system/05-fetch-open-data.gs`，找出下面的重點。變數名稱可以不同，做的事要相同。
+
+   | 找找看 | 為什麼需要它 |
+   | --- | --- |
+   | `getResponseCode()` | 先確認成功，才處理內容 |
+   | `CacheService` | 6 小時內不用重複向對方要資料 |
+   | `1 / rate` | 把方向換成「1 外幣等於多少台幣」 |
+
+3. 在 `event-system` 執行 `npx clasp push`，再重新整理 Apps Script 編輯器。
+4. 照下一節執行並核對。
+
+> 結果不同時，把看到的內容和預期結果一起貼給 AI，請它先說明原因再修改。試了幾次還是不行，再對照[完成檔](./code/05-fetch-open-data.gs)，用它取代同名檔案。不要兩份並存，否則函式會重複。
+
 <a id="area-1"></a>
 
 ## 延伸實作：匯率
 
-1. 在編輯器點選 [`05-fetch-open-data.gs`](./code/05-fetch-open-data.gs)，執行 `updateRateSheet`。
+1. 在編輯器點選 `05-fetch-open-data.gs`，執行 `updateRateSheet`。
 2. 執行記錄應顯示「匯率已更新」。
 3. 打開「匯率」工作表，應有美元、日圓、歐元、韓元、人民幣、港幣共 6 筆。數字會依當天匯率改變，美元應大於 1，日圓與韓元應小於 1。
 4. 再執行一次，執行記錄應多出「使用快取資料」，代表這次沒有連線到外部。

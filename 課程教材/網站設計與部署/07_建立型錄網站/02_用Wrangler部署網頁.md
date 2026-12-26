@@ -150,7 +150,7 @@ npx wrangler --version
 | 看到的狀況 | 處理方法 |
 | --- | --- |
 | `UNMET DEPENDENCY` 或 `(empty)` | 還沒裝好。確認位置是 `catalog/web`，再執行 `npm install` |
-| 列出 `@google/clasp` | 位置在 `gas-course`，執行 `cd catalog/web` |
+| 列出 `@google/clasp` | 位置不在 `catalog/web`，切過去再執行一次 |
 | `EJSONPARSE` | `package.json` 的格式有錯，請 AI 核對逗號和引號 |
 | `npm warn` | 可以略過，版本號正確就好 |
 

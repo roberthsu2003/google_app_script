@@ -2,11 +2,116 @@
 
 # 03 用 clasp 建立商品 API
 
-**本章導覽** ｜ [建立試算表與專案](#area-1) ｜ [上傳程式並建立商品](#area-2) ｜ [看懂哪些資料會公開](#area-3) ｜ [部署並取得網址](#area-4) ｜ [動手做｜確認成本不會外流](#area-5)
+**本章導覽** ｜ [請 AI 安裝 clasp](#area-6) ｜ [建立試算表與專案](#area-1) ｜ [請 AI 寫程式建立商品](#area-2) ｜ [請 AI 寫商品 API](#area-3) ｜ [部署並取得網址](#area-4) ｜ [動手做｜確認成本不會外流](#area-5)
 
-**本章檔案** ｜ [下載 unit07-03.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07-03.zip)　內有 2 個 `.gs` 檔，建立專案後會用到。
+**本章檔案** ｜ [下載 unit07-03.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07-03.zip)　內有 2 個 `.gs` 完成檔，只用來對照。這一章的程式由你請 AI 寫。
 
 商品資料要交給同事維護，所以改放在試算表。這一章建立 **應用程式介面（API）** ，也就是讓其他程式用網址查詢資料的入口。
+
+<a id="area-6"></a>
+
+## 請 AI 安裝 clasp
+
+clasp 是 Google 提供的套件（Package），負責把電腦裡的 `.gs` 程式上傳到 Apps Script。它和 Wrangler 各管一個資料夾，所以各有一份工具清單 `package.json`：
+
+| 位置 | `package.json` | 安裝的套件 |
+| --- | --- | --- |
+| `gas-course` 最外層 | 本單元不需要 | 無 |
+| `catalog/web` | 第 02 章已建立 | `wrangler` |
+| `catalog/gas` | 本章建立 | `@google/clasp` |
+
+這樣分開，在哪個資料夾就用哪個工具，不會弄錯。`catalog/gas/package.json` 的內容如下：
+
+```json
+{
+  "//": [
+    "這個檔案是工具清單，npm 依照它安裝套件",
+    "套件 @google/clasp：下載和上傳 Apps Script 程式"
+  ],
+  "name": "catalog-gas",
+  "private": true,
+  "devDependencies": {
+    "@google/clasp": "3.4.1"
+  }
+}
+```
+
+> 之前的單元已經在 `gas-course` 最外層裝過 clasp？那一份保留就好，不會互相影響。
+
+**練習提示詞**　用人工智慧（AI）工具開啟 `gas-course`，貼上這段提示詞（Prompt）並送出。
+
+```text
+我的型錄網站放在 catalog/web，已經裝好 Wrangler。
+接下來要用 clasp 把 Apps Script 程式上傳到 Google，
+請幫我在另一個資料夾 catalog/gas 安裝它。
+
+已經有 catalog/gas/package.json 的話，
+請先停下來告訴我，不要蓋掉它。
+
+請在 catalog/gas 建立 package.json：
+- 專案名稱叫 catalog-gas，private 設為 true
+- 只需要一個套件 @google/clasp，
+  放在 devDependencies，版本固定用 3.4.1
+- 最上面加一個叫 "//" 的欄位，用繁體中文說明
+  這個檔案和 clasp 套件各是做什麼的
+
+另外在同一個資料夾建立 .gitignore，寫這四行，
+避免把套件和登入資料上傳到 GitHub：
+node_modules/
+.clasprc.json
+clasp-creds.json
+client_secret*.json
+
+檔案準備好後，請在 catalog/gas 裡：
+1. 執行 npm install 安裝
+2. 用 npx clasp --version 確認裝好了
+
+我是初學者，每執行一個指令前，
+請先用一句話告訴我它在做什麼。
+
+有幾件事請不要做：
+- 不要在 gas-course 最外層建立 package.json
+- 不要全域安裝，也不要多裝其他套件
+- 不要執行 npm audit fix
+- 不要改 catalog/web，也不要登入 clasp
+
+如果 Windows 的 PowerShell 擋下指令，
+請改用 cmd /c 執行。
+```
+
+**自己核對**　開啟新的終端機（Terminal）並切到 `gas-course`，執行：
+
+```sh
+cd catalog/gas
+npm ls --depth=0
+npx clasp --version
+```
+
+- [ ] `npm ls` 只列出 `@google/clasp@3.4.1`
+- [ ] 下一個指令顯示 `3.4.1`
+- [ ] `catalog/gas/package.json` 的內容和上方相同，`"//"` 的說明文字可以不同
+
+安裝時出現 `npm warn deprecated` 可以略過。看到 `(empty)` 或 `UNMET DEPENDENCY`，表示還沒裝好，在 `catalog/gas` 再執行一次 `npm install`。
+
+**確認已登入 Google**
+
+1. 在 `catalog/gas` 執行：
+
+   ```sh
+   npx clasp show-authorized-user
+   ```
+
+2. 看到 `You are logged in as` 和你的課程信箱，就可以進行下一節。
+3. 還沒登入時，先開啟 [Apps Script 設定頁](https://script.google.com/home/usersettings)，把「Google Apps Script API」打開。
+4. 依[建立用戶端並登入](../../共用資源/clasp/04_建立用戶端並登入.md)完成步驟 1～4，把 `clasp-creds.json` 放在 `gas-course`。步驟 5 不用做，改在 `catalog/gas` 執行：
+
+   ```sh
+   npx clasp login --creds ../../clasp-creds.json
+   ```
+
+5. 在瀏覽器選擇課程帳號並允許，再執行一次步驟 1。
+
+`../../` 的意思是往上兩層，也就是 `gas-course`。登入一次後，其他專案也能使用。
 
 <a id="area-1"></a>
 
@@ -14,52 +119,174 @@
 
 1. 建立一份新的 Google 試算表，命名為「單元07商品型錄」。
 2. 選「擴充功能 → Apps Script」，開啟「⚙️ 專案設定」，複製「指令碼 ID」。
-3. 開啟新的終端機並切到 `gas-course`，執行下列指令，把 `<指令碼ID>` 換成剛才複製的內容：
+3. 在 `catalog/gas` 新增檔案 `.clasp.json`，檔名最前面有一個點。貼上下列內容，把「貼上指令碼ID」換成剛才複製的值，保留引號，再存檔：
 
-   ```sh
-   npm run new -- catalog/gas <指令碼ID>
+   ```json
+   {
+     "scriptId": "貼上指令碼ID",
+     "rootDir": "",
+     "scriptExtensions": [".gs", ".js"]
+   }
    ```
 
-✅ **檢查**　`catalog` 裡有 `gas` 和 `web` 兩個資料夾，`gas` 裡有 `.clasp.json` 和 `appsscript.json`。
+   | 內容 | 用途 |
+   | --- | --- |
+   | `scriptId` | 這個資料夾要連到哪一個 Apps Script 專案 |
+   | `rootDir` | 程式放在哪裡，空白表示就在這個資料夾 |
+   | `scriptExtensions` | 下載的程式使用 `.gs` 結尾，和編輯器相同 |
+
+4. 在 `catalog/gas` 執行，把線上的專案下載下來：
+
+   ```sh
+   npx clasp pull
+   ```
+
+✅ **檢查**　`gas` 裡多了 `appsscript.json` 和 `程式碼.gs`。英文介面的檔名是 `Code.gs`。
+
+| 看到的狀況 | 處理方法 |
+| --- | --- |
+| `Project settings not found` | 位置不在 `catalog/gas`，或檔名不是 `.clasp.json` |
+| 找不到專案或 `Invalid script ID` | 重新複製指令碼 ID，確認前後沒有多餘的文字 |
+| 說 API 沒有啟用 | 回到上一節的步驟 3，打開後等幾分鐘再試 |
+| 下載的檔案是 `.js` 結尾 | 刪除那些 `.js` 檔，核對 `scriptExtensions`，再執行一次 `npx clasp pull` |
 
 <a id="area-2"></a>
 
-## 上傳程式並建立商品
+## 請 AI 寫程式建立商品
 
-1. 把 `unit07-03.zip` 解壓縮，將兩個 `.gs` 檔放進 `catalog/gas`。
+這一章會請 AI 寫兩個檔案，一次寫一個，確認正確再寫下一個：
 
-   | 檔案 | 用途 |
-   | --- | --- |
-   | `00-setup.gs` | 建立「商品」工作表 |
-   | `01-catalog-api.gs` | 讀取商品，用網址回傳 |
+| 檔案 | 做什麼 | 誰會執行它 |
+| --- | --- | --- |
+| `00-setup.gs` | 在試算表放入 6 筆商品 | 你，只執行一次 |
+| `01-catalog-api.gs` | 讀取商品，用網址回傳 | 每個打開網址的人 |
 
-2. 在終端機執行：
+**為什麼要用程式建立商品？** 用手打也可以。用程式有兩個好處：欄位名稱不會打錯，也能順便**記下試算表的 ID**。之後有人打開網址時，沒有人開著試算表，程式要靠這個 ID 才找得到資料。
+
+### 步驟 1：請 AI 寫 00-setup.gs
+
+**練習提示詞**　用 AI 工具開啟 `gas-course`，貼上這段提示詞並送出。
+
+```text
+我要做商品型錄網站，商品資料想放在 Google 試算表，
+讓同事自己改價格和庫存。
+請先幫我寫一支程式，把範例商品放進試算表。
+
+請新增檔案 catalog/gas/00-setup.gs，
+寫一個函式 setup07()：
+1. 建立「商品」工作表，第一列是標題，
+   加上粗體和底色，往下捲動時固定不動
+2. 用 setValues 一次放入下面的 6 筆商品
+3. 把這份試算表的 ID 存到指令碼屬性
+   CATALOG_SPREADSHEET_ID，之後的網址會用到
+4. 完成後印出「已建立 6 筆商品」
+
+「商品」工作表裡已經有資料的話，
+請停下來告訴我，不要蓋掉同事改過的內容。
+
+工作表的名稱請放在常數 PRODUCT_SHEET，
+下一支程式也要使用。
+
+商品資料（價格、庫存和成本是數字）：
+編號 | 名稱 | 分類 | 價格 | 庫存 | 說明 | 成本
+P001 | 人體工學椅 | 辦公家具 | 4800 | 12 | 可調整椅背與扶手高度 | 3100
+P002 | 電動升降桌 | 辦公家具 | 12800 | 3 | 桌面寬 140 公分，可記憶高度 | 8900
+P003 | 27 吋螢幕 | 電腦周邊 | 6500 | 0 | 可旋轉直立，附 USB-C 接頭 | 4700
+P004 | 無線滑鼠 | 電腦周邊 | 690 | 45 | 靜音按鍵，可連接兩台電腦 | 380
+P005 | A4 影印紙 | 文具耗材 | 550 | 80 | 一箱 5 包，每包 500 張 | 410
+P006 | 白板筆組 | 文具耗材 | 180 | 26 | 黑、藍、紅、綠各一支 | 95
+
+請加上繁體中文註解。
+其他檔案不要動，也不要執行 clasp push，
+我檢查後會自己上傳。
+```
+
+### 步驟 2：上傳前，先看懂程式
+
+打開 `00-setup.gs`，找出下面三個地方。AI 寫的文字可能不同，做的事情要相同：
+
+| 找找看 | 為什麼需要它 |
+| --- | --- |
+| `getLastRow()` 之類的檢查 | 已經有資料就停止，避免蓋掉同事改過的價格 |
+| `setValues` | 一次寫入整張表，比一格一格寫快 |
+| `setProperty('CATALOG_SPREADSHEET_ID', …)` | 記下試算表的 ID，網址才知道要讀哪一份 |
+
+找不到時，直接問 AI：「哪一行負責檢查工作表已經有資料？」
+
+### 步驟 3：上傳並驗證
+
+1. 在 `catalog/gas` 執行：
 
    ```sh
-   cd catalog/gas
    npx clasp push
    ```
 
-3. 重新整理 Apps Script 編輯器，左側應有 `00-setup` 和 `01-catalog-api`。
-4. 開啟 `00-setup.gs`，執行 `setup07`。第一次會要求授權，請用課程帳號完成。
-5. 回到試算表，應有「商品」工作表和 6 筆商品。最右邊多了「成本」欄，這是公司內部的資料。
-6. 開啟 `01-catalog-api.gs`，執行 `testCatalogApi`。執行記錄應印出 `"ok":true` 和 6 筆商品。
+   只會上傳 `.gs` 和 `appsscript.json`，`package.json` 和 `node_modules` 會留在電腦裡。
 
-> `setup07` 遇到已有資料的「商品」工作表會停止，不會覆蓋。想重建時，先自己刪除這張工作表。
+2. 重新整理 Apps Script 編輯器，開啟 `00-setup.gs`，執行 `setup07`。第一次會要求授權，請用課程帳號完成。
+3. 回到試算表，核對「商品」工作表。
+4. 再執行一次 `setup07`，測試它會不會蓋掉資料。
+
+✅ **檢查**
+
+- [ ] 「商品」工作表有 1 列標題和 6 筆商品，最右邊是「成本」
+- [ ] 「⚙️ 專案設定 → 指令碼屬性」有 `CATALOG_SPREADSHEET_ID`
+- [ ] 第二次執行會停止並說明原因，商品仍是 6 筆
+
+「成本」是公司內部的資料，下一支程式要確保它不會被客戶看到。
 
 <a id="area-3"></a>
 
-## 看懂哪些資料會公開
+## 請 AI 寫商品 API
 
-`01-catalog-api.gs` 最上方列出可以公開的欄位：
+**為什麼需要這支程式？** 網站不能直接讀你的試算表。如果把整份試算表設成公開，客戶就會看到成本。所以請一支程式站在中間：它讀整張表，只把可以公開的欄位交出去。
 
-```javascript
-const PUBLIC_FIELDS = ['編號', '名稱', '分類', '價格', '庫存', '說明'];
+做法是列出「**可以公開**」的欄位，而不是列出「不能公開」的。同事日後新增「供應商」欄時，因為不在清單裡，自然不會流出去。
+
+### 步驟 1：請 AI 寫 01-catalog-api.gs
+
+```text
+商品已經放進試算表了。
+接下來我要讓網站用網址就能讀到商品，
+但是「成本」是公司內部的資料，絕對不能公開。
+
+請先看 catalog/gas/00-setup.gs，
+再新增檔案 catalog/gas/01-catalog-api.gs：
+
+1. 最上面用常數 PUBLIC_FIELDS 列出可以公開的欄位：
+   編號、名稱、分類、價格、庫存、說明
+   只回傳清單裡的欄位，以後試算表多了新欄位，
+   也不會自動公開
+2. 寫 doGet(e)，網址加上 ?action=list 時，
+   回傳所有的商品
+3. 用指令碼屬性 CATALOG_SPREADSHEET_ID
+   和 SpreadsheetApp.openById 打開試算表。
+   工作表名稱用現有的 PRODUCT_SHEET，不要重複寫
+4. 一次讀完整張表，用標題找欄位，
+   編號是空白的列要跳過
+5. 用 ContentService 回傳 JSON：
+   成功 { "ok": true, "data": [ 商品 ] }
+   失敗 { "ok": false, "error": "原因" }
+
+這兩種情況請回傳看得懂的原因：
+- 沒有加 ?action=list：
+  「不支援的查詢，請使用 ?action=list」
+- 還沒執行 setup07：
+  「找不到試算表 ID，請先執行 setup07」
+
+也請寫一個函式 testCatalogApi()，
+模擬有人打開 ?action=list，把結果印出來，
+讓我不用部署就能先測試。
+
+doGet、testCatalogApi 的名稱照寫，
+其他函式的名稱最後請加上底線。
+請加上繁體中文註解。
+其他檔案不要動，也不要執行 clasp push。
 ```
 
-程式讀取整張工作表，但只把清單裡的欄位放進回應。同事日後新增「供應商」欄，網址也不會自動公開它。
+### 步驟 2：上傳前，先看懂程式
 
-**練習提示詞**　把不懂的地方直接拿來問。這段提示詞（Prompt）請人工智慧（AI）工具說明程式，只看回答，不改檔，也不上傳。
+還看不懂程式時，用這段**練習提示詞**請 AI 帶你找。只看回答，不改檔，也不上傳。
 
 ```text
 我是初學者，想看懂 catalog/gas/01-catalog-api.gs
@@ -74,12 +301,46 @@ const PUBLIC_FIELDS = ['編號', '名稱', '分類', '價格', '庫存', '說明
 只要說明就好，不要改檔案，也不要執行指令。
 ```
 
-**自己核對**　打開 `01-catalog-api.gs`，依 AI 說的位置找找看，再對照答案：
+**自己核對**　依 AI 說的位置，在程式裡找到這四件事：
 
 - [ ] 先執行的是 `doGet`
-- [ ] `listProducts_` 負責讀取「商品」工作表
-- [ ] 「成本」不在 `PUBLIC_FIELDS` 裡，所以沒有回傳
+- [ ] 有一段程式用 `openById` 打開試算表，讀取「商品」工作表
+- [ ] 「成本」不在 `PUBLIC_FIELDS` 裡
 - [ ] 忘了執行 `setup07`，會看到「找不到試算表 ID，請先執行 setup07」
+
+### 步驟 3：上傳並驗證
+
+1. 在 `catalog/gas` 再執行一次 `npx clasp push`。
+2. 重新整理編輯器，開啟 `01-catalog-api.gs`，執行 `testCatalogApi`。
+3. 在執行記錄核對結果。
+
+✅ **檢查**
+
+- [ ] 出現 `"ok":true`
+- [ ] 有 P001 到 P006，共 6 筆商品
+- [ ] 找不到「成本」，也找不到 `3100` 這個數字
+
+結果不對時，把看到的內容告訴 AI，一次只改一個地方：
+
+```text
+我執行 testCatalogApi，結果和我想的不一樣。
+我以為會看到：6 筆商品，而且沒有「成本」
+實際看到的是：【貼上執行記錄】
+
+請先告訴我為什麼會這樣，再說明要改哪一行。
+只改 catalog/gas/01-catalog-api.gs，
+其他檔案不要動，也不要執行 clasp push。
+```
+
+<details>
+<summary>試了幾次還是不行，用完成檔對照</summary>
+
+1. 打開 `unit07-03.zip` 裡同名的檔案，和你的程式並排比較，找出不同的地方。
+2. 仍然找不到原因時，用完成檔**取代** `catalog/gas` 裡同名的檔案，再執行 `npx clasp push`。
+
+同一個函式只能有一份。檔名不同的兩份程式都放進去，會出現 `has already been declared`，或執行到不是你要的那一份。
+
+</details>
 
 <a id="area-4"></a>
 

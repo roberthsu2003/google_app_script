@@ -45,7 +45,9 @@ node --test 課程教材/綜合專案/10_設備報修系統/code/web/test/worker
 | 10 | 新試算表「單元10設備報修」 | `repair/gas`、`repair/web` |
 | 11 | 新試算表「單元11 MCP 練習」；提示詞 03 的程式放在新的獨立專案 | `unit11` |
 
-單元 02 起依 clasp 教學的[每個單元的操作](./clasp/06_每個單元的操作.md)建立專案：`npm run new` → 下載該章檔案並放入 → `npx clasp push`。
+單元 02 起依 clasp 教學的[每個單元的操作](./clasp/06_每個單元的操作.md)建立專案：用提示詞建立資料夾並安裝 clasp → `npx clasp pull` → 用章節的提示詞請 AI 寫程式 → `npx clasp push`。只想快速測試參考程式時，改放入該章 zip 的完成檔。
+
+> 每次開課前，至少用課堂的 AI 工具照單元 02、05、08、10 的提示詞各做一次，確認產生的程式能得到章節寫的結果。
 
 ---
 
@@ -71,23 +73,23 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
-| ☐ | 🆕 用未登入 GitHub 的瀏覽器下載 `gas-course.zip`、`unit02-01.zip` 和 `unit10-03.zip`，在 Windows 和 Mac 各解壓縮一次 | 按連結直接下載；`gas-course.zip` 裡有一層 `gas-course` 資料夾，其他兩個解壓縮後得到同名資料夾；`unit10-03` 裡有 `src`、`public`、`migrations`、`test` |
-| ☐ | 依 clasp 教學第 01 章準備 `gas-course` | 只有 `scripts/new-project.js` 和 `.gitignore`，沒有 `package.json`、`AGENTS.md` |
-| ☐ | 🆕🔍 依 clasp 教學第 02 章，用課堂的每一種 AI 工具開啟 `gas-course`，依提示詞建立 `package.json` 並安裝 | 內容和教材相同；執行指令前會詢問；回報 clasp 版本是 3 開頭。Windows 另外確認內建終端機能執行 `npx` |
+| ☐ | 🆕 用未登入 GitHub 的瀏覽器下載 `unit02-01.zip` 和 `unit10-03.zip`，在 Windows 和 Mac 各解壓縮一次 | 按連結直接下載；解壓縮後得到同名資料夾；`unit10-03` 裡有 `src`、`public`、`migrations`、`test` |
+| ☐ | 依 clasp 教學第 01 章準備 `gas-course` | 「文件」裡有空的 `gas-course` |
+| ☐ | 🆕🔍 依 clasp 教學第 02 章，用課堂的每一種 AI 工具開啟 `gas-course`，依提示詞在 `unit01` 建立 `package.json` 並安裝 | 內容和教材相同；`npm ls --depth=0` 只有 `@google/clasp@3.4.1`；最外層沒有 `package.json`；執行指令前會詢問。Windows 另外確認內建終端機能執行 `npx` |
 | ☐ | 🔍 在課堂使用的 AI 工具設定「終端機指令需要確認」 | 記下各工具實際的設定名稱，上課時說明 |
 | ☐ | 🔍 依 clasp 教學第 03 章建立 `AGENTS.md`，開新對話問人工智慧（AI）要遵守哪些規則 | 回答包含 `AGENTS.md` 的規則（不能自行 push 等） |
-| ☐ | `npm install` | 安裝成功，出現 `node_modules` |
-| ☐ | 🆕🔍 依 clasp 教學第 04 章，用沒有專案的 Gmail 帳號建立專案、啟用兩個服務、填寫應用程式資訊、建立 Desktop app 用戶端，再執行 `npx clasp login --creds clasp-creds.json` | `npx clasp show-authorized-user` 顯示測試信箱，沒有 `google-provided`；能 pull 與 push。記下畫面文字與教材不同之處 |
-| ☐ | 🔍 超過 7 天後執行 `npx clasp pull`，再重新登入 | 記下過期時的錯誤訊息；執行 `npx clasp login --creds clasp-creds.json` 後恢復正常 |
-| ☐ | `npm run new -- unit01 "指令碼ID"` | `unit01` 有 `.clasp.json`（含 `scriptExtensions`）、`appsscript.json`、`程式碼.gs`，**沒有** `.js` |
-| ☐ | 貼編輯器網址代替指令碼 ID 再建一次（另一個資料夾名稱） | 一樣成功 |
-| ☐ | 對已有檔案的資料夾再執行一次 | 顯示「已經有檔案」，不會覆蓋 |
+| ☐ | 在 `gas-course` 最外層執行 `npx clasp --version` | 詢問是否安裝另一個套件，輸入 `n` 取消；和教材的說明一致 |
+| ☐ | 🆕🔍 依 clasp 教學第 04 章，用沒有專案的 Gmail 帳號建立專案、啟用兩個服務、填寫應用程式資訊、建立 Desktop app 用戶端，再於 `unit01` 執行 `npx clasp login --creds ../clasp-creds.json` | `npx clasp show-authorized-user` 顯示測試信箱，沒有 `google-provided`；能 pull 與 push。記下畫面文字與教材不同之處 |
+| ☐ | 🔍 超過 7 天後執行 `npx clasp pull`，再重新登入 | 記下過期時的錯誤訊息；執行 `npx clasp login --creds ../clasp-creds.json` 後恢復正常；其他專案也能使用 |
+| ☐ | 在 `unit01` 建立 `.clasp.json` 並執行 `npx clasp pull` | 有 `appsscript.json`、`程式碼.gs`，**沒有** `.js` |
+| ☐ | 指令碼 ID 故意填錯，再執行 `npx clasp pull` | 顯示 `Invalid script ID` |
+| ☐ | 資料夾已經有檔案時，再貼一次準備資料夾的提示詞 | AI 停下來說明，不會覆蓋 |
 | ☐ | clasp 教學第 05 章：AI 新增 `sayHello.gs`，自己 `npx clasp push` | AI 只新增這個檔案，沒有自己 push；線上看得到 `sayHello.gs` |
 | ☐ | 在線上編輯器改一行 → 本機 `npx clasp pull` | 改動下載成 `.gs`，沒有多出 `.js` |
 | ☐ | 🆕🔍 單元 02～09、11 各章「把規則加進 AGENTS.md」的提示詞 | 只在最後新增規則，沒有改到其他內容；開新對話提問，回答符合教材 |
-| ☐ | 單元 02：依 clasp 教學第 06 章建立 `unit02` 並 push | 線上有 5 個課程檔案，加上原本的「程式碼」 |
-| ☐ | 單元 05：建立 `event-system`，放入 `unit05-03.zip` 的 6 個 `.gs` | 線上沒有 `api-tester.html` |
-| ☐ | 單元 09：`lunch/gas` 先 pull，再放入 `unit09-02.zip` 的檔案並 push | 線上沒有重複的檔案；單元 08 的檔案都還在 |
+| ☐ | 單元 02：依 clasp 教學第 06 章建立 `unit02`，用第 01 章的提示詞請 AI 寫程式並 push | 線上看得到 AI 新增的檔案，加上原本的「程式碼」；沒有 `package.json` |
+| ☐ | 單元 05：建立 `event-system`，push 第 03～04 章的程式 | 線上沒有 `api-tester.html` |
+| ☐ | 單元 09：`lunch/gas` 先 pull，再依第 02 章請 AI 新增檔案並 push | 線上沒有重複的檔案；單元 08 的檔案都還在 |
 
 ---
 
@@ -300,7 +302,8 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 🆕 開啟 `unit07-01.zip` 的 `index.html` | 6 張卡片；「電腦周邊」2 張；只顯示有庫存 5 張 |
 | ☐ | 🆕🔍 第 02 章用提示詞安裝 Wrangler，不使用 zip | `npm ls --depth=0` 只列出 `wrangler@4.176.0`；`package.json` 有 `"//"` 說明 |
 | ☐ | 🆕🔍 第 02 章只部署靜態網頁 | 手機能開啟，`/wrangler.jsonc` 看不到設定檔 |
-| ☐ | 🆕 `npm run new -- catalog/gas <指令碼ID>`，再 `npx clasp push` | 檔案上傳到新專案 |
+| ☐ | 🆕🔍 `gas-course` 最外層沒有 `package.json` 時，第 03 章用提示詞在 `catalog/gas` 安裝 clasp | `npm ls --depth=0` 只列出 `@google/clasp@3.4.1`；最外層仍沒有 `package.json` |
+| ☐ | 🆕🔍 建立 `.clasp.json`，執行 `npx clasp pull`，請 AI 寫程式後 `npx clasp push` | 下載的程式是 `.gs`；檔案上傳到新專案 |
 | ☐ | 🆕 `setup07` 執行兩次 | 第一次建立 6 筆；第二次停止，不覆蓋 |
 | ☐ | 🆕 無痕視窗開 `/exec?action=list` | 6 筆商品，沒有「成本」 |
 | ☐ | 🆕 改試算表的價格，重新整理本機網站 | 價格更新 |
@@ -333,13 +336,13 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
-| ☐ | 🆕🔍 `npm run new -- lunch/gas "指令碼ID"`，放入 9 個檔案並 push | 試算表出現「訂便當」選單 |
+| ☐ | 🆕🔍 用提示詞建立 `lunch/gas`，請 AI 寫第 02 章的程式並 push | 試算表出現「訂便當」選單 |
 | ☐ | 🆕 ① 建立範例資料，再執行一次 | 菜單 6 種、訂單 3 筆、截止時間 23:59；第二次顯示沒有覆蓋 |
 | ☐ | 🆕 模擬「菜單」與「訂 A 2」 | 5 種便當；L001 雞腿便當 × 2，共 220 元 |
 | ☐ | 🆕 產生今日統計 | A 5 份 550、B 2 份 200、合計 7 份 750 |
 | ☐ | 🆕 截止時間改成已過去的時間再模擬訂餐 | 顯示已截止，訂單沒有改變；試算表沒有把時間轉成日期格式 |
 | ☐ | 🆕 第 03 章加入三列假帳號 → 預覽提醒名單 | 只有測試丁 |
-| ☐ | 🆕🔍 用提示詞在 `lunch/worker` 安裝 Wrangler，放入 `src` 和 `test`，執行 `npm test`、`npm run deploy` | `npm ls --depth=0` 只有 `wrangler@4.176.0`；pass 3；網址顯示「LINE 入口運作中」 |
+| ☐ | 🆕🔍 用提示詞在 `lunch/worker` 安裝 Wrangler，請 AI 寫 Worker 和測試，執行 `npm test`、`npm run deploy` | `npm ls --depth=0` 只有 `wrangler@4.176.0`；pass 3；網址顯示「LINE 入口運作中」 |
 | ☐ | 🆕🔍 無痕視窗開啟 `/exec` | 「訂便當機器人運作中」 |
 | ☐ | 🆕🔍 設定三個 Secrets 與指令碼屬性，LINE 後台 Verify | Verify 成功；故意改錯轉送憑證時失敗 |
 | ☐ | 🆕 手機傳「菜單」、按卡片的「訂 1 份」、傳「訂 E 1」 | 5 張卡片；改單成功；滷肉飯今天沒有供應 |
@@ -378,11 +381,11 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
-| ☐ | 🆕 `npm run new -- repair/gas <指令碼ID>`，放入 `unit10-02.zip` 的 14 個檔案並 push | 出現「報修系統」選單 |
+| ☐ | 🆕 用提示詞建立 `repair/gas`，請 AI 寫第 02 章的程式並 push；另外用 `unit10-02.zip` 的 14 個完成檔再測一次 | 出現「報修系統」選單 |
 | ☐ | 🆕 ① 建立範例資料（執行兩次） | 設備 6 項、報修 3 筆、知識庫 10 則；第二次不覆蓋 |
 | ☐ | 🆕 模擬報修投影機（執行兩次） | 第一次是 F004；第二次顯示已有人報修 |
 | ☐ | 🆕🔍 部署後開 `/exec?action=equipment` | 5 項設備，沒有碎紙機和保管人 |
-| ☐ | 🆕 用提示詞在 `repair/web` 安裝 Wrangler，放入四個資料夾，執行 `npm test`、設定 `.dev.vars`、`npm run dev` | `npm ls --depth=0` 只有 `wrangler@4.176.0`；`pass 4`；網頁列出 5 項設備 |
+| ☐ | 🆕 用提示詞在 `repair/web` 安裝 Wrangler，請 AI 寫 Worker、網頁與測試，執行 `npm test`、設定 `.dev.vars`、`npm run dev` | `npm ls --depth=0` 只有 `wrangler@4.176.0`；第 03 章 `pass 2`，第 04 章 `pass 3`，第 05 章 `pass 4`；網頁列出 5 項設備 |
 | ☐ | 🆕 網頁報修、查詢、取消 ✉️ | 收到確認信；錯誤的 Email 查不到；取消後那一列仍在 |
 | ☐ | 🆕 `/?item=EQ04` | 自動選好飲水機 |
 | ☐ | 🆕 `/admin` 更新成處理中、已完成 ✉️ | 沒寫說明不能完成；報修人收到兩封信；結案後沒有按鈕 |
@@ -454,7 +457,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
 | ☐ | 用提示詞 1 判斷「每週一整理報名人數寄給主管」 | 建議用 Apps Script |
-| ☐ | 建立「單元11 程式練習」試算表，`npm run new -- unit11 "指令碼ID"`，放入教材 `code/` 的 3 個 `.gs` 並 push | 編輯器出現 3 個檔案 |
+| ☐ | 建立「單元11 程式練習」試算表，用提示詞建立 `unit11`，放入教材 `code/` 的 3 個 `.gs` 並 push | 編輯器出現 3 個檔案 |
 | ☐ | 執行 `previewReminders11` | 「有效報名數：1」 |
 | ☐ | 在 `savePracticeSpreadsheetId11` 填入練習試算表網址，push 後執行 | 顯示「單元11 MCP 練習」；指令碼屬性出現 `PRACTICE_SPREADSHEET_ID` |
 | ☐ | 把 E001 日期改成 `=TODAY()+1`，執行 `previewDrafts11`、`draftReminders11` ✉️ | 列出 2 人；草稿 2 封，沒有寄出；測試丙沒有草稿 |

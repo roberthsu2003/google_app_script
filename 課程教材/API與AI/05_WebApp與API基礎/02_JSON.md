@@ -50,9 +50,36 @@ JSON 長得很像 JavaScript 的物件，但它是**文字**：
 2. 在回答中找出 `JSON.stringify` 和 `JSON.parse`，對照上表確認轉換方向。
 3. 追問：「如果剩餘名額一開始就寫成有引號的 "2"，還原後是數字還是文字？」答案是文字。
 
-## 動手做｜執行四個範例
+## 動手做｜請 AI 寫四個範例
 
-先完成下一章「建立活動資料」的步驟，再回到這裡。在 Apps Script 編輯器點選 [`01-json-basics.gs`](./code/01-json-basics.gs)，依序執行：
+先完成下一章「建立活動資料」的步驟，再回到這裡。把下列提示詞貼到 AI 工具：
+
+```text
+我想用四個小函式看懂 JSON，
+結果都印在執行記錄。
+
+請在 event-system 新增檔案 01-json-basics.gs：
+1. demoJson()：用一場活動的物件，依序印出
+   - 轉成 JSON 的文字
+   - 這個文字的 typeof
+   - 轉回物件後的活動名稱
+   - 轉回來的 typeof
+2. demoNested()：用 { ok: true, data: [ 兩場活動 ] }
+   第二場的名稱是「提示詞實戰」，依序印出
+   ok、共有幾場、第二場的名稱，再列出兩場活動
+3. demoDate()：用 new Date(2027, 0, 9)
+   - 先直接轉成 JSON 印出來
+   - 再用 Utilities.formatDate 轉成
+     yyyy-MM-dd，轉成 JSON 印出來
+4. demoParseError()：故意解析 {名稱: '工作坊'}
+   這段沒有雙引號的文字，用 try...catch 接住，
+   印出「解析失敗：」和原因
+
+其他檔案不要動，也不要執行 clasp push。
+請加上繁體中文註解。
+```
+
+檢查後，在 `event-system` 執行 `npx clasp push`，重新整理編輯器。點選 `01-json-basics.gs`，依序執行：
 
 | 函式 | 執行記錄中的重點 |
 | --- | --- |
@@ -60,6 +87,8 @@ JSON 長得很像 JavaScript 的物件，但它是**文字**：
 | `demoNested` | 依序印出 `true`、`2`、`提示詞實戰`，再列出兩個活動 |
 | `demoDate` | 第一行的日期變成 `2027-01-08T16:00:00.000Z`，第二行是正確的 `2027-01-09` |
 | `demoParseError` | 以「解析失敗：」開頭，因為範例故意沒有使用雙引號 |
+
+結果不同時，可以對照[完成檔](./code/01-json-basics.gs)。
 
 `demoDate` 的第一行不是錯誤。日期轉成 JSON 會變成世界協調時間（UTC）時間，所以應用程式介面（API）回傳前要先轉成 `yyyy-MM-dd` 文字。
 

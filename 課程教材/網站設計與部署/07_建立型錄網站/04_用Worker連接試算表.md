@@ -4,7 +4,7 @@
 
 **本章導覽** ｜ [Worker 負責什麼](#area-1) ｜ [加入 Worker 與網頁](#area-2) ｜ [設定商品網址](#area-3) ｜ [看懂資料怎麼走](#area-4) ｜ [動手做｜改價格，看網頁更新](#area-5)
 
-**本章檔案** ｜ [下載 unit07-04.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07-04.zip)　內有 `src/index.js` 和參考用的 `public/index.html`。
+**本章檔案** ｜ [下載 unit07-04.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07-04.zip)　`src/index.js` 和 `public/index.html` 的完成檔，只用來對照。這兩個檔案由你請 AI 寫。
 
 網頁和商品 API 都做好了，這一章把兩邊接起來。中間由 **Worker** 負責傳遞，它是在 Cloudflare 上執行的程式。
 
@@ -24,11 +24,48 @@
 ## 加入 Worker 與網頁
 
 1. 先把 `web/public/index.html` 複製一份到 `catalog` 備份，命名為 `index-static.html`。
-2. 把 `unit07-04.zip` 解壓縮，將裡面的 `src` 資料夾放進 `catalog/web`。
-3. 告訴 Wrangler 有 Worker 了。把下列提示詞（Prompt）貼到人工智慧（AI）工具：
+2. 請人工智慧（AI）寫 Worker。瀏覽器只會問 `/api/products`，由 Worker 去找 Apps Script，所以 Apps Script 的網址不會出現在網頁裡。貼上下列提示詞（Prompt）：
 
    ```text
-   我在 catalog/web/src 放了 Worker 程式 index.js，
+   我的型錄網站放在 catalog/web，
+   商品放在 Google 試算表，由 Apps Script 提供。
+   我想寫一個 Worker，幫網頁去拿商品。
+
+   請新增 catalog/web/src/index.js：
+   1. 收到 GET /api/products 時，
+      用 fetch 讀取 env.GAS_URL 加上 ?action=list
+   2. Apps Script 會回傳：
+      成功 { "ok": true, "data": [ 商品 ] }
+      失敗 { "ok": false, "error": "原因" }
+      失敗時就用 throw 停下來
+   3. Worker 也用同樣的格式回傳 JSON：
+      - 成功：狀態碼 200
+      - 其他路徑：狀態碼 404，
+        error 是「找不到路徑」
+      - 讀不到商品：狀態碼 502，error 是
+        「請檢查 GAS_URL 與 Apps Script 部署」。
+        詳細原因用 console.error 記錄，
+        不要顯示給客人
+
+   把讀取商品寫成單獨的函式 getProducts(env)，
+   後面的章節還會用到。
+   GAS_URL 我等一下會自己設定，
+   不要把網址寫在程式裡，也不要問我網址。
+
+   只新增這個檔案，不要安裝套件，也不要部署。
+   請加上繁體中文註解，讓初學者看得懂。
+   ```
+
+   打開 `src/index.js` 核對：
+
+   - [ ] 搜尋 `env.GAS_URL`，找得到
+   - [ ] 搜尋 `script.google.com`，找不到
+   - [ ] 找得到 404 和 502 兩個狀態碼
+
+3. 告訴 Wrangler 有 Worker 了。把下列提示詞貼到 AI 工具：
+
+   ```text
+   catalog/web/src 裡有剛寫好的 Worker 程式 index.js，
    請幫我更新 wrangler.jsonc，讓 Wrangler 知道它。
 
    我的需求是：
@@ -140,7 +177,7 @@ Worker 需要知道 Apps Script 的網址。這個設定放在 `web` 的 `.dev.v
 
 ## 看懂資料怎麼走
 
-打開 `src/index.js`，找到這一段：
+打開 `src/index.js`，找到讀取商品的那一段。你的寫法可能不同，做的事會像這樣：
 
 ```javascript
 async function getProducts(env) {

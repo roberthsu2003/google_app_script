@@ -2,7 +2,7 @@
 
 [回單元總覽](../README.md)
 
-依各章的步驟選取檔案。`.gs` 檔放在 `repair/gas`，`web` 資料夾放在 `repair/web`。
+這些是完成檔。程式由你依各章的提示詞請 AI 寫，做不出來或想比較寫法時再打開。`.gs` 檔放在 `repair/gas`，`web` 資料夾放在 `repair/web`。
 
 - [`10-setup.gs`](./10-setup.gs)
 - [`11-repair-service.gs`](./11-repair-service.gs)

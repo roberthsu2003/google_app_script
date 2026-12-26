@@ -4,7 +4,7 @@
 
 **本章導覽** ｜ [步驟](#area-1) ｜ [指令碼屬性](#area-2) ｜ [核對 PDF 與原始資料](#area-3)
 
-**本章檔案** ｜ [下載 unit03-07.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit03-07.zip)　內有 2 個 `.gs` 檔，產生 PDF 時會用到。
+**本章檔案** ｜ [下載 unit03-07.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit03-07.zip)　2 個 `.gs` 完成檔，只用來對照。程式由你請 AI 寫。
 
 **目標：** 為每個人產生一份個人化的「繳費通知單」PDF，並附加在信中寄出。
 
@@ -43,12 +43,67 @@
 2. 在回答的程式裡找出複製範本的 `makeCopy`，確認替換文字是在複本上進行。
 3. 追問：「有一筆資料沒有姓名時，應該怎麼處理？」比較安全的做法是先停止，不要產生空白姓名的文件。
 
+**請 AI 寫程式產生 PDF**
+
+第 04 章已經會讀名單、填範本和寄信。這支程式沿用它們，只多做「複製文件、填入資料、轉成 PDF」，所以要請 AI 先看現有的檔案。
+
+```text
+我每個月都要幫名單上的每個人
+做一份繳費通知單的 PDF，現在都是複製貼上。
+
+請先看 unit03 現有的程式：
+- 02-template.gs 的 fillTemplate 會填入資料
+- 03-send-notifications.gs 會讀名單和寄信
+- 05-drive.gs 的 getOrCreateFolder 會建立資料夾
+
+再新增檔案 06-pdf-from-template.gs。
+可以用的函式直接呼叫，不要重複寫。
+03 裡如果沒有 getNotifyRecords() 這個函式，
+請在新檔案裡寫一個，回傳名單的每一筆：
+{ row: 第幾列, data: { 姓名, Email, 金額… } }
+
+1. createSampleTemplate()
+   - 建立 Google 文件「繳費通知單範本」，
+     內容有標題「繳費通知單」，還有
+     {{姓名}}、{{金額}}（前面加上 NT$）、
+     {{截止日}}、{{開立日期}}
+   - 把文件 ID 存到指令碼屬性 TEMPLATE_ID，
+     並印出文件網址
+2. createPdf(data, folder)，做出一個人的 PDF
+   - 複製範本，只改複製出來的那一份
+   - 把佔位符換成資料，開立日期用今天。
+     replaceText 使用正規表示式，{ } 要先跳脫，
+     跳脫的部分寫成 escapeRegex(text)
+   - 先 saveAndClose，再轉成 PDF 存到 folder，
+     檔名是「繳費通知單_姓名.pdf」
+   - 把複製出來的文件移到垃圾桶，回傳 PDF
+   - 沒有 TEMPLATE_ID 時，提醒我
+     「找不到 TEMPLATE_ID，
+     請先執行 createSampleTemplate()」
+3. generatePdfs()，幫名單上每個人產生 PDF
+   - 存到「單元03練習/繳費通知單」資料夾
+   - 網址寫到「PDF」欄，沒有這一欄就新增
+   - 每完成一份，印出「已產生：」和檔名
+4. testSendWithPdf()
+   - 把第一個人的通知信附上他的 PDF，
+     只寄給我自己
+
+其他檔案不要動，也不要執行 clasp push。
+請加上繁體中文註解。
+```
+
+上傳前，找出下面三個地方：
+
+| 找找看 | 為什麼需要它 |
+| --- | --- |
+| `makeCopy` | 只改複本，原本的範本才會留著 |
+| `saveAndClose` 在 `getAs` 之前 | 先存檔，PDF 才會是填好的內容 |
+| `testSendWithPdf` 的收件人是 `getEffectiveUser` | 測試信只寄給自己 |
+
 **產生 PDF 並寄給自己**
 
-這一章直接使用參考程式。它會呼叫第 04 章參考答案中的函式，所以要先準備兩個檔案。
-
-1. 把本章開頭下載的 `unit03-07.zip` 解壓縮，用 `03-send-notifications.gs` 取代 `unit03` 中的同名檔案。想保留自己的版本，先複製到 `unit03` 以外的資料夾。
-2. 把 [`06-pdf-from-template.gs`](./code/06-pdf-from-template.gs) 也放進 `unit03`，執行 `npx clasp push`，重新整理編輯器。
+1. 確認第 04 章的 `testSend` 可以正常執行。
+2. 在 `unit03` 執行 `npx clasp push`，重新整理編輯器。
 3. 執行 `createSampleData03`，恢復 5 筆名單。
 4. 執行 `createSampleTemplate`。這次多用到 Google 文件，會再要求授權一次。
 5. 打開執行記錄中的範本網址，文件內應有 `{{姓名}}`、`{{金額}}`、`{{截止日}}`、`{{開立日期}}`。可以調整字型或加上標誌（Logo），但要保留這些佔位符。
@@ -61,7 +116,8 @@
 | 遇到的狀況 | 處理方法 |
 | --- | --- |
 | `找不到 TEMPLATE_ID` | 先執行 `createSampleTemplate` |
-| `NOTIFY_CONFIG is not defined` | 第 1 步的檔案沒有取代或上傳，重做第 1、2 步 |
+| 出現 `is not defined` | 新程式用了 `unit03` 沒有的名稱。把錯誤訊息貼給 AI，請它改用現有的函式 |
+| 一直修不好 | 用本章檔案的 2 個完成檔取代 `unit03` 中的同名檔案，兩個要一起換 |
 | `has already been declared` | `unit03` 有兩個檔案內容重複，刪除自己寫的那一份再上傳 |
 
 想改成自己的文件，例如報價單或證書，可參考[提示詞 03](./prompts/03-pdf-from-template.md)。

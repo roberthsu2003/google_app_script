@@ -1,10 +1,8 @@
 {
-  "name": "gas-course",
+  "//": "clasp 是 Google 的工具，負責下載和上傳 Apps Script 程式",
+  "name": "unit01",
   "private": true,
-  "scripts": {
-    "new": "node scripts/new-project.js"
-  },
   "devDependencies": {
-    "@google/clasp": "^3.4.1"
+    "@google/clasp": "3.4.1"
   }
 }

@@ -9,7 +9,7 @@
 const REPLY_SYSTEM = `你是課程主辦單位的客服人員，負責回覆學員的回饋信。
 規則：
 - 使用繁體中文，語氣誠懇、專業
-- 開頭稱呼學員姓名，先感謝對方的回饋
+- 先感謝對方的回饋，不用寫稱呼，程式會自己加上
 - 針對內容回應；不確定的資訊（例如退費金額、開課日期）不要自己編造，改寫「我們會確認後儘快回覆您」
 - 不超過 150 字，結尾署名「課程服務團隊」`;
 
@@ -25,10 +25,12 @@ function createReplyDrafts() {
     if (row[col('需要回覆')] !== '是') return;
 
     const name = row[col('姓名')];
-    const body = askGemini(
-      `學員姓名：${name}\n回饋分類：${row[col('分類')]}\n回饋內容：「${row[col('回饋內容')]}」\n\n請撰寫回覆信內容。`,
+    // 姓名和 Email 不交給 Gemini，稱呼由程式加上
+    const reply = askGemini(
+      `回饋分類：${row[col('分類')]}\n回饋內容：「${row[col('回饋內容')]}」\n\n請撰寫回覆信內容。`,
       { system: REPLY_SYSTEM }
     );
+    const body = `${name} 您好：\n\n${reply}`;
     GmailApp.createDraft(row[col('Email')], `回覆：您的課程回饋（${name}）`, body);
     count++;
     Utilities.sleep(REQUEST_INTERVAL_MS);
