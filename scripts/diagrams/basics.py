@@ -539,3 +539,28 @@ def paste_table():
     d.note(660, 474, '整份資料擠在 A1，無法計算', 'bad', 'cross')
     d.note(48, 526, '貼錯時按 Ctrl+Z（Mac 為 Command+Z）復原，再單擊 A1 貼上', 'web')
     return d
+
+
+@fig
+def api_switch():
+    d = D('apps-script-api-switch', 1200, 600, 'Apps Script API 的開關在哪裡', '左邊是 script.google.com 首頁，點選左側選單的設定，再把 Google Apps Script API 切換成開啟。右邊是單一專案的專案設定，會看到時區與指令碼 ID，不用在這裡修改。', '到首頁的「設定」開啟，不是專案的「專案設定」', '兩個頁面都有齒輪圖示，看網址和左側選單就能分辨。API 是應用程式介面的縮寫')
+    d.icon('check', 64, 136, 28, C['sheet'][0], 3); d.t(88, 144, '在這裡開啟：Apps Script 首頁', 22, 700, C['sheet'][0])
+    d.browser(48, 164, 660, 380, 'script.google.com/home')
+    d.r(49, 207, 200, 336, 0, '#F4F7FA', None)
+    d.r(64, 222, 124, 40, 20, '#FFFFFF', LINE); d.t(84, 249, '＋ 新專案', 17, 600)
+    for i, s in enumerate(['我的專案', '所有專案', '我的執行項目']): d.t(84, 302 + i * 42, s, 17, fill=MUTE)
+    d.r(58, 412, 182, 44, 22, C['web'][1], C['web'][0], 2.4); d.t(84, 440, '⚙ 設定', 18, 700, C['web'][0]); d.badge(1, 216, 434, 'web', 15)
+    d.t(274, 256, 'Google Apps Script API', 21, 700); d.badge(2, 552, 249, 'web', 15)
+    d.r(274, 284, 410, 66, 8, C['web'][1], None); d.t(294, 324, '開啟', 20, 700)
+    d.r(610, 302, 54, 30, 15, C['web'][0], None); d.raw('<circle cx="649" cy="317" r="11" fill="#FFFFFF"/>'); d.badge(3, 584, 317, 'web', 15)
+    d.t(274, 398, '開關是藍色，就完成了', 19, 600, C['sheet'][0])
+    d.icon('cross', 768, 136, 26, C['bad'][0], 3); d.t(792, 144, '不是這裡：專案設定', 22, 700, C['bad'][0])
+    d.browser(752, 164, 400, 380, '…/projects/…/settings')
+    d.r(753, 207, 56, 336, 0, '#F4F7FA', None)
+    for i, n in enumerate(['code', 'clock', 'play']): d.icon(n, 781, 242 + i * 50, 24, MUTE)
+    d.r(761, 372, 40, 40, 20, C['bad'][1], C['bad'][2]); d.t(781, 399, '⚙', 20, fill=C['bad'][0], a='middle')
+    d.t(832, 256, '專案設定', 21, 700)
+    for i, (a, b) in enumerate([('時區', '台北'), ('指令碼 ID', '1AbC…'), ('GCP 專案', '預設')]):
+        y = 284 + i * 64; d.r(832, y, 296, 50, 8, '#FFFFFF', LINE); d.t(848, y + 32, a, 18, fill=MUTE); d.t(1112, y + 32, b, 18, a='end')
+    d.t(832, 512, '看到這些，不用修改', 18, 600, C['bad'][0])
+    return d

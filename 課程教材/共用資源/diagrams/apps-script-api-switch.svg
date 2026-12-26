@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Apps Script API 的開關在哪裡</title>
+  <desc id="desc">左邊是 script.google.com 首頁，點選左側選單的設定，再把 Google Apps Script API 切換成開啟。右邊是單一專案的專案設定，會看到時區與指令碼 ID，不用在這裡修改。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">到首頁的「設定」開啟，不是專案的「專案設定」</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">兩個頁面都有齒輪圖示，看網址和左側選單就能分辨。API 是應用程式介面的縮寫</text>
+  <g transform="translate(50 122) scale(1.167)" fill="none" stroke="#1B7A43" stroke-width="2.96" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="88" y="144" font-size="22" font-weight="700" fill="#1B7A43" xml:space="preserve">在這裡開啟：Apps Script 首頁</text>
+  <rect x="48" y="164" width="660" height="380" rx="12" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <path d="M49 206h658" stroke="#9DBDEB"/>
+  <circle cx="68" cy="185" r="4.5" fill="#B9C7D6"/>
+  <circle cx="84" cy="185" r="4.5" fill="#B9C7D6"/>
+  <circle cx="100" cy="185" r="4.5" fill="#B9C7D6"/>
+  <rect x="120" y="172" width="574" height="26" rx="13" fill="#EEF3F9"/>
+  <text x="134" y="191" font-size="15" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">script.google.com/home</text>
+  <rect x="49" y="207" width="200" height="336" rx="0" fill="#F4F7FA"/>
+  <rect x="64" y="222" width="124" height="40" rx="20" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="84" y="249" font-size="17" font-weight="600" fill="#1B2B3A" xml:space="preserve">＋ 新專案</text>
+  <text x="84" y="302" font-size="17" fill="#506274" xml:space="preserve">我的專案</text>
+  <text x="84" y="344" font-size="17" fill="#506274" xml:space="preserve">所有專案</text>
+  <text x="84" y="386" font-size="17" fill="#506274" xml:space="preserve">我的執行項目</text>
+  <rect x="58" y="412" width="182" height="44" rx="22" fill="#E8F0FC" stroke="#1D5FBF" stroke-width="2.4"/>
+  <text x="84" y="440" font-size="18" font-weight="700" fill="#1D5FBF" xml:space="preserve">⚙ 設定</text>
+  <circle cx="216" cy="434" r="15" fill="#1D5FBF"/>
+  <text x="216" y="440.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="274" y="256" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">Google Apps Script API</text>
+  <circle cx="552" cy="249" r="15" fill="#1D5FBF"/>
+  <text x="552" y="255.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">2</text>
+  <rect x="274" y="284" width="410" height="66" rx="8" fill="#E8F0FC"/>
+  <text x="294" y="324" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">開啟</text>
+  <rect x="610" y="302" width="54" height="30" rx="15" fill="#1D5FBF"/>
+  <circle cx="649" cy="317" r="11" fill="#FFFFFF"/>
+  <circle cx="584" cy="317" r="15" fill="#1D5FBF"/>
+  <text x="584" y="323.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="274" y="398" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">開關是藍色，就完成了</text>
+  <g transform="translate(755 123) scale(1.083)" fill="none" stroke="#B3261E" stroke-width="3.18" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <text x="792" y="144" font-size="22" font-weight="700" fill="#B3261E" xml:space="preserve">不是這裡：專案設定</text>
+  <rect x="752" y="164" width="400" height="380" rx="12" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <path d="M753 206h398" stroke="#9DBDEB"/>
+  <circle cx="772" cy="185" r="4.5" fill="#B9C7D6"/>
+  <circle cx="788" cy="185" r="4.5" fill="#B9C7D6"/>
+  <circle cx="804" cy="185" r="4.5" fill="#B9C7D6"/>
+  <rect x="824" y="172" width="314" height="26" rx="13" fill="#EEF3F9"/>
+  <text x="838" y="191" font-size="15" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">…/projects/…/settings</text>
+  <rect x="753" y="207" width="56" height="336" rx="0" fill="#F4F7FA"/>
+  <g transform="translate(769 230) scale(1.000)" fill="none" stroke="#506274" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <g transform="translate(769 280) scale(1.000)" fill="none" stroke="#506274" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.6 2.2"/></g>
+  <g transform="translate(769 330) scale(1.000)" fill="none" stroke="#506274" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></g>
+  <rect x="761" y="372" width="40" height="40" rx="20" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="781" y="399" font-size="20" fill="#B3261E" text-anchor="middle" xml:space="preserve">⚙</text>
+  <text x="832" y="256" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">專案設定</text>
+  <rect x="832" y="284" width="296" height="50" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="848" y="316" font-size="18" fill="#506274" xml:space="preserve">時區</text>
+  <text x="1112" y="316" font-size="18" fill="#1B2B3A" text-anchor="end" xml:space="preserve">台北</text>
+  <rect x="832" y="348" width="296" height="50" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="848" y="380" font-size="18" fill="#506274" xml:space="preserve">指令碼 ID</text>
+  <text x="1112" y="380" font-size="18" fill="#1B2B3A" text-anchor="end" xml:space="preserve">1AbC…</text>
+  <rect x="832" y="412" width="296" height="50" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="848" y="444" font-size="18" fill="#506274" xml:space="preserve">GCP 專案</text>
+  <text x="1112" y="444" font-size="18" fill="#1B2B3A" text-anchor="end" xml:space="preserve">預設</text>
+  <text x="832" y="512" font-size="18" font-weight="600" fill="#B3261E" xml:space="preserve">看到這些，不用修改</text>
+</svg>
