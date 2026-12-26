@@ -58,37 +58,59 @@ Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫�
 1. 用 AI 工具開啟 `gas-course`，貼上下方提示詞並送出。
 2. AI 詢問是否執行指令時，核對是 `node -v`、`npm install` 或 `npx wrangler --version`，再按同意。
 
-**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具建立資料夾，並安裝 Wrangler。
+**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具準備資料夾並安裝 Wrangler。像跟同事說話一樣，先講想做什麼，再講需要的東西和不要做的事。
 
 ```text
-請在 gas-course/lunch/worker 建立 Cloudflare 專案，並安裝 Wrangler。
-先確認有 lunch/gas 資料夾，沒有就停止並告訴我。
-已經有 lunch/worker/package.json 時也先停止，不要覆蓋。
+我要做 LINE 機器人的入口，放在 Cloudflare 上，
+請幫我準備 lunch/worker 資料夾，並安裝 Wrangler。
 
-1. 建立 lunch/worker/package.json：
-   - name 是 lunch-bot，private 是 true，type 是 module
-   - 指令 deploy 執行 wrangler deploy
-   - 指令 test 執行 node --test
-   - devDependencies 只有 wrangler，版本 4.176.0
-   - 最上方加一個名稱是 "//" 的欄位，內容是文字陣列，
-     用繁體中文說明這個檔案、wrangler 套件、
-     每個指令和 type 的用途。不要使用一般的 // 註解。
-2. 建立 lunch/worker/.gitignore，內容是這四行：
-   node_modules/
-   .wrangler/
-   .dev.vars*
-   .env*
-3. 執行 node -v，確認版本是 22 以上，
-   不符合就停止，請我先更新 Node.js。
-4. 在 lunch/worker 執行 npm install，
-   再執行 npx wrangler --version。
+動手之前，請先看一下：
+- 找不到 lunch/gas 資料夾，就先停下來告訴我
+- 已經有 lunch/worker/package.json，也先停下來，
+  不要蓋掉它
 
-每個指令執行前，先用一句話說明它的用途。
-完成後告訴我安裝了哪個套件、它的功能，以及版本號。
-在 Windows 被 PowerShell 擋下時，改用 cmd /c 執行。
-不要全域安裝，不要安裝其他套件，
-不要執行 npm audit fix，不要登入或部署，
-也不要自己寫 Worker 程式和 Wrangler 的設定檔。
+請在 lunch/worker 建立 package.json：
+- 專案名稱叫 lunch-bot，private 設為 true
+- type 設為 module，程式才能用 import
+- 只需要一個套件 wrangler，放在 devDependencies，
+  版本固定用 4.176.0
+- 我想用 npm run deploy 部署，
+  它會執行 wrangler deploy
+- 我想用 npm test 測試程式，
+  它會執行 node --test
+
+請在 package.json 最上面加一個叫 "//" 的欄位，
+裡面用繁體中文一句一句說明：
+這個檔案、wrangler 套件、兩個指令和 type
+各是做什麼的。
+JSON 檔不能用一般的 // 註解，所以要寫成欄位。
+
+另外在同一個資料夾建立 .gitignore，寫這四行，
+避免把套件和密碼檔上傳到 GitHub：
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+
+檔案準備好後，請幫我：
+1. 用 node -v 看 Node.js 是不是 22 以上，
+   太舊就先停下來，提醒我更新
+2. 執行 npm install 安裝
+3. 用 npx wrangler --version 確認裝好了
+
+我是初學者，每執行一個指令前，
+請先用一句話告訴我它在做什麼。
+裝好後，告訴我裝了什麼套件、它能做什麼、是哪一版。
+
+有幾件事請不要做：
+- 不要全域安裝，也不要多裝其他套件
+- 不要執行 npm audit fix
+- 不要登入 Cloudflare，也不要部署
+- 不要寫 Worker 程式，我等一下會自己放進去
+- 不要建立 Wrangler 的設定檔，下一步再做
+
+如果 Windows 的 PowerShell 擋下指令，
+請改用 cmd /c 執行。
 ```
 
 **自己核對**　先打開 `lunch/worker`，應該有 `package.json`、`package-lock.json`、`.gitignore` 和 `node_modules`。`package.json` 的內容和上方相同，`"//"` 的說明文字可以不同。

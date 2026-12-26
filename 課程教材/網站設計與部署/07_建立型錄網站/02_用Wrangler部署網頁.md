@@ -71,39 +71,60 @@ Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫�
 1. 用 AI 工具開啟 `gas-course`，貼上下方提示詞並送出。
 2. AI 詢問是否執行指令時，核對是 `node -v`、`npm install` 或 `npx wrangler --version`，再按同意。
 
-**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具建立資料夾，並安裝 Wrangler。
+**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具準備資料夾並安裝 Wrangler。像跟同事說話一樣，先講想做什麼，再講需要的東西和不要做的事。
 
 ```text
-請在 gas-course/catalog 裡建立網站專案，並安裝 Wrangler。
-先確認有 catalog/index.html，沒有就停止並告訴我。
-已經有 catalog/web/package.json 時也先停止，不要覆蓋。
+我做好了一個網頁 catalog/index.html，
+想用 Wrangler 把它放到 Cloudflare，請幫我準備並安裝。
 
-1. 建立 catalog/web 和 catalog/web/public 資料夾。
-2. 把 catalog/index.html 和它用到的圖片、CSS 檔
-   移到 catalog/web/public。
-3. 建立 catalog/web/package.json：
-   - name 是 catalog-web，private 是 true
-   - 指令 dev 執行 wrangler dev
-   - 指令 deploy 執行 wrangler deploy
-   - devDependencies 只有 wrangler，版本 4.176.0
-   - 最上方加一個名稱是 "//" 的欄位，內容是文字陣列，
-     用繁體中文說明這個檔案、wrangler 套件
-     和兩個指令的用途。不要使用一般的 // 註解。
-4. 建立 catalog/web/.gitignore，內容是這四行：
-   node_modules/
-   .wrangler/
-   .dev.vars*
-   .env*
-5. 執行 node -v，確認版本是 22 以上，
-   不符合就停止，請我先更新 Node.js。
-6. 在 catalog/web 執行 npm install，
-   再執行 npx wrangler --version。
+動手之前，請先看一下：
+- 找不到 catalog/index.html，就先停下來告訴我
+- 已經有 catalog/web/package.json，也先停下來，
+  不要蓋掉它
 
-每個指令執行前，先用一句話說明它的用途。
-完成後告訴我安裝了哪個套件、它的功能，以及版本號。
-在 Windows 被 PowerShell 擋下時，改用 cmd /c 執行。
-不要全域安裝，不要安裝其他套件，
-不要執行 npm audit fix，不要登入或部署。
+請先整理資料夾：
+- 建立 catalog/web，裡面再建一個 public
+- 把 index.html 和它用到的圖片、CSS 檔搬進 public
+
+再幫我在 catalog/web 建立 package.json：
+- 專案名稱叫 catalog-web，private 設為 true
+- 只需要一個套件 wrangler，放在 devDependencies，
+  版本固定用 4.176.0
+- 我想用 npm run dev 在電腦看網站，
+  它會執行 wrangler dev
+- 我想用 npm run deploy 部署網站，
+  它會執行 wrangler deploy
+
+請在 package.json 最上面加一個叫 "//" 的欄位，
+裡面用繁體中文一句一句說明：
+這個檔案、wrangler 套件和兩個指令各是做什麼的。
+JSON 檔不能用一般的 // 註解，所以要寫成欄位。
+
+另外在同一個資料夾建立 .gitignore，寫這四行，
+避免把套件和密碼檔上傳到 GitHub：
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+
+檔案準備好後，請幫我：
+1. 用 node -v 看 Node.js 是不是 22 以上，
+   太舊就先停下來，提醒我更新
+2. 執行 npm install 安裝
+3. 用 npx wrangler --version 確認裝好了
+
+我是初學者，每執行一個指令前，
+請先用一句話告訴我它在做什麼。
+裝好後，告訴我裝了什麼套件、它能做什麼、是哪一版。
+
+有幾件事請不要做：
+- 不要全域安裝，也不要多裝其他套件
+- 不要執行 npm audit fix
+- 不要登入 Cloudflare，也不要部署
+- 不要建立 Wrangler 的設定檔，下一步再做
+
+如果 Windows 的 PowerShell 擋下指令，
+請改用 cmd /c 執行。
 ```
 
 **自己核對**　先打開 `catalog/web`，檢查檔案：

@@ -158,7 +158,7 @@ GitHub 的程式碼區塊不會自動換行，過長的行只能左右捲動。�
 
 ## 程式碼慣例
 - 安裝套件一律用 AI 提示詞建立 `package.json` 並安裝，不可要求學生下載 zip 才能安裝；zip 只放教材的程式碼。提示詞前說明套件的功能，安裝後用 `npm ls --depth=0` 檢查。`package.json` 用 `"//"` 欄位寫繁體中文註解
-- `wrangler.jsonc` 用口語化的提示詞建立，像跟同事說明需求，並請 AI 每項加上繁體中文註解。提示詞後列出完整內容與逐項檢查，再用 `npx wrangler deploy --dry-run` 試跑
+- 安裝套件與建立 `wrangler.jsonc` 都用口語化的提示詞，像跟同事說明需求，版本號、指令和名稱仍要寫清楚，並請 AI 每項加上繁體中文註解。提示詞後列出完整內容與逐項檢查，再用 `npx wrangler deploy --dry-run` 試跑
 - Worker 機密使用 Secrets，本機 .dev.vars 不入版控。Apps Script 金鑰一律存在指令碼屬性（`PropertiesService`），不可寫在程式碼或前端
 - 程式碼附繁體中文註解；試算表採批次讀寫
 - 範例資料中「會過期」的日期（活動日期、觸發時間）一律依執行當天推算，不寫死特定日期
