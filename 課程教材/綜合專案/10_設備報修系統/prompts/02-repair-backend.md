@@ -7,54 +7,94 @@
 ## 報修規則
 
 ```text
-我有一個 Google Apps Script 專案，試算表有兩張工作表：
+公司設備壞了，同事都用口頭或訊息跟總務說，
+常常漏掉或重複報修。我想用試算表做一個報修系統，
+請幫我用 Google Apps Script 寫規則的部分。
+
+我有兩張工作表：
 「設備」：編號 | 名稱 | 地點 | 可報修 | 保管人
 「報修」：編號 | 報修時間 | 設備編號 | 設備名稱 | 地點 | 問題 |
 姓名 | Email | LINE userId | 狀態 | 處理說明 | 更新時間 | 已提醒
-請寫報修服務：
-1. createTicket({ equipmentId, problem, name, email, userId })
-   - 只接受「可報修」是「是」的設備
-   - 問題 2 到 200 字，姓名 1 到 30 字，開頭不能是 = + - @
-   - 用 LockService，同一台設備只能有一筆
-     「待處理」或「處理中」的報修
-   - 編號從 F001 起依序產生
-   - 釋放鎖之前呼叫 SpreadsheetApp.flush()
-   - 釋放鎖之後再寄確認信，寄信失敗不影響報修成功
-2. queryTicket(編號, email)：兩者都正確才回傳，
-   錯誤訊息不要說是哪一項錯
-3. cancelTicket(編號, { email 或 userId })：
-   核對身分，只有「待處理」可以取消
-4. updateTicket(編號, 狀態, 處理說明)：
-   改成「已完成」一定要有處理說明，結案後不能再改
-5. 回傳給報修人的資料不可以包含 Email 和 LINE userId
-時間一律存成 yyyy-MM-dd HH:mm 的文字。
+
+請幫我寫這四個函式：
+
+1. 報修 createTicket({ equipmentId, problem,
+   name, email, userId })
+   - 「可報修」是「是」的設備才能報修
+   - 問題要 2 到 200 字，姓名 1 到 30 字，
+     開頭不能是 = + - @，免得被當成公式
+   - 同一台設備如果還有「待處理」或「處理中」的報修，
+     就不能再報修
+   - 編號從 F001 開始，一筆一筆往下編
+   - 可能有兩個人同時送出，請用 LockService 排隊，
+     放開鎖之前先呼叫 SpreadsheetApp.flush()
+   - 確認信等放開鎖之後再寄，
+     信寄不出去，報修還是算成功
+2. 查進度 queryTicket(編號, email)
+   - 兩個都對才能看，
+     錯的時候不要說是哪一個錯
+3. 取消 cancelTicket(編號, { email 或 userId })
+   - 要確認是本人，而且只有「待處理」可以取消
+4. 更新進度 updateTicket(編號, 狀態, 處理說明)
+   - 改成「已完成」一定要寫處理說明
+   - 結案後就不能再改
+
+還有兩件事請注意：
+- 回傳給報修人的資料，
+  不能有 Email 和 LINE userId
+- 時間都存成 yyyy-MM-dd HH:mm 的文字
+
 請加上繁體中文註解。
 ```
 
 ## 應用程式介面（API）
 
 ```text
-請寫 doGet 和 doPost：
-- GET ?action=equipment：任何人都能用，只回傳編號、名稱、地點，
-  不要回傳保管人
-- POST { key, action, ... }：key 要和指令碼屬性 API_KEY 相同，
-  action 有 create、query、cancel、list、update、stats
-- POST 內容有 destination 和 events 時是 LINE 的事件，
-  交給現有的 handleLineWebhook(body)
-- 成功回傳 { ok: true, data }，失敗回傳 { ok: false, error }
-- create 只取需要的欄位，不要接受網頁傳來的 userId
+報修的規則寫好了，我想讓網頁和 LINE 也能使用。
+請幫我寫 doGet 和 doPost。
+
+誰都可以看的：
+- GET ?action=equipment 回傳設備的編號、名稱、地點，
+  不要讓外面的人看到保管人
+
+要有金鑰才能用的：
+- POST { key, action, ... }，
+  key 要和指令碼屬性 API_KEY 一樣
+- action 有 create、query、cancel、
+  list、update、stats
+
+LINE 傳來的：
+- POST 的內容有 destination 和 events，
+  就交給現成的 handleLineWebhook(body)
+
+請注意：
+- 成功回傳 { ok: true, data }，
+  失敗回傳 { ok: false, error }
+- create 只拿需要的欄位，
+  就算網頁傳了 userId 也不要收，免得有人冒充
+
+請加上繁體中文註解。
 ```
 
 ## 通知
 
 ```text
-請寫：
-1. notifyReporter_(報修)：狀態改變時通知報修人。
-   有 LINE userId 用 linePush，沒有就寄 Email，
-   回傳使用的方式。失敗時記錄錯誤，不影響狀態更新
-2. remindOverdue()：找出滿 3 天未結案、還沒提醒過的報修，
-   合併成一封信寄給總務，寄出後在「已提醒」寫入日期
-3. dailySummary()：每天寄出未結案的清單和數量
-4. setupTriggers10()：每天 8 點彙整、9 點提醒，
-   重複執行不會安裝兩次
+同事報修後常常來問「修好了沒」，
+總務也會忘記還沒處理的報修。
+我想讓系統自動通知，請幫我寫：
+
+1. notifyReporter_(報修)：狀態改變時告訴報修人
+   - 有綁定 LINE 就用 linePush，沒有就寄 Email
+   - 回傳這次用的是哪一種方式
+   - 通知失敗就記錄錯誤，
+     不要影響已經更新好的狀態
+2. remindOverdue()：提醒總務
+   - 找出滿 3 天還沒結案、也還沒提醒過的報修
+   - 合成一封信寄出，再到「已提醒」填上日期
+3. dailySummary()：每天寄出還沒結案的清單和筆數
+4. setupTriggers10()：
+   - 每天 8 點寄彙整，9 點寄提醒
+   - 執行很多次，也不會重複安裝
+
+請加上繁體中文註解。
 ```

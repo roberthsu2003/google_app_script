@@ -206,10 +206,16 @@ Wrangler 裝好了，但它還不知道入口叫什麼名字、程式放在哪�
 **練習提示詞**　這段提示詞請 AI 工具說明測試內容。只看回答，不改檔。
 
 ```text
-閱讀 lunch/worker/test/worker.test.js 和 src/index.js，
-列出第一個測試中三次請求的狀態碼，以及有沒有轉送。
-說明 Worker 用什麼判斷訊息來自 LINE。
-不要讀取機密、改檔或部署。
+我想知道 Worker 怎麼擋下假的 LINE 訊息。
+請看 lunch/worker 裡的 test/worker.test.js
+和 src/index.js，用簡單的話告訴我：
+
+1. 第一個測試送了三次請求，
+   每次的狀態碼是多少？有沒有轉送出去？
+2. Worker 是看什麼，知道訊息真的來自 LINE？
+
+只要說明就好，不要打開存放密碼的檔案，
+也不要改檔案或部署。
 ```
 
 **自己核對**　對照測試中的 `assert.equal`。

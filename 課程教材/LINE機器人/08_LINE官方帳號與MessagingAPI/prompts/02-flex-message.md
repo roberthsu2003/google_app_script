@@ -7,25 +7,39 @@
 3. 右上角「View as JSON」複製 JavaScript 物件表示法（JSON）
 4. 請人工智慧（AI）改成函式：
 
-```
-下面是我在 LINE Flex Message Simulator 設計的卡片 JSON。
-請把它改成 Google Apps Script 函式 menuBubble(m)，
-其中的文字改用便當物件 m 的欄位（代號、品名、說明、價格），
-說明是空的時候顯示「（尚無說明）」，避免出現空字串（LINE 不允許空的 text）。
+```text
+我在 LINE 的 Flex Message Simulator
+設計好一張便當卡片，JSON 貼在最下面。
+
+請幫我改成 Google Apps Script 的函式
+menuBubble(m)，m 是一個便當，
+欄位有代號、品名、說明、價格。
+卡片上的文字，請換成這個便當的資料。
+
+有些便當沒有寫說明，請顯示「（尚無說明）」，
+因為 LINE 不允許空白的文字。
 
 【貼上 JSON】
 ```
 
 ## 方法 2：直接描述
 
-```
-請用 LINE Flex Message 設計一張【用途，例如：訂餐成功通知】卡片，
-回傳 Google Apps Script 的物件：
-- 頂部：【顏色】底色、白字標題「【標題】」
-- 內容：【列出要顯示的欄位】
-- 底部：一個按鈕「【文字】」，按下後【傳出文字 / 開啟網址】
-altText 要有意義的文字。
-請遵守 Flex Message 的規則（按鈕文字最多 20 字、text 不能是空字串）。
+```text
+我想做一張 LINE 卡片（Flex Message），
+用來【用途，例如：通知同事訂餐成功】。
+
+我想像的樣子是：
+- 最上面是【顏色】底色，白字寫「【標題】」
+- 中間顯示【要顯示的欄位】
+- 最下面有一個按鈕「【按鈕文字】」，
+  按下去會【傳出文字／開啟網址】
+
+請幫我寫成 Google Apps Script 的物件，
+並注意 LINE 的規定：
+- 按鈕文字最多 20 個字
+- 每個文字都不能是空白
+- altText 要寫有意義的話，
+  通知列和聊天列表會顯示它
 ```
 
 > 💡 Flex Message 出錯時，LINE 會回傳 400 錯誤，訊息中會指出哪個欄位有問題。把錯誤訊息貼給 AI 修正。

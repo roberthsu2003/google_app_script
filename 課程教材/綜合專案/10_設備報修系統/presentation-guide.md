@@ -26,13 +26,20 @@
 
 可以直接修改課程首頁的架構圖，或請 AI 幫你畫：
 
-```
-請用一個 SVG 檔畫出我的系統架構圖，文字用繁體中文，不要重疊：
-- 前端：【報修網頁、管理頁】
-- 後端：Google Apps Script Web App
-- 資料：Google 試算表（【列出工作表】）
-- 外部服務：Gemini API、LINE Messaging API、Gmail
-- 標示資料流向，以及哪些請求需要 API 金鑰
+```text
+我要向主管介紹這套系統，想要一張看得懂的架構圖。
+請幫我畫成一個 SVG 檔，文字用繁體中文。
+
+圖上要有這些：
+- 同事看到的：【報修網頁、管理頁、LINE】
+- 中間轉送與保管金鑰的：Cloudflare Worker
+- 處理規則的：Google Apps Script
+- 放資料的：Google 試算表（【列出工作表】）、D1
+- 其他服務：Gemini API、LINE Messaging API、Gmail
+
+請用箭頭畫出資料怎麼走，
+並標出哪些地方需要金鑰，但不要寫出金鑰的內容。
+文字和線條不要重疊。
 ```
 
 ## 作品集整理

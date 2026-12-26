@@ -5,47 +5,72 @@
 
 ## 第 1 步：用模擬資料做鸚鵡機器人
 
-```
-我要在 Google Apps Script 編輯器用假資料練習 LINE 事件。
-專案已有 lineReply；replyToken 為 TEST 時會把回覆印在執行記錄。
-1. 寫一個接收事件物件的函式，從文字事件讀取 message.text，
-   再用 lineReply 回覆同一句話。
-2. 寫一個模擬函式，用 TEST 和文字「菜單」測試，執行記錄應印出相同文字。
-3. 保留原本的 doPost 與教學直連開關，練習使用模擬函式。
+```text
+我剛開始學 LINE 機器人，想先不用手機，
+在 Google Apps Script 編輯器裡做一個鸚鵡機器人：
+我說什麼，它就回什麼。
+
+專案裡已經有 lineReply。
+replyToken 是 TEST 的時候，它不會真的傳出去，
+只會把回覆印在執行記錄。
+
+請幫我寫兩個函式：
+1. 收到文字事件時，拿出 message.text，
+   再用 lineReply 回一樣的話
+2. 測試用的函式：用 TEST 假裝有人傳「菜單」，
+   執行記錄要印出「菜單」
+
+原本的 doPost 和教學直連的開關都不要動。
 請加上繁體中文註解。
 ```
 
 ## 第 2 步：指令與卡片
 
-```
-我已經有這些函式：
-- lineReply(replyToken, messages)
-- listMenu()：回傳今天供應的便當陣列，
-  欄位有 代號、品名、價格、供應、說明
-- placeOrder(userId, 代號, 數量)：訂餐，回傳 { ok, message }
-請寫 handleTextMessage(event, text)：
-- 「菜單」：用 Flex Message carousel 卡片顯示（最多 12 張），
-  每張卡片有代號、品名、說明、價格，
-  以及一個「訂 1 份」按鈕（message action，傳出「訂 代號 1」）
-- 「訂 代號 數量」：例如「訂 A 2」，沒寫數量就是 1 份，
-  呼叫 placeOrder 並回覆 message
-- 其他文字：回覆使用說明，並附上快速回覆（quickReply）按鈕
+```text
+我想做一個訂便當機器人，
+同事在 LINE 打字或按按鈕就能訂餐。
+
+這些函式已經寫好了，請直接拿來用：
+- lineReply(replyToken, messages)：回覆訊息
+- listMenu()：回傳今天供應的便當，
+  欄位有代號、品名、價格、供應、說明
+- placeOrder(userId, 代號, 數量)：訂餐，
+  回傳 { ok, message }
+
+請幫我寫 handleTextMessage(event, text)：
+- 傳「菜單」：用可以左右滑的卡片顯示便當
+  （Flex Message carousel，最多 12 張）。
+  每張有代號、品名、說明和價格，
+  還有「訂 1 份」按鈕，按下去就傳出「訂 代號 1」
+- 傳「訂 A 2」：用 placeOrder 訂餐，再回覆 message。
+  沒寫數量就當作 1 份
+- 傳其他文字：告訴他可以怎麼用，
+  並附上快速回覆（quickReply）按鈕
+
 請加上繁體中文註解。
 ```
 
 ## 第 3 步：使用者名單與推播
 
-```
-請新增：
-1. 收到 follow 事件時，
-   把 userId 與 LINE 顯示名稱（GET /v2/bot/profile/{userId}）記錄到「使用者」工作表，
-   並回覆歡迎訊息
-2. unfollow 事件時，把狀態改成「已封鎖」
-3. 「訂閱」「取消訂閱」指令，更新使用者的訂閱欄位
-4. remindNotOrdered()：用 push API 提醒「已訂閱、今天還沒訂便當」的人，
-   同一天只提醒一次，超過截止時間就不提醒
-5. previewLunchReminder()：只列出會提醒的名單，不推播
-請說明 reply 與 push 在費用上的差別。
+```text
+常常有人忘記訂便當，我想讓機器人提醒他們，
+但不能打擾到沒有訂閱的人。
+
+請幫我加上這些功能：
+1. 有人加好友（follow）時，
+   把 userId 和 LINE 顯示名稱記到「使用者」工作表，
+   再傳歡迎訊息。
+   名稱用 GET /v2/bot/profile/{userId} 查詢
+2. 有人封鎖（unfollow）時，狀態改成「已封鎖」
+3. 傳「訂閱」或「取消訂閱」，就更新他的訂閱欄位
+4. remindNotOrdered()：
+   推播給「有訂閱、今天還沒訂便當」的人。
+   同一天只提醒一次，過了截止時間就不提醒
+5. previewLunchReminder()：
+   先列出會提醒誰，不要真的推播
+
+最後請告訴我，回覆（reply）和推播（push）
+在費用上有什麼差別。
 ```
 
 📄 參考答案：[`code/`](../code/README.md) 資料夾
