@@ -68,6 +68,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 |---|------|---------|
 | ☐ | 🆕 用未登入 GitHub 的瀏覽器下載 `gas-course.zip`、`unit02-01.zip` 和 `event-web.zip`，在 Windows 和 Mac 各解壓縮一次 | 按連結直接下載；各得到一個同名資料夾，打開就是檔案，`event-web` 含 `.gitignore` |
 | ☐ | 依 clasp 教學第 01 章準備 `gas-course` | 有 `package.json`、`AGENTS.md`、`scripts/new-project.js` |
+| ☐ | 🆕🔍 依 clasp 教學第 02 章，用課堂的每一種 AI 工具開啟 `gas-course`，貼上安裝提示詞 | AI 說得出不能自行 push；執行指令前會詢問；回報 clasp 版本是 3 開頭。Windows 另外確認內建終端機能執行 `npx` |
 | ☐ | 🔍 在課堂使用的 AI 工具設定「終端機指令需要確認」 | 記下各工具實際的設定名稱，上課時說明 |
 | ☐ | 🔍 問人工智慧（AI）「你在這個資料夾要遵守哪些規則」 | 回答包含 `AGENTS.md` 的規則（不能自行 push 等） |
 | ☐ | `npm install` | 安裝成功，出現 `node_modules` |

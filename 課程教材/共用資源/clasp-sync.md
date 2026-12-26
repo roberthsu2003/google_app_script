@@ -23,7 +23,7 @@
 | 順序 | 章節 | 完成後 |
 | :---: | --- | --- |
 | 1 | [準備電腦與資料夾](./clasp/01_準備電腦與資料夾.md) | 「文件」裡有 `gas-course` |
-| 2 | [安裝 clasp](./clasp/02_安裝clasp.md) | `gas-course` 裡多了 `node_modules` |
+| 2 | [用 AI 工具安裝 clasp](./clasp/02_安裝clasp.md) | AI 工具能開啟 `gas-course`，並回報 clasp 版本號 |
 | 3 | [建立用戶端並登入](./clasp/03_建立用戶端並登入.md) | 終端機（Terminal）顯示你的課程信箱 |
 | 4 | [第一次下載與上傳](./clasp/04_第一次下載與上傳.md) | 線上的程式多了 `sayHello`，而且可以執行 |
 
