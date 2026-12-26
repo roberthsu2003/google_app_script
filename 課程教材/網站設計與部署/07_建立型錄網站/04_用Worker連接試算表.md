@@ -25,31 +25,54 @@
 
 1. 先把 `web/public/index.html` 複製一份到 `catalog` 備份，命名為 `index-static.html`。
 2. 把 `unit07-04.zip` 解壓縮，將裡面的 `src` 資料夾放進 `catalog/web`。
-3. 打開 `wrangler.jsonc`，換成下列內容。新增的是 `main` 和 `run_worker_first`：
+3. 告訴 Wrangler 有 Worker 了。把下列提示詞（Prompt）貼到人工智慧（AI）工具：
 
-   ```json
+   ```text
+   我在 catalog/web/src 放了 Worker 程式 index.js，
+   請幫我更新 wrangler.jsonc，讓 Wrangler 知道它。
+
+   我的需求是：
+   - 用 main 指定 Worker 程式在 src/index.js
+   - 網址是 /api/ 開頭的，都先交給 Worker 處理，
+     請在 assets 裡用 run_worker_first 設定 "/api/*"
+   - 其他網址照舊，直接顯示 public 裡的網頁
+
+   原本的設定和註解都要留著，網站的名字也不要改。
+   新加的兩項，請各寫一句繁體中文註解。
+   還沒有資料庫，先不要加其他設定。
+   只改這個檔案，不要部署。
+   ```
+
+   打開 `wrangler.jsonc` 和下面比對。註解的文字和順序可以不同，第 02 章改過 `name` 的人保留自己的名稱：
+
+   ```jsonc
    {
+     // 讓編輯器提示有哪些設定可以用
      "$schema": "./node_modules/wrangler/config-schema.json",
+     // 網站的名字，會出現在網址裡
      "name": "catalog-web",
+     // Cloudflare 依這個日期的規則執行
      "compatibility_date": "2026-10-01",
+     // Worker 程式的位置（本章新增）
      "main": "src/index.js",
      "assets": {
+       // 要公開的資料夾
        "directory": "./public",
+       // /api/ 開頭的網址先交給 Worker（本章新增）
        "run_worker_first": ["/api/*"]
      }
    }
    ```
 
-   第 02 章改過 `name` 的人，保留自己的名稱。
+   - [ ] `main` 在最外層，不在 `assets` 裡面
+   - [ ] `run_worker_first` 在 `assets` 裡面，和 `directory` 同一層
+   - [ ] 第 02 章的四項設定都還在
 
-   | 設定 | 用途 |
-   | --- | --- |
-   | `main` | Worker 程式的位置 |
-   | `run_worker_first` | `/api/` 開頭的網址都交給 Worker |
+   最後在 `catalog/web` 執行 `npx wrangler deploy --dry-run` 試跑，不會真的部署。看到 `--dry-run: exiting now.` 就是設定正確。黃色的 `WARNING` 可以略過。
 
 4. 請 AI 把寫在網頁裡的商品，換成向 Worker 讀取。
 
-**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具只改資料來源，保留你的外觀。
+**練習提示詞**　這段提示詞請 AI 工具只改資料來源，保留你的外觀。
 
 ```text
 只修改 catalog/web/public/index.html，保留外觀和搜尋功能。
