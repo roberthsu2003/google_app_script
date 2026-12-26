@@ -77,7 +77,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | `npm run new -- unit01 "指令碼ID"` | `unit01` 有 `.clasp.json`（含 `scriptExtensions`）、`appsscript.json`、`程式碼.gs`，**沒有** `.js` |
 | ☐ | 貼編輯器網址代替指令碼 ID 再建一次（另一個資料夾名稱） | 一樣成功 |
 | ☐ | 對已有檔案的資料夾再執行一次 | 顯示「已經有檔案」，不會覆蓋 |
-| ☐ | clasp 教學第 05 章：AI 新增 `sayHello`，自己 `npx clasp push` | AI 沒有自己 push；線上看得到 `sayHello` |
+| ☐ | clasp 教學第 05 章：AI 新增 `sayHello.gs`，自己 `npx clasp push` | AI 只新增這個檔案，沒有自己 push；線上看得到 `sayHello.gs` |
 | ☐ | 在線上編輯器改一行 → 本機 `npx clasp pull` | 改動下載成 `.gs`，沒有多出 `.js` |
 | ☐ | 🆕🔍 單元 02～09、11 各章「把規則加進 AGENTS.md」的提示詞 | 只在最後新增規則，沒有改到其他內容；開新對話提問，回答符合教材 |
 | ☐ | 單元 02：依 clasp 教學第 06 章建立 `unit02` 並 push | 線上有 5 個課程檔案，加上原本的「程式碼」 |

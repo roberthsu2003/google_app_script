@@ -26,7 +26,7 @@
 | 2 | [用 AI 工具安裝 clasp](./clasp/02_安裝clasp.md) | `gas-course` 裡有自己建立的 `package.json`，AI 回報 clasp 版本號 |
 | 3 | [建立 AGENTS.md](./clasp/03_建立AGENTS_md.md) | AI 說得出要遵守的規則，而且不會自己上傳 |
 | 4 | [建立用戶端並登入](./clasp/04_建立用戶端並登入.md) | 終端機（Terminal）顯示你的課程信箱 |
-| 5 | [第一次下載與上傳](./clasp/05_第一次下載與上傳.md) | 線上的程式多了 `sayHello`，而且可以執行 |
+| 5 | [第一次下載與上傳](./clasp/05_第一次下載與上傳.md) | 線上的專案多了 `sayHello.gs`，而且可以執行 |
 
 ## 需要時再看
 
