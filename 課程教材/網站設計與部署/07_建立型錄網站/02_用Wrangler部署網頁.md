@@ -137,30 +137,66 @@ npx wrangler --version
 
 **建立 Wrangler 的設定檔**
 
-**練習提示詞**　這段提示詞請 AI 工具建立設定檔，告訴 Wrangler 網站的名稱和位置。
+Wrangler 裝好了，但它還不知道網站叫什麼名字、網頁放在哪裡。把這些事寫進 `wrangler.jsonc`，它就會照著做。這種檔案可以直接用 `//` 寫註解。
+
+**練習提示詞**　像跟同事說話一樣，把需要的設定告訴 AI。
 
 ```text
-請建立 catalog/web/wrangler.jsonc，內容如下，不要增加其他設定：
+我已經在 catalog/web 裝好 Wrangler 了，
+請幫我建立它的設定檔 wrangler.jsonc。
+
+我的需求是：
+- 網站的名字叫 catalog-web
+- 要公開的網頁都放在 public 資料夾
+- Cloudflare 的規則日期用 2026-10-01
+- 讓編輯器能提示有哪些設定可以用，
+  設定說明在 node_modules/wrangler/config-schema.json
+
+這次只有網頁，還沒有 Worker 程式和資料庫，
+所以先不要加其他設定。
+請在每一項上面，用繁體中文寫一句註解，
+讓我看得懂它是做什麼的。
+
+先幫我建立檔案就好，不要部署。
+```
+
+**自己核對**　打開 `catalog/web/wrangler.jsonc`，和下面比對。註解的文字和設定的順序可以不同，設定的名稱和值要相同。
+
+```jsonc
 {
+  // 讓編輯器提示有哪些設定可以用
   "$schema": "./node_modules/wrangler/config-schema.json",
+  // 網站的名字，會出現在網址裡
   "name": "catalog-web",
+  // Cloudflare 依這個日期的規則執行，避免日後更新影響網站
   "compatibility_date": "2026-10-01",
+  // 要公開的資料夾
   "assets": {
     "directory": "./public"
   }
 }
-建立後，用初學者聽得懂的方式說明每一項的用途。
-不要執行部署。
 ```
 
-**自己核對**　`web` 裡多了 `wrangler.jsonc`，內容和提示詞相同。想自己建立時，把大括號的內容貼到新檔案再存檔。
+一項一項檢查：
 
-| 設定 | 用途 |
-| --- | --- |
-| `$schema` | 讓編輯器提示有哪些設定可用 |
-| `name` | 網站名稱，會出現在網址裡 |
-| `compatibility_date` | Cloudflare 依這個日期的規則執行，避免日後更新影響網站 |
-| `assets.directory` | 要公開的資料夾 |
+- [ ] 檔案在 `catalog/web`，和 `package.json` 放在一起，不在 `public` 裡
+- [ ] `name` 是 `catalog-web`
+- [ ] `directory` 是 `./public`
+- [ ] 沒有 `main`，也沒有 `d1_databases`，後面的章節才會加入
+
+再請 Wrangler 幫你檢查一次。在 `catalog/web` 執行：
+
+```sh
+npx wrangler deploy --dry-run
+```
+
+`--dry-run` 是試跑，不會真的把網站放到網路上。
+
+✅ **檢查**　最後一行是 `--dry-run: exiting now.`，而且沒有 `ERROR`。
+
+> 畫面可能出現黃色的 `WARNING`，建議改用另一個工具 `cf`，或提示有新版本。這不是錯誤，課程使用 Wrangler，不用安裝或更新。
+
+結果不一樣時，告訴 AI：「我的 `wrangler.jsonc` 和講義不同」，貼上講義的內容，請它修正。也可以直接把上面的內容貼進檔案，再存檔。
 
 <a id="area-3"></a>
 
