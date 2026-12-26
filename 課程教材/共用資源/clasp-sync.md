@@ -2,7 +2,9 @@
 
 # 用人工智慧（AI）工具 + clasp 管理 Apps Script 專案
 
-單元 01 用複製貼上，把程式放進 Apps Script。檔案變多後，這樣做很容易漏掉。單元 02 起改用 clasp，它是 Google 提供的工具，能把程式下載到電腦，改好後用一個指令上傳。
+單元 01 用複製貼上，把程式放進 Apps Script。檔案變多後，這樣做很容易漏掉。
+
+單元 02 起改用 clasp，它是 Google 提供的工具，能把程式下載到電腦，改好後用一個指令上傳。
 
 ![AI 修改電腦上的檔案，檢查後用 clasp push 上傳，用 clasp pull 下載線上版本](./diagrams/clasp-flow.svg)
 
