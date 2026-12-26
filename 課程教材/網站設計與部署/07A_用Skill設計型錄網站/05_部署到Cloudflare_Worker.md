@@ -20,11 +20,17 @@
 **練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具說明部署前後的檢查，以及兩個指令的差別。只看回答，還不要部署。
 
 ```text
-網站的本機版本已改好。
-請說明只修改 public/index.html 時，
-部署到 Cloudflare Worker 前後各要檢查什麼。
-說明 clasp push 與 wrangler deploy 分別更新哪個服務。
-先在對話中回答，不改檔、不執行指令。
+我在自己的電腦改好了型錄的外觀，
+只改了 public/index.html 這個檔案。
+接下來要部署到 Cloudflare，讓客戶看到新的畫面。
+
+請告訴我：
+1. 部署前，我要先檢查什麼
+2. 部署後，我要再檢查什麼
+3. clasp push 和 wrangler deploy
+   分別會更新哪裡，我這次需要用哪一個
+
+在對話裡回答就好，不要改檔案，也不要執行指令。
 ```
 
 **自己核對**　`clasp push` 更新 Apps Script，`wrangler deploy` 更新網站與 Worker。這次只改網頁，不需要執行 `clasp push`。
