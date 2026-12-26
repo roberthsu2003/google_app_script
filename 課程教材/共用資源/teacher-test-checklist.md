@@ -66,6 +66,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
+| ☐ | 🆕 用未登入 GitHub 的瀏覽器，從 clasp 教學第 01 章下載 ZIP，在 Windows 和 Mac 各解壓縮一次 | 直接下載；中文資料夾名稱正常，第一層是「課程教材」和 `skills` |
 | ☐ | 依 clasp 教學第 01 章準備 `gas-course` | 有 `package.json`、`AGENTS.md`、`scripts/new-project.js` |
 | ☐ | 🔍 在課堂使用的 AI 工具設定「終端機指令需要確認」 | 記下各工具實際的設定名稱，上課時說明 |
 | ☐ | 🔍 問人工智慧（AI）「你在這個資料夾要遵守哪些規則」 | 回答包含 `AGENTS.md` 的規則（不能自行 push 等） |

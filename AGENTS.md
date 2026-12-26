@@ -22,6 +22,7 @@
 - `課程教材/<部>/<編號_單元>/README.md` 是單元入口，標題下方放一行麵包屑「課程總覽 › 部 › 單元」，只有課程總覽可點選。單元須涵蓋核心觀念、實作、課堂練習、常見問題與自我檢核。課後練習只在自我檢核下方放一行連結。
 - 單元資料夾下的 `prompts/`、`code/`、`exercises/` 分別存放提示詞、參考程式碼（`.gs`）與課後練習。
 - `課程教材/共用資源/` 存放共用圖解、提示詞指南、JavaScript 觀念速查、除錯指南、名詞解釋、`clasp-starter` 與 `event-web` 範本。
+- 學生下載的是 `課程教材/共用資源/downloads/gas-course-files.zip`，不是整個 repo。內含 `.gs`、`.html`、`clasp-starter`、`event-web`、單元 07A 的 `examples/` 與 `skills/`，不含教材文章與圖片。新增或修改這些檔案後，執行 `python3 scripts/build-student-zip.py` 重新打包；新檔案要先 `git add` 才會收進去。教材要學生複製的檔案都必須在 zip 裡。
 - `skills/` 存放可複製到 `gas-course/.agents/skills/` 的 Skill。`event-web-design` 規範活動網站的修改範圍，`design_md` 協助產生設計規範。
 
 ## 教學文件撰寫與設計規範

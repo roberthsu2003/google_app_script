@@ -1,6 +1,7 @@
 """在專案根目錄執行 python3 scripts/check-course.py，無須安裝套件。"""
 from pathlib import Path
 import re
+import runpy
 import sys
 from urllib.parse import unquote
 from xml.etree import ElementTree
@@ -113,6 +114,10 @@ for path in images:
     first = next(child for child in svg if child.tag.split('}')[-1] not in ('title', 'desc', 'defs'))
     check(first.tag.endswith('}rect') and first.get('fill') not in (None, 'none', 'transparent'),
           path, '底層缺少背景矩形')
+
+student_zip = runpy.run_path(str(root / 'scripts/build-student-zip.py'))
+check(student_zip['packed_files']() == student_zip['student_files'](), student_zip['OUTPUT'],
+      '和教材的檔案不同，請執行 python3 scripts/build-student-zip.py')
 
 print(f'{len(docs)} 份文件、{chapters} 章、{links} 個本機連結、{len(images)} 張圖')
 print(f'練習提示詞 {examples} 章、除錯提示詞 {diagnostics} 章、課堂練習 {exercises} 題')
