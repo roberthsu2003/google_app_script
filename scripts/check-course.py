@@ -122,6 +122,13 @@ page = root / '課程教材/共用資源/clasp/02_安裝clasp.md'
 check(json.loads(re.search(r'```json\n(.+?)\n```', docs[page], re.S)[1])
       == json.loads((starter / 'package.json').read_text(encoding='utf-8')), page, 'package.json 和完成版不同')
 
+# 章節請 AI 建立的 package.json，要和參考程式一致。
+for page, name in (('LINE機器人/08_LINE官方帳號與MessagingAPI/04_用Wrangler部署LINE入口.md', 'code/worker'),
+                   ('綜合專案/10_設備報修系統/03_做出報修網頁.md', 'code/web')):
+    page = root / '課程教材' / page
+    check(json.loads(re.search(r'```json\n(.+?)\n```', docs[page], re.S)[1])
+          == json.loads((page.parent / name / 'package.json').read_text(encoding='utf-8')), page, 'package.json 和參考程式不同')
+
 
 def rules(text):
     return {re.sub(r'\s', '', r) for r in re.findall(r'^ *- (.+(?:\n +[^-\s`#].*)*)', text, re.M)}

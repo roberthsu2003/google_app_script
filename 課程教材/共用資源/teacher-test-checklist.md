@@ -71,7 +71,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
-| ☐ | 🆕 用未登入 GitHub 的瀏覽器下載 `gas-course.zip`、`unit02-01.zip` 和 `unit10-03.zip`，在 Windows 和 Mac 各解壓縮一次 | 按連結直接下載；`gas-course.zip` 裡有一層 `gas-course` 資料夾，其他兩個解壓縮後得到同名資料夾；`unit10-03` 裡有一層 `web`，含 `.gitignore` |
+| ☐ | 🆕 用未登入 GitHub 的瀏覽器下載 `gas-course.zip`、`unit02-01.zip` 和 `unit10-03.zip`，在 Windows 和 Mac 各解壓縮一次 | 按連結直接下載；`gas-course.zip` 裡有一層 `gas-course` 資料夾，其他兩個解壓縮後得到同名資料夾；`unit10-03` 裡有 `src`、`public`、`migrations`、`test` |
 | ☐ | 依 clasp 教學第 01 章準備 `gas-course` | 只有 `scripts/new-project.js` 和 `.gitignore`，沒有 `package.json`、`AGENTS.md` |
 | ☐ | 🆕🔍 依 clasp 教學第 02 章，用課堂的每一種 AI 工具開啟 `gas-course`，依提示詞建立 `package.json` 並安裝 | 內容和教材相同；執行指令前會詢問；回報 clasp 版本是 3 開頭。Windows 另外確認內建終端機能執行 `npx` |
 | ☐ | 🔍 在課堂使用的 AI 工具設定「終端機指令需要確認」 | 記下各工具實際的設定名稱，上課時說明 |
@@ -339,7 +339,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 🆕 產生今日統計 | A 5 份 550、B 2 份 200、合計 7 份 750 |
 | ☐ | 🆕 截止時間改成已過去的時間再模擬訂餐 | 顯示已截止，訂單沒有改變；試算表沒有把時間轉成日期格式 |
 | ☐ | 🆕 第 03 章加入三列假帳號 → 預覽提醒名單 | 只有測試丁 |
-| ☐ | 🆕🔍 `lunch/worker` 執行 `npm ci`、`npm test`、`npm run deploy` | pass 3；網址顯示「LINE 入口運作中」 |
+| ☐ | 🆕🔍 用提示詞在 `lunch/worker` 安裝 Wrangler，放入 `src` 和 `test`，執行 `npm test`、`npm run deploy` | `npm ls --depth=0` 只有 `wrangler@4.176.0`；pass 3；網址顯示「LINE 入口運作中」 |
 | ☐ | 🆕🔍 無痕視窗開啟 `/exec` | 「訂便當機器人運作中」 |
 | ☐ | 🆕🔍 設定三個 Secrets 與指令碼屬性，LINE 後台 Verify | Verify 成功；故意改錯轉送憑證時失敗 |
 | ☐ | 🆕 手機傳「菜單」、按卡片的「訂 1 份」、傳「訂 E 1」 | 5 張卡片；改單成功；滷肉飯今天沒有供應 |
@@ -382,7 +382,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 🆕 ① 建立範例資料（執行兩次） | 設備 6 項、報修 3 筆、知識庫 10 則；第二次不覆蓋 |
 | ☐ | 🆕 模擬報修投影機（執行兩次） | 第一次是 F004；第二次顯示已有人報修 |
 | ☐ | 🆕🔍 部署後開 `/exec?action=equipment` | 5 項設備，沒有碎紙機和保管人 |
-| ☐ | 🆕 `repair/web` 執行 `npm ci`、`npm test`、設定 `.dev.vars`、`npm run dev` | `pass 4`；網頁列出 5 項設備 |
+| ☐ | 🆕 用提示詞在 `repair/web` 安裝 Wrangler，放入四個資料夾，執行 `npm test`、設定 `.dev.vars`、`npm run dev` | `npm ls --depth=0` 只有 `wrangler@4.176.0`；`pass 4`；網頁列出 5 項設備 |
 | ☐ | 🆕 網頁報修、查詢、取消 ✉️ | 收到確認信；錯誤的 Email 查不到；取消後那一列仍在 |
 | ☐ | 🆕 `/?item=EQ04` | 自動選好飲水機 |
 | ☐ | 🆕 `/admin` 更新成處理中、已完成 ✉️ | 沒寫說明不能完成；報修人收到兩封信；結案後沒有按鈕 |

@@ -2,9 +2,9 @@
 
 # 04 用 Wrangler 部署 LINE 入口
 
-**本章導覽** ｜ [為什麼要多一個 Worker](#area-1) ｜ [在電腦測試 Worker](#area-2) ｜ [部署 Apps Script](#area-3) ｜ [部署 Worker 並設定機密](#area-4) ｜ [接上 LINE](#area-5) ｜ [用手機訂便當](#area-6) ｜ [動手做｜提醒還沒訂的人](#area-7)
+**本章導覽** ｜ [為什麼要多一個 Worker](#area-1) ｜ [請 AI 安裝 Wrangler](#area-2) ｜ [在電腦測試 Worker](#area-3) ｜ [部署 Apps Script](#area-4) ｜ [部署 Worker 並設定機密](#area-5) ｜ [接上 LINE](#area-6) ｜ [用手機訂便當](#area-7) ｜ [動手做｜提醒還沒訂的人](#area-8)
 
-**本章檔案** ｜ [下載 unit08-04.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit08-04.zip)　內有 `worker` 資料夾，放著 LINE 入口的程式與測試。
+**本章檔案** ｜ [下載 unit08-04.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit08-04.zip)　內有 `src` 和 `test` 資料夾，放著 LINE 入口的程式與測試，裝好 Wrangler 後使用。
 
 模擬都正常後，就能接上真正的 LINE。機器人的網址放在網路上，任何人都能傳假訊息過來，所以先做一個入口，只讓 LINE 送來的訊息通過。
 
@@ -20,14 +20,114 @@ LINE 送出訊息時，會附上用 Channel secret 計算的簽章。Apps Script
 
 <a id="area-2"></a>
 
+## 請 AI 安裝 Wrangler
+
+Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫好、可以安裝來用的工具。這裡用它把 LINE 入口部署到 Cloudflare。
+
+安裝前要先有 `package.json`，它是這個專案的工具清單。內容如下：
+
+```json
+{
+  "//": [
+    "這個檔案是工具清單，npm 依照它安裝套件",
+    "套件 wrangler：把 LINE 入口部署到 Cloudflare",
+    "指令 npm run deploy：部署到 Cloudflare",
+    "指令 npm test：檢查 Worker 會不會擋下假訊息",
+    "type 是 module：讓程式可以用 import 讀取其他檔案"
+  ],
+  "name": "lunch-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  }
+}
+```
+
+| 內容 | 用途 |
+| --- | --- |
+| `"//"` | 寫給人看的註解，npm 不會執行。`.json` 檔不能用一般的 `//` 註解，所以寫成一個欄位 |
+| `type` | 讓程式可以用 `import` 讀取其他檔案 |
+| `scripts` | 幫長指令取簡短的名字，例如 `npm run deploy` |
+| `devDependencies` | 要安裝的套件和版本。這裡只有 `wrangler` |
+
+另一個檔案 `wrangler.jsonc` 是 Wrangler 的設定，寫著網址用的名稱 `lunch-bot`，以及程式的位置 `src/index.js`。
+
+1. 用 AI 工具開啟 `gas-course`，貼上下方提示詞並送出。
+2. AI 詢問是否執行指令時，核對是 `node -v`、`npm install` 或 `npx wrangler --version`，再按同意。
+
+**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具建立資料夾，並安裝 Wrangler。
+
+```text
+請在 gas-course/lunch/worker 建立 Cloudflare 專案，並安裝 Wrangler。
+先確認有 lunch/gas 資料夾，沒有就停止並告訴我。
+已經有 lunch/worker/package.json 時也先停止，不要覆蓋。
+
+1. 建立 lunch/worker/package.json：
+   - name 是 lunch-bot，private 是 true，type 是 module
+   - 指令 deploy 執行 wrangler deploy
+   - 指令 test 執行 node --test
+   - devDependencies 只有 wrangler，版本 4.176.0
+   - 最上方加一個名稱是 "//" 的欄位，內容是文字陣列，
+     用繁體中文說明這個檔案、wrangler 套件、
+     每個指令和 type 的用途。不要使用一般的 // 註解。
+2. 建立 lunch/worker/.gitignore，內容是這四行：
+   node_modules/
+   .wrangler/
+   .dev.vars*
+   .env*
+3. 建立 lunch/worker/wrangler.jsonc，
+   內容如下，不要增加其他設定：
+   {
+     "$schema": "./node_modules/wrangler/config-schema.json",
+     "name": "lunch-bot",
+     "compatibility_date": "2026-10-01",
+     "main": "src/index.js"
+   }
+4. 執行 node -v，確認版本是 22 以上，
+   不符合就停止，請我先更新 Node.js。
+5. 在 lunch/worker 執行 npm install，
+   再執行 npx wrangler --version。
+
+每個指令執行前，先用一句話說明它的用途。
+完成後告訴我安裝了哪個套件、它的功能，以及版本號。
+在 Windows 被 PowerShell 擋下時，改用 cmd /c 執行。
+不要全域安裝，不要安裝其他套件，
+不要執行 npm audit fix，不要登入或部署，
+也不要自己寫 Worker 程式。
+```
+
+**自己核對**　先打開 `lunch/worker`，應該有 `package.json`、`package-lock.json`、`.gitignore`、`wrangler.jsonc` 和 `node_modules`。`package.json` 的內容和上方相同，`"//"` 的說明文字可以不同。
+
+再檢查套件。開啟終端機（Terminal）並切到 `gas-course`，執行：
+
+```sh
+cd lunch/worker
+npm ls --depth=0
+npx wrangler --version
+```
+
+✅ **檢查**　`npm ls` 只列出 `wrangler@4.176.0`，下一個指令顯示 `4.176.0`。
+
+| 看到的狀況 | 處理方法 |
+| --- | --- |
+| `UNMET DEPENDENCY` 或 `(empty)` | 還沒裝好。確認位置是 `lunch/worker`，再執行 `npm install` |
+| 列出 `@google/clasp` | 位置在 `gas-course`，執行 `cd lunch/worker` |
+| `EJSONPARSE` | `package.json` 的格式有錯，請 AI 核對逗號和引號 |
+| `npm warn` | 可以略過，版本號正確就好 |
+
+<a id="area-3"></a>
+
 ## 在電腦測試 Worker
 
-1. 把 `unit08-04.zip` 解壓縮，將 `worker` 資料夾移到 `gas-course/lunch` 裡，和 `gas` 放在同一層。
-2. 在終端機（Terminal）切到 `gas-course`，執行：
+1. 把 `unit08-04.zip` 解壓縮，將 `src` 和 `test` 資料夾移到 `lunch/worker` 裡。
+2. 在 `lunch/worker` 執行：
 
    ```sh
-   cd lunch/worker
-   npm ci
    npm test
    ```
 
@@ -35,7 +135,7 @@ LINE 送出訊息時，會附上用 Channel secret 計算的簽章。Apps Script
 
 **先預測三種請求的結果**
 
-**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具說明測試內容。只看回答，不改檔。
+**練習提示詞**　這段提示詞請 AI 工具說明測試內容。只看回答，不改檔。
 
 ```text
 閱讀 lunch/worker/test/worker.test.js 和 src/index.js，
@@ -52,7 +152,7 @@ LINE 送出訊息時，會附上用 Channel secret 計算的簽章。Apps Script
 | 有簽章，但內容被更動 | 401 | 沒有 |
 | 簽章與內容相符 | 200 | 轉送 1 次 |
 
-<a id="area-3"></a>
+<a id="area-4"></a>
 
 ## 部署 Apps Script
 
@@ -64,7 +164,7 @@ LINE 送出訊息時，會附上用 Channel secret 計算的簽章。Apps Script
 
 > 之後改過程式，要到「部署 → 管理部署作業 → 編輯 → 版本：**新版本** → 部署」，網址不會改變。
 
-<a id="area-4"></a>
+<a id="area-5"></a>
 
 ## 部署 Worker 並設定機密
 
@@ -103,7 +203,7 @@ LINE 送出訊息時，會附上用 Channel secret 計算的簽章。Apps Script
 
 > 這些值都等同密碼，不要貼進程式碼、截圖或 AI 對話。
 
-<a id="area-5"></a>
+<a id="area-6"></a>
 
 ## 接上 LINE
 
@@ -120,7 +220,7 @@ LINE 送出訊息時，會附上用 Channel secret 計算的簽章。Apps Script
 | 502 | 兩邊的 `LINE_RELAY_TOKEN` 是否相同，`GAS_URL` 是否為 `/exec` 網址，「誰可以存取」是否為「所有人」 |
 | 503 | Worker 少了其中一個機密 |
 
-<a id="area-6"></a>
+<a id="area-7"></a>
 
 ## 用手機訂便當
 
@@ -137,7 +237,7 @@ LINE 送出訊息時，會附上用 Channel secret 計算的簽章。Apps Script
 3. 在卡片上按「訂 1 份」，應回覆「已改成」你按的那一種。
 4. 打開試算表，「訂單」有你的名字，「LINE紀錄」有剛才傳的每一句話。
 
-<a id="area-7"></a>
+<a id="area-8"></a>
 
 ## 動手做｜提醒還沒訂的人
 
