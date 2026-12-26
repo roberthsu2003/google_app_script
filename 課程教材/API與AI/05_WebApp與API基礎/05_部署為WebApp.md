@@ -4,6 +4,8 @@
 
 **本章導覽** ｜ [第一次部署](#area-1) ｜ [測試 GET](#area-2) ｜ [網址也可以回傳網頁](#area-6) ｜ [測試 POST](#area-3) ｜ [修改程式後要更新版本](#area-4) ｜ [確認部署版本可被查詢](#area-5)
 
+**本章檔案** ｜ [下載 unit05-05.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit05-05.zip)　內有測試網頁 `api-tester.html`，測試 POST 時會用到。
+
 到目前為止，只有你能在編輯器裡執行程式。這一章把活動查詢服務放到網路上，取得一個網址，讓網頁和 LINE 都能使用。
 
 <a id="area-1"></a>
@@ -82,7 +84,7 @@
 
 **方法 2：在瀏覽器測試**
 
-1. 在電腦的教材資料夾找到 [`code/api-tester.html`](./code/api-tester.html)，按兩下用瀏覽器開啟。
+1. 把本章檔案解壓縮，按兩下 `api-tester.html`，用瀏覽器開啟。
 2. 貼上 `/exec` 網址，選「list 活動列表」，按「送出 GET」，回應應有 6 筆。
 3. 從指令碼屬性複製 `API_KEY`，貼到「API 金鑰」。
 4. 按「送出 POST」，試算表應多一筆「瀏覽器新增的活動」。

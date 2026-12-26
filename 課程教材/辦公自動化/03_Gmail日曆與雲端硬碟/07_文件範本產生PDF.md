@@ -4,6 +4,8 @@
 
 **本章導覽** ｜ [步驟](#area-1) ｜ [指令碼屬性](#area-2) ｜ [核對 PDF 與原始資料](#area-3)
 
+**本章檔案** ｜ [下載 unit03-07.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit03-07.zip)　內有 2 個 `.gs` 檔，產生 PDF 時會用到。
+
 **目標：** 為每個人產生一份個人化的「繳費通知單」PDF，並附加在信中寄出。
 
 ![複製文件範本、取代佔位符、轉成 PDF，存到雲端硬碟並附加在信中，最後刪除暫存複本](../../共用資源/diagrams/pdf-template-flow.svg)
@@ -33,8 +35,8 @@
 
 這一章直接使用參考程式。它會呼叫第 04 章參考答案中的函式，所以要先準備兩個檔案。
 
-1. 用教材 `code/03-send-notifications.gs` 取代 `unit03` 中的同名檔案。想保留自己的版本，先複製到 `unit03` 以外的資料夾。
-2. 複製[文件範本參考程式](./code/06-pdf-from-template.gs)到 `unit03`，執行 `npx clasp push`，重新整理編輯器。
+1. 把本章檔案解壓縮，用 `03-send-notifications.gs` 取代 `unit03` 中的同名檔案。想保留自己的版本，先複製到 `unit03` 以外的資料夾。
+2. 把 [`06-pdf-from-template.gs`](./code/06-pdf-from-template.gs) 也放進 `unit03`，執行 `npx clasp push`，重新整理編輯器。
 3. 執行 `createSampleData03`，恢復 5 筆名單。
 4. 執行 `createSampleTemplate`。這次多用到 Google 文件，會再要求授權一次。
 5. 打開執行記錄中的範本網址，文件內應有 `{{姓名}}`、`{{金額}}`、`{{截止日}}`、`{{開立日期}}`。可以調整字型或加上標誌（Logo），但要保留這些佔位符。

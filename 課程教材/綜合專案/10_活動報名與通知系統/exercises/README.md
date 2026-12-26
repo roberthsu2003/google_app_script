@@ -1,5 +1,7 @@
 # 單元 10 練習與延伸挑戰
 
+**練習檔案** ｜ [下載 unit10-exercise.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit10-exercise.zip)　答案程式，寫完再打開。
+
 > 先完成範例專案（或你的自選題目）的必做功能。答案在 [answers.md](./answers.md)，C 部分程式在 [answers-unit10.gs](./answers-unit10.gs)。
 
 ## A. 系統理解

@@ -4,6 +4,8 @@
 
 **本章導覽** ｜ [從對話到程式](#area-1) ｜ [把一次對話改為可重複測試的程式](#area-2) ｜ [把提醒信流程寫成程式](#area-3)
 
+**本章檔案** ｜ [下載 unit11-06.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit11-06.zip)　這是提醒信流程的參考程式，做不出來再打開。
+
 做完第 05 章，你會發現：用對話很快，但每次都要你在場，結果也要每次檢查。判斷原則：
 
 ![需要定時、給別人使用或每次規則相同時選 Apps Script，其他一次性工作可用 MCP 對話處理](../../共用資源/diagrams/mcp-or-gas.svg)
@@ -105,7 +107,7 @@ function previewReminders11() {
 這次讀取「單元11 MCP 練習」副本，替明天的活動建立草稿。
 
 1. 在副本把 E001 的日期 `C2` 改成 `=TODAY()+1`，讓它變成明天的活動。
-2. 開啟[提示詞 03](./prompts/03-mcp-to-gas.md)，用其中的第 2 段請 AI 在 `unit11` 寫程式。也可以直接複製[參考程式](./code/02-draft-reminders.gs)到 `unit11`。
+2. 開啟[提示詞 03](./prompts/03-mcp-to-gas.md)，用其中的第 2 段請 AI 在 `unit11` 寫程式。也可以直接把本章檔案的 [`02-draft-reminders.gs`](./code/02-draft-reminders.gs) 放進 `unit11`。
 3. 開啟程式，找到 `savePracticeSpreadsheetId11`，把「在這裡貼上副本網址」換成副本的網址。
 4. 在 `unit11` 執行 `npx clasp push`，重新整理編輯器。
 5. 依下表由上往下執行。第一次會要求授權存取試算表與 Gmail，確認是自己的專案再同意。

@@ -1,5 +1,7 @@
 # 單元 05 練習題
 
+**練習檔案** ｜ [下載 unit05-exercise.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit05-exercise.zip)　內有答案程式和還原用的 `03-api.gs`，答案寫完再打開。
+
 > 先完成本單元實作（部署活動應用程式介面（API））。答案在 [answers.md](./answers.md)，C 部分完整程式在 [answers-unit05.gs](./answers-unit05.gs)。
 
 ## A. 觀念題
@@ -45,7 +47,7 @@
 1. 請人工智慧（AI）把新函式寫在 `event-system` 的新檔案，並依題目修改 `03-api.gs`，不執行上傳。
 2. 自己執行 `npx clasp push`，再依第 05 章的方法**部署新版本**，用瀏覽器或 [`code/api-tester.html`](../code/api-tester.html) 測試。
 3. 對答案前，先刪除自己的練習檔，再複製答案檔到 `event-system`，並依註解修改 `03-api.gs`。
-4. 做完全部練習後，用教材的 `03-api.gs` 還原原本的檔案，刪除 `event-system` 中的練習檔與答案檔，再上傳並部署新版本。執行 `setup05` 恢復 6 筆活動。單元 07 會用新的 `03-api.gs` 取代現有檔案，自己的修改不會保留。
+4. 做完全部練習後，用練習檔案的 `03-api.gs` 還原原本的檔案，刪除 `event-system` 中的練習檔與答案檔，再上傳並部署新版本。執行 `setup05` 恢復 6 筆活動。單元 07 會用新的 `03-api.gs` 取代現有檔案，自己的修改不會保留。
 
 **C1.** 新增 `GET ?action=stats`，回傳活動數、總名額、總報名人數、額滿活動的編號。
 

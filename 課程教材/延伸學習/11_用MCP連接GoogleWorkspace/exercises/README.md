@@ -1,5 +1,7 @@
 # 單元 11 練習題
 
+**練習檔案** ｜ [下載 unit11-exercise.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit11-exercise.zip)　C5 的參考程式，寫完再打開。
+
 > 先完成本單元實作（連接模型情境協定（MCP）、完成第 05 章三個任務）。答案在 [answers.md](./answers.md)。
 > 人工智慧（AI）代理人每次的步驟和結果都不同，所以 C 部分沒有標準答案，檢查「結果正確、沒有越權、有經過你確認」即可。
 > 所有實作都使用「單元11 MCP 練習」試算表副本與測試資料。開始前，先確認副本已還原成第 03 章的 4 筆報名。

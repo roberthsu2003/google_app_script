@@ -115,9 +115,8 @@ for path in images:
     check(first.tag.endswith('}rect') and first.get('fill') not in (None, 'none', 'transparent'),
           path, '底層缺少背景矩形')
 
-student_zip = runpy.run_path(str(root / 'scripts/build-student-zip.py'))
-check(student_zip['packed_files']() == student_zip['student_files'](), student_zip['OUTPUT'],
-      '和教材的檔案不同，請執行 python3 scripts/build-student-zip.py')
+for path, message in runpy.run_path(str(root / 'scripts/build-downloads.py'))['problems']():
+    check(False, path, message)
 
 print(f'{len(docs)} 份文件、{chapters} 章、{links} 個本機連結、{len(images)} 張圖')
 print(f'練習提示詞 {examples} 章、除錯提示詞 {diagnostics} 章、課堂練習 {exercises} 題')

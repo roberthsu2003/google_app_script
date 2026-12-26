@@ -1,5 +1,7 @@
 # 單元 04 練習題
 
+**練習檔案** ｜ [下載 unit04-exercise.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit04-exercise.zip)　答案程式，寫完再打開。
+
 > 先完成本單元實作（建立表單、安裝觸發器）。答案在 [answers.md](./answers.md)，C 部分完整程式在 [answers-unit04.gs](./answers-unit04.gs)。
 
 ## A. 觀念題

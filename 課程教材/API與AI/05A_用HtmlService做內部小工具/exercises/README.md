@@ -1,5 +1,7 @@
 # 單元 05A 練習題
 
+**練習檔案** ｜ [下載 unit05A-exercise.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit05A-exercise.zip)　答案程式，寫完再打開。
+
 > 先完成本單元實作。答案在 [answers.md](./answers.md)，C2、C3 的完整程式在 [answers-unit05A.gs](./answers-unit05A.gs)。
 
 ## A. 觀念題

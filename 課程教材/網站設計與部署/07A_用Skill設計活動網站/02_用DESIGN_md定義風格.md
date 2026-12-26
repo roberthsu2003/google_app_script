@@ -4,6 +4,8 @@
 
 **本章導覽** ｜ [設計規範記錄哪些事](#area-1) ｜ [選一種適合的風格](#area-2) ｜ [動手做｜建立自己的設計規範](#area-3)
 
+**本章檔案** ｜ [下載 unit07A-02.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07A-02.zip)　內有設計規範範例 `DESIGN.md`。
+
 請人改網頁時，說「專業一點」，每個人想的都不一樣。這一章把顏色、字級和排列寫成一份設計規範，之後每次修改都照同一份做。
 
 <a id="area-1"></a>
@@ -59,7 +61,7 @@
 ## 動手做｜建立自己的設計規範
 
 1. 打開範例規範，找出 `danger` 色碼，對照「已額滿」標籤的顏色。
-2. 從 `gas-course-教材` 的本單元資料夾，把 `examples/DESIGN.md` 複製到 `event-web`。再把下方提示詞的【你的品牌色】換成色碼，貼到 AI 工具。沒有品牌色時，用 `#1F4E8C`（深藍）練習。
+2. 把本章檔案解壓縮，將 `DESIGN.md` 放進 `event-web`。再把下方提示詞的【你的品牌色】換成色碼，貼到 AI 工具。沒有品牌色時，用 `#1F4E8C`（深藍）練習。
 
    ```text
    只修改 event-web/DESIGN.md。

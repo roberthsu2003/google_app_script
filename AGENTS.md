@@ -9,7 +9,7 @@
 - 每個單元都要有實作成品，步驟完整，讀者可自行完成並核對（附自我檢核）
 - 教材同時是**上課講義**，學員多為上班族：範例與練習優先使用職場情境（報表、催款、請假、會議、客服…）
 - 每個單元都有「課堂練習（三選一）」：3 題職場情境，學生上課選 1 題做；每題含情境、要做出、AI 提示詞、完成標準；原有 `exercises/` 為課後練習
-- 單元 00～01 用複製貼上；**單元 02 起一律用 AI 工具 + clasp**，見 `課程教材/共用資源/clasp-sync.md`（入口）與 `clasp/` 各章。課程資料夾 `gas-course` 是 Node.js 小專案（只為安裝 clasp，範本在 `課程教材/共用資源/clasp-starter/`），用 `npm run new -- <資料夾> <指令碼ID>` 建立專案資料夾（本機副檔名維持 `.gs`）。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`、`unit11`；單元 05、07～10 共用 `event-system`；單元 05 課堂練習用 `unit05-practice`；單元 05A 用 `unit05A`，課堂練習用 `unit05A-practice`。單元 README 的建立專案步驟寫成「建立試算表 → 複製指令碼 ID → `npm run new` → 複製 `.gs` → `clasp push`」；沿用專案時先 `clasp pull` 再複製檔案。clasp 一律用學生自己建立的用戶端登入（`npx clasp login --creds ../clasp-creds.json`），不教內建用戶端的 `npx clasp login`，它在 2027 年 3 月 1 日停用。AI 不可自行 `clasp push`；push 不等於部署
+- 單元 00～01 用複製貼上；**單元 02 起一律用 AI 工具 + clasp**，見 `課程教材/共用資源/clasp-sync.md`（入口）與 `clasp/` 各章。課程資料夾 `gas-course` 是 Node.js 小專案（只為安裝 clasp，範本在 `課程教材/共用資源/clasp-starter/`），用 `npm run new -- <資料夾> <指令碼ID>` 建立專案資料夾（本機副檔名維持 `.gs`）。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`、`unit11`；單元 05、07～10 共用 `event-system`；單元 05 課堂練習用 `unit05-practice`；單元 05A 用 `unit05A`，課堂練習用 `unit05A-practice`。單元 README 的建立專案步驟寫成「建立試算表 → 複製指令碼 ID → `npm run new` → 放入本章檔案 → `clasp push`」；沿用專案時先 `clasp pull` 再放入檔案。clasp 一律用學生自己建立的用戶端登入（`npx clasp login --creds ../clasp-creds.json`），不教內建用戶端的 `npx clasp login`，它在 2027 年 3 月 1 日停用。AI 不可自行 `clasp push`；push 不等於部署
 - AI 工具**不指定品牌**：老師上課會使用多種工具（例如 Antigravity、opencode）。教材一律寫「AI 工具」，操作步驟寫成通用做法，工具專屬的設定請學生查該工具的官方文件。單元 00～01 用對話產生程式；單元 02 起用能直接修改本機檔案的工具；單元 11 的工具另需支援遠端 MCP 與 OAuth 登入。只有 `共用資源/clasp/04_第一次下載與上傳.md` 可以舉例工具名稱。單元 06 起程式呼叫的 Gemini API 是成品功能，不在此限
 - 必須整合 Cloudflare（event-web 獨立安裝 Wrangler，Static Assets 搭配 Worker 轉送 GAS，D1 儲存每日統計）與 LINE（Messaging API，LINE Notify 已停止服務）
 
@@ -22,7 +22,7 @@
 - `課程教材/<部>/<編號_單元>/README.md` 是單元入口，標題下方放一行麵包屑「課程總覽 › 部 › 單元」，只有課程總覽可點選。單元須涵蓋核心觀念、實作、課堂練習、常見問題與自我檢核。課後練習只在自我檢核下方放一行連結。
 - 單元資料夾下的 `prompts/`、`code/`、`exercises/` 分別存放提示詞、參考程式碼（`.gs`）與課後練習。
 - `課程教材/共用資源/` 存放共用圖解、提示詞指南、JavaScript 觀念速查、除錯指南、名詞解釋、`clasp-starter` 與 `event-web` 範本。
-- 學生下載的是 `課程教材/共用資源/downloads/gas-course-files.zip`，不是整個 repo。內含 `.gs`、`.html`、`clasp-starter`、`event-web`、單元 07A 的 `examples/` 與 `skills/`，不含教材文章與圖片。新增或修改這些檔案後，執行 `python3 scripts/build-student-zip.py` 重新打包；新檔案要先 `git add` 才會收進去。教材要學生複製的檔案都必須在 zip 裡。
+- 學生不下載整個 repo。需要檔案的章節，在「本章導覽」下方放一行「**本章檔案**」連結，下載 `downloads/<單元>-<章>.zip`，課後練習用「**練習檔案**」。每個 zip 只放該章要用的檔案，清單在 `scripts/build-downloads.py`。修改 `.gs`、`.html`、範本或 Skill 後執行它重新打包，不要直接編輯 zip。單元 01 用複製貼上，不提供 zip。
 - `skills/` 存放可複製到 `gas-course/.agents/skills/` 的 Skill。`event-web-design` 規範活動網站的修改範圍，`design_md` 協助產生設計規範。
 
 ## 教學文件撰寫與設計規範

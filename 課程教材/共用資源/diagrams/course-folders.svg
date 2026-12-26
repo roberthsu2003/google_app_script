@@ -1,30 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
-  <title id="title">教材與練習資料夾</title>
-  <desc id="desc">從 gas-course-教材 複製 gs 檔到 gas-course 的 unit02 子資料夾。gas-course 另有共用設定與其他單元專案。</desc>
+  <title id="title">本章檔案要放在哪裡</title>
+  <desc id="desc">下載 unit02-01.zip 並解壓縮，把裡面的 5 個 gs 檔放進 gas-course 的 unit02 子資料夾。gas-course 另有共用設定與其他單元專案。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker></defs>
-  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">教材與練習分成兩個資料夾</text>
-  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">原始教材保持不變，練習只在 gas-course 進行</text>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">把本章檔案放進單元資料夾</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">每章只下載當章要用的檔案，解壓縮後放進 gas-course</text>
   <rect x="48" y="126" width="460" height="420" rx="16" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
   <g transform="translate(69 142) scale(1.083)" fill="none" stroke="#506274" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
-  <text x="106" y="162" font-size="20" font-weight="700" fill="#506274" xml:space="preserve">gas-course-教材（只供複製）</text>
+  <text x="106" y="162" font-size="20" font-weight="700" fill="#506274" xml:space="preserve">下載並解壓縮</text>
   <g transform="translate(70.5 186.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
-  <text x="102" y="204" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">課程教材</text>
+  <text x="102" y="204" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">unit02-01</text>
   <path d="M86 218V244h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
-  <g transform="translate(102.5 232.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
-  <text x="134" y="250" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">辦公自動化</text>
-  <path d="M118 264V290h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
-  <g transform="translate(134.5 278.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
-  <text x="166" y="296" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">02_Google試算表自動化</text>
-  <path d="M150 310V336h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
-  <g transform="translate(166.5 324.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
-  <text x="198" y="342" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">code</text>
-  <path d="M182 356V382h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
-  <g transform="translate(198.5 370.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
-  <text x="230" y="388" font-size="18" fill="#1B2B3A" xml:space="preserve">00-sample-data.gs</text>
-  <path d="M182 402V428h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
-  <g transform="translate(198.5 416.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
-  <text x="230" y="434" font-size="18" fill="#1B2B3A" xml:space="preserve">01-sheet-basics.gs</text>
+  <g transform="translate(102.5 232.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="134" y="250" font-size="18" fill="#1B2B3A" xml:space="preserve">00-sample-data.gs</text>
+  <path d="M86 264V290h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
+  <g transform="translate(102.5 278.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="134" y="296" font-size="18" fill="#1B2B3A" xml:space="preserve">01-sheet-basics.gs</text>
+  <path d="M86 310V336h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
+  <g transform="translate(102.5 324.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="134" y="342" font-size="18" fill="#1B2B3A" xml:space="preserve">02-rows-to-objects.gs</text>
+  <path d="M86 356V382h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
+  <g transform="translate(102.5 370.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="134" y="388" font-size="18" fill="#1B2B3A" xml:space="preserve">04-custom-functions.gs</text>
+  <path d="M86 402V428h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
+  <g transform="translate(102.5 416.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="134" y="434" font-size="18" fill="#1B2B3A" xml:space="preserve">05-batch-vs-loop.gs</text>
   <rect x="672" y="126" width="480" height="420" rx="16" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.5"/>
   <g transform="translate(693 142) scale(1.083)" fill="none" stroke="#1D5FBF" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="730" y="162" font-size="20" font-weight="700" fill="#1D5FBF" xml:space="preserve">gas-course（在這裡練習）</text>
@@ -44,17 +44,17 @@
   <path d="M706 356V382h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
   <g transform="translate(722.5 370.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="754" y="388" font-size="18" fill="#1B2B3A" xml:space="preserve">00-sample-data.gs</text>
-  <text x="1136" y="388" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">複製過來</text>
+  <text x="1136" y="388" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">放進來</text>
   <path d="M706 402V428h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
   <g transform="translate(722.5 416.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="754" y="434" font-size="18" fill="#1B2B3A" xml:space="preserve">01-sheet-basics.gs</text>
-  <text x="1136" y="434" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">複製過來</text>
+  <text x="1136" y="434" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">其他檔案也是</text>
   <g transform="translate(690.5 462.5) scale(0.958)" fill="none" stroke="#1D5FBF" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="722" y="480" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">event-system</text>
   <text x="1136" y="480" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">單元 05、07～10</text>
   <path d="M514 388 L666 388" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
-  <rect x="549.994" y="357.76" width="80.0127" height="24.48" rx="6" fill="#FFFFFF"/>
-  <text x="590" y="376.12" font-size="17" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">複製 .gs</text>
+  <rect x="535.154" y="357.76" width="109.692" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="590" y="376.12" font-size="17" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">放進 unit02</text>
   <g transform="translate(49 575) scale(1.000)" fill="none" stroke="#9A6700" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
   <text x="82" y="594" font-size="19" font-weight="600" fill="#9A6700" xml:space="preserve">一個 Apps Script 專案對應一個子資料夾，不要混放</text>
 </svg>

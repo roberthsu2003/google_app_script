@@ -1,5 +1,7 @@
 # 單元 02 練習題
 
+**練習檔案** ｜ [下載 unit02-exercise.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit02-exercise.zip)　答案程式，寫完再打開。
+
 > 先執行 [`code/00-sample-data.gs`](../code/00-sample-data.gs) 的 `createSampleData()`，練習會用到「業績」與「訂單」兩張工作表。
 > 答案在 [answers.md](./answers.md)，C 部分的完整程式在 [answers-order-report.gs](./answers-order-report.gs)。
 

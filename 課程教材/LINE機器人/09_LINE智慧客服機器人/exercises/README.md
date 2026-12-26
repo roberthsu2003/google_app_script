@@ -1,5 +1,7 @@
 # 單元 09 練習題
 
+**練習檔案** ｜ [下載 unit09-exercise.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit09-exercise.zip)　答案程式，寫完再打開。
+
 > 先完成本單元實作（能在「對話紀錄」核對人工智慧（AI）草稿，並由客服送出回覆）。答案在 [answers.md](./answers.md)，C 部分完整程式在 [answers-unit09.gs](./answers-unit09.gs)。
 
 ## A. 觀念題

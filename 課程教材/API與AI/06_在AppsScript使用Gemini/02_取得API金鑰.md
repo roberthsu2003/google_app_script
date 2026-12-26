@@ -4,6 +4,8 @@
 
 **本章導覽** ｜ [建立金鑰並測試連線](#area-1) ｜ [⚠️ 金鑰安全與資料隱私](#area-2)
 
+**本章檔案** ｜ [下載 unit06-02.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit06-02.zip)　內有 6 個 `.gs` 檔，建立專案時會用到。
+
 程式要使用 Gemini，得先有一把金鑰，讓 Google 知道是誰在使用。這一章取得金鑰、存到安全的位置，再測試能不能連線。
 
 <a id="area-1"></a>
@@ -40,7 +42,7 @@
 4. 新增 Google 試算表「單元06 AI 分析」，從「擴充功能」開啟 Apps Script。
 5. 在「⚙️ 專案設定」複製指令碼識別碼（Script ID），並確認時區是「(GMT+08:00) 台北」。
 6. 在終端機切到 `gas-course`，執行 `npm run new -- unit06 "指令碼ID"`，引號內換成剛才複製的值。
-7. 從教材的 `課程教材/API與AI/06_在AppsScript使用Gemini/code/` 複製編號 00～05 的 6 個 `.gs` 檔到 `unit06`。06～08 是第 09 章的參考程式，先不要複製。
+7. 把本章檔案解壓縮，將裡面的 6 個 `.gs` 檔放進 `unit06`。
 8. 執行 `cd unit06`，再執行 `npx clasp push`。詳見[各單元同步步驟](../../共用資源/clasp/05_每個單元的操作.md)。
 
 **設定金鑰並測試**

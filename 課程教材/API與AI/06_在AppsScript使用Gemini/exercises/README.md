@@ -1,5 +1,7 @@
 # 單元 06 練習題
 
+**練習檔案** ｜ [下載 unit06-exercise.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit06-exercise.zip)　答案程式，寫完再打開。
+
 > 先完成本單元實作（設定金鑰、分析回饋）。答案在 [answers.md](./answers.md)，C 部分完整程式在 [answers-unit06.gs](./answers-unit06.gs)。
 > 人工智慧（AI）每次的回答都會不同，所以 C 部分沒有標準答案，檢查「格式正確、內容合理」即可。
 

@@ -1,5 +1,7 @@
 # 單元 03 練習題
 
+**練習檔案** ｜ [下載 unit03-exercise.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit03-exercise.zip)　內有練習要用的 `03-send-notifications.gs` 和答案程式，答案寫完再打開。
+
 > 先執行 [`code/00-sample-data.gs`](../code/00-sample-data.gs) 的 `createSampleData03()`。
 > 答案在 [answers.md](./answers.md)，C 部分完整程式在 [answers-unit03.gs](./answers-unit03.gs)。
 
@@ -34,7 +36,7 @@ console.log(fillTemplate('{{姓名}} 的分數是 {{分數}}', { 姓名: '小美
 
 操作步驟：
 
-1. C 部分會用到第 04 章參考答案的 `NOTIFY_CONFIG`、`sendOne` 與 `getNotifyRecords`。先用 [`code/03-send-notifications.gs`](../code/03-send-notifications.gs) 取代 `unit03` 中的同名檔案。
+1. C 部分會用到第 04 章參考答案的 `NOTIFY_CONFIG`、`sendOne` 與 `getNotifyRecords`。先用練習檔案的 [`03-send-notifications.gs`](../code/03-send-notifications.gs) 取代 `unit03` 中的同名檔案。
 2. 請人工智慧（AI）把新函式寫在 `unit03` 的新檔案，不執行上傳。
 3. 自己執行 `npx clasp push`，重新整理編輯器後測試。
 4. 對答案前，先刪除自己的練習檔，再複製答案檔到 `unit03`，避免函式名稱重複。C1 是修改原有檔案，請依答案說明手動修改。

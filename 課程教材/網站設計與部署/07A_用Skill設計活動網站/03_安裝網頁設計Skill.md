@@ -4,6 +4,8 @@
 
 **本章導覽** ｜ [分清楚三份文件](#area-1) ｜ [安裝課程的 Skill](#area-2) ｜ [動手做｜確認 AI 真的讀到規則](#area-3) ｜ [使用其他 Skill 前先檢查](#area-4)
 
+**本章檔案** ｜ [下載 unit07A-03.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07A-03.zip)　內有 `event-web-design` 和 `design_md` 兩個 Skill。
+
 每次請人工智慧（AI）改網頁，都要重複說明「不要動 Worker」「不要部署」。這一章把固定的規則寫成 Skill，讓 AI 每次開始前自己讀取。
 
 <a id="area-1"></a>
@@ -41,7 +43,7 @@
 ## 安裝課程的 Skill
 
 1. 在 AI 工具開啟 `gas-course`，建立 `.agents` 資料夾，再於裡面建立 `skills`。
-2. 開啟教材最外層的 `skills` 資料夾（和「課程教材」同一層），從 `gas-course-教材/skills/` 複製整個 `event-web-design` 資料夾到 `.agents/skills/`。需要產生其他風格時，再複製 `design_md`。
+2. 把本章檔案解壓縮，將整個 `event-web-design` 資料夾放進 `.agents/skills/`。需要產生其他風格時，再放入 `design_md`。
 3. 核對路徑是 `gas-course/.agents/skills/event-web-design/SKILL.md`。資料夾不可多包一層。
 4. 開啟新對話，輸入 `/`，確認清單出現 `event-web-design`。沒有這份清單的工具，直接問「你可以使用哪些 Skill？」。
 

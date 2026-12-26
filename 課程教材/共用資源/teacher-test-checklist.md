@@ -40,7 +40,7 @@ node --test 課程教材/共用資源/event-web/test/worker.test.js
 | 05、07、08、09、10 | 同一份「單元05活動API」試算表，逐單元加入／取代檔案 | `event-system` |
 | 11 | 單元 10 試算表的副本「單元11 MCP 練習」；提示詞 03 的程式放在新的獨立專案 | `unit11` |
 
-單元 02 起依 clasp 教學的[每個單元的操作](./clasp/05_每個單元的操作.md)建立專案：`npm run new` → 從教材複製 `.gs` → `npx clasp push`。
+單元 02 起依 clasp 教學的[每個單元的操作](./clasp/05_每個單元的操作.md)建立專案：`npm run new` → 下載該章檔案並放入 → `npx clasp push`。
 
 ---
 
@@ -66,7 +66,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
-| ☐ | 🆕 用未登入 GitHub 的瀏覽器，從 clasp 教學第 01 章下載 ZIP，在 Windows 和 Mac 各解壓縮一次 | 直接下載；中文資料夾名稱正常，第一層是「課程教材」和 `skills` |
+| ☐ | 🆕 用未登入 GitHub 的瀏覽器下載 `gas-course.zip`、`unit02-01.zip` 和 `event-web.zip`，在 Windows 和 Mac 各解壓縮一次 | 按連結直接下載；各得到一個同名資料夾，打開就是檔案，`event-web` 含 `.gitignore` |
 | ☐ | 依 clasp 教學第 01 章準備 `gas-course` | 有 `package.json`、`AGENTS.md`、`scripts/new-project.js` |
 | ☐ | 🔍 在課堂使用的 AI 工具設定「終端機指令需要確認」 | 記下各工具實際的設定名稱，上課時說明 |
 | ☐ | 🔍 問人工智慧（AI）「你在這個資料夾要遵守哪些規則」 | 回答包含 `AGENTS.md` 的規則（不能自行 push 等） |
@@ -79,8 +79,8 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | clasp 教學第 04 章：AI 新增 `sayHello`，自己 `npx clasp push` | AI 沒有自己 push；線上看得到 `sayHello` |
 | ☐ | 在線上編輯器改一行 → 本機 `npx clasp pull` | 改動下載成 `.gs`，沒有多出 `.js` |
 | ☐ | 單元 02：依 clasp 教學第 05 章建立 `unit02` 並 push | 線上有 5 個課程檔案，加上原本的「程式碼」 |
-| ☐ | 單元 05：建立 `event-system`，只複製 6 個 `.gs` | 線上沒有 `api-tester.html` |
-| ☐ | 單元 07：`event-system` 先 pull，再複製（03-api.gs 覆蓋）並 push | 線上只有一個 `03-api`；其他檔案都還在 |
+| ☐ | 單元 05：建立 `event-system`，放入 `unit05-03.zip` 的 6 個 `.gs` | 線上沒有 `api-tester.html` |
+| ☐ | 單元 07：`event-system` 先 pull，再放入 `unit07-01.zip` 的檔案（03-api.gs 覆蓋）並 push | 線上只有一個 `03-api`；其他檔案都還在 |
 
 ---
 
@@ -308,7 +308,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
-| ☐ | 🔍 複製 `skills/event-web-design` 到 `gas-course/.agents/skills/`，開新對話輸入 `/` | 清單出現 `event-web-design` |
+| ☐ | 🔍 把 `unit07A-03.zip` 的 `event-web-design` 放進 `gas-course/.agents/skills/`，開新對話輸入 `/` | 清單出現 `event-web-design` |
 | ☐ | 依[第 03 章](../網站設計與部署/07A_用Skill設計活動網站/03_安裝網頁設計Skill.md)詢問修改範圍 | 回答包含只改 `public`、不讀 `.dev.vars`、不部署 |
 | ☐ | 依[第 04 章](../網站設計與部署/07A_用Skill設計活動網站/04_套用設計並核對功能.md)套用設計 | 只改 `public/index.html`，七項核對全部通過 |
 | ☐ | 以[參考成品](../網站設計與部署/07A_用Skill設計活動網站/examples/index.html)取代首頁再測一次 | 活動、管理與日報功能正常 |
@@ -444,7 +444,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
 | ☐ | 用提示詞 1 判斷「每週一整理報名人數寄給主管」 | 建議用 Apps Script |
-| ☐ | 建立「單元11 程式練習」試算表，`npm run new -- unit11 "指令碼ID"`，複製 `code/` 的 3 個 `.gs` 並 push | 編輯器出現 3 個檔案 |
+| ☐ | 建立「單元11 程式練習」試算表，`npm run new -- unit11 "指令碼ID"`，放入教材 `code/` 的 3 個 `.gs` 並 push | 編輯器出現 3 個檔案 |
 | ☐ | 執行 `previewReminders11` | 「有效報名數：1」 |
 | ☐ | 在 `savePracticeSpreadsheetId11` 填入副本網址，push 後執行 | 顯示「單元11 MCP 練習」；指令碼屬性出現 `PRACTICE_SPREADSHEET_ID` |
 | ☐ | 把 E001 日期改成 `=TODAY()+1`，執行 `previewDrafts11`、`draftReminders11` ✉️ | 列出 2 人；草稿 2 封，沒有寄出；測試丙沒有草稿 |
