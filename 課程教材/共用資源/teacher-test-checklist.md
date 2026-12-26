@@ -72,8 +72,8 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 🔍 在課堂使用的 AI 工具設定「終端機指令需要確認」 | 記下各工具實際的設定名稱，上課時說明 |
 | ☐ | 🔍 依 clasp 教學第 03 章建立 `AGENTS.md`，開新對話問人工智慧（AI）要遵守哪些規則 | 回答包含 `AGENTS.md` 的規則（不能自行 push 等） |
 | ☐ | `npm install` | 安裝成功，出現 `node_modules` |
-| ☐ | 🆕🔍 依 clasp 教學第 04 章，用沒有專案的 Gmail 帳號建立專案、啟用兩個服務、填寫應用程式資訊、建立 Desktop app 用戶端，再執行 `npx clasp login --creds ../clasp-creds.json` | `npx clasp show-authorized-user` 顯示測試信箱，沒有 `google-provided`；能 pull 與 push。記下畫面文字與教材不同之處 |
-| ☐ | 🔍 超過 7 天後執行 `npx clasp pull`，再重新登入 | 記下過期時的錯誤訊息；執行 `npx clasp login --creds ../clasp-creds.json` 後恢復正常 |
+| ☐ | 🆕🔍 依 clasp 教學第 04 章，用沒有專案的 Gmail 帳號建立專案、啟用兩個服務、填寫應用程式資訊、建立 Desktop app 用戶端，再執行 `npx clasp login --creds clasp-creds.json` | `npx clasp show-authorized-user` 顯示測試信箱，沒有 `google-provided`；能 pull 與 push。記下畫面文字與教材不同之處 |
+| ☐ | 🔍 超過 7 天後執行 `npx clasp pull`，再重新登入 | 記下過期時的錯誤訊息；執行 `npx clasp login --creds clasp-creds.json` 後恢復正常 |
 | ☐ | `npm run new -- unit01 "指令碼ID"` | `unit01` 有 `.clasp.json`（含 `scriptExtensions`）、`appsscript.json`、`程式碼.gs`，**沒有** `.js` |
 | ☐ | 貼編輯器網址代替指令碼 ID 再建一次（另一個資料夾名稱） | 一樣成功 |
 | ☐ | 對已有檔案的資料夾再執行一次 | 顯示「已經有檔案」，不會覆蓋 |

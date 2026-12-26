@@ -1,3 +1,8 @@
+# 安裝的套件，可以重新安裝
 node_modules/
+
+# clasp 的登入資訊與憑證，不可上傳
 .clasprc.json
 clasp-creds.json
+.clasp-creds.json
+client_secret*.json

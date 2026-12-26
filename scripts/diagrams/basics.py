@@ -592,7 +592,7 @@ def clasp_client_setup():
     d.card(76, 300, 504, 100, '應用程式資訊', ['登入畫面的名稱，以及誰可以登入'], 'gas', 'form'); d.badge(3, 546, 350, 'gas')
     d.card(76, 420, 504, 100, '用戶端（Client）', ['clasp 的識別證'], 'gas', 'key'); d.badge(4, 546, 470, 'gas')
     d.arrow([(586, 470), (744, 470)], '下載', 'web')
-    d.card(752, 420, 400, 100, 'clasp-creds.json', ['放在「文件」，不要分享'], 'mail', 'doc')
+    d.card(752, 420, 400, 100, 'clasp-creds.json', ['放在 gas-course，不要分享'], 'mail', 'doc')
     d.arrow([(952, 414), (952, 406)], c='web')
     d.card(752, 300, 400, 100, '用 clasp 登入', ['由你本人按下允許'], 'web', 'user'); d.badge(5, 1118, 350, 'web')
     d.arrow([(952, 294), (952, 286)], c='sheet')

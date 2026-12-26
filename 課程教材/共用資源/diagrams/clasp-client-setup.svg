@@ -38,7 +38,7 @@
   <rect x="768" y="446" width="48" height="48" rx="12" fill="#9A6700"/>
   <g transform="translate(778.08 456.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
   <text x="830" y="464.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">clasp-creds.json</text>
-  <text x="830" y="492.06" font-size="18" fill="#506274" xml:space="preserve">放在「文件」，不要分享</text>
+  <text x="830" y="492.06" font-size="18" fill="#506274" xml:space="preserve">放在 gas-course，不要分享</text>
   <path d="M952 414 L952 406" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
   <rect x="752" y="300" width="400" height="100" rx="14" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
   <rect x="768" y="326" width="48" height="48" rx="12" fill="#1D5FBF"/>
