@@ -28,7 +28,7 @@ U11 = '延伸學習/11_用MCP連接GoogleWorkspace'
 # 用「來源 > 名稱」改名。來源以 / 結尾時收整個資料夾，名稱是 . 表示直接放在最外層。
 ZIPS = {
     'gas-course': ('共用資源', 'clasp/01_準備電腦與資料夾.md', 
-                   'clasp-starter/.gitignore', 'clasp-starter/scripts/ > scripts'),
+                   'clasp-starter/.gitignore > gas-course/.gitignore', 'clasp-starter/scripts/ > gas-course/scripts'),
     'event-web': (U07, '02_做出公開活動頁.md', '../共用資源/event-web/ > .'),
     'unit02-01': (U02, '01_準備範例資料.md', 'code/00-sample-data.gs', 'code/01-sheet-basics.gs',
                   'code/02-rows-to-objects.gs', 'code/04-custom-functions.gs', 'code/05-batch-vs-loop.gs'),
