@@ -5,23 +5,46 @@
 
 > `unit06` 已有這個模組。請在另一個新專案練習，不要在 `unit06` 建立第二份。
 
-```
-請用 Google Apps Script 寫一個呼叫 Gemini API 的共用模組：
-1. 使用 REST 的 generateContent 方法：
-   POST https://generativelanguage.googleapis.com/v1beta/models/{模型}:generateContent
-   金鑰放在 x-goog-api-key 標頭，從指令碼屬性 GEMINI_API_KEY 讀取
-2. 模型名稱從指令碼屬性 GEMINI_MODEL 讀取，沒有設定時使用 'gemini-flash-latest'
-3. askGemini(prompt, options)：回傳文字。
-   options 可以有 system（系統指示）、
-   history（[{role:'user'|'model', text}] 對話紀錄）
-4. askGeminiJson(prompt, schema, options)：使用 generationConfig 的
-   responseMimeType: 'application/json' 與 responseJsonSchema，回傳解析好的物件
-5. 從 candidates[0].content.parts 取出文字時，略過 thought 為 true 的部分
-6. 遇到 429 或 5xx 時等待後重試，含首次請求最多嘗試 3 次
-7. 把 400（金鑰錯誤）、401（金鑰尚未生效或無效）、403（專案需要驗證）、
-   404（模型不存在）、
-   429（超過限制）翻譯成清楚的繁體中文錯誤訊息
-8. listGeminiModels()：列出支援 generateContent 的模型
+```text
+我有好幾支程式都要用到 Gemini，
+不想每一支都重寫連線的部分。
+請用 Google Apps Script 幫我寫一個共用的檔案，
+以後其他程式直接呼叫就好。
+
+連線的方式：
+- 用 REST 的 generateContent：
+  POST https://generativelanguage.googleapis.com/v1beta/models/{模型}:generateContent
+- 金鑰從指令碼屬性 GEMINI_API_KEY 讀取，
+  放在 x-goog-api-key 標頭，不要寫在程式裡
+- 模型從指令碼屬性 GEMINI_MODEL 讀取，
+  沒有設定時用 'gemini-flash-latest'
+
+請寫這三個函式：
+1. askGemini(prompt, options)：問問題，回傳文字。
+   options 可以放：
+   - system：系統指示
+   - history：之前的對話，
+     格式是 [{role:'user'|'model', text}]
+2. askGeminiJson(prompt, schema, options)：
+   照我規定的欄位回答，回傳解析好的物件。
+   在 generationConfig 使用
+   responseMimeType: 'application/json'
+   和 responseJsonSchema
+3. listGeminiModels()：
+   列出可以用 generateContent 的模型
+
+還要注意這些：
+- 從 candidates[0].content.parts 拿出文字時，
+  跳過 thought 是 true 的部分
+- 遇到 429 或 5xx，先等一下再試，
+  連第一次在內最多試 3 次
+- 這些錯誤請改成看得懂的繁體中文：
+  400：金鑰錯誤
+  401：金鑰還沒生效或無效
+  403：專案需要驗證
+  404：模型不存在
+  429：超過使用限制
+
 請加上繁體中文註解。
 ```
 

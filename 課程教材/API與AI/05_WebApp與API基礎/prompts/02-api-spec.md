@@ -7,14 +7,25 @@
 
 ## 請人工智慧（AI）幫你整理規格
 
-```
-以下是我的 Google Apps Script Web App 程式。
-請幫我整理成一份 API 規格文件（Markdown），包含：
-1. 網址格式
-2. 每個 action：
-   方法（GET/POST）、參數、是否需要金鑰、成功與失敗的回應範例（JSON）
-3. 前端呼叫範例（JavaScript fetch），POST 使用 Content-Type: text/plain
-4. 錯誤訊息一覽
+```text
+我用 Google Apps Script 做好了一個 Web App，
+之後要做網頁，也可能請別人來接。
+我想要一份說明，讓人不用看程式也知道怎麼用。
+
+請看下面的程式，
+幫我整理成 Markdown 格式的 API 說明文件：
+1. 網址的格式
+2. 每一個 action 都說明：
+   - 用 GET 還是 POST
+   - 要給哪些資料
+   - 需不需要金鑰
+   - 成功和失敗時，各會收到什麼 JSON
+3. 網頁要怎麼呼叫，用 JavaScript 的 fetch 示範。
+   POST 使用 Content-Type: text/plain
+4. 所有的錯誤訊息，和它們的意思
+
+只寫程式裡真的有的功能，不要自己加。
+範例裡的金鑰請用假的。
 
 【貼上 03-api.gs 和 02-events-service.gs】
 ```
