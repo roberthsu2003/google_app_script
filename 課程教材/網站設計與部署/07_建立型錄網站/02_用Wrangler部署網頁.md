@@ -17,6 +17,18 @@
 | clasp | Google 的 Apps Script 程式 | `npx clasp push` |
 | Wrangler | Cloudflare 的網頁、Worker 和 D1 | `npm run deploy` |
 
+Wrangler 管理的三樣東西，用途不同：
+
+| 名稱 | 是什麼 | 在哪裡執行 | 哪一章加入 |
+| --- | --- | --- | --- |
+| 網頁 | 客戶看到的畫面 | 客戶的手機或電腦 | 本章 |
+| Worker | 處理請求的程式，例如檢查密碼 | Cloudflare | 第 04 章 |
+| D1 | 保存詢價單的資料庫（Database） | Cloudflare | 第 05 章 |
+
+Worker 是一種 **無伺服器（Serverless）** 程式：有人開啟網址時才執行，伺服器由 Cloudflare 管理。你寫過的 Apps Script 也是同樣的做法，只是放在 Google。
+
+> 這一章只部署網頁。Cloudflare 的後台會把整個專案都稱為 Worker，所以看到 `catalog-web` 列在 Worker 裡是正常的。
+
 兩個工具不會互相影響，所以各用一個資料夾：
 
 | 資料夾 | 內容 | 哪一章建立 |
