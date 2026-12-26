@@ -1,6 +1,6 @@
 /**
  * 單元 08 ｜ 課堂練習 C 參考程式：每天早上推播今日行程
- * 放在 event-system 專案，需要本單元的 01-line.gs。
+ * 放在 lunch/gas 專案，需要本單元的 01-line.gs。
  *
  * 使用方式：createSampleTodo08 → previewBriefing08（不推播）
  *           → morningBriefing08（會真的推播）→ setupMorningTrigger08

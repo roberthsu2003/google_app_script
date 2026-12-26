@@ -1,10 +1,8 @@
 /**
- * 單元 10 ｜ 機器人指令（取代單元 09 的 04-bot-commands.gs）
+ * 單元 10 ｜ 機器人指令
  *
- * 和單元 09 的差別：
- *   1. 最前面先處理報名指令（12-line-registration.gs）：報名、綁定、我的報名、取消
- *   2. 快速回覆與使用說明加入「我的報名」
- * （單元 09 的差別：不是指令的文字交給 AI 客服；新增說明、重新開始、真人客服）
+ * 做法和單元 09 相同：固定指令直接回覆，其他文字交給 AI 客服。
+ * 這裡把訂便當的指令換成活動，並先處理報名指令（12-line-registration.gs）。
  *
  * 指令一覽：
  *   活動            → 以卡片顯示所有還有名額的活動
@@ -79,6 +77,12 @@ function handleTextMessage(event, text) {
 
   // ★ 不是指令：交給 AI 客服
   return handleAiMessage(event, text);
+}
+
+// 給選單使用：模擬傳送「活動」
+function simulateList() {
+  simulateText('活動');
+  showSimulation();
 }
 
 function welcomeMessage() {

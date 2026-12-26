@@ -5,7 +5,7 @@
  *   C2：在 04-bot-commands.gs 的 handleTextMessage() 最前面加入：
  *         if (handleFeedback(event, text)) return;
  *       在 05-chat-log.gs 的 sendHumanReply 中，將 textMessage 的第二個參數設為 ['👍 有幫助', '👎 沒幫助', '真人客服']
- *   C4：在單元 08 的 02-webhook.gs，把「目前只看得懂文字訊息喔！」那一行改成：
+ *   C4：在 02-webhook.gs，把「目前只看得懂文字訊息喔！」那一行改成：
  *         if (event.message.type === 'image') handleImageMessage(event);
  *         else lineReply(event.replyToken, textMessage('目前只看得懂文字和圖片喔！', MAIN_MENU));
  *   C5：在 03-ai-chat.gs 的 buildChatSystem() 第一行加入：loadChatConfig();
@@ -107,7 +107,7 @@ function handleImageMessage(event) {
         role: 'user',
         parts: [
           { inlineData: { mimeType: blob.getContentType() || 'image/jpeg', data: Utilities.base64Encode(blob.getBytes()) } },
-          { text: '使用者傳了這張圖片。請用 100 字以內說明圖片內容；如果和活動有關（例如海報、教室、報名畫面），請依資料回答。只回覆純文字。' },
+          { text: '使用者傳了這張圖片。請用 100 字以內說明圖片內容；如果和訂便當有關（例如菜單、便當、餐盒），請依資料回答。只回覆純文字。' },
         ],
       }],
     };
@@ -141,12 +141,12 @@ function loadChatConfig() {
 }
 
 // ===== C6：非服務時間的提醒 =====
-// 真人客服服務時間：週一至週五 10:00–18:00
+// 總務服務時間：週一至週五 9:00–18:00
 function isServiceHours(date) {
   const d = date || new Date();
   const day = Number(Utilities.formatDate(d, 'Asia/Taipei', 'u'));  // 1=週一 … 7=週日
   const hour = Number(Utilities.formatDate(d, 'Asia/Taipei', 'H'));
-  return day <= 5 && hour >= 10 && hour < 18;
+  return day <= 5 && hour >= 9 && hour < 18;
 }
 
 function serviceHoursNote(date) {

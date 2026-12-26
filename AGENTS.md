@@ -9,15 +9,15 @@
 - 每個單元都要有實作成品，步驟完整，讀者可自行完成並核對（附自我檢核）
 - 教材同時是**上課講義**，學員多為上班族：範例與練習優先使用職場情境（報表、催款、請假、會議、客服…）
 - 每個單元都有「課堂練習（三選一）」：3 題職場情境，學生上課選 1 題做；每題含情境、要做出、AI 提示詞、完成標準；原有 `exercises/` 為課後練習
-- 單元 00～01 用複製貼上；**單元 02 起一律用 AI 工具 + clasp**，見 `課程教材/共用資源/clasp-sync.md`（入口）與 `clasp/` 各章。課程資料夾 `gas-course` 是 Node.js 小專案（只為安裝 clasp），用 `npm run new -- <資料夾> <指令碼ID>` 建立專案資料夾（本機副檔名維持 `.gs`）。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`、`unit11`；單元 05、08～10 共用 `event-system`；單元 07 是獨立專案 `catalog`，Apps Script 放 `catalog/gas`（clasp），網站放 `catalog/web`（Wrangler）；單元 05 課堂練習用 `unit05-practice`；單元 05A 用 `unit05A`，課堂練習用 `unit05A-practice`。單元 README 的建立專案步驟寫成「建立試算表 → 複製指令碼 ID → `npm run new` → 放入本章檔案 → `clasp push`」；沿用專案時先 `clasp pull` 再放入檔案。clasp 一律用學生自己建立的用戶端登入（`npx clasp login --creds clasp-creds.json`），不教內建用戶端的 `npx clasp login`，它在 2027 年 3 月 1 日停用。AI 不可自行 `clasp push`；push 不等於部署
+- 單元 00～01 用複製貼上；**單元 02 起一律用 AI 工具 + clasp**，見 `課程教材/共用資源/clasp-sync.md`（入口）與 `clasp/` 各章。課程資料夾 `gas-course` 是 Node.js 小專案（只為安裝 clasp），用 `npm run new -- <資料夾> <指令碼ID>` 建立專案資料夾（本機副檔名維持 `.gs`）。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`、`unit11`；單元 05、10 共用 `event-system`；單元 08、09 共用獨立專案 `lunch`，Apps Script 放 `lunch/gas`（clasp），LINE 入口放 `lunch/worker`（Wrangler）；單元 07 是獨立專案 `catalog`，Apps Script 放 `catalog/gas`（clasp），網站放 `catalog/web`（Wrangler）；單元 05 課堂練習用 `unit05-practice`；單元 05A 用 `unit05A`，課堂練習用 `unit05A-practice`。單元 README 的建立專案步驟寫成「建立試算表 → 複製指令碼 ID → `npm run new` → 放入本章檔案 → `clasp push`」；沿用專案時先 `clasp pull` 再放入檔案。clasp 一律用學生自己建立的用戶端登入（`npx clasp login --creds clasp-creds.json`），不教內建用戶端的 `npx clasp login`，它在 2027 年 3 月 1 日停用。AI 不可自行 `clasp push`；push 不等於部署
 - AI 工具**不指定品牌**：老師上課會使用多種工具（例如 Antigravity、opencode）。教材一律寫「AI 工具」，操作步驟寫成通用做法，工具專屬的設定請學生查該工具的官方文件。單元 00～01 用對話產生程式；單元 02 起用能直接修改本機檔案的工具；單元 11 的工具另需支援遠端 MCP 與 OAuth 登入。只有 `共用資源/clasp/02_安裝clasp.md` 可以舉例工具名稱。單元 06 起程式呼叫的 Gemini API 是成品功能，不在此限
-- 必須整合 Cloudflare（`catalog/web` 與 `event-web` 各自安裝 Wrangler，Static Assets 搭配 Worker 轉送 GAS；型錄的 D1 儲存詢價單，活動網站的 D1 儲存每日統計）與 LINE（Messaging API，LINE Notify 已停止服務）
+- 必須整合 Cloudflare（`catalog/web`、`lunch/worker` 與 `event-web` 各自安裝 Wrangler，Static Assets 搭配 Worker 轉送 GAS；型錄的 D1 儲存詢價單，活動網站的 D1 儲存每日統計）與 LINE（Messaging API，LINE Notify 已停止服務）
 
 - 教材以「你」為對象，寫成讀者自己照著做的步驟。內文不用「老師示範」「學生跟做」「全班驗收」等分工標籤，也不用「自學」一詞。給老師看的授課安排只放在 `課程教材/共用資源/teaching-guide.md` 與 `teacher-test-checklist.md`
 
 ## 教材結構
 
-- 教材採三層結構：`課程教材/<部>/<編號_單元>/`。七個部依序為開始之前、辦公自動化、API與AI、網站設計與部署、LINE機器人、綜合專案、延伸學習。`課程教材/README.md` 與每個部的 `README.md` 是導覽頁，新增或改名單元時要同步更新。
+- 教材採三層結構：`課程教材/<部>/<編號_單元>/`。七個部依序為開始之前、辦公自動化、API與AI、網站設計與部署、LINE機器人、綜合專案、延伸學習。`課程教材/README.md` 與每個部的 `README.md` 是導覽頁，新增或改名單元時要同步更新。學生可能直接跳到某個單元，所以根目錄 `README.md` 的「開始前要有」欄與 `課程教材/README.md` 的「需要：」要列出每個單元用到的工具與前置專案，單元首頁的「環境需求」要一致。
 - 單元編號固定不變，全文以「單元 05」這類編號互相引用。插入選修單元時用字母後綴，例如 `07A`，不重編後面的單元。
 - `課程教材/<部>/<編號_單元>/README.md` 是單元入口，標題下方放一行麵包屑「課程總覽 › 部 › 單元」，只有課程總覽可點選。單元須涵蓋核心觀念、實作、課堂練習、常見問題與自我檢核。課後練習只在自我檢核下方放一行連結。
 - 單元資料夾下的 `prompts/`、`code/`、`exercises/` 分別存放提示詞、參考程式碼（`.gs`）與課後練習。
@@ -190,8 +190,11 @@ GitHub 的程式碼區塊不會自動換行，過長的行只能左右捲動。�
 ## LINE 與整合專案慣例（單元 08 起）
 - 單元 05 起，Web App 的資料層使用 `getCourseSpreadsheet()`，依指令碼屬性 `COURSE_SPREADSHEET_ID` 開啟試算表。更新既有專案可執行 `saveCourseSpreadsheetId` 保留資料
 - 一律使用 `課程教材/LINE機器人/08_LINE官方帳號與MessagingAPI/code/01-line.gs` 共用模組（`lineReply`、`linePush`、`lineLoading`、`textMessage`…），Token 存指令碼屬性 `LINE_TOKEN`
-- 同一個 `doPost` 以 `destination` + `events` 分辨 LINE Webhook 與網頁 API；Apps Script 讀不到標頭，教學直連需手動設 `LINE_LAB_WEBHOOK_ENABLED=true`，`LINE_BOT_USER_ID` 只核對收件帳號。主線透過 Worker 驗證 LINE 簽章，GAS 核對 LINE_RELAY_TOKEN，保持直連關閉
-- 單元 05、08～10 與活動網站的檔案會放進同一個 Apps Script 專案：**檔名與全域函式／常數名稱不可重複**；後面單元要改前面的檔案時，提供同名「取代」版本並在 README 標明
+- `event-system` 的同一個 `doPost` 以 `destination` + `events` 分辨 LINE Webhook 與網頁 API；Apps Script 讀不到標頭，教學直連需手動設 `LINE_LAB_WEBHOOK_ENABLED=true`，`LINE_BOT_USER_ID` 只核對收件帳號。主線透過 Worker 驗證 LINE 簽章，GAS 核對 LINE_RELAY_TOKEN，保持直連關閉
+- LINE 機器人部的範例是「訂便當」，使用新的試算表，不依賴 `event-system` 與活動網站。菜單與訂單只放試算表，每人每天一筆，由程式的指令寫入，AI 只回答文字
+- 訂便當的統計與提醒只看當天，測試前先執行 `createSampleOrders08`。截止時間範例用 `23:59`，讓學生整天都能練習
+- `01-line.gs`、`02-webhook.gs`、`06-users.gs`（單元 08）與 `02-memory.gs`、`05-chat-log.gs`（單元 09）由 `lunch` 與 `event-system` 共用，不可寫入菜單或活動的內容。活動版的選單、指令、卡片、推播與客服放在單元 10 的 `code/`
+- 同一個 Apps Script 專案的檔案（`lunch/gas` 為單元 08、09；`event-system` 為單元 05、10 與活動網站）：**檔名與全域函式／常數名稱不可重複**；後面單元要改前面的檔案時，提供同名「取代」版本並在 README 標明
 - `replyToken` 為 `'TEST'` 時只印出不送出，用於模擬測試
 
 ## Workspace MCP 慣例（單元 11，選修）

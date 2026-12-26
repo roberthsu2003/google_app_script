@@ -1,5 +1,5 @@
 /**
- * 單元 08 ｜ LINE Webhook：接收使用者的訊息與事件
+ * 單元 08 ｜ LINE Webhook：接收使用者的訊息與事件（單元 09、10 使用同一個檔案）
  *
  * 流程：使用者傳訊息 → LINE 平台 → Worker 驗簽後送到 Web App → doPost → handleLineWebhook
  *
@@ -10,7 +10,7 @@
  *     "type": "message",                          ← 事件類型：message、follow、unfollow、postback…
  *     "replyToken": "...",                        ← 回覆用的憑證（約 1 分鐘內有效、只能用一次）
  *     "source": { "type": "user", "userId": "U使用者的ID" },
- *     "message": { "type": "text", "text": "活動" }
+ *     "message": { "type": "text", "text": "菜單" }
  *   }]
  * }
  */
@@ -97,17 +97,11 @@ function simulateText(text) {
     message: { type: 'text', text: text },
   });
 }
-// 給選單使用：模擬後提醒到哪裡看結果
-const SIMULATE_DONE = '模擬完成，沒有送出訊息。內容請看 Apps Script 左側的「執行項目」';
-function simulateList() {
-  simulateText('活動');
-  showLineResult(SIMULATE_DONE);
-}
-function simulateSearch() {
-  simulateText('查詢 線上');
-  showLineResult(SIMULATE_DONE);
+// 給選單使用：模擬後在試算表右下角顯示回覆的文字。卡片的完整內容看「執行項目」
+function showSimulation() {
+  showLineResult(`模擬完成，沒有送出訊息。回覆：\n${lastTestReply}`);
 }
 function simulateFollow() {
   handleLineEvent({ type: 'follow', replyToken: 'TEST', source: { type: 'user', userId: 'U_TEST_USER' } });
-  showLineResult(SIMULATE_DONE);
+  showSimulation();
 }

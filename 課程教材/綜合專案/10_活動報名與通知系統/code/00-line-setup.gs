@@ -1,9 +1,8 @@
 /**
- * 單元 10 ｜ 設定與選單（取代單元 09 的 00-line-setup.gs）
+ * 單元 10 ｜ 設定與選單
  *
- * 本單元的專案 = 單元 09 的專案，再加上本單元 code/ 的檔案：
- *   00-line-setup.gs、03-api.gs、04-bot-commands.gs → 取代同名檔案
- *   10-registration.gs、11-notify.gs、12-line-registration.gs → 新增
+ * 本單元的專案 = 單元 05 的 event-system（已依活動網站操作指南更新），
+ * 再加上本章 zip 的檔案。03-api.gs 會取代同名檔案，其他都是新增。
  */
 
 // 試算表開啟時建立選單（整個專案只能有一個 onOpen）

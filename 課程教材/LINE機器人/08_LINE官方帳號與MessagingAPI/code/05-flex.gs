@@ -7,31 +7,29 @@
  */
 
 /**
- * 把活動陣列轉成可以左右滑動的卡片（carousel，最多 12 張）。
- * @param {Object[]} events listEvents() 回傳的活動
+ * 把菜單轉成可以左右滑動的卡片（carousel，最多 12 張）。
+ * @param {Object[]} items listMenu() 回傳的便當
  */
-function eventCarousel(events) {
-  const bubbles = events.slice(0, 12).map(eventBubble);
+function menuCarousel(items) {
   return {
     type: 'flex',
-    altText: `活動列表（${events.length} 個）`, // 通知列與不支援 Flex 的裝置會顯示這段文字
-    contents: { type: 'carousel', contents: bubbles },
+    altText: `今日菜單（${items.length} 種）`, // 通知列與不支援 Flex 的裝置會顯示這段文字
+    contents: { type: 'carousel', contents: items.slice(0, 12).map(menuBubble) },
   };
 }
 
-// 一張活動卡片
-function eventBubble(e) {
-  const full = e['剩餘名額'] === 0;
+// 一張便當卡片
+function menuBubble(m) {
   return {
     type: 'bubble',
-    size: 'kilo',
+    size: 'micro',
     header: {
       type: 'box',
       layout: 'vertical',
-      backgroundColor: full ? '#d93025' : '#1a73e8',
+      backgroundColor: '#188038',
       contents: [
-        { type: 'text', text: e['編號'], color: '#ffffffcc', size: 'xs' },
-        { type: 'text', text: e['名稱'], color: '#ffffff', weight: 'bold', size: 'md', wrap: true },
+        { type: 'text', text: m.代號, color: '#ffffff', size: 'xs' },
+        { type: 'text', text: String(m.品名), color: '#ffffff', weight: 'bold', size: 'md', wrap: true },
       ],
     },
     body: {
@@ -39,14 +37,9 @@ function eventBubble(e) {
       layout: 'vertical',
       spacing: 'sm',
       contents: [
-        { type: 'text', text: '📅 ' + e['日期'], size: 'sm', color: '#555555' },
-        { type: 'text', text: '📍 ' + (e['地點'] || '未定'), size: 'sm', color: '#555555', wrap: true },
-        { type: 'text', text: e['說明'] || '（尚無說明）', size: 'sm', wrap: true, maxLines: 3 },
-        {
-          type: 'text',
-          text: full ? '已額滿' : `剩餘 ${e['剩餘名額']} / ${e['名額']} 位`,
-          size: 'sm', weight: 'bold', color: full ? '#d93025' : '#188038',
-        },
+        // text 不能是空字串，沒寫說明時改用替代文字
+        { type: 'text', text: String(m.說明 || '（尚無說明）'), size: 'sm', color: '#555555', wrap: true, maxLines: 3 },
+        { type: 'text', text: `${m.價格} 元`, size: 'lg', weight: 'bold' },
       ],
     },
     footer: {
@@ -54,10 +47,11 @@ function eventBubble(e) {
       layout: 'vertical',
       contents: [{
         type: 'button',
-        style: full ? 'secondary' : 'primary',
+        style: 'primary',
+        color: '#188038',
         height: 'sm',
-        // 按下按鈕 = 使用者傳出「查詢 E001」，機器人就會回覆這個活動
-        action: { type: 'message', label: '查看這個活動', text: '查詢 ' + e['編號'] },
+        // 按下按鈕 = 使用者傳出「訂 A 1」，機器人就會完成訂餐
+        action: { type: 'message', label: '訂 1 份', text: `訂 ${m.代號} 1` },
       }],
     },
   };

@@ -1,6 +1,6 @@
 /**
  * 單元 09 ｜ 課堂練習 A 參考程式：公司規章小幫手
- * 放在 event-system 專案，需要 30-practice-common.gs。
+ * 放在 lunch/gas 專案，需要 30-practice-common.gs。
  *
  * 使用方式：createSamplePolicy09 → testPolicy09（呼叫 Gemini 10 次，不送出 LINE）
  *

@@ -1,7 +1,10 @@
 /**
- * 單元 10 ｜ 活動與報名 API ＋ LINE Webhook（取代單元 08 的 03-api.gs）
+ * 單元 10 ｜ 活動與報名 API ＋ LINE Webhook（取代活動網站的 03-api.gs）
  *
- * 和單元 08 的差別：
+ * 一個專案只能有一個 doPost，所以同一個網址要同時處理網頁的 API 請求與 LINE 的事件。
+ * LINE 的事件一定有 destination 與 events 兩個欄位，用它們分辨。
+ *
+ * 和活動網站版本的差別：
  *   1. 新增報名相關 action（register、cancel 不需要金鑰；registrations 需要金鑰）
  *   2. PUBLIC_POST：列出「不需要金鑰」的 POST action
  *
@@ -47,7 +50,7 @@ function doPost(e) {
   } catch (err) {
     return jsonResponse({ ok: false, error: '請求內容不是正確的 JSON' });
   }
-  // LINE Webhook：交給 02-webhook.gs 處理（單元 08）
+  // LINE Webhook：交給 02-webhook.gs 處理
   if (body.destination !== undefined && Array.isArray(body.events)) {
     return handleLineWebhook(body);
   }

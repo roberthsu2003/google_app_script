@@ -1,6 +1,6 @@
 /**
  * 單元 08 ｜ 課堂練習 A 參考程式：部門公告一鍵推播
- * 放在 event-system 專案，需要本單元的 01-line.gs 與 06-users.gs。
+ * 放在 lunch/gas 專案，需要本單元的 01-line.gs 與 06-users.gs。
  *
  * 使用方式：createSampleAnnouncements08 → previewAnnouncement08（不發送）
  *           → 從選單執行 pushAnnouncement08（會真的推播）

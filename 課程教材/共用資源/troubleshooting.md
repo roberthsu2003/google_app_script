@@ -40,7 +40,7 @@
 | 來源 | 需要更新的檔案 |
 |------|---------------|
 | 單元 05 | `00-setup.gs`、`02-events-service.gs`。若專案仍停在單元 05，也更新 `03-api.gs` 的模擬測試 |
-| 單元 08 | `02-webhook.gs`、`06-users.gs` |
+| 單元 08 | `02-webhook.gs`、`06-users.gs`、`08-lunch-service.gs` |
 | 單元 09 | `01-knowledge.gs`、`05-chat-log.gs` |
 | 單元 10 | `10-registration.gs` |
 | 目前單元（08、09 或 10） | 各自版本的 `00-line-setup.gs` |

@@ -1,24 +1,27 @@
 /**
- * 單元 08 ｜ 設定：LINE Token、機器人 ID、選單
+ * 單元 08 ｜ 選單與 LINE 設定
  *
- * 本單元的專案 = event-system 活動 API 專案，再加上 code/ 的檔案
- * （03-api.gs 要換成本單元的版本，讓同一個網址同時處理 API 與 LINE）。
+ * 本單元的專案是 lunch/gas，試算表是「單元08訂便當」。
  */
 
 // 試算表開啟時建立選單（整個專案只能有一個 onOpen）
 function onOpen() {
   SpreadsheetApp.getUi()
-    .createMenu('LINE 機器人')
-    .addItem('① 設定 LINE Token', 'saveLineToken')
-    .addItem('② 檢查設定', 'checkLineSetup')
+    .createMenu('訂便當')
+    .addItem('① 建立範例資料', 'setup08')
+    .addItem('② 設定 LINE Token', 'saveLineToken')
+    .addItem('③ 檢查設定', 'checkLineSetup')
     .addSeparator()
-    .addItem('模擬：傳送「活動」', 'simulateList')
-    .addItem('模擬：傳送「查詢 線上」', 'simulateSearch')
+    .addItem('模擬：傳送「菜單」', 'simulateMenu')
+    .addItem('模擬：傳送「訂 A 2」', 'simulateOrder')
     .addItem('模擬：加入好友', 'simulateFollow')
     .addSeparator()
-    .addItem('推播測試訊息給訂閱者', 'pushTestToSubscribers')
-    .addItem('立即檢查新活動並通知', 'notifyNewEvents')
-    .addItem('安裝「每小時檢查新活動」觸發器', 'setupNotifyTrigger')
+    .addItem('產生今日統計', 'writeTodaySummary')
+    .addItem('重建今天的測試訂單', 'createSampleOrders08')
+    .addSeparator()
+    .addItem('預覽提醒名單（不推播）', 'previewLunchReminder')
+    .addItem('提醒還沒訂的人', 'remindNotOrdered')
+    .addItem('安裝「平日早上提醒」觸發器', 'setupReminderTrigger')
     .addItem('查詢本月推播額度', 'showQuota')
     .addToUi();
 }
@@ -43,13 +46,15 @@ function saveLineToken() {
 // 檢查各項設定是否完成
 function checkLineSetup() {
   const props = PropertiesService.getScriptProperties();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
   const checks = [
     ['COURSE_SPREADSHEET_ID', !!props.getProperty('COURSE_SPREADSHEET_ID')],
+    ['「菜單」工作表', !!ss.getSheetByName(MENU_SHEET)],
+    ['「訂單」工作表', !!ss.getSheetByName(ORDER_SHEET)],
     ['LINE_TOKEN', !!props.getProperty('LINE_TOKEN')],
     ['LINE_BOT_USER_ID', !!props.getProperty('LINE_BOT_USER_ID')],
     ['LINE_RELAY_TOKEN（和 Worker 相同的轉送憑證）', !!props.getProperty('LINE_RELAY_TOKEN')],
     ['教學直連已關閉', props.getProperty('LINE_LAB_WEBHOOK_ENABLED') !== 'true'],
-    ['「活動」工作表', !!SpreadsheetApp.getActiveSpreadsheet().getSheetByName('活動')],
   ];
   const lines = checks.map(([name, ok]) => `${ok ? '✅' : '❌'} ${name}`);
   try {
@@ -58,7 +63,7 @@ function checkLineSetup() {
   } catch (err) {
     lines.push('❌ 連線失敗：' + err.message);
   }
-  lines.push('', '可先執行模擬測試。Worker 驗簽設定方式見單元 08。');
+  lines.push('', '還沒設定 LINE 時，也可以先執行模擬測試。');
   SpreadsheetApp.getUi().alert(lines.join('\n'));
 }
 

@@ -9,28 +9,28 @@
   <rect x="56" y="130" width="274" height="404" rx="19" fill="#DCE7F1"/>
   <rect x="56" y="130" width="274" height="42" rx="19" fill="#FFFFFF"/>
   <rect x="56" y="154" width="274" height="18" rx="0" fill="#FFFFFF"/>
-  <text x="193" y="158" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">活動小幫手</text>
-  <rect x="120" y="186" width="198" height="40.65" rx="14" fill="#A9EBC2"/>
-  <text x="134" y="212.36" font-size="17" fill="#1B2B3A" xml:space="preserve">線上課程要準備什麼？</text>
+  <text x="193" y="158" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">訂便當小幫手</text>
+  <rect x="154" y="186" width="164" height="40.65" rx="14" fill="#A9EBC2"/>
+  <text x="168" y="212.36" font-size="17" fill="#1B2B3A" xml:space="preserve">便當要去哪裡拿？</text>
   <rect x="68" y="238.65" width="164" height="89.95" rx="14" fill="#FFFFFF"/>
   <text x="82" y="265.01" font-size="17" fill="#1B2B3A" xml:space="preserve">已收到你的問題，</text>
   <text x="82" y="289.66" font-size="17" fill="#1B2B3A" xml:space="preserve">工作人員確認後</text>
   <text x="82" y="314.31" font-size="17" fill="#1B2B3A" xml:space="preserve">會再回覆。</text>
   <rect x="68" y="340.6" width="181" height="65.3" rx="14" fill="#FFFFFF"/>
-  <text x="82" y="366.96" font-size="17" fill="#1B2B3A" xml:space="preserve">請準備可以上網的</text>
-  <text x="82" y="391.61" font-size="17" fill="#1B2B3A" xml:space="preserve">電腦與耳機麥克風。</text>
+  <text x="82" y="366.96" font-size="17" fill="#1B2B3A" xml:space="preserve">在 1 樓茶水間，</text>
+  <text x="82" y="391.61" font-size="17" fill="#1B2B3A" xml:space="preserve">請拿自己訂的品項。</text>
   <text x="48" y="574" font-size="17" fill="#506274" xml:space="preserve">第一則通知由程式傳送，</text>
   <text x="48" y="600" font-size="17" font-weight="600" fill="#1B7A43" xml:space="preserve">最後一則由客服確認後送出</text>
   <rect x="430" y="122" width="330" height="100" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
   <rect x="446" y="148" width="48" height="48" rx="12" fill="#22406B"/>
   <g transform="translate(456.08 158.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="508" y="166.45" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">1 判斷是不是指令</text>
-  <text x="508" y="192.95" font-size="17" fill="#506274" xml:space="preserve">「活動」等指令直接回覆</text>
+  <text x="508" y="192.95" font-size="17" fill="#506274" xml:space="preserve">「菜單」等指令直接回覆</text>
   <rect x="822" y="122" width="330" height="100" rx="14" fill="#FFFFFF" stroke="#C1A9E8" stroke-width="1.8"/>
   <rect x="838" y="148" width="48" height="48" rx="12" fill="#6B3FB5"/>
   <g transform="translate(848.08 158.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.1 6.9L20 12l-6.9 2.1L11 21l-2.1-6.9L2 12l6.9-2.1zM19.5 2.5v4M17.5 4.5h4"/></g>
   <text x="900" y="167.2" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">2 Gemini 擬稿</text>
-  <text x="900" y="192.2" font-size="16" fill="#506274" xml:space="preserve">參考知識庫、活動與最近對話</text>
+  <text x="900" y="192.2" font-size="16" fill="#506274" xml:space="preserve">參考知識庫、菜單與最近對話</text>
   <path d="M344 172 L424 172" fill="none" stroke="#067A3C" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-line)"/>
   <rect x="359.49" y="141.76" width="49.02" height="24.48" rx="6" fill="#FFFFFF"/>
   <text x="384" y="160.12" font-size="17" font-weight="600" fill="#067A3C" text-anchor="middle" xml:space="preserve">提問</text>
@@ -38,11 +38,11 @@
   <text x="624" y="288" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">3 存入「對話紀錄」</text>
   <rect x="430" y="304" width="722" height="124" rx="12" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.8"/>
   <text x="446" y="334" font-size="17" font-weight="700" fill="#506274" xml:space="preserve">問題</text>
-  <text x="446" y="372" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">線上課程要</text>
-  <text x="446" y="400" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">準備什麼？</text>
+  <text x="446" y="372" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">便當要去</text>
+  <text x="446" y="400" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">哪裡拿？</text>
   <text x="590" y="334" font-size="17" font-weight="700" fill="#506274" xml:space="preserve">AI回答</text>
-  <text x="590" y="372" font-size="18" font-weight="600" fill="#6B3FB5" xml:space="preserve">請準備電腦、</text>
-  <text x="590" y="400" font-size="18" font-weight="600" fill="#6B3FB5" xml:space="preserve">耳機麥克風</text>
+  <text x="590" y="372" font-size="18" font-weight="600" fill="#6B3FB5" xml:space="preserve">在 1 樓</text>
+  <text x="590" y="400" font-size="18" font-weight="600" fill="#6B3FB5" xml:space="preserve">茶水間</text>
   <text x="760" y="334" font-size="17" font-weight="700" fill="#506274" xml:space="preserve">真人回覆</text>
   <text x="760" y="372" font-size="18" font-weight="600" fill="#B3261E" xml:space="preserve">（空白）</text>
   <text x="900" y="334" font-size="17" font-weight="700" fill="#506274" xml:space="preserve">處理狀態</text>
@@ -58,7 +58,7 @@
   <rect x="626" y="494" width="48" height="48" rx="12" fill="#9A6700"/>
   <g transform="translate(636.08 504.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.8" r="4.3"/><path d="M3.8 21c.6-4.6 4-6.8 8.2-6.8s7.6 2.2 8.2 6.8"/></g>
   <text x="688" y="513.7" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">4 客服核對並填寫「真人回覆」</text>
-  <text x="688" y="540.2" font-size="17" fill="#506274" xml:space="preserve">確認課程規定、收件人與問題</text>
+  <text x="688" y="540.2" font-size="17" fill="#506274" xml:space="preserve">確認取餐規定、收件人與問題</text>
   <text x="688" y="565.7" font-size="17" fill="#506274" xml:space="preserve">再從選單傳送選取列</text>
   <path d="M880 434 L880 472" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
   <path d="M604 532 L482 532 Q470 532 470 520 L470 472 Q470 460 458 460 L344 460" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>

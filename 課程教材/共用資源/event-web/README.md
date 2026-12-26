@@ -6,7 +6,7 @@
 
 **本頁檔案** ｜ [下載 event-web-gas.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/event-web-gas.zip)　3 個 `.gs` 檔 ｜ [下載 event-web.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/event-web.zip)　活動網站
 
-這是單元 08～10 使用的活動報名網站，和單元 07 的型錄是不同的專案。它沿用單元 05 的 `event-system`，再加上放在 `gas-course/event-web` 的網站。Wrangler 的基本用法已在單元 07 學過，這裡直接使用做好的範本。只用測試活動與假資料。
+這是單元 10 使用的活動報名網站，和單元 07 的型錄是不同的專案。它沿用單元 05 的 `event-system`，再加上放在 `gas-course/event-web` 的網站。Wrangler 的基本用法已在單元 07 學過，這裡直接使用做好的範本。只用測試活動與假資料。
 
 <a id="area-0"></a>
 
@@ -20,7 +20,7 @@
 6. 選「部署 → 管理部署作業」，按鉛筆圖示，版本選「**新版本**」後部署。
 7. 開啟 `/exec?action=stats`，應看到 6 個活動、270 個名額、122 人報名與 45%。數字不同時，可執行 `setup05` 重建範例，這會清空「活動」工作表。
 
-已經開始單元 08 以後的內容時，不要用這裡的 `03-api.gs` 取代新版本。
+已經開始單元 10 時，不要用這裡的 `03-api.gs` 取代新版本。
 
 <a id="area-1"></a>
 
@@ -125,7 +125,7 @@ npx wrangler secret put ADMIN_PASSWORD
 `db:remote` 應出現 ✅，`deploy` 最後會列出 `https://event-web.你的子網域.workers.dev`，每個 `secret put` 應顯示 `Success`。
 
 3. 用輸出的 HTTPS 網址驗收首頁與管理功能。第一次使用如需設定 workers.dev 子網域，依 Cloudflare 帳號提示操作。遠端重新儲存一次日報，再將上面的查詢改用 `--remote` 對照。日後改前端或 Worker 重新執行 `npm run deploy`。GAS 改版另需 clasp 同步與更新部署。
-4. `public` 只放可公開下載的檔案。`src/index.js` 處理 `/api/events` 與單元 08 的 `/api/line`。同一個 Worker 同時提供 Static Assets，不必再建立 Pages 專案。單元 10 才加入報名頁。
+4. `public` 只放可公開下載的檔案。`src/index.js` 處理 `/api/events` 與單元 10 的 `/api/line`。同一個 Worker 同時提供 Static Assets，不必再建立 Pages 專案。單元 10 才加入報名頁。
 
 <a id="area-4"></a>
 

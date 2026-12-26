@@ -1,0 +1,6 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "lunch-bot",
+  "compatibility_date": "2026-10-01",
+  "main": "src/index.js"
+}

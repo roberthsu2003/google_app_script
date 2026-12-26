@@ -1,5 +1,5 @@
 /**
- * 單元 08 ｜ LINE 共用模組（單元 09、10 會繼續使用）
+ * 單元 08 ｜ LINE 共用模組（單元 09、10 使用同一個檔案）
  *
  *   lineReply(replyToken, messages)   回覆訊息（免費，不計入每月額度）
  *   linePush(userId, messages)        主動推播（計入每月額度）

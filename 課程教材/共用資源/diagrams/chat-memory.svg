@@ -1,28 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">有無對話紀錄的差別</title>
-  <desc id="desc">追問第二個在哪裡時，沒有對話紀錄就不知道所指活動；附上最近對話後，Gemini 能判斷是第二項活動。</desc>
+  <desc id="desc">追問第二個多少錢時，沒有對話紀錄就不知道所指便當；附上最近對話後，Gemini 能判斷是第二種便當。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs></defs>
-  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">「第二個在哪裡？」要靠前一句才看得懂</text>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">「第二個多少錢？」要靠前一句才看得懂</text>
   <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">Gemini 每次呼叫都是新的，程式要把最近對話一起送出</text>
   <rect x="48" y="120" width="366" height="380" rx="16" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
   <text x="70" y="158" font-size="21" font-weight="700" fill="#B3261E" xml:space="preserve">只送出這一句</text>
   <rect x="438" y="120" width="366" height="380" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
   <text x="460" y="158" font-size="21" font-weight="700" fill="#1B7A43" xml:space="preserve">附上最近對話</text>
   <rect x="200" y="268" width="192" height="46" rx="14" fill="#A9EBC2"/>
-  <text x="214" y="296" font-size="17" fill="#1B2B3A" xml:space="preserve">第二個在哪裡上課？</text>
+  <text x="214" y="296" font-size="17" fill="#1B2B3A" xml:space="preserve">第二個多少錢？</text>
   <rect x="70" y="336" width="240" height="46" rx="14" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="84" y="364" font-size="17" fill="#1B2B3A" xml:space="preserve">請問您指的是哪一個活動？</text>
+  <text x="84" y="364" font-size="17" fill="#1B2B3A" xml:space="preserve">請問您指的是哪一種便當？</text>
   <rect x="616" y="178" width="168" height="46" rx="14" fill="#A9EBC2"/>
-  <text x="630" y="206" font-size="17" fill="#1B2B3A" xml:space="preserve">最近有哪些活動？</text>
+  <text x="630" y="206" font-size="17" fill="#1B2B3A" xml:space="preserve">今天有哪些便當？</text>
   <rect x="460" y="234" width="262" height="72" rx="14" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="474" y="262" font-size="17" fill="#1B2B3A" xml:space="preserve">1. Apps Script 入門工作坊</text>
-  <text x="474" y="288" font-size="17" fill="#1B2B3A" xml:space="preserve">2. AI 提示詞實戰</text>
+  <text x="474" y="262" font-size="17" fill="#1B2B3A" xml:space="preserve">1. 雞腿便當（A）</text>
+  <text x="474" y="288" font-size="17" fill="#1B2B3A" xml:space="preserve">2. 排骨便當（B）</text>
   <rect x="592" y="318" width="192" height="46" rx="14" fill="#A9EBC2"/>
-  <text x="606" y="346" font-size="17" fill="#1B2B3A" xml:space="preserve">第二個在哪裡上課？</text>
-  <rect x="460" y="376" width="262" height="72" rx="14" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="474" y="404" font-size="17" fill="#1B2B3A" xml:space="preserve">「AI 提示詞實戰」是線上</text>
-  <text x="474" y="430" font-size="17" fill="#1B2B3A" xml:space="preserve">課程。</text>
+  <text x="606" y="346" font-size="17" fill="#1B2B3A" xml:space="preserve">第二個多少錢？</text>
+  <rect x="460" y="376" width="262" height="46" rx="14" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="474" y="404" font-size="17" fill="#1B2B3A" xml:space="preserve">排骨便當（B）是 100 元。</text>
   <text x="828" y="146" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">程式如何記住</text>
   <rect x="828" y="166" width="324" height="76" rx="14" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
   <rect x="844" y="180" width="48" height="48" rx="12" fill="#1D5FBF"/>

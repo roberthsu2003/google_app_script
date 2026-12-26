@@ -11,34 +11,50 @@ const units = readdirSync(root, { withFileTypes: true }).filter(part => part.isD
   .flatMap(part => readdirSync(join(root, part.name)).map(name => join(root, part.name, name)))
   .filter(path => /^\d\d[A-Z]?_/.test(basename(path)))
   .sort((a, b) => basename(a).localeCompare(basename(b)));
-const project = new Map();
+const unitOf = id => units.find(path => basename(path).startsWith(id + '_'));
 let count = 0;
 for (const unit of units) {
-  const folder = unit;
-  const number = Number(basename(unit).slice(0, 2));
-  const shared = number >= 5 && number <= 10 && /^\d\d_/.test(basename(unit));
-  for (const path of readdirSync(folder, { recursive: true })) {
+  for (const path of readdirSync(unit, { recursive: true })) {
     if (!path.endsWith('.gs')) continue;
-    const file = join(folder, path);
-    const source = read(file);
-    new Script(source, { filename: file });
+    new Script(read(join(unit, path)), { filename: join(unit, path) });
     count++;
-    if (!shared || dirname(path) !== 'code') continue;
-    if (number === 6 && !path.endsWith('01-gemini.gs')) continue;
-    project.set(path, source);
-  }
-  if (!shared) continue;
-  const source = [...project.values()].join('\n');
-  new Script(source, { filename: unit });
-  const names = new Set();
-  for (const [, name] of source.matchAll(/^(?:function|const|let|var)\s+(\w+)/gm)) {
-    assert(!names.has(name), unit + ' 重複宣告 ' + name);
-    names.add(name);
   }
 }
-console.log(count + ' 個指令碼通過語法檢查，單元 05～10 共用專案無重複宣告');
+
+// 兩個會逐章累積檔案的專案。files 是學生最後會有的檔案，同名時後面的取代前面的。
+const inCode = (id, only = () => true) => readdirSync(join(unitOf(id), 'code'))
+  .filter(name => name.endsWith('.gs') && only(name)).map(name => join(unitOf(id), 'code', name));
+const gemini = inCode('06', name => name === '01-gemini.gs');
+const shared = [...inCode('08', name => ['01-line.gs', '02-webhook.gs', '06-users.gs'].includes(name)),
+  ...inCode('09', name => ['02-memory.gs', '05-chat-log.gs'].includes(name))];
+const web = join(root, '共用資源', 'event-web-gas');
+const eventFiles = [...inCode('05'), ...gemini,
+  ...readdirSync(web).filter(name => name.endsWith('.gs')).map(name => join(web, name))];
+const projects = {
+  'lunch/gas（單元 08）': inCode('08'),
+  'lunch/gas（單元 09）': [...inCode('08'), ...gemini, ...inCode('09')],
+  'event-system（單元 10）': [...eventFiles, ...shared, ...inCode('10')],
+};
+const merged = {};
+for (const [title, files] of Object.entries(projects)) {
+  const project = new Map(files.map(file => [basename(file), read(file)]));
+  const source = [...project.values()].join('\n');
+  new Script(source, { filename: title });
+  const names = new Set();
+  for (const [, name] of source.matchAll(/^(?:function|const|let|var)\s+(\w+)/gm)) {
+    assert(!names.has(name), title + ' 重複宣告 ' + name);
+    names.add(name);
+  }
+  // 選單項目和觸發器要指到存在的函式
+  for (const [, name] of source.matchAll(/(?:addItem\('[^']+', |newTrigger\()'(\w+)'/g)) {
+    assert(names.has(name), title + ' 找不到函式 ' + name);
+  }
+  merged[title] = project;
+}
+console.log(count + ' 個指令碼通過語法檢查，lunch 與 event-system 專案無重複宣告');
 
 // 即使模型判定無須轉接，也不能把未確認的草稿傳給真實使用者。
+for (const title of ['lunch/gas（單元 09）', 'event-system（單元 10）'])
 for (const test of [true, false]) {
   for (const handoff of [true, false]) {
     const calls = [];
@@ -61,13 +77,13 @@ for (const test of [true, false]) {
         calls.push('回覆');
       },
     };
-    runInNewContext(project.get(join('code', '03-ai-chat.gs')), context);
+    runInNewContext(merged[title].get('03-ai-chat.gs'), context);
     const event = { source: { userId: test ? 'U_TEST_USER' : '範例使用者' }, replyToken: test ? 'TEST' : '模擬權杖' };
     context.handleAiMessage(event, '範例問題');
     assert.deepEqual(calls, test ? ['記憶', '紀錄', '回覆'] : ['動畫', '紀錄', '審核', '回覆']);
   }
 }
-console.log('客服模擬與人工審核的四種組合均通過');
+console.log('兩個專案的客服模擬與人工審核組合均通過');
 
 // 移動系統欄位時，不可覆蓋使用者插入的備註。
 for (const moved of [false, true]) {
@@ -188,4 +204,136 @@ console.log('報名欄位連續與移動後寫入測試通過');
   todo.finishTodo('T002');
   assert.equal(todo.listTodos().length, 1);
   console.log(`單元 05A 的 ${pages.length} 個網頁與領用、借用、訪客、待辦規則通過檢查`);
+}
+
+// 單元 08、09：用模擬試算表檢查訂便當的規則、提醒名單與知識庫。
+{
+  const load = (extra = [], title = 'lunch/gas（單元 08）') => {
+    const sheets = {}, props = {}, pushed = [];
+    const clock = { day: '2027-01-05', time: '09:00', weekday: '2' };
+    const makeSheet = name => {
+      const rows = [];
+      const lastRow = () => rows.reduce((n, row, i) => (row.some(v => v !== '' && v !== undefined) ? i + 1 : n), 0);
+      const data = () => rows.slice(0, lastRow()).map(row => [...row]);
+      const range = (r, c, h = 1, w = 1) => ({
+        setValues(values) {
+          assert(values.length === h && values.every(row => row.length === w), name + ' 寫入範圍大小不符');
+          values.forEach((row, i) => row.forEach((value, k) => {
+            while (rows.length < r + i) rows.push([]);
+            rows[r - 1 + i][c - 1 + k] = value;
+          }));
+          return this;
+        },
+        setValue(value) { return this.setValues([[value]]); },
+        clearContent() { rows.splice(r - 1, h); return this; },
+        setFontWeight() { return this; }, setBackground() { return this; }, setNumberFormat() { return this; },
+      });
+      return {
+        rows, getRange: range, getLastRow: lastRow, getMaxRows: () => 1000, setFrozenRows() {}, setColumnWidth() {},
+        clear() { rows.length = 0; }, appendRow: row => rows.push([...row]),
+        getDataRange: () => ({ getValues: data, getDisplayValues: () => data().map(row => row.map(String)) }),
+      };
+    };
+    const ss = { getId: () => 'TEST', toast() {}, getSheetByName: name => sheets[name] || null,
+      insertSheet: name => (sheets[name] = makeSheet(name)) };
+    const context = {
+      SpreadsheetApp: { getActiveSpreadsheet: () => ss, openById: () => ss, flush() {} },
+      PropertiesService: { getScriptProperties: () => ({ getProperty: key => props[key] ?? null,
+        setProperty: (key, value) => { props[key] = value; } }) },
+      LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+      ContentService: { createTextOutput: text => text },
+      Utilities: { formatDate: (date, zone, format) => ({ 'yyyy-MM-dd': clock.day, 'HH:mm': clock.time,
+        u: clock.weekday, 'yyyy-MM-dd HH:mm': clock.day + ' ' + clock.time })[format] },
+      console: { log() {}, warn() {}, error() {} },
+    };
+    const source = [...merged[title].values(), ...extra.map(read)].join('\n');
+    runInNewContext(source + '\nthis.lastReply = () => lastTestReply;', context);
+    context.linePush = (userId, message) => pushed.push([userId, message.text]);
+    const say = text => { context.simulateText(text); return context.lastReply(); };
+    return { context, sheets, props, pushed, clock, say };
+  };
+
+  const { context: lunch, sheets, props, pushed, clock, say } = load();
+  lunch.setup08();
+  lunch.setup08(); // 再執行一次不可清掉資料
+  assert.equal(sheets['訂單'].getLastRow(), 4);
+  assert.equal(lunch.listMenu().length, 5);
+  assert.match(say('菜單'), /5 種便當，23:59 截止/);
+  assert.match(say('訂 A 2'), /已訂：雞腿便當 × 2，共 220 元/);
+  assert.match(say('訂b餐'), /已改成：排骨便當 × 1，共 100 元/);
+  assert.equal(sheets['訂單'].getLastRow(), 5); // 改單不新增列
+  assert.equal(sheets['訂單'].rows[4][0], 'L001');
+  for (const [text, reason] of [['訂 E 1', /沒有供應滷肉飯/], ['訂 Z 1', /沒有「Z」/], ['訂 A 0', /1 到 10/],
+    ['訂 A 11', /1 到 10/], ['訂便當', /你可以傳/], ['訂閱', /已訂閱/], ['我的訂單', /排骨便當 × 1，共 100 元/]]) {
+    assert.match(say(text), reason);
+  }
+  lunch.writeTodaySummary();
+  assert.deepEqual(sheets['今日統計'].rows.map(row => row.join()), ['代號,品名,數量,小計',
+    'A,雞腿便當,3,330', 'B,排骨便當,3,300', '合計,2027-01-05,6,630']);
+  sheets['訂餐設定'].rows[1][1] = '8:30';
+  assert.match(say('訂 A 1'), /8:30 截止/);
+  assert.match(say('取消訂單'), /8:30 截止/);
+  sheets['訂餐設定'].rows[1][1] = '10:30';
+  assert.match(say('取消訂單'), /已取消：排骨便當 × 1/);
+  assert.match(say('取消訂單'), /還沒有訂便當/);
+  assert.match(say('訂 A'), /已訂：雞腿便當 × 1/);
+  assert.equal(sheets['訂單'].rows[5][0], 'L002');
+
+  // 提醒：測試甲已訂、測試丁沒訂、測試戊沒訂閱、模擬帳號不算
+  for (const [id, name, sub] of [['U_DEMO_1', '測試甲', '是'], ['U_DEMO_4', '測試丁', '是'], ['U_DEMO_5', '測試戊', '']]) {
+    sheets['使用者'].appendRow([id, name, '', '好友', sub, '']);
+  }
+  assert.deepEqual([...lunch.getReminderTargets()].map(u => u.顯示名稱), ['測試丁']);
+  clock.weekday = '6'; lunch.dailyLunchReminder(); assert.equal(pushed.length, 0);
+  clock.weekday = '2'; lunch.dailyLunchReminder(); lunch.dailyLunchReminder();
+  assert.deepEqual(pushed.map(p => p[0]), ['U_DEMO_4']);
+  clock.time = '11:00'; clock.day = '2027-01-06'; lunch.remindNotOrdered();
+  assert.equal(pushed.length, 1); // 截止後不提醒
+  assert.equal(lunch.getReminderTargets().length, 2); // 隔天重新計算
+  lunch.createSampleOrders08();
+  assert.equal(lunch.getTodaySummary().份數, 5);
+
+  // 沒有轉送憑證、憑證錯誤或收件帳號不符，都不處理
+  Object.assign(props, { LINE_RELAY_TOKEN: 'relay', LINE_BOT_USER_ID: 'U123' });
+  const post = body => lunch.doPost({ postData: { contents: JSON.stringify(body) } });
+  const event = { destination: 'U123', events: [] };
+  assert.equal(post(event), 'ignored');
+  assert.equal(post({ ...event, relayToken: 'wrong' }), 'ignored');
+  assert.equal(post({ ...event, destination: 'U999', relayToken: 'relay' }), 'ignored');
+  assert.equal(post({ ...event, relayToken: 'relay' }), 'OK');
+  assert.equal(post(null), 'ignored');
+
+  // 課後練習答案與課堂練習 B
+  const extra = load([join(unitOf('08'), 'exercises/answers-unit08.gs'), join(unitOf('08'), 'code/practice/22-extension.gs')]);
+  extra.context.setup08();
+  extra.context.handleTextMessage = (original => (e, text) => extra.context.handleExtraCommands(e, text) || original(e, text))(extra.context.handleTextMessage);
+  assert.match(extra.say('我的訂閱'), /沒有訂閱/);
+  extra.say('訂 B 1');
+  assert.match(extra.say('我的訂單'), /我的訂單：排骨便當 × 1/);
+  assert.match(extra.say('熱門'), /雞腿便當 3 份\n排骨便當 3 份/);
+  assert.match(extra.say('統計'), /你可以傳/);
+  extra.props.ADMIN_USER_ID = 'U_TEST_USER';
+  assert.match(extra.say('統計'), /合計 6 份，630 元/);
+
+  // 單元 09：知識庫包含菜單，未知文字交給 AI
+  const chat = load([], 'lunch/gas（單元 09）');
+  const cache = {};
+  chat.context.CacheService = { getScriptCache: () => ({ get: k => cache[k] || null,
+    put: (k, v) => { cache[k] = v; }, remove: k => { delete cache[k]; } }) };
+  chat.context.setup08(); chat.context.setup09();
+  assert.equal(chat.sheets['知識庫'].getLastRow(), 14);
+  const knowledge = chat.context.getKnowledgeText();
+  assert.match(knowledge, /1 樓茶水間/);
+  assert.match(knowledge, /E｜滷肉飯｜70 元｜今天沒有供應/);
+  const asked = [];
+  chat.context.askGeminiJson = (question, schema, options) => {
+    asked.push(options.history.length);
+    return { 回答: '測試回答', 意圖: '取餐', 需要真人: false };
+  };
+  chat.context.simulateConversation();
+  assert.deepEqual(asked, [0, 2]);
+  chat.say('菜單'); chat.say('訂 A 1');
+  assert.equal(asked.length, 2); // 指令不經過 AI
+  assert.equal(chat.sheets['對話紀錄'].getLastRow(), 3);
+  console.log('單元 08、09 的訂餐、截止、提醒、轉送憑證與知識庫規則通過檢查');
 }

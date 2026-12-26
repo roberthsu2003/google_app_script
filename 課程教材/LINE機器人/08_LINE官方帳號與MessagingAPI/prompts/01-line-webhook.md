@@ -10,7 +10,7 @@
 專案已有 lineReply；replyToken 為 TEST 時會把回覆印在執行記錄。
 1. 寫一個接收事件物件的函式，從文字事件讀取 message.text，
    再用 lineReply 回覆同一句話。
-2. 寫一個模擬函式，用 TEST 和文字「活動」測試，執行記錄應印出相同文字。
+2. 寫一個模擬函式，用 TEST 和文字「菜單」測試，執行記錄應印出相同文字。
 3. 保留原本的 doPost 與教學直連開關，練習使用模擬函式。
 請加上繁體中文註解。
 ```
@@ -18,15 +18,17 @@
 ## 第 2 步：指令與卡片
 
 ```
-我已經有 lineReply(replyToken, messages) 和 listEvents(keyword) 兩個函式
-（listEvents 回傳活動陣列，
-欄位有 編號、名稱、日期、地點、名額、已報名、說明、剩餘名額）。
+我已經有這些函式：
+- lineReply(replyToken, messages)
+- listMenu()：回傳今天供應的便當陣列，
+  欄位有 代號、品名、價格、供應、說明
+- placeOrder(userId, 代號, 數量)：訂餐，回傳 { ok, message }
 請寫 handleTextMessage(event, text)：
-- 「活動」：回覆還有名額的活動，
-  用 Flex Message carousel 卡片顯示（最多 12 張），
-  每張卡片有名稱、日期、地點、說明、剩餘名額，
-  以及一個「查看這個活動」按鈕（message action，傳出「查詢 編號」）
-- 「查詢 關鍵字」：搜尋活動；關鍵字是 E 開頭三位數字時，查詢單一活動
+- 「菜單」：用 Flex Message carousel 卡片顯示（最多 12 張），
+  每張卡片有代號、品名、說明、價格，
+  以及一個「訂 1 份」按鈕（message action，傳出「訂 代號 1」）
+- 「訂 代號 數量」：例如「訂 A 2」，沒寫數量就是 1 份，
+  呼叫 placeOrder 並回覆 message
 - 其他文字：回覆使用說明，並附上快速回覆（quickReply）按鈕
 請加上繁體中文註解。
 ```
@@ -40,8 +42,9 @@
    並回覆歡迎訊息
 2. unfollow 事件時，把狀態改成「已封鎖」
 3. 「訂閱」「取消訂閱」指令，更新使用者的訂閱欄位
-4. notifyNewEvents()：找出還沒通知過的新活動（已通知的編號存在指令碼屬性），
-   用 push API 推播給所有訂閱者；第一次執行只記錄、不推播
+4. remindNotOrdered()：用 push API 提醒「已訂閱、今天還沒訂便當」的人，
+   同一天只提醒一次，超過截止時間就不提醒
+5. previewLunchReminder()：只列出會提醒的名單，不推播
 請說明 reply 與 push 在費用上的差別。
 ```
 

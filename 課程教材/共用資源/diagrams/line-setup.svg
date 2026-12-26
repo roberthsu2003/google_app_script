@@ -52,12 +52,12 @@
   <rect x="884" y="188" width="238" height="340" rx="19" fill="#DCE7F1"/>
   <rect x="884" y="188" width="238" height="42" rx="19" fill="#FFFFFF"/>
   <rect x="884" y="212" width="238" height="18" rx="0" fill="#FFFFFF"/>
-  <text x="1003" y="216" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">活動小幫手</text>
-  <rect x="1048" y="244" width="62" height="40.65" rx="14" fill="#A9EBC2"/>
-  <text x="1062" y="270.36" font-size="17" fill="#1B2B3A" xml:space="preserve">活動</text>
-  <rect x="896" y="296.65" width="142.24" height="65.3" rx="14" fill="#FFFFFF"/>
-  <text x="910" y="323.01" font-size="17" fill="#1B2B3A" xml:space="preserve">AI 提示詞實戰</text>
-  <text x="910" y="347.66" font-size="17" fill="#1B2B3A" xml:space="preserve">線上，剩 2 位</text>
+  <text x="1003" y="216" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">訂便當小幫手</text>
+  <rect x="1032.62" y="244" width="77.385" height="40.65" rx="14" fill="#A9EBC2"/>
+  <text x="1046.62" y="270.36" font-size="17" fill="#1B2B3A" xml:space="preserve">訂 A 2</text>
+  <rect x="896" y="296.65" width="177.09" height="65.3" rx="14" fill="#FFFFFF"/>
+  <text x="910" y="323.01" font-size="17" fill="#1B2B3A" xml:space="preserve">已訂：雞腿便當 × 2</text>
+  <text x="910" y="347.66" font-size="17" fill="#1B2B3A" xml:space="preserve">共 220 元</text>
   <rect x="1024.2" y="373.95" width="85.8" height="40.65" rx="14" fill="#A9EBC2"/>
   <text x="1038.2" y="400.31" font-size="17" fill="#1B2B3A" xml:space="preserve">我的ID</text>
   <rect x="896" y="426.6" width="87.925" height="40.65" rx="14" fill="#FFFFFF"/>

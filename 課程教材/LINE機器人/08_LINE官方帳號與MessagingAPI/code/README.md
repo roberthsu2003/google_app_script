@@ -2,16 +2,24 @@
 
 [回單元總覽](../README.md)
 
-依單元步驟選取檔案。沿用專案時先確認本機沒有未同步的變更，再執行 `npx clasp pull`。同名檔案依教材指示取代。
+依單元步驟選取檔案。
+
+第 02 章放進 `lunch/gas`，用 clasp 上傳：
 
 - [`00-line-setup.gs`](./00-line-setup.gs)
 - [`01-line.gs`](./01-line.gs)
 - [`02-webhook.gs`](./02-webhook.gs)
-- [`03-api.gs`](./03-api.gs)
+- [`03-web-app.gs`](./03-web-app.gs)
 - [`04-bot-commands.gs`](./04-bot-commands.gs)
 - [`05-flex.gs`](./05-flex.gs)
 - [`06-users.gs`](./06-users.gs)
-- [`07-push-notify.gs`](./07-push-notify.gs)
+- [`07-lunch-remind.gs`](./07-lunch-remind.gs)
+- [`08-lunch-service.gs`](./08-lunch-service.gs)
+
+第 04 章放在 `lunch/worker`，用 Wrangler 部署：
+
+- [LINE 入口：`src/index.js`](./worker/src/index.js)
+- [測試：`test/worker.test.js`](./worker/test/worker.test.js)
 
 下列是課堂練習的參考程式，做到第 05 章再複製需要的檔案。
 

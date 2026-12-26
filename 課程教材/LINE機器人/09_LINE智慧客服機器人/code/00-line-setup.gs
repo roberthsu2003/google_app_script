@@ -1,22 +1,22 @@
 /**
- * 單元 09 ｜ 設定（取代單元 08 的 00-line-setup.gs）
+ * 單元 09 ｜ 選單與設定（取代單元 08 的 00-line-setup.gs）
  *
- * 本單元的專案 = 單元 08 的專案，再加上本單元 code/ 的檔案：
+ * 沿用單元 08 的專案 lunch/gas，再加上本章 zip 的檔案：
  *   00-line-setup.gs、04-bot-commands.gs → 取代單元 08 的同名檔案
- *   01-knowledge.gs、02-memory.gs、03-ai-chat.gs、05-chat-log.gs → 新增
- * Gemini 共用模組（單元 06 的 01-gemini.gs）在準備活動網站時已經加入。
+ *   01-gemini.gs、01-knowledge.gs、02-memory.gs、03-ai-chat.gs、05-chat-log.gs → 新增
  */
 
 // 試算表開啟時建立選單（整個專案只能有一個 onOpen）
 function onOpen() {
   SpreadsheetApp.getUi()
-    .createMenu('LINE 機器人')
-    .addItem('① 設定 LINE Token', 'saveLineToken')
-    .addItem('② 檢查設定', 'checkLineSetup')
-    .addItem('③ 建立知識庫範例資料', 'setup09')
-    .addItem('④ 設定管理員 userId', 'saveAdminId')
+    .createMenu('訂便當')
+    .addItem('① 建立範例資料', 'setup08')
+    .addItem('② 設定 LINE Token', 'saveLineToken')
+    .addItem('③ 檢查設定', 'checkLineSetup')
+    .addItem('④ 建立知識庫範例資料', 'setup09')
+    .addItem('⑤ 設定管理員 userId', 'saveAdminId')
     .addSeparator()
-    .addItem('模擬：問 AI「線上課程要準備什麼？」', 'simulateAiQuestion')
+    .addItem('模擬：問 AI「便當要去哪裡拿？」', 'simulateAiQuestion')
     .addItem('模擬：連續對話（記憶測試）', 'simulateConversation')
     .addItem('模擬：問知識庫沒有的問題', 'simulateUnknown')
     .addItem('模擬：自己輸入問題', 'simulateCustom')
@@ -24,9 +24,12 @@ function onOpen() {
     .addItem('把選取列的「真人回覆」傳給使用者', 'sendHumanReply')
     .addItem('從對話紀錄產生知識庫建議', 'suggestFaqFromLogs')
     .addSeparator()
-    .addItem('推播測試訊息給訂閱者', 'pushTestToSubscribers')
-    .addItem('立即檢查新活動並通知', 'notifyNewEvents')
-    .addItem('安裝「每小時檢查新活動」觸發器', 'setupNotifyTrigger')
+    .addItem('產生今日統計', 'writeTodaySummary')
+    .addItem('重建今天的測試訂單', 'createSampleOrders08')
+    .addSeparator()
+    .addItem('預覽提醒名單（不推播）', 'previewLunchReminder')
+    .addItem('提醒還沒訂的人', 'remindNotOrdered')
+    .addItem('安裝「平日早上提醒」觸發器', 'setupReminderTrigger')
     .addItem('查詢本月推播額度', 'showQuota')
     .addToUi();
 }
@@ -51,16 +54,18 @@ function saveLineToken() {
 // 檢查各項設定是否完成
 function checkLineSetup() {
   const props = PropertiesService.getScriptProperties();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
   const checks = [
     ['COURSE_SPREADSHEET_ID', !!props.getProperty('COURSE_SPREADSHEET_ID')],
+    ['「菜單」工作表', !!ss.getSheetByName(MENU_SHEET)],
+    ['「訂單」工作表', !!ss.getSheetByName(ORDER_SHEET)],
+    ['「知識庫」工作表', !!ss.getSheetByName(KB_SHEET)],
+    ['GEMINI_API_KEY', !!props.getProperty('GEMINI_API_KEY')],
+    ['ADMIN_USER_ID（管理員，轉接真人時通知）', !!props.getProperty('ADMIN_USER_ID')],
     ['LINE_TOKEN', !!props.getProperty('LINE_TOKEN')],
     ['LINE_BOT_USER_ID', !!props.getProperty('LINE_BOT_USER_ID')],
     ['LINE_RELAY_TOKEN（和 Worker 相同的轉送憑證）', !!props.getProperty('LINE_RELAY_TOKEN')],
     ['教學直連已關閉', props.getProperty('LINE_LAB_WEBHOOK_ENABLED') !== 'true'],
-    ['GEMINI_API_KEY', !!props.getProperty('GEMINI_API_KEY')],
-    ['ADMIN_USER_ID（管理員，轉接真人時通知）', !!props.getProperty('ADMIN_USER_ID')],
-    ['「活動」工作表', !!SpreadsheetApp.getActiveSpreadsheet().getSheetByName('活動')],
-    ['「知識庫」工作表', !!SpreadsheetApp.getActiveSpreadsheet().getSheetByName(KB_SHEET)],
   ];
   const lines = checks.map(([name, ok]) => `${ok ? '✅' : '❌'} ${name}`);
   try {
@@ -69,7 +74,7 @@ function checkLineSetup() {
   } catch (err) {
     lines.push('❌ 連線失敗：' + err.message);
   }
-  lines.push('', '可先執行模擬測試。Worker 驗簽設定方式見單元 08。');
+  lines.push('', '還沒設定 LINE 時，也可以先執行模擬測試。');
   SpreadsheetApp.getUi().alert(lines.join('\n'));
 }
 

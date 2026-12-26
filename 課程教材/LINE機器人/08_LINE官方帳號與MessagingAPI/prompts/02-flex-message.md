@@ -9,8 +9,8 @@
 
 ```
 下面是我在 LINE Flex Message Simulator 設計的卡片 JSON。
-請把它改成 Google Apps Script 函式 eventBubble(e)，
-其中的文字改用活動物件 e 的欄位（名稱、日期、地點、說明、剩餘名額），
+請把它改成 Google Apps Script 函式 menuBubble(m)，
+其中的文字改用便當物件 m 的欄位（代號、品名、說明、價格），
 說明是空的時候顯示「（尚無說明）」，避免出現空字串（LINE 不允許空的 text）。
 
 【貼上 JSON】
@@ -19,7 +19,7 @@
 ## 方法 2：直接描述
 
 ```
-請用 LINE Flex Message 設計一張【用途，例如：報名成功通知】卡片，
+請用 LINE Flex Message 設計一張【用途，例如：訂餐成功通知】卡片，
 回傳 Google Apps Script 的物件：
 - 頂部：【顏色】底色、白字標題「【標題】」
 - 內容：【列出要顯示的欄位】

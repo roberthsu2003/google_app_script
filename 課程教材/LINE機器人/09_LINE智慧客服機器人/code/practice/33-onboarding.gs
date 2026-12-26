@@ -1,6 +1,6 @@
 /**
  * 單元 09 ｜ 課堂練習 C 參考程式：新人報到助理
- * 放在 event-system 專案，需要 30-practice-common.gs。
+ * 放在 lunch/gas 專案，需要 30-practice-common.gs。
  *
  * 使用方式：createSampleOnboarding09 → testChecklist09（不呼叫 Gemini）
  *   → testOnboarding09（呼叫 Gemini 7 次，不送出 LINE）

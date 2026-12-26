@@ -45,10 +45,10 @@
 
 ## event-system
 
-- event-system 由單元 05、08～10 共用。
+- event-system 由單元 05、10 共用。
   函式和常數名稱不可和其他檔案重複。
 - 在 event-system 練習時，程式放在新檔案，
-  函式名稱加上單元編號結尾，例如 08。
+  函式名稱加上單元編號結尾，例如 05。
 
 ## 金鑰
 
@@ -83,6 +83,8 @@
 
 - LINE 訊息先用模擬函式測試。
   會真的推播的函式，由我自己執行。
+- lunch/gas 用 clasp，lunch/worker 用 Wrangler，
+  不要在 lunch/worker 裡執行 clasp。
 
 ## 客戶資料
 
