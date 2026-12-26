@@ -61,8 +61,6 @@ ZIPS = {
     'unit06-09': (U06, '09_課堂練習.md', 'code/06-complaints.gs', 'code/07-meeting-summary.gs', 'code/08-inquiry-drafts.gs'),
     'unit06-exercise': (U06, 'exercises/README.md', 'exercises/answers-unit06.gs'),
     'unit07-01': (U07, '01_做出靜態型錄.md', 'code/steps/01-index.html > index.html'),
-    'unit07-02': (U07, '02_用Wrangler部署網頁.md', 'code/web/package.json > web/package.json',
-                  'code/web/package-lock.json > web/package-lock.json', 'code/web/.gitignore > web/.gitignore'),
     'unit07-03': (U07, '03_用clasp建立商品API.md', 'code/gas/00-setup.gs', 'code/gas/01-catalog-api.gs'),
     'unit07-04': (U07, '04_用Worker連接試算表.md', 'code/steps/04-worker.js > src/index.js',
                   'code/steps/04-index.html > public/index.html'),

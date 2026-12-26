@@ -1,4 +1,14 @@
 {
+  "//": [
+    "這個檔案是工具清單，npm 依照它安裝套件",
+    "套件 wrangler：在電腦測試網站，並部署到 Cloudflare",
+    "指令 npm run dev：在自己的電腦開啟網站",
+    "指令 npm run deploy：把網站部署到 Cloudflare",
+    "指令 npm run db:local：建立電腦裡的資料表",
+    "指令 npm run db:remote：建立線上的資料表",
+    "指令 npm test：檢查 Worker 的規則",
+    "type 是 module：讓程式可以用 import 讀取其他檔案"
+  ],
   "name": "catalog-web",
   "private": true,
   "type": "module",
@@ -9,5 +19,7 @@
     "db:remote": "wrangler d1 migrations apply DB --remote",
     "test": "node --test"
   },
-  "devDependencies": { "wrangler": "4.176.0" }
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  }
 }

@@ -298,6 +298,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
 | ☐ | 🆕 開啟 `unit07-01.zip` 的 `index.html` | 6 張卡片；「電腦周邊」2 張；只顯示有庫存 5 張 |
+| ☐ | 🆕🔍 第 02 章用提示詞安裝 Wrangler，不使用 zip | `npm ls --depth=0` 只列出 `wrangler@4.176.0`；`package.json` 有 `"//"` 說明 |
 | ☐ | 🆕🔍 第 02 章只部署靜態網頁 | 手機能開啟，`/wrangler.jsonc` 看不到設定檔 |
 | ☐ | 🆕 `npm run new -- catalog/gas <指令碼ID>`，再 `npx clasp push` | 檔案上傳到新專案 |
 | ☐ | 🆕 `setup07` 執行兩次 | 第一次建立 6 筆；第二次停止，不覆蓋 |

@@ -2,9 +2,7 @@
 
 # 02 用 Wrangler 部署網頁
 
-**本章導覽** ｜ [clasp 和 Wrangler 各做什麼](#area-1) ｜ [建立網站資料夾](#area-2) ｜ [動手做｜把規則加進 AGENTS.md](#area-3) ｜ [在自己的電腦開啟](#area-4) ｜ [部署到 Cloudflare](#area-5) ｜ [動手做｜改標題，再部署一次](#area-6)
-
-**本章檔案** ｜ [下載 unit07-02.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07-02.zip)　內有 `web` 資料夾，放著安裝 Wrangler 需要的檔案。
+**本章導覽** ｜ [clasp 和 Wrangler 各做什麼](#area-1) ｜ [請 AI 安裝 Wrangler](#area-2) ｜ [動手做｜把規則加進 AGENTS.md](#area-3) ｜ [在自己的電腦開啟](#area-4) ｜ [部署到 Cloudflare](#area-5) ｜ [動手做｜改標題，再部署一次](#area-6)
 
 網頁現在只有你的電腦打得開。這一章把它放到 Cloudflare，讓客戶用手機也能看。
 
@@ -38,27 +36,108 @@ Worker 是一種 **無伺服器（Serverless）** 程式：有人開啟網址時
 
 <a id="area-2"></a>
 
-## 建立網站資料夾
+## 請 AI 安裝 Wrangler
 
-1. 把 `unit07-02.zip` 解壓縮，將 `web` 資料夾移到 `gas-course/catalog` 裡。
-2. 在 `web` 裡建立 `public` 資料夾。
-3. 把上一章的 `index.html` 移到 `public`。有圖片或 CSS 檔時一起移動。
+Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫好、可以安裝來用的工具。它負責兩件事：在自己的電腦測試網站，以及把網站部署到 Cloudflare。
 
-> `public` 裡的檔案，任何人都能下載。金鑰、客戶名單和成本表都不能放進去。
+安裝前要先有 `package.json`，它是這個專案的工具清單，和安裝 clasp 時用的檔案相同。內容如下：
 
-4. 開啟終端機並切到 `gas-course`，執行：
+```json
+{
+  "//": [
+    "這個檔案是工具清單，npm 依照它安裝套件",
+    "套件 wrangler：在電腦測試網站，並部署到 Cloudflare",
+    "指令 npm run dev：在自己的電腦開啟網站",
+    "指令 npm run deploy：把網站部署到 Cloudflare"
+  ],
+  "name": "catalog-web",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  }
+}
+```
+
+| 內容 | 用途 |
+| --- | --- |
+| `"//"` | 寫給人看的註解，npm 不會執行。`.json` 檔不能用一般的 `//` 註解，所以寫成一個欄位 |
+| `scripts` | 幫長指令取簡短的名字，例如 `npm run dev` |
+| `devDependencies` | 要安裝的套件和版本。這裡只有 `wrangler`，大家用同一個版本，結果才會相同 |
+
+1. 用 AI 工具開啟 `gas-course`，貼上下方提示詞並送出。
+2. AI 詢問是否執行指令時，核對是 `node -v`、`npm install` 或 `npx wrangler --version`，再按同意。
+
+**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具建立資料夾，並安裝 Wrangler。
+
+```text
+請在 gas-course/catalog 裡建立網站專案，並安裝 Wrangler。
+先確認有 catalog/index.html，沒有就停止並告訴我。
+已經有 catalog/web/package.json 時也先停止，不要覆蓋。
+
+1. 建立 catalog/web 和 catalog/web/public 資料夾。
+2. 把 catalog/index.html 和它用到的圖片、CSS 檔
+   移到 catalog/web/public。
+3. 建立 catalog/web/package.json：
+   - name 是 catalog-web，private 是 true
+   - 指令 dev 執行 wrangler dev
+   - 指令 deploy 執行 wrangler deploy
+   - devDependencies 只有 wrangler，版本 4.176.0
+   - 最上方加一個名稱是 "//" 的欄位，內容是文字陣列，
+     用繁體中文說明這個檔案、wrangler 套件
+     和兩個指令的用途。不要使用一般的 // 註解。
+4. 建立 catalog/web/.gitignore，內容是這四行：
+   node_modules/
+   .wrangler/
+   .dev.vars*
+   .env*
+5. 執行 node -v，確認版本是 22 以上，
+   不符合就停止，請我先更新 Node.js。
+6. 在 catalog/web 執行 npm install，
+   再執行 npx wrangler --version。
+
+每個指令執行前，先用一句話說明它的用途。
+完成後告訴我安裝了哪個套件、它的功能，以及版本號。
+在 Windows 被 PowerShell 擋下時，改用 cmd /c 執行。
+不要全域安裝，不要安裝其他套件，
+不要執行 npm audit fix，不要登入或部署。
+```
+
+**自己核對**　先打開 `catalog/web`，檢查檔案：
+
+| 檔案或資料夾 | 應該看到 |
+| --- | --- |
+| `package.json` | 內容和上方相同，`"//"` 的說明文字可以不同 |
+| `node_modules` | 安裝好的套件，不用打開或修改 |
+| `package-lock.json` | npm 自動產生的版本記錄，不用修改 |
+| `.gitignore` | 四行，避免把密碼檔和套件上傳到 GitHub |
+| `public/index.html` | 上一章的網頁 |
+
+再檢查套件。開啟終端機並切到 `gas-course`，執行：
 
 ```sh
 cd catalog/web
-npm ci
+npm ls --depth=0
 npx wrangler --version
 ```
 
-`npm ci` 會依 `package-lock.json` 安裝 Wrangler，不需要全域安裝。過程中的 `npm warn` 可以略過，最後要看到 Wrangler 的版本號碼。
+✅ **檢查**　`npm ls` 只列出 `wrangler@4.176.0`，下一個指令顯示 `4.176.0`。
+
+| 看到的狀況 | 處理方法 |
+| --- | --- |
+| `UNMET DEPENDENCY` 或 `(empty)` | 還沒裝好。確認位置是 `catalog/web`，再執行 `npm install` |
+| 列出 `@google/clasp` | 位置在 `gas-course`，執行 `cd catalog/web` |
+| `EJSONPARSE` | `package.json` 的格式有錯，請 AI 核對逗號和引號 |
+| `npm warn` | 可以略過，版本號正確就好 |
+
+> `public` 裡的檔案，任何人都能下載。金鑰、客戶名單和成本表都不能放進去。
 
 **建立 Wrangler 的設定檔**
 
-**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具建立設定檔。
+**練習提示詞**　這段提示詞請 AI 工具建立設定檔，告訴 Wrangler 網站的名稱和位置。
 
 ```text
 請建立 catalog/web/wrangler.jsonc，內容如下，不要增加其他設定：
