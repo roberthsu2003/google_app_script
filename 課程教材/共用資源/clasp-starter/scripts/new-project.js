@@ -39,7 +39,7 @@ const result = spawnSync('npx', ['clasp', 'clone-script', scriptId], {
   shell: process.platform === 'win32', // Windows 要透過命令提示字元執行 npx
 });
 if (result.status !== 0) {
-  console.log('\n下載失敗。常見原因：還沒執行 npx clasp login、沒有開啟 Apps Script API、指令碼 ID 貼錯。');
+  console.log('\n下載失敗。常見原因：還沒登入 clasp、沒有開啟 Apps Script API、指令碼 ID 貼錯。');
   process.exit(1);
 }
 

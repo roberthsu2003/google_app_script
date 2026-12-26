@@ -41,7 +41,7 @@
 5. 在「⚙️ 專案設定」複製指令碼識別碼（Script ID），並確認時區是「(GMT+08:00) 台北」。
 6. 在終端機切到 `gas-course`，執行 `npm run new -- unit06 "指令碼ID"`，引號內換成剛才複製的值。
 7. 從教材的 `課程教材/API與AI/06_在AppsScript使用Gemini/code/` 複製編號 00～05 的 6 個 `.gs` 檔到 `unit06`。06～08 是第 09 章的參考程式，先不要複製。
-8. 執行 `cd unit06`，再執行 `npx clasp push`。詳見[各單元同步步驟](../../共用資源/clasp-sync.md#每個單元開始時)。
+8. 執行 `cd unit06`，再執行 `npx clasp push`。詳見[各單元同步步驟](../../共用資源/clasp/05_每個單元的操作.md)。
 
 **設定金鑰並測試**
 
