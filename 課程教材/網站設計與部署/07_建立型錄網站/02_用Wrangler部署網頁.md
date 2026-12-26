@@ -2,7 +2,7 @@
 
 # 02 用 Wrangler 部署網頁
 
-**本章導覽** ｜ [clasp 和 Wrangler 各做什麼](#area-1) ｜ [請 AI 安裝 Wrangler](#area-2) ｜ [動手做｜把規則加進 AGENTS.md](#area-3) ｜ [在自己的電腦開啟](#area-4) ｜ [部署到 Cloudflare](#area-5) ｜ [動手做｜改標題，再部署一次](#area-6)
+**本章導覽** ｜ [clasp 和 Wrangler 各做什麼](#area-1) ｜ [請 AI 安裝 Wrangler](#area-2) ｜ [動手做｜把規則加進 AGENTS.md](#area-3) ｜ [在自己的電腦開啟](#area-4) ｜ [部署到 Cloudflare](#area-5) ｜ [動手做｜改標題，再部署一次](#area-6) ｜ [動手做｜刪除 Worker，再建立一次](#area-7)
 
 網頁現在只有你的電腦打得開。這一章把它放到 Cloudflare，讓客戶用手機也能看。
 
@@ -264,6 +264,22 @@ npx wrangler deploy --dry-run
 
 ## 部署到 Cloudflare
 
+### 先看懂網址裡的名字
+
+部署後會得到一個網址，例如 `https://catalog-web.amy-shop.workers.dev`。它由三段組成：
+
+| 網址的一段 | 是什麼 | 由誰決定 |
+| --- | --- | --- |
+| `catalog-web` | Worker 的名稱 | `wrangler.jsonc` 的 `name` |
+| `amy-shop` | 你帳戶的 **子網域（Subdomain）** | 第一次使用時取名，整個帳戶共用一個 |
+| `workers.dev` | Cloudflare 提供的免費網域 | 固定不變 |
+
+Worker 的名稱像門牌上的店名，子網域像整棟樓的名字。之後部署的其他 Worker，都會用同一個子網域，例如 `lunch-bot.amy-shop.workers.dev`。
+
+所以子網域請取代表你或公司的名字，不要取 `catalog-web` 這類單一網站的名字，否則網址會變成 `catalog-web.catalog-web1.workers.dev`，看起來像重複了。
+
+### 登入並部署
+
 1. 按 Ctrl+C 停止本機網站，再登入：
 
    ```sh
@@ -274,19 +290,52 @@ npx wrangler deploy --dry-run
    `login` 會開啟瀏覽器，請確認帳號再按允許。`whoami` 應顯示你的 Cloudflare 帳號。
 
 2. 確認帳號裡沒有另一個叫 `catalog-web` 的 Worker。有的話，先改 `wrangler.jsonc` 的 `name`，避免覆蓋。
-3. 部署：
+3. 自己在終端機部署，不要請 AI 代為執行。AI 執行時，Wrangler 可能不詢問，直接用專案的名字當子網域：
 
    ```sh
    npm run deploy
    ```
 
-   第一次使用時，可能會請你設定 `workers.dev` 的子網域名稱。這個名稱會出現在網址裡，請依畫面完成。
+   帳戶還沒有子網域時，畫面會用英文問你幾個問題，請照下表回答。已經有子網域時不會問，直接到下一步。
 
-4. 終端機最後會列出 `https://catalog-web.你的子網域.workers.dev`。用手機開啟這個網址。
+   | 畫面上的英文 | 意思 | 你要做的事 |
+   | --- | --- | --- |
+   | `Would you like to register a workers.dev subdomain now?` | 現在要註冊子網域嗎？ | 輸入 `y` |
+   | `What would you like your workers.dev subdomain to be?` | 子網域要取什麼名字？ | 輸入名字，例如 `amy-shop`，再按 Enter |
+   | `Creating a workers.dev subdomain for your account at … Ok to proceed?` | 要用這個網址建立，可以嗎？ | 核對名字，正確就輸入 `y` |
+   | `Subdomain is unavailable, please try a different subdomain` | 名字已經有人用了 | 換一個名字，例如加上數字 |
+   | `Success! It may take a few minutes for DNS records to update.` | 成功了，網址要等幾分鐘才會生效 | 不用做事 |
+
+   名字只能用小寫英文字母、數字和連字號 `-`，開頭和結尾不能是 `-`。它會公開在網址裡，不要放電話或 Email。
+
+4. 部署完成後，終端機會列出這些英文：
+
+   | 畫面上的英文 | 意思 |
+   | --- | --- |
+   | `Success! Uploaded … files` | 網頁檔案上傳完成 |
+   | `Uploaded catalog-web` | Worker 上傳完成 |
+   | `Deployed catalog-web triggers` | 網址已經設定好，下一行就是你的網址 |
+   | `Current Version ID` | 這次部署的版本編號，不用記 |
+
+5. 用手機開啟列出的 `https://catalog-web.你的子網域.workers.dev`。
 
 ✅ **檢查**　手機看得到 6 張商品卡片，搜尋「電腦周邊」剩 2 張。
 
 > 第一次部署後，可能會看到「這個網站無法提供安全連線」或 `ERR_SSL_VERSION_OR_CIPHER_MISMATCH`。這是 Cloudflare 還在準備安全憑證，等幾分鐘再重新整理，不用重新部署。
+
+<details>
+<summary>子網域取錯了，想換一個名字</summary>
+
+刪除 Worker 不會改變子網域，要到 Cloudflare 後台修改：
+
+1. 登入 Cloudflare 後台，開啟「Workers 和 Pages」（Workers & Pages）。
+2. 找到 `Your subdomain`（你的子網域），按旁邊的 `Change`（變更）。中文介面的文字可能略有不同。
+3. 輸入新的名字並儲存。
+4. 等幾分鐘，再用新的網址開啟網站。
+
+帳戶裡所有 Worker 的網址都會一起改變，舊網址不能再使用。已經把網址交給客戶或填到 LINE 後台時，也要一起更新，所以最好現在就決定好。
+
+</details>
 
 <a id="area-6"></a>
 
@@ -301,6 +350,43 @@ npx wrangler deploy --dry-run
 **換你試試**　在網址後面加上 `/wrangler.jsonc`，看得到設定檔嗎？
 
 答案：看不到。設定檔在 `web`，不在 `public`，所以沒有公開。
+
+<a id="area-7"></a>
+
+## 動手做｜刪除 Worker，再建立一次
+
+網站放錯帳戶、名字取錯，或練習結束不想留在網路上時，就需要刪除 Worker。現在只有網頁，檔案都在你的電腦，刪掉也能馬上重建，很適合練習。
+
+> 只在這一章練習。第 07 章會把密碼等機密存進線上的 Worker，之後再刪除，機密要全部重新設定。
+
+1. 在 `catalog/web` 確認目前登入的帳戶：
+
+   ```sh
+   npx wrangler whoami
+   ```
+
+2. 刪除 Worker：
+
+   ```sh
+   npx wrangler delete
+   ```
+
+3. 畫面會問 `Are you sure you want to delete catalog-web? This action cannot be undone.`，意思是「確定要刪除 `catalog-web` 嗎？刪除後無法復原」。核對名稱是 `catalog-web`，再輸入 `y`。名稱不同時輸入 `n`。
+4. 看到 `Successfully deleted catalog-web`，表示已經刪除。到 Cloudflare 後台的「Workers 和 Pages」重新整理，清單裡沒有 `catalog-web` 了。
+5. 打開電腦裡的 `catalog/web/public`，網頁檔案都還在。刪除的只有 Cloudflare 上的那一份。
+6. 重新建立。不用在後台按「建立應用程式」，部署時會自動建立：
+
+   ```sh
+   npm run deploy
+   ```
+
+✅ **檢查**
+
+- [ ] 後台的清單又出現 `catalog-web`
+- [ ] 網址和刪除前相同，這次也沒有問子網域的名字，因為子網域屬於帳戶，不會跟著 Worker 刪除
+- [ ] 手機看得到 6 張商品卡片。剛建立時打不開，等幾分鐘再試
+
+下一章會繼續使用這個網站，請確認已經重新部署。
 
 ---
 
