@@ -1,15 +1,25 @@
 {
+  // 讓編輯器提示有哪些設定可以用
   "$schema": "./node_modules/wrangler/config-schema.json",
+  // 網站的名字，會出現在網址裡
   "name": "catalog-web",
+  // Cloudflare 依這個日期的規則執行，避免日後更新影響結果
   "compatibility_date": "2026-10-01",
+  // Worker 程式的位置
   "main": "src/index.js",
   "assets": {
+    // 要公開的資料夾
     "directory": "./public",
+    // /api/ 開頭的網址先交給 Worker
     "run_worker_first": ["/api/*"]
   },
+  // 網站使用的 D1 資料庫
   "d1_databases": [{
+    // 程式用 env.DB 找到這個資料庫
     "binding": "DB",
+    // 資料庫的名字
     "database_name": "catalog-inquiries",
+    // 先用全零的假編號，建立線上的資料庫後換成真的
     "database_id": "00000000-0000-0000-0000-000000000000"
   }]
 }

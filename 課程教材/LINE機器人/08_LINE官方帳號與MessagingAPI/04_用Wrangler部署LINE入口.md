@@ -55,8 +55,6 @@ Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫�
 | `scripts` | 幫長指令取簡短的名字，例如 `npm run deploy` |
 | `devDependencies` | 要安裝的套件和版本。這裡只有 `wrangler` |
 
-另一個檔案 `wrangler.jsonc` 是 Wrangler 的設定，寫著網址用的名稱 `lunch-bot`，以及程式的位置 `src/index.js`。
-
 1. 用 AI 工具開啟 `gas-course`，貼上下方提示詞並送出。
 2. AI 詢問是否執行指令時，核對是 `node -v`、`npm install` 或 `npx wrangler --version`，再按同意。
 
@@ -80,17 +78,9 @@ Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫�
    .wrangler/
    .dev.vars*
    .env*
-3. 建立 lunch/worker/wrangler.jsonc，
-   內容如下，不要增加其他設定：
-   {
-     "$schema": "./node_modules/wrangler/config-schema.json",
-     "name": "lunch-bot",
-     "compatibility_date": "2026-10-01",
-     "main": "src/index.js"
-   }
-4. 執行 node -v，確認版本是 22 以上，
+3. 執行 node -v，確認版本是 22 以上，
    不符合就停止，請我先更新 Node.js。
-5. 在 lunch/worker 執行 npm install，
+4. 在 lunch/worker 執行 npm install，
    再執行 npx wrangler --version。
 
 每個指令執行前，先用一句話說明它的用途。
@@ -98,10 +88,10 @@ Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫�
 在 Windows 被 PowerShell 擋下時，改用 cmd /c 執行。
 不要全域安裝，不要安裝其他套件，
 不要執行 npm audit fix，不要登入或部署，
-也不要自己寫 Worker 程式。
+也不要自己寫 Worker 程式和 Wrangler 的設定檔。
 ```
 
-**自己核對**　先打開 `lunch/worker`，應該有 `package.json`、`package-lock.json`、`.gitignore`、`wrangler.jsonc` 和 `node_modules`。`package.json` 的內容和上方相同，`"//"` 的說明文字可以不同。
+**自己核對**　先打開 `lunch/worker`，應該有 `package.json`、`package-lock.json`、`.gitignore` 和 `node_modules`。`package.json` 的內容和上方相同，`"//"` 的說明文字可以不同。
 
 再檢查套件。開啟終端機（Terminal）並切到 `gas-course`，執行：
 
@@ -120,6 +110,54 @@ npx wrangler --version
 | `EJSONPARSE` | `package.json` 的格式有錯，請 AI 核對逗號和引號 |
 | `npm warn` | 可以略過，版本號正確就好 |
 
+**建立 Wrangler 的設定檔**
+
+Wrangler 裝好了，但它還不知道入口叫什麼名字、程式放在哪裡。把這些事寫進 `wrangler.jsonc`，它就會照著做。這種檔案可以直接用 `//` 寫註解。
+
+**練習提示詞**　像跟同事說話一樣，把需要的設定告訴 AI。
+
+```text
+我已經在 lunch/worker 裝好 Wrangler 了，
+請幫我建立它的設定檔 wrangler.jsonc。
+
+這個專案是 LINE 機器人的入口，只有 Worker 程式，
+沒有網頁，也沒有資料庫。
+
+我的需求是：
+- 名字叫 lunch-bot
+- 用 main 指定 Worker 程式在 src/index.js，
+  這個檔案我等一下會自己放進去，不用幫我寫
+- Cloudflare 的規則日期用 2026-10-01
+- 讓編輯器能提示有哪些設定可以用，
+  設定說明在 node_modules/wrangler/config-schema.json
+
+請在每一項上面，用繁體中文寫一句註解，
+讓我看得懂它是做什麼的。
+先不要加其他設定，也不要把密碼或金鑰寫進去。
+建立檔案就好，不要部署。
+```
+
+**自己核對**　打開 `lunch/worker/wrangler.jsonc`，和下面比對。註解的文字和設定的順序可以不同，設定的名稱和值要相同。
+
+```jsonc
+{
+  // 讓編輯器提示有哪些設定可以用
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // LINE 入口的名字，會出現在網址裡
+  "name": "lunch-bot",
+  // Cloudflare 依這個日期的規則執行，避免日後更新影響結果
+  "compatibility_date": "2026-10-01",
+  // Worker 程式的位置
+  "main": "src/index.js"
+}
+```
+
+- [ ] 檔案在 `lunch/worker`，和 `package.json` 放在一起
+- [ ] `name` 是 `lunch-bot`，`main` 是 `src/index.js`
+- [ ] 沒有 `assets` 和 `d1_databases`，也沒有任何密碼
+
+不一樣時，把上面的內容貼給 AI，請它修正。也可以直接貼進檔案，再存檔。
+
 <a id="area-3"></a>
 
 ## 在電腦測試 Worker
@@ -131,7 +169,15 @@ npx wrangler --version
    npm test
    ```
 
-✅ **檢查**　最後顯示 `pass 3` 與 `fail 0`。測試使用假機密和模擬回應，不會連到 LINE。
+   應顯示 `pass 3` 和 `fail 0`。測試使用假機密和模擬回應，不會連到 LINE。
+
+3. 請 Wrangler 檢查設定檔。`--dry-run` 是試跑，不會真的部署：
+
+   ```sh
+   npx wrangler deploy --dry-run
+   ```
+
+   最後一行應是 `--dry-run: exiting now.`。出現黃色的 `WARNING`，建議改用 `cf` 或更新版本時，可以略過。找不到 `src/index.js` 時，確認資料夾的位置。
 
 **先預測三種請求的結果**
 

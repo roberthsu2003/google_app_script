@@ -1,6 +1,10 @@
 {
+  // 讓編輯器提示有哪些設定可以用
   "$schema": "./node_modules/wrangler/config-schema.json",
+  // LINE 入口的名字，會出現在網址裡
   "name": "lunch-bot",
+  // Cloudflare 依這個日期的規則執行，避免日後更新影響結果
   "compatibility_date": "2026-10-01",
+  // Worker 程式的位置
   "main": "src/index.js"
 }

@@ -128,6 +128,10 @@ for page, name in (('LINE機器人/08_LINE官方帳號與MessagingAPI/04_用Wran
     page = root / '課程教材' / page
     check(json.loads(re.search(r'```json\n(.+?)\n```', docs[page], re.S)[1])
           == json.loads((page.parent / name / 'package.json').read_text(encoding='utf-8')), page, 'package.json 和參考程式不同')
+    settings = [json.loads(re.sub(r'^\s*//.*$', '', text, flags=re.M)) for text in (
+        re.search(r'```jsonc\n(.+?)\n```', docs[page], re.S)[1],
+        (page.parent / name / 'wrangler.jsonc').read_text(encoding='utf-8'))]
+    check(settings[0] == settings[1], page, 'wrangler.jsonc 和參考程式不同')
 
 
 def rules(text):
