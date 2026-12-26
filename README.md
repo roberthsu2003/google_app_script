@@ -36,6 +36,7 @@
 | 單元 | 主題 | 實作成品 |
 |:---:|------|---------|
 | 05 | [Web App 與 API 基礎](./課程教材/API與AI/05_WebApp與API基礎/README.md) | 把試算表變成一個網路應用程式介面（API） |
+| 05A | [用 HtmlService 做內部小工具](./課程教材/API與AI/05A_用HtmlService做內部小工具/README.md)（選修） | 辦公用品領用登記網頁 |
 | 06 | [在 Apps Script 中使用 Gemini AI](./課程教材/API與AI/06_在AppsScript使用Gemini/README.md) | AI 自動摘要與分類意見回饋 |
 
 ### 網站設計與部署

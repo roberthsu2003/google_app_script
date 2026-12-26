@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <style>
+    body { margin: 0; background: #f4f7fa; color: #1b2b3a;
+           font: 17px/1.6 system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; margin-top: 28px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { padding: 10px; border-bottom: 1px solid #c5d0db; text-align: left; }
+    label { display: block; margin: 12px 0; }
+    input, select { display: block; box-sizing: border-box; width: 100%;
+                    padding: 10px; font: inherit; }
+    button { padding: 10px 20px; border: 0; border-radius: 8px;
+             background: #1d5fbf; color: #fff; font: inherit; cursor: pointer; }
+    button:disabled { background: #8a99a8; cursor: default; }
+    .error { color: #b3261e; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>辦公用品領用登記</h1>
+
+  <h2>目前庫存</h2>
+  <p id="count" role="status">讀取中…</p>
+  <table>
+    <thead><tr><th>編號</th><th>名稱</th><th>庫存</th></tr></thead>
+    <tbody id="supplies"></tbody>
+  </table>
+
+  <h2>登記領用</h2>
+  <form id="form">
+    <label>用品<select name="id" required></select></label>
+    <label>數量<input name="qty" type="number" min="1" step="1" value="1" required></label>
+    <label>領用人<input name="person" maxlength="20" required></label>
+    <button id="send" type="submit" disabled>送出</button>
+  </form>
+  <p id="message" role="status"></p>
+</main>
+<script>
+  const form = document.getElementById('form');
+  const send = document.getElementById('send');
+  const count = document.getElementById('count');
+  const message = document.getElementById('message');
+
+  function show(element, text, isError) {
+    element.textContent = text;
+    element.className = isError ? 'error' : '';
+  }
+
+  // 更新庫存表格和用品選單。庫存是 0 的用品不能選
+  function showSupplies(supplies) {
+    const body = document.getElementById('supplies');
+    const selected = form.elements.id.value;
+    body.replaceChildren();
+    form.elements.id.replaceChildren(new Option('請選擇', ''));
+    supplies.forEach(item => {
+      const row = body.insertRow();
+      row.insertCell().textContent = item['編號'];
+      row.insertCell().textContent = item['名稱'];
+      row.insertCell().textContent = `${item['庫存']} ${item['單位']}`;
+
+      const option = new Option(item['名稱'], item['編號']);
+      option.disabled = item['庫存'] < 1;
+      option.selected = item['編號'] === selected && !option.disabled;
+      form.elements.id.add(option);
+    });
+    show(count, `共 ${supplies.length} 項用品`);
+    send.disabled = false;
+  }
+
+  function loadSupplies() {
+    google.script.run
+      .withSuccessHandler(showSupplies)
+      .withFailureHandler(error => show(count, '讀取失敗：' + error.message, true))
+      .listSupplies();
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();   // 不要重新載入網頁
+    send.disabled = true;     // 處理完之前，不能再按一次
+    show(message, '處理中…');
+
+    const data = {
+      id: form.elements.id.value,
+      qty: form.elements.qty.value,
+      person: form.elements.person.value,
+    };
+    google.script.run
+      .withSuccessHandler(text => {
+        show(message, text);
+        form.elements.qty.value = 1;
+        loadSupplies();       // 重新讀取庫存，完成後按鈕會恢復
+      })
+      .withFailureHandler(error => {
+        show(message, '沒有登記：' + error.message, true);
+        send.disabled = false;
+      })
+      .takeSupply(data);
+  });
+
+  loadSupplies();
+</script>
+</body>
+</html>

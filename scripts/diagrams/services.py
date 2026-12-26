@@ -251,3 +251,39 @@ def chat_memory():
         d.card(828, 166 + i * 85, 324, 76, a, [b], c, ic, 19, 17)
     d.note(48, 536, '實際對話要等客服送出「真人回覆」後才保存，避免引用未審核的草稿', 'gas', 'shield')
     return d
+
+
+@fig
+def html_vs_content():
+    d = D('html-vs-content', 1200, 640, 'HtmlService 與 ContentService 的差別', '兩種網址都執行 doGet。上半部用 HtmlService 回傳網頁，同事打開就能操作。下半部用 ContentService 回傳資料，由活動網站或 LINE 讀取後再顯示給客人。', '網址要給人看，還是給程式讀？', '兩種做法都要部署，差別在 doGet 回傳什麼')
+    d.r(48, 118, 1104, 236, 16, C['web'][1], None); d.r(48, 374, 1104, 236, 16, C['gas'][1], None)
+    d.t(72, 154, 'HtmlService 回傳網頁，人直接操作', 21, 700, C['web'][0]); d.t(72, 410, 'ContentService 回傳資料，由其他程式讀取', 21, 700, C['gas'][0])
+    d.card(72, 196, 250, 110, 'doGet', ['送出 index 網頁'], 'gas', 'code'); d.card(72, 452, 250, 110, 'doGet', ['送出活動資料'], 'gas', 'code')
+    d.browser(520, 176, 330, 160, '…/exec')
+    d.t(540, 248, '辦公用品領用登記', 18, 700); d.t(540, 280, '原子筆', 17); d.t(660, 280, '20 支', 17)
+    d.r(540, 294, 76, 30, 7, C['web'][0], None); d.t(578, 315, '送出', 16, 700, '#FFFFFF', 'middle')
+    d.card(960, 206, 170, 90, '同事', ['看畫面填寫'], 'web', None, 20, 17)
+    d.arrow([(328, 251), (514, 251)], '網頁', 'web'); d.arrow([(954, 251), (856, 251)], c='web')
+    d.code(520, 432, 330, ['{ "ok": true,', '  "data": [', '    { "編號": "E001" }', '  ] }'], '…/exec?action=list', size=16, lh=26)
+    d.card(960, 432, 170, 66, '活動網站', (), 'web', None, 20); d.card(960, 518, 170, 66, 'LINE', (), 'line', None, 20)
+    d.arrow([(328, 507), (514, 507)], '資料', 'gas'); d.arrow([(856, 465), (954, 465)], c='gas'); d.arrow([(856, 551), (954, 551)], c='gas')
+    return d
+
+
+@fig
+def script_run():
+    d = D('script-run', 1200, 560, '網頁如何請 Apps Script 寫入試算表', '同事在網頁送出領用資料，google.script.run 請 takeSupply 檢查並寫入試算表。成功時執行成功函式，失敗時執行失敗函式，在網頁顯示結果。', '按下送出後，發生了什麼事？', 'google.script.run 讓網頁可以呼叫 Apps Script 的函式')
+    d.browser(48, 126, 330, 330, '辦公用品領用登記')
+    for i, (a, b) in enumerate([('用品', '原子筆'), ('數量', '3'), ('領用人', '測試甲')]):
+        y = 188 + i * 50; d.t(68, y + 25, a, 17, fill=MUTE); d.r(140, y, 216, 38, 7, '#FFFFFF', LINE); d.t(154, y + 25, b, 17)
+    d.r(140, 342, 92, 38, 8, C['web'][0], None); d.t(186, 367, '送出', 17, 700, '#FFFFFF', 'middle')
+    d.t(68, 424, '已登記，剩 17 支', 18, 700, C['sheet'][0])
+    d.panel(610, 126, 240, 330, 'takeSupply', 'gas', 'code')
+    for i, s in enumerate(['檢查欄位', '排隊取得鎖', '確認庫存足夠', '扣庫存、寫紀錄']): d.r(628, 184 + i * 62, 204, 48, 9, '#FFFFFF', C['gas'][2]); d.t(644, 215 + i * 62, f'{i + 1} {s}', 18, box=(628, 832))
+    d.sheet(940, 150, [106, 90], [['名稱', '庫存'], ['原子筆', '17']], '用品', hl={(1, 1)}, hc='sheet', letters=False)
+    d.sheet(940, 312, [106, 90], [['領用人', '數量'], ['測試甲', '3']], '領用紀錄', hl={(1, 0), (1, 1)}, hc='sheet', letters=False)
+    d.arrow([(384, 230), (604, 230)], 'google.script.run', 'web', at=(494, 206), size=16, mono=True)
+    d.arrow([(604, 400), (384, 400)], '成功或失敗的訊息', 'gas', at=(494, 376), size=16)
+    d.arrow([(856, 224), (934, 224)], c='sheet', both=True); d.arrow([(856, 388), (934, 388)], c='sheet')
+    d.note(48, 516, '網頁只負責填寫和顯示，檢查與寫入都在 Apps Script 完成', 'sheet')
+    return d

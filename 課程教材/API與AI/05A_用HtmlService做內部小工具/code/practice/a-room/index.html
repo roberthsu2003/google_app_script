@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <style>
+    body { margin: 0; background: #f4f7fa; color: #1b2b3a;
+           font: 17px/1.6 system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; margin-top: 28px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { padding: 10px; border-bottom: 1px solid #c5d0db; text-align: left; }
+    label { display: block; margin: 12px 0; }
+    input, select { display: block; box-sizing: border-box; width: 100%;
+                    padding: 10px; font: inherit; }
+    button { padding: 10px 20px; border: 0; border-radius: 8px;
+             background: #1d5fbf; color: #fff; font: inherit; cursor: pointer; }
+    button:disabled { background: #8a99a8; cursor: default; }
+    .error { color: #b3261e; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>會議室借用登記</h1>
+  <form id="form">
+    <label>日期<input name="date" type="date" required></label>
+    <label>會議室
+      <select name="room"><option>大會議室</option><option>小會議室</option></select>
+    </label>
+    <label>開始<input name="start" type="time" value="09:00" required></label>
+    <label>結束<input name="end" type="time" value="10:00" required></label>
+    <label>借用人<input name="person" maxlength="20" required></label>
+    <button id="send" type="submit">送出</button>
+  </form>
+  <p id="message" role="status"></p>
+  <h2>這一天的借用</h2>
+  <table>
+    <thead><tr><th>會議室</th><th>時間</th><th>借用人</th></tr></thead>
+    <tbody id="list"></tbody>
+  </table>
+</main>
+<script>
+  const form = document.getElementById('form');
+  const send = document.getElementById('send');
+  const list = document.getElementById('list');
+  const message = document.getElementById('message');
+
+  function show(text, isError) {
+    message.textContent = text;
+    message.className = isError ? 'error' : '';
+  }
+  function fail(error) {
+    show('沒有完成：' + error.message, true);
+    send.disabled = false;
+  }
+
+  function load() {
+    google.script.run.withSuccessHandler(bookings => {
+      list.replaceChildren();
+      bookings.forEach(item => {
+        const row = list.insertRow();
+        row.insertCell().textContent = item['會議室'];
+        row.insertCell().textContent = `${item['開始']}～${item['結束']}`;
+        row.insertCell().textContent = item['借用人'];
+      });
+      if (!bookings.length) list.insertRow().insertCell().textContent = '還沒有人借用';
+      send.disabled = false;
+    }).withFailureHandler(fail).listBookings(form.elements.date.value);
+  }
+
+  form.elements.date.addEventListener('change', load);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    send.disabled = true;
+    show('處理中…');
+    google.script.run
+      .withSuccessHandler(text => { show(text); load(); })
+      .withFailureHandler(fail)
+      .addBooking(Object.fromEntries(new FormData(form)));
+  });
+
+  // 日期預設為今天。sv-SE 的日期格式是 yyyy-mm-dd
+  form.elements.date.value = new Date().toLocaleDateString('sv-SE');
+  load();
+</script>
+</body>
+</html>

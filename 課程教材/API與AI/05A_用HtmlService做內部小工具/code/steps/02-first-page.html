@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <style>
+    body { margin: 0; background: #f4f7fa; color: #1b2b3a;
+           font: 17px/1.6 system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; margin-top: 28px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { padding: 10px; border-bottom: 1px solid #c5d0db; text-align: left; }
+    label { display: block; margin: 12px 0; }
+    input, select { display: block; box-sizing: border-box; width: 100%;
+                    padding: 10px; font: inherit; }
+    button { padding: 10px 20px; border: 0; border-radius: 8px;
+             background: #1d5fbf; color: #fff; font: inherit; cursor: pointer; }
+    button:disabled { background: #8a99a8; cursor: default; }
+    .error { color: #b3261e; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>辦公用品領用登記</h1>
+  <p>這是我用 HtmlService 做的第一個網頁。</p>
+  <button id="test" type="button">按我測試</button>
+  <p id="message" role="status"></p>
+</main>
+<script>
+  // 這段程式在瀏覽器執行，還沒有連到試算表
+  document.getElementById('test').addEventListener('click', () => {
+    document.getElementById('message').textContent = '按鈕可以使用';
+  });
+</script>
+</body>
+</html>

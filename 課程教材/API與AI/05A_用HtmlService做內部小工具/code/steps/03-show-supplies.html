@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <style>
+    body { margin: 0; background: #f4f7fa; color: #1b2b3a;
+           font: 17px/1.6 system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; margin-top: 28px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { padding: 10px; border-bottom: 1px solid #c5d0db; text-align: left; }
+    label { display: block; margin: 12px 0; }
+    input, select { display: block; box-sizing: border-box; width: 100%;
+                    padding: 10px; font: inherit; }
+    button { padding: 10px 20px; border: 0; border-radius: 8px;
+             background: #1d5fbf; color: #fff; font: inherit; cursor: pointer; }
+    button:disabled { background: #8a99a8; cursor: default; }
+    .error { color: #b3261e; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>辦公用品領用登記</h1>
+  <h2>目前庫存</h2>
+  <p id="message" role="status">讀取中…</p>
+  <table>
+    <thead><tr><th>編號</th><th>名稱</th><th>庫存</th></tr></thead>
+    <tbody id="supplies"></tbody>
+  </table>
+</main>
+<script>
+  const message = document.getElementById('message');
+
+  // 成功時，把每項用品加成表格的一列
+  function showSupplies(supplies) {
+    const body = document.getElementById('supplies');
+    body.replaceChildren();
+    supplies.forEach(item => {
+      const row = body.insertRow();
+      row.insertCell().textContent = item['編號'];
+      row.insertCell().textContent = item['名稱'];
+      row.insertCell().textContent = `${item['庫存']} ${item['單位']}`;
+    });
+    message.textContent = `共 ${supplies.length} 項用品`;
+  }
+
+  // 失敗時，把原因顯示在網頁上
+  function showError(error) {
+    message.textContent = '讀取失敗：' + error.message;
+    message.className = 'error';
+  }
+
+  // 請 Apps Script 執行 listSupplies，再依結果選擇要執行的函式
+  google.script.run
+    .withSuccessHandler(showSupplies)
+    .withFailureHandler(showError)
+    .listSupplies();
+</script>
+</body>
+</html>

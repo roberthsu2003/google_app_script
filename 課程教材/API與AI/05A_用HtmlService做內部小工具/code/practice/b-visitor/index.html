@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <style>
+    body { margin: 0; background: #f4f7fa; color: #1b2b3a;
+           font: 17px/1.6 system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; margin-top: 28px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { padding: 10px; border-bottom: 1px solid #c5d0db; text-align: left; }
+    label { display: block; margin: 12px 0; }
+    input, select { display: block; box-sizing: border-box; width: 100%;
+                    padding: 10px; font: inherit; }
+    button { padding: 10px 20px; border: 0; border-radius: 8px;
+             background: #1d5fbf; color: #fff; font: inherit; cursor: pointer; }
+    button:disabled { background: #8a99a8; cursor: default; }
+    .error { color: #b3261e; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>訪客登記</h1>
+  <form id="form">
+    <label>訪客<input name="visitor" maxlength="20" required></label>
+    <label>拜訪對象<input name="host" maxlength="20" required></label>
+    <button id="send" type="submit">登記進場</button>
+  </form>
+  <p id="message" role="status"></p>
+  <h2>目前在公司的訪客</h2>
+  <table>
+    <thead><tr><th>訪客</th><th>拜訪對象</th><th>進場時間</th><th>離場</th></tr></thead>
+    <tbody id="list"></tbody>
+  </table>
+</main>
+<script>
+  const form = document.getElementById('form');
+  const send = document.getElementById('send');
+  const list = document.getElementById('list');
+  const message = document.getElementById('message');
+
+  function show(text, isError) {
+    message.textContent = text;
+    message.className = isError ? 'error' : '';
+  }
+  function fail(error) {
+    show('沒有完成：' + error.message, true);
+    send.disabled = false;
+  }
+
+  function done(text) { show(text); load(); }
+
+  function load() {
+    google.script.run.withSuccessHandler(visitors => {
+      list.replaceChildren();
+      visitors.forEach(item => {
+        const row = list.insertRow();
+        row.insertCell().textContent = item['訪客'];
+        row.insertCell().textContent = item['拜訪對象'];
+        row.insertCell().textContent = item['進場時間'];
+        const button = document.createElement('button');
+        button.textContent = '離場';
+        button.addEventListener('click', () => {
+          button.disabled = true;
+          google.script.run.withSuccessHandler(done)
+            .withFailureHandler(error => { fail(error); load(); })
+            .checkOut(item['編號']);
+        });
+        row.insertCell().append(button);
+      });
+      if (!visitors.length) list.insertRow().insertCell().textContent = '目前沒有訪客';
+      send.disabled = false;
+    }).withFailureHandler(fail).listVisitors();
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    send.disabled = true;
+    show('處理中…');
+    google.script.run
+      .withSuccessHandler(text => { form.reset(); done(text); })
+      .withFailureHandler(fail)
+      .checkIn(Object.fromEntries(new FormData(form)));
+  });
+
+  load();
+</script>
+</body>
+</html>

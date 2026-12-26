@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">網頁如何請 Apps Script 寫入試算表</title>
+  <desc id="desc">同事在網頁送出領用資料，google.script.run 請 takeSupply 檢查並寫入試算表。成功時執行成功函式，失敗時執行失敗函式，在網頁顯示結果。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">按下送出後，發生了什麼事？</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">google.script.run 讓網頁可以呼叫 Apps Script 的函式</text>
+  <rect x="48" y="126" width="330" height="330" rx="12" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <path d="M49 168h328" stroke="#9DBDEB"/>
+  <circle cx="68" cy="147" r="4.5" fill="#B9C7D6"/>
+  <circle cx="84" cy="147" r="4.5" fill="#B9C7D6"/>
+  <circle cx="100" cy="147" r="4.5" fill="#B9C7D6"/>
+  <rect x="120" y="134" width="244" height="26" rx="13" fill="#EEF3F9"/>
+  <text x="134" y="153" font-size="15" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">辦公用品領用登記</text>
+  <text x="68" y="213" font-size="17" fill="#506274" xml:space="preserve">用品</text>
+  <rect x="140" y="188" width="216" height="38" rx="7" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="154" y="213" font-size="17" fill="#1B2B3A" xml:space="preserve">原子筆</text>
+  <text x="68" y="263" font-size="17" fill="#506274" xml:space="preserve">數量</text>
+  <rect x="140" y="238" width="216" height="38" rx="7" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="154" y="263" font-size="17" fill="#1B2B3A" xml:space="preserve">3</text>
+  <text x="68" y="313" font-size="17" fill="#506274" xml:space="preserve">領用人</text>
+  <rect x="140" y="288" width="216" height="38" rx="7" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="154" y="313" font-size="17" fill="#1B2B3A" xml:space="preserve">測試甲</text>
+  <rect x="140" y="342" width="92" height="38" rx="8" fill="#1D5FBF"/>
+  <text x="186" y="367" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">送出</text>
+  <text x="68" y="424" font-size="18" font-weight="700" fill="#1B7A43" xml:space="preserve">已登記，剩 17 支</text>
+  <rect x="610" y="126" width="240" height="330" rx="16" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <g transform="translate(631 142) scale(1.083)" fill="none" stroke="#22406B" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="668" y="162" font-size="20" font-weight="700" fill="#22406B" xml:space="preserve">takeSupply</text>
+  <rect x="628" y="184" width="204" height="48" rx="9" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="644" y="215" font-size="18" fill="#1B2B3A" xml:space="preserve">1 檢查欄位</text>
+  <rect x="628" y="246" width="204" height="48" rx="9" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="644" y="277" font-size="18" fill="#1B2B3A" xml:space="preserve">2 排隊取得鎖</text>
+  <rect x="628" y="308" width="204" height="48" rx="9" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="644" y="339" font-size="18" fill="#1B2B3A" xml:space="preserve">3 確認庫存足夠</text>
+  <rect x="628" y="370" width="204" height="48" rx="9" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="644" y="401" font-size="18" fill="#1B2B3A" xml:space="preserve">4 扣庫存、寫紀錄</text>
+  <rect x="940" y="150" width="93.02" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(951.5 157.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="978" y="173" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">用品</text>
+  <rect x="940" y="188" width="196" height="72" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="940" y="188" width="196" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="993" y="212.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">名稱</text>
+  <text x="1091" y="212.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">庫存</text>
+  <text x="993" y="248.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">原子筆</text>
+  <rect x="1046" y="224" width="90" height="36" rx="0" fill="#E6F4EB"/>
+  <text x="1091" y="248.48" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">17</text>
+  <path d="M940 224h196M1046 188v72" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="940" y="312" width="128.04" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(951.5 319.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="978" y="335" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">領用紀錄</text>
+  <rect x="940" y="350" width="196" height="72" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="940" y="350" width="196" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="993" y="374.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">領用人</text>
+  <text x="1091" y="374.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">數量</text>
+  <rect x="940" y="386" width="106" height="36" rx="0" fill="#E6F4EB"/>
+  <text x="993" y="410.48" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">測試甲</text>
+  <rect x="1046" y="386" width="90" height="36" rx="0" fill="#E6F4EB"/>
+  <text x="1091" y="410.48" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">3</text>
+  <path d="M940 386h196M1046 350v72" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <path d="M384 230 L604 230" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <rect x="401.551" y="194.48" width="184.898" height="23.04" rx="6" fill="#FFFFFF"/>
+  <text x="494" y="211.76" font-size="16" font-weight="600" fill="#1D5FBF" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">google.script.run</text>
+  <path d="M604 400 L384 400" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="421.08" y="364.48" width="145.84" height="23.04" rx="6" fill="#FFFFFF"/>
+  <text x="494" y="381.76" font-size="16" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">成功或失敗的訊息</text>
+  <path d="M856 224 L934 224" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-start="url(#m-sheet)" marker-end="url(#m-sheet)"/>
+  <path d="M856 388 L934 388" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <g transform="translate(49 497) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="516" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">網頁只負責填寫和顯示，檢查與寫入都在 Apps Script 完成</text>
+</svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">用 clasp 同步電腦與 Apps Script</title>
-  <desc id="desc">AI 工具修改電腦上的 gs 檔，檢查差異後執行 clasp push 上傳。線上編輯器的修改用 clasp pull 下載。網頁應用程式另外需要更新部署。</desc>
+  <desc id="desc">AI 工具修改電腦上的 gs 檔，檢查差異後執行 clasp push 上傳。線上編輯器的修改用 clasp pull 下載。上傳後重新整理編輯器，就能看到新的程式。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
   <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">用 clasp 同步電腦與雲端的程式</text>
@@ -47,6 +47,6 @@
   <text x="600" y="364" font-size="18" fill="#506274" text-anchor="middle" xml:space="preserve">下載線上最新版本</text>
   <g transform="translate(49 507) scale(1.000)" fill="none" stroke="#9A6700" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
   <text x="82" y="526" font-size="19" font-weight="600" fill="#9A6700" xml:space="preserve">開始修改前先 pull，避免蓋掉線上較新的程式</text>
-  <g transform="translate(49 547) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
-  <text x="82" y="566" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">push 只更新專案程式，網頁應用程式（Web App）還要另外更新部署版本</text>
+  <g transform="translate(49 547) scale(1.000)" fill="none" stroke="#1D5FBF" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="566" font-size="19" font-weight="600" fill="#1D5FBF" xml:space="preserve">push 完成後，重新整理線上編輯器，才會看到新的程式</text>
 </svg>
