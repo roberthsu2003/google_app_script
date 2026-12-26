@@ -43,7 +43,7 @@
 ## 安裝課程的 Skill
 
 1. 在 AI 工具開啟 `gas-course`，建立 `.agents` 資料夾，再於裡面建立 `skills`。
-2. 把本章檔案解壓縮，將整個 `event-web-design` 資料夾放進 `.agents/skills/`。需要產生其他風格時，再放入 `design_md`。
+2. 把本章開頭下載的 `unit07A-03.zip` 解壓縮，將整個 `event-web-design` 資料夾放進 `.agents/skills/`。需要產生其他風格時，再放入 `design_md`。
 3. 核對路徑是 `gas-course/.agents/skills/event-web-design/SKILL.md`。資料夾不可多包一層。
 4. 開啟新對話，輸入 `/`，確認清單出現 `event-web-design`。沒有這份清單的工具，直接問「你可以使用哪些 Skill？」。
 

@@ -118,8 +118,10 @@ def problems():
         if packed(path) != contents(unit, items):
             yield path, '和教材的檔案不同，請執行 python3 scripts/build-downloads.py'
         page = ROOT / '課程教材' / unit / page
-        if f']({URL}{name}.zip)' not in page.read_text(encoding='utf-8')[:1200]:
-            yield page, f'開頭缺少 {name}.zip 的下載連結'
+        text = page.read_text(encoding='utf-8')
+        # gas-course 是設定步驟的一部分，連結放在步驟 3，其他章放在開頭。
+        if f']({URL}{name}.zip)' not in (text if name == 'gas-course' else text[:1200]):
+            yield page, f'缺少 {name}.zip 的下載連結'
     for path in FOLDER.glob('*'):
         if path.stem not in ZIPS:
             yield path, '不在 build-downloads.py 的清單中'

@@ -35,7 +35,7 @@
 
 這一章直接使用參考程式。它會呼叫第 04 章參考答案中的函式，所以要先準備兩個檔案。
 
-1. 把本章檔案解壓縮，用 `03-send-notifications.gs` 取代 `unit03` 中的同名檔案。想保留自己的版本，先複製到 `unit03` 以外的資料夾。
+1. 把本章開頭下載的 `unit03-07.zip` 解壓縮，用 `03-send-notifications.gs` 取代 `unit03` 中的同名檔案。想保留自己的版本，先複製到 `unit03` 以外的資料夾。
 2. 把 [`06-pdf-from-template.gs`](./code/06-pdf-from-template.gs) 也放進 `unit03`，執行 `npx clasp push`，重新整理編輯器。
 3. 執行 `createSampleData03`，恢復 5 筆名單。
 4. 執行 `createSampleTemplate`。這次多用到 Google 文件，會再要求授權一次。
