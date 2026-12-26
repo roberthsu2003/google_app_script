@@ -4,19 +4,32 @@
 
 ## 範本
 
-```
-我想用 Google Apps Script 依照 Google 文件範本，
-為試算表「通知名單」中的每個人產生 PDF。
-範本文件中有 {{姓名}}、{{金額}}、{{截止日}}、{{開立日期}} 等佔位符，
-範本文件 ID 存在指令碼屬性 TEMPLATE_ID。
+```text
+我每個月都要幫名單上的每個人
+做一份繳費通知單的 PDF，現在都是複製貼上。
+我想用 Google Apps Script 自動做好。
 
-請寫：
-1. createPdf(data, folder)：複製範本 → 用 body.replaceText 取代佔位符
-   （注意 replaceText 是正規表示式，{ } 要跳脫）→ saveAndClose →
-   轉成 PDF 存到 folder → 把文件複本移到垃圾桶 → 回傳 PDF 檔案
-2. generatePdfs()：為名單中每個人產生 PDF，存到「單元03練習/繳費通知單」資料夾，
-   並把 PDF 網址寫入「PDF」欄（沒有這一欄就新增）
-3. 寄送通知信時，把該人的 PDF 當作附件
+我有一份 Google 文件當範本，
+裡面用這些佔位符標出要填的地方：
+{{姓名}}、{{金額}}、{{截止日}}、{{開立日期}}
+範本的 ID 存在指令碼屬性 TEMPLATE_ID，
+名單在試算表的「通知名單」工作表。
+
+請幫我寫：
+1. createPdf(data, folder)，做出一個人的 PDF：
+   - 複製一份範本，不要改到原本的
+   - 用 body.replaceText 把佔位符換成資料。
+     它使用正規表示式，{ } 要先跳脫
+   - 用 saveAndClose 存檔後，
+     轉成 PDF 存到 folder
+   - 把複製出來的文件移到垃圾桶，
+     最後回傳 PDF 檔案
+2. generatePdfs()，做出名單上每個人的 PDF：
+   - 存到「單元03練習/繳費通知單」資料夾
+   - 把 PDF 的網址寫到「PDF」欄，
+     沒有這一欄就新增
+3. 寄通知信的時候，附上那個人自己的 PDF
+
 請加上繁體中文註解。
 ```
 
