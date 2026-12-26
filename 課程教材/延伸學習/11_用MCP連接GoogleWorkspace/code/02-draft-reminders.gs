@@ -1,17 +1,17 @@
 /**
  * 單元 11 ｜ 提示詞 03 的參考程式：替明天的活動建立提醒信草稿
- * 放在獨立的 unit11 專案，資料來自「單元11 MCP 練習」副本。
+ * 放在獨立的 unit11 專案，資料來自「單元11 MCP 練習」試算表。
  *
- * 使用方式：savePracticeSpreadsheetId11（先填入副本網址）
+ * 使用方式：savePracticeSpreadsheetId11（先填入練習試算表網址）
  *   → previewDrafts11（只列名單）→ draftReminders11（建立草稿）
  *   → setupTriggers11 → 測完執行 removeTriggers11
  *
  * 這支程式只建立草稿，不寄信，也不修改試算表。
  */
 
-// 把副本的 ID 存進指令碼屬性。執行前先把下一行的文字換成副本網址
+// 把練習試算表的 ID 存進指令碼屬性。執行前先把下一行的文字換成練習試算表網址
 function savePracticeSpreadsheetId11() {
-  const urlOrId = '在這裡貼上副本網址';
+  const urlOrId = '在這裡貼上練習試算表網址';
   const match = urlOrId.match(/\/d\/([\w-]+)/);
   const id = match ? match[1] : urlOrId;
   if (!/^[\w-]{20,}$/.test(id)) {
@@ -29,7 +29,7 @@ function readSheet11(sheetName) {
     .getProperty('PRACTICE_SPREADSHEET_ID');
   if (!id) throw new Error('請先執行 savePracticeSpreadsheetId11');
   const sheet = SpreadsheetApp.openById(id).getSheetByName(sheetName);
-  if (!sheet) throw new Error(`副本中找不到「${sheetName}」工作表`);
+  if (!sheet) throw new Error(`找不到「${sheetName}」工作表`);
   const values = sheet.getDataRange().getValues();
   const header = values[0];
   return values.slice(1)

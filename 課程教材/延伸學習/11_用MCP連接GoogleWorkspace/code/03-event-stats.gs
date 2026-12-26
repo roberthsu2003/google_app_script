@@ -2,7 +2,7 @@
  * 單元 11 ｜ 課後練習 C5 參考程式：把 C3 的活動統計寫成程式
  * 需要 02-draft-reminders.gs 的 readSheet11 與 dateKey11。
  *
- * 會在「單元11 MCP 練習」副本建立「活動統計_程式」工作表，
+ * 會在「單元11 MCP 練習」試算表建立「活動統計_程式」工作表，
  * 方便和 AI 代理人寫入的「活動統計」並排比較。
  */
 function buildEventStats11() {

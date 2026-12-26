@@ -21,7 +21,7 @@ function showLineResult(message) {
   console.log(message);
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   try {
-    if (ss) ss.toast(message, 'LINE 機器人', 15);
+    if (ss) ss.toast(message, '執行結果', 15);
   } catch (err) { /* 由觸發器執行時沒有開啟試算表，略過右下角訊息 */ }
 }
 
@@ -89,7 +89,7 @@ function normalizeMessages(messages) {
 // 呼叫 LINE API 的共用函式
 function callLineApi(path, method, payload) {
   const token = PropertiesService.getScriptProperties().getProperty('LINE_TOKEN');
-  if (!token) throw new Error('尚未設定 LINE_TOKEN，請從選單「LINE 機器人 → ① 設定 LINE Token」設定');
+  if (!token) throw new Error('尚未設定 LINE_TOKEN，請從選單「設定 LINE Token」設定');
 
   const options = {
     method: method,

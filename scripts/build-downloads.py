@@ -21,7 +21,7 @@ U07 = '網站設計與部署/07_建立型錄網站'
 U07A = '網站設計與部署/07A_用Skill設計型錄網站'
 U08 = 'LINE機器人/08_LINE官方帳號與MessagingAPI'
 U09 = 'LINE機器人/09_LINE智慧客服機器人'
-U10 = '綜合專案/10_活動報名與通知系統'
+U10 = '綜合專案/10_設備報修系統'
 U11 = '延伸學習/11_用MCP連接GoogleWorkspace'
 
 # zip 檔名: (使用的單元, 頁面, 檔案)。檔案是單元資料夾內的路徑，../ 開頭表示從「課程教材」算起。
@@ -29,9 +29,6 @@ U11 = '延伸學習/11_用MCP連接GoogleWorkspace'
 ZIPS = {
     'gas-course': ('共用資源', 'clasp/01_準備電腦與資料夾.md', 
                    'clasp-starter/.gitignore > gas-course/.gitignore', 'clasp-starter/scripts/ > gas-course/scripts'),
-    'event-web': ('共用資源', 'event-web/README.md', 'event-web/ > .'),
-    'event-web-gas': ('共用資源', 'event-web/README.md', f'../{U06}/code/01-gemini.gs',
-                      'event-web-gas/03-api.gs', 'event-web-gas/06-ai-features.gs'),
     'unit02-01': (U02, '01_準備範例資料.md', 'code/00-sample-data.gs', 'code/01-sheet-basics.gs',
                   'code/02-rows-to-objects.gs', 'code/04-custom-functions.gs', 'code/05-batch-vs-loop.gs'),
     'unit02-06': (U02, '06_業績自動整理與統計.md', 'code/03-sales-report.gs'),
@@ -92,13 +89,21 @@ ZIPS = {
     'unit09-09': (U09, '09_課堂練習.md', 'code/practice/30-practice-common.gs', 'code/practice/31-policy.gs',
                   'code/practice/32-after-sales.gs', 'code/practice/33-onboarding.gs'),
     'unit09-exercise': (U09, 'exercises/README.md', 'exercises/answers-unit09.gs'),
-    # 前五個是 LINE 與客服的共用模組，和訂便當專案使用同一份原始檔。
-    'unit10-02': (U10, '02_準備專案.md', f'../{U08}/code/01-line.gs', f'../{U08}/code/02-webhook.gs', f'../{U08}/code/06-users.gs',
-                  f'../{U09}/code/02-memory.gs', f'../{U09}/code/05-chat-log.gs', 'code/00-line-setup.gs',
-                  'code/01-knowledge.gs', 'code/03-ai-chat.gs', 'code/03-api.gs', 'code/04-bot-commands.gs', 'code/05-flex.gs',
-                  'code/07-push-notify.gs', 'code/10-registration.gs', 'code/11-notify.gs', 'code/12-line-registration.gs'),
-    'unit10-03': (U10, '03_報名頁與管理頁.md', 'code/register-page.html > register.html', 'code/roster-page.html > roster.html'),
-    'unit10-07': (U10, '07_課堂練習.md', 'code/practice/41-roster.gs', 'code/practice/42-receipt.gs', 'code/practice/43-weekly.gs'),
+    # 前六個是共用模組，和單元 06、08、09 使用同一份原始檔。
+    'unit10-02': (U10, '02_建立試算表與報修規則.md', f'../{U06}/code/01-gemini.gs', f'../{U08}/code/01-line.gs',
+                  f'../{U08}/code/02-webhook.gs', f'../{U08}/code/06-users.gs', f'../{U09}/code/02-memory.gs',
+                  f'../{U09}/code/05-chat-log.gs', 'code/10-setup.gs', 'code/11-repair-service.gs', 'code/12-api.gs',
+                  'code/13-notify.gs', 'code/14-ai-classify.gs', 'code/15-bot-commands.gs', 'code/16-knowledge.gs',
+                  'code/17-ai-chat.gs'),
+    'unit10-03': (U10, '03_做出報修網頁.md', 'code/web/package.json > web/package.json',
+                  'code/web/package-lock.json > web/package-lock.json', 'code/web/.gitignore > web/.gitignore',
+                  'code/web/wrangler.jsonc > web/wrangler.jsonc', 'code/web/src/ > web/src',
+                  'code/web/migrations/ > web/migrations', 'code/web/test/ > web/test',
+                  'code/web/public/index.html > web/public/index.html'),
+    'unit10-04': (U10, '04_管理頁與每日統計.md', 'code/web/public/admin.html'),
+    'unit10-09': (U10, '09_課堂練習.md', 'code/practice/40-practice-common.gs', 'code/practice/41-keeper.gs',
+                  'code/practice/42-record.gs', 'code/practice/43-weekly.gs'),
+    'repair-web': (U10, '10_常見問題與自我檢核.md', 'code/web/ > web'),
     'unit10-exercise': (U10, 'exercises/README.md', 'exercises/answers-unit10.gs'),
     'unit11-06': (U11, '06_MCP還是AppsScript.md', 'code/02-draft-reminders.gs'),
     'unit11-exercise': (U11, 'exercises/README.md', 'code/03-event-stats.gs'),

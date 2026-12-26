@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!-- 單元 10：報修網頁。網址加上 ?item=EQ01，會先選好設備。 -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>設備報修</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, "Noto Sans TC", sans-serif;
+      background: #f6f8fc; color: #202124; line-height: 1.6; }
+    header { background: #174ea6; color: #fff; padding: 1rem 1.5rem; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    main { max-width: 640px; margin: 0 auto; padding: 1rem; }
+    section { background: #fff; border-radius: 12px; padding: 1.2rem;
+      margin-bottom: 1rem; box-shadow: 0 1px 3px #0003; }
+    h2 { margin: 0 0 .8rem; font-size: 1.2rem; }
+    input, select, textarea, button { font: inherit; padding: .6rem;
+      border-radius: 8px; border: 1px solid #80868b; }
+    button { background: #174ea6; color: #fff; cursor: pointer; }
+    button.plain { background: #fff; color: #174ea6; }
+    button:disabled { background: #dadce0; color: #5f6368; cursor: default; }
+    .badge { display: inline-block; padding: .1rem .6rem; border-radius: 10px;
+      font-size: .85rem; background: #e8eaed; white-space: nowrap; }
+    .badge.待處理 { background: #fce8e6; color: #b3261e; }
+    .badge.處理中 { background: #fef0c7; color: #7a4d00; }
+    .badge.已完成 { background: #e6f4ea; color: #137333; }
+    label { display: block; margin-bottom: .8rem; font-weight: 600; }
+    label input, label select, label textarea { display: block; width: 100%;
+      margin-top: .2rem; font-weight: 400; }
+    .buttons { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .message { white-space: pre-line; }
+    .message.error { color: #b3261e; }
+  </style>
+</head>
+<body>
+  <header><h1>設備報修</h1></header>
+  <main>
+    <section>
+      <h2>我要報修</h2>
+      <form id="create">
+        <label>設備
+          <select name="equipmentId" id="equipment" required>
+            <option value="">讀取中…</option>
+          </select>
+        </label>
+        <label>問題描述
+          <textarea name="problem" rows="3" minlength="2" maxlength="200"
+            placeholder="例如：開機後沒有畫面" required></textarea>
+        </label>
+        <label>姓名 <input name="name" maxlength="30" required></label>
+        <label>Email <input name="email" type="email" maxlength="100" required></label>
+        <button type="submit">送出報修</button>
+      </form>
+      <p class="message" id="createMessage" role="status"></p>
+    </section>
+
+    <section>
+      <h2>查詢進度</h2>
+      <form id="query">
+        <label>報修編號 <input name="id" placeholder="F001" required></label>
+        <label>Email <input name="email" type="email" required></label>
+        <div class="buttons">
+          <button type="submit">查詢</button>
+          <button type="button" class="plain" id="cancel" hidden>取消這筆報修</button>
+        </div>
+      </form>
+      <p class="message" id="queryMessage" role="status"></p>
+    </section>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    // 用 textContent 顯示資料，同事輸入的內容不會被當成網頁程式。
+    function el(tag, text = '', className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+
+    function show(id, text, isError = false) {
+      $(id).textContent = text;
+      $(id).classList.toggle('error', isError);
+    }
+
+    async function api(path, body) {
+      const res = await fetch(path, body && {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const result = await res.json();
+      if (!result.ok) throw new Error(result.error);
+      return result.data;
+    }
+
+    // 送出期間停用按鈕。成功或失敗都會執行 finally，把按鈕恢復。
+    async function send(form, messageId, work) {
+      const buttons = form.querySelectorAll('button');
+      buttons.forEach(b => { b.disabled = true; });
+      show(messageId, '處理中…');
+      try {
+        show(messageId, await work(Object.fromEntries(new FormData(form))));
+      } catch (err) {
+        show(messageId, err.message, true);
+      } finally {
+        buttons.forEach(b => { b.disabled = false; });
+      }
+    }
+
+    const describe = t => [
+      `${t.編號}　${t.設備名稱}（${t.地點}）`,
+      `狀態：${t.狀態}`,
+      t.處理說明 && `處理說明：${t.處理說明}`,
+      `最後更新：${t.更新時間}`,
+    ].filter(Boolean).join('\n');
+
+    $('create').onsubmit = e => {
+      e.preventDefault();
+      send(e.target, 'createMessage', async data => {
+        const t = await api('/api/tickets', data);
+        e.target.elements.problem.value = '';
+        return `報修成功，編號 ${t.編號}\n確認信：${t.確認信}\n` +
+          `想用 LINE 收到進度，請傳：綁定 ${t.編號} ${data.email}`;
+      });
+    };
+
+    $('query').onsubmit = e => {
+      e.preventDefault();
+      $('cancel').hidden = true;
+      send(e.target, 'queryMessage', async data => {
+        const t = await api('/api/tickets/query', data);
+        $('cancel').hidden = t.狀態 !== '待處理';
+        return describe(t);
+      });
+    };
+
+    $('cancel').onclick = () => send($('query'), 'queryMessage', async data => {
+      const t = await api('/api/tickets/cancel', data);
+      $('cancel').hidden = true;
+      return describe(t);
+    });
+
+    // 改了編號或 Email，就要重新查詢才能取消
+    $('query').oninput = () => { $('cancel').hidden = true; };
+
+    api('/api/equipment').then(list => {
+      const options = list.map(item => {
+        const option = el('option', `${item.編號} ${item.名稱}（${item.地點}）`);
+        option.value = item.編號;
+        return option;
+      });
+      const first = el('option', '請選擇設備');
+      first.value = '';
+      $('equipment').replaceChildren(first, ...options);
+      const wanted = new URLSearchParams(location.search).get('item');
+      if (list.some(item => item.編號 === wanted)) $('equipment').value = wanted;
+    }).catch(err => {
+      $('equipment').options[0].textContent = '讀取失敗';
+      show('createMessage', '讀取設備失敗：' + err.message, true);
+    });
+  </script>
+</body>
+</html>

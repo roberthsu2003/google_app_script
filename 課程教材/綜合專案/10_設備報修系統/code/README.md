@@ -1,0 +1,25 @@
+# 單元 10 參考程式
+
+[回單元總覽](../README.md)
+
+依各章的步驟選取檔案。`.gs` 檔放在 `repair/gas`，`web` 資料夾放在 `repair/web`。
+
+- [`10-setup.gs`](./10-setup.gs)
+- [`11-repair-service.gs`](./11-repair-service.gs)
+- [`12-api.gs`](./12-api.gs)
+- [`13-notify.gs`](./13-notify.gs)
+- [`14-ai-classify.gs`](./14-ai-classify.gs)
+- [`15-bot-commands.gs`](./15-bot-commands.gs)
+- [`16-knowledge.gs`](./16-knowledge.gs)
+- [`17-ai-chat.gs`](./17-ai-chat.gs)
+- `01-gemini.gs` 和單元 06 相同，`01-line.gs`、`02-webhook.gs`、`06-users.gs` 和單元 08 相同，`02-memory.gs`、`05-chat-log.gs` 和單元 09 相同，已放在第 02 章的下載檔案中
+- [`web/src/index.js`](./web/src/index.js)，Worker
+- [`web/public/index.html`](./web/public/index.html)，報修網頁
+- [`web/public/admin.html`](./web/public/admin.html)，管理頁
+
+下列是課堂練習的參考程式，做到第 09 章再複製需要的檔案。
+
+- [共用函式：`40-practice-common.gs`](./practice/40-practice-common.gs)
+- [練習 A：`41-keeper.gs`](./practice/41-keeper.gs)
+- [練習 B：`42-record.gs`](./practice/42-record.gs)
+- [練習 C：`43-weekly.gs`](./practice/43-weekly.gs)

@@ -46,7 +46,6 @@
 用 clasp 和 Wrangler 做出商品型錄網站，再用 Skill 統一外觀。
 
 - [單元 07：用 clasp 與 Wrangler 建立商品型錄網站](./網站設計與部署/07_建立型錄網站/README.md)　需要：clasp、Wrangler
-- [單元 10 使用的活動網站](./共用資源/event-web/README.md)　需要：clasp、Wrangler、Gemini API 金鑰，以及單元 05 的 `event-system`
 - [單元 07A（選修）：用 Skill 設計型錄網站](./網站設計與部署/07A_用Skill設計型錄網站/README.md)　需要：Wrangler，以及單元 07 的 `catalog`
 
 ## LINE機器人
@@ -58,9 +57,9 @@
 
 ## 綜合專案
 
-把網站、LINE、試算表與通知串成完整的報名系統。
+把網站、LINE、試算表、AI 與通知串成一套設備報修系統。
 
-- [單元 10：綜合專案：活動報名與通知系統](./綜合專案/10_活動報名與通知系統/README.md)　需要：clasp、Wrangler、LINE 官方帳號、Gemini API 金鑰，以及單元 05 的 `event-system`
+- [單元 10：綜合專案：設備報修系統](./綜合專案/10_設備報修系統/README.md)　需要：clasp、Wrangler、LINE 官方帳號、Gemini API 金鑰
 
 ## 延伸學習
 

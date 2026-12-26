@@ -9,7 +9,7 @@
   <rect x="64" y="150" width="48" height="48" rx="12" fill="#22406B"/>
   <g transform="translate(74.08 160.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="126" y="166" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">1 Apps Script</text>
-  <text x="126" y="198" font-size="16" font-weight="600" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">/exec?action=list</text>
+  <text x="126" y="198" font-size="16" font-weight="600" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">/exec?action=equipment</text>
   <path d="M384 174 L428 174" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
   <path d="M214 232 L214 276" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
   <rect x="180.735" y="239.76" width="66.53" height="24.48" rx="6" fill="#FFFFFF"/>
@@ -18,7 +18,7 @@
   <rect x="450" y="150" width="48" height="48" rx="12" fill="#B4560B"/>
   <g transform="translate(460.08 160.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.3 8.5-8 10-4.7-1.5-8-5-8-10v-6z"/><path d="M8.3 12l2.6 2.6 4.8-5"/></g>
   <text x="512" y="166" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">2 Worker</text>
-  <text x="512" y="198" font-size="16" font-weight="600" fill="#B4560B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">/api/events?action=list</text>
+  <text x="512" y="198" font-size="16" font-weight="600" fill="#B4560B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">/api/equipment</text>
   <path d="M770 174 L814 174" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
   <path d="M600 232 L600 276" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
   <rect x="566.735" y="239.76" width="66.53" height="24.48" rx="6" fill="#FFFFFF"/>
@@ -27,7 +27,7 @@
   <rect x="836" y="150" width="48" height="48" rx="12" fill="#1D5FBF"/>
   <g transform="translate(846.08 160.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
   <text x="898" y="166" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">3 網頁</text>
-  <text x="898" y="198" font-size="16" font-weight="600" fill="#1D5FBF" xml:space="preserve">活動卡片</text>
+  <text x="898" y="198" font-size="16" font-weight="600" fill="#1D5FBF" xml:space="preserve">設備選單</text>
   <path d="M986 232 L986 276" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
   <rect x="952.735" y="239.76" width="66.53" height="24.48" rx="6" fill="#FFFFFF"/>
   <text x="986" y="258.12" font-size="17" font-weight="600" fill="#B3261E" text-anchor="middle" xml:space="preserve">不正常</text>
@@ -56,9 +56,9 @@
   <text x="838" y="346" font-size="17" fill="#1B2B3A" xml:space="preserve">把完整訊息交給 AI 說明</text>
   <rect x="820" y="382" width="332" height="88" rx="12" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.6"/>
   <text x="838" y="416" font-size="18" font-weight="700" fill="#B3261E" xml:space="preserve">Network 沒有請求</text>
-  <text x="838" y="446" font-size="17" fill="#1B2B3A" xml:space="preserve">檢查 BASE_URL 與程式</text>
+  <text x="838" y="446" font-size="17" fill="#1B2B3A" xml:space="preserve">檢查網頁裡的路徑</text>
   <rect x="820" y="482" width="332" height="88" rx="12" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.6"/>
-  <text x="838" y="516" font-size="18" font-weight="700" fill="#B3261E" xml:space="preserve">有資料，沒有卡片</text>
+  <text x="838" y="516" font-size="18" font-weight="700" fill="#B3261E" xml:space="preserve">有資料，選單是空的</text>
   <text x="838" y="546" font-size="17" fill="#1B2B3A" xml:space="preserve">核對欄位名稱與元件 id</text>
   <g transform="translate(49 603) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
   <text x="82" y="622" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">修正後，用相同網址和相同操作再測一次</text>

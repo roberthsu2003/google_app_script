@@ -42,8 +42,7 @@
 | 單元 05 | `00-setup.gs`、`02-events-service.gs`。若專案仍停在單元 05，也更新 `03-api.gs` 的模擬測試 |
 | 單元 08 | `02-webhook.gs`、`06-users.gs`、`08-lunch-service.gs` |
 | 單元 09 | `01-knowledge.gs`、`05-chat-log.gs` |
-| 單元 10 | `10-registration.gs` |
-| 目前單元（08、09 或 10） | 各自版本的 `00-line-setup.gs` |
+| 目前單元（08 或 09） | 各自版本的 `00-line-setup.gs` |
 
 從原本的試算表開啟 Apps Script，執行 `saveCourseSpreadsheetId`。它只更新指令碼屬性。接著部署新版本，再用 `/exec?action=list` 確認原有活動仍可讀取。
 
@@ -80,7 +79,7 @@
 這兩類問題有專門的說明，依出現錯誤的位置查找：
 
 - 執行 `npm`、`npx clasp` 時出錯，看[clasp 常見問題](./clasp/07_常見問題.md)
-- 執行 `npx wrangler` 或網站出現 403、502，看[網站排查表](./event-web/README.md#area-4)
+- 執行 `npx wrangler` 或網站沒有資料，看[依順序找出問題](../網站設計與部署/07_建立型錄網站/08_依順序找出問題.md)
 
 <a id="area-6"></a>
 

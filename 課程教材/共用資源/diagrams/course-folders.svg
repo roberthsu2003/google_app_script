@@ -51,7 +51,7 @@
   <text x="1136" y="434" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">其他檔案也是</text>
   <g transform="translate(690.5 462.5) scale(0.958)" fill="none" stroke="#1D5FBF" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="722" y="480" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">event-system</text>
-  <text x="1136" y="480" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">單元 05、07～10</text>
+  <text x="1136" y="480" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">單元 05</text>
   <path d="M514 388 L666 388" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
   <rect x="535.154" y="357.76" width="109.692" height="24.48" rx="6" fill="#FFFFFF"/>
   <text x="590" y="376.12" font-size="17" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">放進 unit02</text>

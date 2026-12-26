@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!-- 單元 10：報修管理頁。網頁本身是公開的，資料由 Worker 檢查密碼後才回傳。 -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>報修管理</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, "Noto Sans TC", sans-serif;
+      background: #f6f8fc; color: #202124; line-height: 1.6; }
+    header { background: #174ea6; color: #fff; padding: 1rem 1.5rem; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    main { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+    section { background: #fff; border-radius: 12px; padding: 1.2rem;
+      margin-bottom: 1rem; box-shadow: 0 1px 3px #0003; }
+    h2 { margin: 0 0 .8rem; font-size: 1.2rem; }
+    input, select, textarea, button { font: inherit; padding: .6rem;
+      border-radius: 8px; border: 1px solid #80868b; }
+    button { background: #174ea6; color: #fff; cursor: pointer; }
+    button.plain { background: #fff; color: #174ea6; }
+    button:disabled { background: #dadce0; color: #5f6368; cursor: default; }
+    .badge { display: inline-block; padding: .1rem .6rem; border-radius: 10px;
+      font-size: .85rem; background: #e8eaed; white-space: nowrap; }
+    .badge.待處理 { background: #fce8e6; color: #b3261e; }
+    .badge.處理中 { background: #fef0c7; color: #7a4d00; }
+    .badge.已完成 { background: #e6f4ea; color: #137333; }
+    form { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: .8rem;
+      align-items: center; margin-bottom: 1rem; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { padding: .5rem; border-bottom: 1px solid #dadce0;
+      text-align: left; vertical-align: top; }
+    td input { width: 11rem; margin-bottom: .4rem; }
+    td button { margin-right: .4rem; }
+    .hint { color: #5f6368; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header><h1>報修管理</h1></header>
+  <main>
+    <section>
+      <form id="login">
+        <label>管理密碼
+          <input id="password" type="password" autocomplete="off" required>
+        </label>
+        <button type="submit">讀取報修</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section>
+      <h2>報修清單</h2>
+      <div class="toolbar">
+        <label>狀態
+          <select id="filter">
+            <option value="open">未結案</option>
+            <option value="all">全部</option>
+          </select>
+        </label>
+        <span id="count"></span>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>編號</th><th>設備</th><th>問題</th><th>報修人</th>
+          <th>狀態</th><th>AI 參考</th><th>處理</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>每日統計</h2>
+      <div class="toolbar">
+        <button type="button" id="save" disabled>儲存今日統計</button>
+        <span class="hint">同一天再按一次，會更新當天的數字</span>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>日期</th><th>累計報修</th><th>未結案</th></tr></thead>
+        <tbody id="stats"></tbody>
+      </table></div>
+    </section>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    // 用 textContent 顯示資料，同事輸入的內容不會被當成網頁程式。
+    function el(tag, text = '', className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+
+    let tickets = [];
+
+    // 密碼放在標頭送給 Worker，不存在網頁裡。
+    async function api(path, body) {
+      const res = await fetch(path, {
+        method: body ? 'POST' : 'GET',
+        headers: { 'X-Admin-Password': $('password').value, 'Content-Type': 'application/json' },
+        body: body && JSON.stringify(body),
+      });
+      const result = await res.json();
+      if (!result.ok) throw new Error(result.error);
+      return result.data;
+    }
+
+    function cell(...nodes) {
+      const td = el('td');
+      td.append(...nodes);
+      return td;
+    }
+
+    // 未結案的報修才有輸入欄和按鈕
+    function actions(t) {
+      if (!['待處理', '處理中'].includes(t.狀態)) return cell(t.處理說明 || '—');
+      const note = el('input');
+      note.placeholder = '處理說明';
+      note.setAttribute('aria-label', t.編號 + ' 處理說明');
+      note.value = t.處理說明;
+      const buttons = ['處理中', '已完成'].filter(status => status !== t.狀態).map(status => {
+        const button = el('button', status);
+        button.onclick = () => update(t.編號, status, note.value);
+        return button;
+      });
+      return cell(note, el('br'), ...buttons);
+    }
+
+    function render() {
+      const list = tickets.filter(t =>
+        $('filter').value === 'all' || ['待處理', '處理中'].includes(t.狀態));
+      $('count').textContent = `${list.length} 筆`;
+      $('rows').replaceChildren(...list.map(t => {
+        const row = el('tr');
+        const ai = t.AI類別 ? `${t.AI類別}・${t.AI急迫性}` : '—';
+        row.append(
+          cell(t.編號, el('br'), el('span', t.報修時間, 'hint')),
+          cell(t.設備名稱, el('br'), el('span', t.地點, 'hint')),
+          cell(t.問題),
+          cell(t.姓名, el('br'), el('span', t.已綁定LINE ? 'LINE 通知' : 'Email 通知', 'hint')),
+          cell(el('span', t.狀態, 'badge ' + t.狀態)),
+          cell(ai, el('br'), el('span', t.AI建議, 'hint')),
+          actions(t));
+        return row;
+      }));
+    }
+
+    function renderStats(list) {
+      $('stats').replaceChildren(...list.map(s => {
+        const row = el('tr');
+        row.append(cell(s.day), cell(String(s.total)), cell(String(s.open)));
+        return row;
+      }));
+    }
+
+    // 執行期間停用所有按鈕，避免重複通知
+    async function run(work) {
+      document.querySelectorAll('button').forEach(b => { b.disabled = true; });
+      $('message').textContent = '處理中…';
+      try {
+        $('message').textContent = await work();
+        render();
+      } catch (err) {
+        $('message').textContent = '沒有完成：' + err.message;
+      } finally {
+        document.querySelectorAll('button').forEach(b => { b.disabled = false; });
+      }
+    }
+
+    function update(id, status, note) {
+      run(async () => {
+        const result = await api('/api/admin/tickets', { id, status, note });
+        tickets = await api('/api/admin/tickets');
+        return `${result.編號} 已改成「${result.狀態}」，通知方式：${result.通知}`;
+      });
+    }
+
+    $('login').onsubmit = e => {
+      e.preventDefault();
+      run(async () => {
+        tickets = [];
+        render();
+        tickets = await api('/api/admin/tickets');
+        renderStats(await api('/api/admin/stats'));
+        return `讀取完成，共 ${tickets.length} 筆`;
+      });
+    };
+
+    $('save').onclick = () => run(async () => {
+      renderStats(await api('/api/admin/stats', {}));
+      return '已儲存今日統計';
+    });
+
+    $('filter').onchange = render;
+  </script>
+</body>
+</html>

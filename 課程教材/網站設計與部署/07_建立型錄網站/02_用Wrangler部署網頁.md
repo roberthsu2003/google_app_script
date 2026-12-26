@@ -86,7 +86,7 @@ npx wrangler --version
 
    ## 網站
 
-   - catalog/web 和 event-web 是 Cloudflare 專案，
+   - catalog/web 和 repair/web 是 Cloudflare 專案，
      不要在裡面執行 clasp。
    - 不讀取 .dev.vars，不自行部署，
      也不修改線上的資料庫。

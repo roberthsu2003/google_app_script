@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">兩人同時報修同一台設備</title>
+  <desc id="desc">測試甲先取得鎖並完成報修，測試乙等待鎖釋放後重新檢查，看到投影機已經有人報修。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-mail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#9A6700"/></marker><marker id="m-none" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#506274"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">兩個人同時報修，為什麼不會出現兩筆？</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">鎖定服務（LockService）讓程式一次只處理一筆</text>
+  <rect x="48" y="122" width="250" height="84" rx="14" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <rect x="64" y="140" width="48" height="48" rx="12" fill="#1D5FBF"/>
+  <g transform="translate(74.08 150.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.8" r="4.3"/><path d="M3.8 21c.6-4.6 4-6.8 8.2-6.8s7.6 2.2 8.2 6.8"/></g>
+  <text x="126" y="158.45" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">測試甲</text>
+  <text x="126" y="184.95" font-size="17" fill="#506274" xml:space="preserve">按下送出</text>
+  <rect x="902" y="122" width="250" height="84" rx="14" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.8"/>
+  <rect x="918" y="140" width="48" height="48" rx="12" fill="#9A6700"/>
+  <g transform="translate(928.08 150.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.8" r="4.3"/><path d="M3.8 21c.6-4.6 4-6.8 8.2-6.8s7.6 2.2 8.2 6.8"/></g>
+  <text x="980" y="158.45" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">測試乙</text>
+  <text x="980" y="184.95" font-size="17" fill="#506274" xml:space="preserve">同時按下送出</text>
+  <rect x="400" y="122" width="400" height="84" rx="14" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="600" y="158" font-size="20" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">3樓會議室的投影機</text>
+  <text x="600" y="188" font-size="20" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">還沒有人報修</text>
+  <path d="M304 164 L394 164" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <path d="M896 164 L806 164" fill="none" stroke="#9A6700" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-mail)"/>
+  <text x="48" y="250" font-size="18" font-weight="700" fill="#506274" xml:space="preserve">時間</text>
+  <path d="M66 266 L66 602" fill="none" stroke="#506274" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-none)"/>
+  <rect x="110" y="236" width="490" height="238" rx="14" fill="#E8F0FC" stroke="#1D5FBF" stroke-width="2"/>
+  <g transform="translate(125 253) scale(1.083)" fill="none" stroke="#1D5FBF" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <text x="162" y="273" font-size="19" font-weight="700" fill="#1D5FBF" xml:space="preserve">測試甲持有鎖</text>
+  <rect x="130" y="290" width="450" height="36" rx="8" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.5"/>
+  <text x="146" y="314" font-size="18" fill="#1B2B3A" xml:space="preserve">1 重新讀取「報修」工作表</text>
+  <rect x="130" y="334" width="450" height="36" rx="8" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.5"/>
+  <text x="146" y="358" font-size="18" fill="#1B2B3A" xml:space="preserve">2 投影機沒有未結案的報修</text>
+  <rect x="130" y="378" width="450" height="36" rx="8" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.5"/>
+  <text x="146" y="402" font-size="18" fill="#1B2B3A" xml:space="preserve">3 新增 F004，狀態是待處理</text>
+  <rect x="130" y="422" width="450" height="36" rx="8" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.5"/>
+  <text x="146" y="446" font-size="18" font-weight="700" fill="#1B2B3A" xml:space="preserve">4 釋放鎖</text>
+  <rect x="662" y="236" width="490" height="238" rx="14" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="2" stroke-dasharray="7 6"/>
+  <g transform="translate(682 256) scale(1.167)" fill="none" stroke="#9A6700" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.6 2.2"/></g>
+  <text x="722" y="277" font-size="19" font-weight="700" fill="#9A6700" xml:space="preserve">測試乙等待中</text>
+  <text x="686" y="322" font-size="18" fill="#506274" xml:space="preserve">最多等待 10 秒。</text>
+  <text x="686" y="352" font-size="18" fill="#506274" xml:space="preserve">輪到自己前，不讀取也不寫入報修。</text>
+  <path d="M586 440 L632 440 Q640 440 640 448 L640 532 Q640 540 648 540 L656 540" fill="none" stroke="#9A6700" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-mail)"/>
+  <rect x="662" y="498" width="490" height="104" rx="14" fill="#FFF6DB" stroke="#9A6700" stroke-width="2"/>
+  <g transform="translate(677 515) scale(1.083)" fill="none" stroke="#9A6700" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <text x="714" y="535" font-size="19" font-weight="700" fill="#9A6700" xml:space="preserve">測試乙持有鎖</text>
+  <text x="682" y="576" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">重新讀取：看到 F004 → 顯示「已有人報修」</text>
+  <rect x="110" y="498" width="460" height="104" rx="14" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.8"/>
+  <rect x="126" y="514" width="48" height="48" rx="12" fill="#1B7A43"/>
+  <g transform="translate(136.08 524.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 7 9-7"/></g>
+  <text x="188" y="544.45" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">報修成功</text>
+  <text x="188" y="570.95" font-size="17" fill="#506274" xml:space="preserve">釋放鎖後才寄確認信，不讓別人多等</text>
+  <path d="M340 478 L340 492" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <g transform="translate(49 629) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="648" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">重點是「拿到鎖之後再讀一次資料」，不能使用送出前看到的結果</text>
+</svg>

@@ -2,7 +2,7 @@
 
 [回單元總覽](../README.md)
 
-做到第 06 章才需要這些檔案。全部放在獨立的 `unit11` 專案，不要複製到 `event-system`。
+做到第 06 章才需要這些檔案。全部放在獨立的 `unit11` 專案。
 
 - [`01-preview-reminders.gs`](./01-preview-reminders.gs)，用兩筆假資料計算有效報名數
 - [`02-draft-reminders.gs`](./02-draft-reminders.gs)，提示詞 03 的參考程式，只建立草稿

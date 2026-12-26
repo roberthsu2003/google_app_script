@@ -6,9 +6,9 @@
 
 ## 最終成品
 
-從網頁查活動、送出報名，並用 LINE 管理報名、接收提醒或詢問客服。
+公司設備壞了，同事用網頁或 LINE 報修。總務更新進度後，系統自動通知，並提醒還沒處理的報修。
 
-![網站和 LINE 經 Cloudflare Worker 串接 Apps Script，D1 記錄每日統計，由試算表保存活動與報名資料，Gemini 產生待審草稿，Gmail 與 LINE 發通知。](./課程教材/共用資源/diagrams/course-architecture.svg)
+![網站和 LINE 經 Cloudflare Worker 串接 Apps Script，試算表保存設備與報修，D1 記錄每日統計，Gemini 協助分類，Gmail 與 LINE 發通知。](./課程教材/共用資源/diagrams/course-architecture.svg)
 
 ## 課程大綱
 
@@ -52,7 +52,6 @@
 | 單元 | 主題 | 實作成品 | 開始前要有 |
 |:---:|------|---------|---------|
 | 07 | [用 clasp 與 Wrangler 建立商品型錄網站](./課程教材/網站設計與部署/07_建立型錄網站/README.md) | 商品取自試算表、詢價單存進 D1 的型錄網站 | clasp、Wrangler |
-| 設定 | [設定 Wrangler，啟動與部署網站](./課程教材/共用資源/event-web/README.md) | 本機開啟活動網站並部署到 Cloudflare，單元 10 搭配使用 | clasp、Wrangler、Gemini API 金鑰，以及單元 05 的 `event-system` |
 | 07A | [用 Skill 設計型錄網站](./課程教材/網站設計與部署/07A_用Skill設計型錄網站/README.md)（選修） | 設計規範 `DESIGN.md`、改版後的型錄網站 | Wrangler，以及單元 07 的 `catalog` |
 
 ### LINE機器人
@@ -66,7 +65,7 @@
 
 | 單元 | 主題 | 實作成品 | 開始前要有 |
 |:---:|------|---------|---------|
-| 10 | [綜合專案：活動報名與通知系統](./課程教材/綜合專案/10_活動報名與通知系統/README.md) | 網站報名、LINE 綁定與日報核對 | clasp、Wrangler、LINE 官方帳號、Gemini API 金鑰，以及單元 05 的 `event-system` |
+| 10 | [綜合專案：設備報修系統](./課程教材/綜合專案/10_設備報修系統/README.md) | 網頁與 LINE 報修、進度通知、AI 分類與逾期提醒 | clasp、Wrangler、LINE 官方帳號、Gemini API 金鑰 |
 
 ### 延伸學習
 
@@ -83,3 +82,7 @@
 - [JavaScript 基本觀念速查](./課程教材/共用資源/js-concepts.md)：看得懂 AI 程式碼所需的最少觀念
 - [常見錯誤與除錯](./課程教材/共用資源/troubleshooting.md)：權限、部署、LINE Webhook 等常見問題
 - [名詞解釋](./課程教材/共用資源/glossary.md)
+
+## 授權
+
+本課程的教材與程式碼採用 [MIT 授權](./LICENSE)，可以自由使用、修改與分享，並請保留原本的著作權聲明。

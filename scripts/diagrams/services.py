@@ -29,7 +29,7 @@ def api_and_webhook():
 def data_layer():
     d = D('data-layer', 1200, 580, '入口與資料層的分工', '網頁、LINE 與編輯器從不同入口進來，都呼叫 02-events-service.gs 的資料層函式，再讀寫活動工作表。', '三個入口，共用同一套活動規則', '資料層負責驗證與讀寫，修改一次，三邊都會更新')
     for x, s in ((48, '使用者'), (300, '入口：接收請求'), (648, '資料層：處理活動'), (960, '資料')): d.t(x, 142, s, 19, 700, MUTE)
-    for i, (a, ic, c, fn, m) in enumerate([('活動網站', 'browser', 'web', 'doGet／doPost', '03-api.gs'), ('LINE', 'chat', 'line', 'doPost', '單元 10 加入'), ('編輯器', 'code', 'gas', 'testService', '部署前先測試')]):
+    for i, (a, ic, c, fn, m) in enumerate([('活動網站', 'browser', 'web', 'doGet／doPost', '03-api.gs'), ('LINE', 'chat', 'line', 'doPost', '單元 08 的做法'), ('編輯器', 'code', 'gas', 'testService', '部署前先測試')]):
         y = 162 + i * 112; d.card(48, y, 190, 90, a, (), c, ic, 20); d.r(300, y, 250, 90, 14, '#1E2B3A', None)
         d.t(320, y + 40, fn, 19, 700, '#FFFFFF', mono=True); d.t(320, y + 68, m, 17, fill='#B9C8D8')
         d.arrow([(244, y + 45), (294, y + 45)], c=c)

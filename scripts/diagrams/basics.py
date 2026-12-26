@@ -95,7 +95,7 @@ def course_folders():
             if m: d.t(x + 444, yy, m, 17, fill=MUTE, a='end')
     tree(72, 204, [(0, 'folder', 'unit02-01', 'none', ''), (1, 'code', '00-sample-data.gs', 'gas', ''), (1, 'code', '01-sheet-basics.gs', 'gas', ''), (1, 'code', '02-rows-to-objects.gs', 'gas', ''), (1, 'code', '04-custom-functions.gs', 'gas', ''), (1, 'code', '05-batch-vs-loop.gs', 'gas', '')])
     d.panel(672, 126, 480, 420, 'gas-course（在這裡練習）', 'web', 'folder')
-    tree(692, 204, [(0, 'doc', 'package.json', 'none', '安裝 clasp'), (0, 'doc', 'AGENTS.md', 'none', 'AI 協作規則'), (0, 'folder', 'unit02', 'web', '一個專案'), (1, 'doc', '.clasp.json', 'none', '對應線上專案'), (1, 'code', '00-sample-data.gs', 'gas', '放進來'), (1, 'code', '01-sheet-basics.gs', 'gas', '其他檔案也是'), (0, 'folder', 'event-system', 'web', '單元 05、07～10')])
+    tree(692, 204, [(0, 'doc', 'package.json', 'none', '安裝 clasp'), (0, 'doc', 'AGENTS.md', 'none', 'AI 協作規則'), (0, 'folder', 'unit02', 'web', '一個專案'), (1, 'doc', '.clasp.json', 'none', '對應線上專案'), (1, 'code', '00-sample-data.gs', 'gas', '放進來'), (1, 'code', '01-sheet-basics.gs', 'gas', '其他檔案也是'), (0, 'folder', 'event-system', 'web', '單元 05')])
     d.arrow([(514, 388), (666, 388)], '放進 unit02', 'gas')
     d.note(48, 594, '一個 Apps Script 專案對應一個子資料夾，不要混放', 'mail', 'bell')
     return d

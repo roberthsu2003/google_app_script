@@ -19,7 +19,7 @@
 
 **A7.** 分工清楚：資料層只管「怎麼操作試算表」，入口只管「怎麼接收請求、回傳 JSON」。好處：
 - 資料層可以在編輯器中直接測試（`testService`），不用部署
-- 單元 10 的 LINE 機器人可以直接呼叫 `listEvents()`，不用再寫一次
+- 之後加上 LINE 機器人時，可以直接呼叫 `listEvents()`，不用再寫一次
 
 **A8.** 瀏覽器送 `application/json` 等格式時，會先送一個「預檢請求（OPTIONS）」詢問伺服器是否允許。Apps Script 不處理預檢請求，所以會失敗（CORS 錯誤）。`text/plain` 屬於「簡單請求」，不會觸發預檢。內容一樣是 JSON 文字，Apps Script 端照樣用 `JSON.parse` 解析。
 
