@@ -53,18 +53,27 @@
 把下列提示詞（Prompt）貼到 AI 工具並送出。
 
 ```text
-請在目前的 gas-course 資料夾建立 package.json。
-先確認資料夾裡有 scripts/new-project.js，
-沒有的話就停止，告訴我開錯資料夾。
-已經有 package.json 時也先停止，不要覆蓋。
+我要準備 Apps Script 課程用的資料夾 gas-course，
+之後會用 clasp 把程式上傳到 Google。
+請先幫我建立它的工具清單 package.json。
 
-內容需要：
-1. 名稱是 gas-course，private 設為 true。
-2. 指令 new 會執行 node scripts/new-project.js。
-3. devDependencies 只有 @google/clasp，版本 ^3.4.1。
+開始之前，請先幫我看兩件事：
+- 資料夾裡有沒有 scripts/new-project.js。
+  沒有的話，表示我開錯資料夾了，請停下來告訴我
+- 是不是已經有 package.json。
+  有的話請停下來，不要蓋掉
 
-不要加入其他欄位或套件，先不要安裝。
-完成後顯示檔案內容，用白話說明每一項的用途。
+我的需求是：
+- 名稱叫 gas-course，
+  private 設成 true，避免不小心公開
+- 輸入 npm run new 時，
+  會執行 node scripts/new-project.js
+- 要安裝的工具只有 @google/clasp，
+  版本寫 ^3.4.1，放在 devDependencies
+
+其他東西都不用加，也先不要安裝。
+完成後把內容給我看，
+用簡單的話告訴我每一項是做什麼的。
 ```
 
 **做法 B：自己建立**
@@ -83,19 +92,29 @@
 1. 把下列提示詞（Prompt）貼到 AI 工具並送出。
 
    ```text
-   請幫我在目前的 gas-course 資料夾安裝 clasp。
-   1. 先確認目前資料夾有 package.json，名稱是 gas-course。
-      沒有的話就停止，先告訴我。
-   2. 執行 node -v，確認版本是 22 以上。
-      不符合就停止，請我先更新 Node.js。
-   3. 執行 npm install。
-   4. 執行 npx clasp --version，告訴我版本號。
-   每個指令執行前，先用一句話說明它的用途。
-   在 Windows 被 PowerShell 擋下時，改用 cmd /c 執行，
-   不要修改系統的執行原則。
-   不要全域安裝，不要修改 package.json，
-   不要執行 npm audit fix，也不要登入 clasp。
-   發生錯誤時，先說明原因，等我同意再處理。
+   工具清單 package.json 已經準備好了，
+   請幫我在 gas-course 資料夾安裝 clasp。
+
+   請照這個順序做，
+   每個指令執行前，先用一句話告訴我它要做什麼：
+   1. 先看資料夾裡有沒有 package.json，
+      名稱是不是 gas-course。
+      不是的話就停下來告訴我
+   2. 執行 node -v，看版本有沒有 22 以上。
+      太舊的話就停下來，請我先更新 Node.js
+   3. 執行 npm install
+   4. 執行 npx clasp --version，
+      告訴我裝好的是哪一版
+
+   我用 Windows 時，如果被 PowerShell 擋下來，
+   請改用 cmd /c 執行，不要改系統的設定。
+
+   請只裝在這個資料夾，不要裝到整台電腦，
+   也不要改 package.json。
+   不要執行 npm audit fix，也先不要登入 clasp。
+
+   遇到錯誤時，先告訴我原因，
+   等我同意再處理。
    ```
 
 2. AI 詢問是否執行指令時，核對是 `node -v`、`npm install` 或 `npx clasp --version`，再按同意。Windows 的指令前面可能多了 `cmd /c`，也可以同意。
