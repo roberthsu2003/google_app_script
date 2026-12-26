@@ -48,7 +48,7 @@ node --test 課程教材/共用資源/event-web/test/worker.test.js
 
 下列項目無法在本機檢查，要用真實帳號與裝置確認。每次開課前先測，有問題先修正教材：
 
-- [ ] 🔍 clasp 登入。依 clasp 教學第 04 章，用新帳號建立個人模式用戶端並登入，計入課堂安排
+- [ ] 🔍 clasp 登入。依 clasp 教學第 04 章，用沒有專案的新帳號從建立專案做到登入，記下「目標對象」有沒有「個人」選項，計入課堂安排
 - [ ] 🔍 單元 01、03 的授權畫面文字與按鈕位置
 - [ ] ✉️ 單元 03、04、10 的實際寄信，確認收件人都是測試信箱
 - [ ] 🔍 單元 06 的模型與免費額度，執行 `listGeminiModels`
@@ -72,7 +72,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 🔍 在課堂使用的 AI 工具設定「終端機指令需要確認」 | 記下各工具實際的設定名稱，上課時說明 |
 | ☐ | 🔍 依 clasp 教學第 03 章建立 `AGENTS.md`，開新對話問人工智慧（AI）要遵守哪些規則 | 回答包含 `AGENTS.md` 的規則（不能自行 push 等） |
 | ☐ | `npm install` | 安裝成功，出現 `node_modules` |
-| ☐ | 🆕🔍 依 clasp 教學第 04 章建立個人模式的 Desktop app 用戶端，啟用兩個服務，執行 `npx clasp login --creds ../clasp-creds.json` | `npx clasp show-authorized-user` 顯示測試信箱，沒有 `google-provided`；能 pull 與 push。記下畫面文字與教材不同之處 |
+| ☐ | 🆕🔍 依 clasp 教學第 04 章，用沒有專案的 Gmail 帳號建立專案、啟用兩個服務、填寫應用程式資訊、建立 Desktop app 用戶端，再執行 `npx clasp login --creds ../clasp-creds.json` | `npx clasp show-authorized-user` 顯示測試信箱，沒有 `google-provided`；能 pull 與 push。記下畫面文字與教材不同之處 |
 | ☐ | 🔍 一週後再執行 `npx clasp pull` | 不用重新登入 |
 | ☐ | `npm run new -- unit01 "指令碼ID"` | `unit01` 有 `.clasp.json`（含 `scriptExtensions`）、`appsscript.json`、`程式碼.gs`，**沒有** `.js` |
 | ☐ | 貼編輯器網址代替指令碼 ID 再建一次（另一個資料夾名稱） | 一樣成功 |

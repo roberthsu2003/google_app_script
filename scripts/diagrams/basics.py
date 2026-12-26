@@ -582,3 +582,19 @@ def agents_md():
     d.card(648, 446, 480, 84, '你檢查後，才自己上傳', ['線上程式由你決定何時更新'], 'sheet', 'user')
     d.t(648, 562, '每次開新對話都有效，不用重新交代', 19, 600, C['sheet'][0])
     return d
+
+
+@fig
+def clasp_client_setup():
+    d = D('clasp-client-setup', 1200, 600, '為什麼要先建立 Google Cloud 專案', 'Google Cloud 專案 clasp-course 裡依序放入兩個服務、應用程式資訊和用戶端。用戶端下載成 clasp-creds.json，放在電腦上，讓 clasp 在你同意後存取 Apps Script。', '先有專案，才能放進其他設定', '依照 1 到 5 的順序完成，最後 clasp 才能存取你的程式')
+    d.panel(48, 122, 560, 430, 'Google Cloud 專案：clasp-course', 'gas', 'cloud'); d.badge(1, 574, 150, 'gas')
+    d.card(76, 180, 504, 100, '啟用服務', ['Apps Script API、Drive API'], 'gas', 'plug'); d.badge(2, 546, 230, 'gas')
+    d.card(76, 300, 504, 100, '應用程式資訊', ['登入畫面的名稱，以及誰可以登入'], 'gas', 'form'); d.badge(3, 546, 350, 'gas')
+    d.card(76, 420, 504, 100, '用戶端（Client）', ['clasp 的識別證'], 'gas', 'key'); d.badge(4, 546, 470, 'gas')
+    d.arrow([(586, 470), (744, 470)], '下載', 'web')
+    d.card(752, 420, 400, 100, 'clasp-creds.json', ['放在「文件」，不要分享'], 'mail', 'doc')
+    d.arrow([(952, 414), (952, 406)], c='web')
+    d.card(752, 300, 400, 100, '用 clasp 登入', ['由你本人按下允許'], 'web', 'user'); d.badge(5, 1118, 350, 'web')
+    d.arrow([(952, 294), (952, 286)], c='sheet')
+    d.card(752, 180, 400, 100, '你的 Apps Script', ['可以下載和上傳程式'], 'sheet', 'code')
+    return d
