@@ -284,7 +284,9 @@ npx wrangler deploy --dry-run
 
 4. 終端機最後會列出 `https://catalog-web.你的子網域.workers.dev`。用手機開啟這個網址。
 
-✅ **檢查**　手機看得到 6 張商品卡片，搜尋「電腦周邊」剩 2 張。剛部署時若打不開，稍等一下再重新整理。
+✅ **檢查**　手機看得到 6 張商品卡片，搜尋「電腦周邊」剩 2 張。
+
+> 第一次部署後，可能會看到「這個網站無法提供安全連線」或 `ERR_SSL_VERSION_OR_CIPHER_MISMATCH`。這是 Cloudflare 還在準備安全憑證，等幾分鐘再重新整理，不用重新部署。
 
 <a id="area-6"></a>
 
