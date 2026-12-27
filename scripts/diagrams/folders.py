@@ -5,11 +5,11 @@ ALL = []
 def fig(f): ALL.append(f); return f
 
 
-def folder(d, x, y, w, label, sub, c, rows, now, hc=None, rh=42):
+def folder(d, x, y, w, label, sub, c, rows, now, hc=None, rh=42, icon='folder'):
     """資料夾面板，回傳底部座標。rows 為 (層級, 圖示, 檔名, 顏色, 用途, 章)，章是 now 時加底色。"""
     hc = hc or c
     h = 70 + rh * len(rows)
-    d.r(x, y, w, h, 16, '#FFFFFF', C[c][2], 2); d.icon('folder', x + 34, y + 31, 28, C[c][0], 2)
+    d.r(x, y, w, h, 16, '#FFFFFF', C[c][2], 2); d.icon(icon, x + 34, y + 31, 28, C[c][0], 2)
     d.t(x + 58, y + 38, label, 21, 700, C[c][0], mono=True); d.t(x + w - 20, y + 38, sub, 18, fill=MUTE, a='end')
     tx, tw, last = x + 24, w - 48, {}
     for i, (dep, ic, s, k, m, ch) in enumerate(rows):
@@ -64,6 +64,27 @@ def gas_unit(name, unit, ch, desc, rows, items):
     b = folder(d, 684, 122, 468, unit, '準備專案時產生', 'none', tools(ch), ch, 'gas')
     b = outside(d, 684, b + 18, 468, items)
     return finish(d, max(a, b), PRACTICE)
+
+
+@fig
+def unit01_files():
+    d = D('unit01-files', 1200, 2000, '單元 01 完成後的專案與試算表', '「單元01」專案有六個程式檔，都放在 Google 線上。「單元01練習」試算表有六張工作表。每個檔案與工作表都標示在哪一章建立。電腦裡還沒有檔案，完成單元 01 後才用 clasp 下載。', '單元 01 完成後，會有哪些檔案？', '右邊的數字是第幾章建立或使用，程式和資料都放在 Google 線上')
+    a = folder(d, 48, 122, 560, '單元01', 'Apps Script 專案', 'gas', [
+        (0, 'code', '程式碼.gs', 'gas', '第一支程式', '02'),
+        (0, 'code', '02-concepts-tour.gs', 'gas', '8 個觀念的範例', '03'),
+        (0, 'code', 'quote-practice.gs', 'gas', '小報價表', '04'),
+        (0, 'code', '03-quote-table.gs', 'gas', '報價速查表', '05'),
+        (0, 'code', '04-todo-template.gs', 'gas', '今日待辦清單', '06'),
+        (0, 'code', '05-buggy.gs', 'bad', '有錯誤的練習程式', '07')], '無', icon='code')
+    b = folder(d, 632, 122, 520, '單元01練習', 'Google 試算表', 'sheet', [
+        (0, 'sheet', '第一張工作表', 'sheet', '寫入第一筆資料', '02'),
+        (0, 'sheet', '文具採購', 'sheet', '之前練習的資料', '單元 00'),
+        (0, 'sheet', '小報價', 'sheet', '第一份報價', '04'),
+        (0, 'sheet', '報價表', 'sheet', '含折扣的報價', '05'),
+        (0, 'sheet', '今天的日期', 'sheet', '由程式建立', '06'),
+        (0, 'sheet', '除錯練習', 'sheet', '測試修好的程式', '07')], '無', icon='sheet')
+    b = outside(d, 48, max(a, b) + 18, 1104, [('folder', 'none', '這個單元不用在電腦建立資料夾', '完成後，再用 clasp 把程式下載到 gas-course/unit01')], '電腦裡還沒有檔案')
+    return finish(d, b, '課堂練習新增的檔案，沒有畫在圖裡')
 
 
 @fig
