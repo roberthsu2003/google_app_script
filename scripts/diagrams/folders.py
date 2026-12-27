@@ -182,19 +182,21 @@ def catalog_folders():
     b = folder(d, 684, 122, 468, 'catalog/gas', '用 clasp 上傳到 Google', 'gas', [
         (0, 'code', '00-setup.gs', 'gas', '放入範例商品', '03'),
         (0, 'code', '01-catalog-api.gs', 'gas', '用網址回傳商品', '03'),
-        *tools('03'), (0, 'doc', '.gitignore', 'none', '不要上傳的檔案', '03')], '02')
+        *tools('03'), (0, 'doc', '.gitignore', 'none', '不要上傳的檔案', '03'),
+        (0, 'key', 'clasp-creds.json', 'bad', '還沒登入時才需要', '03')], '02')
     b = outside(d, 684, b + 18, 468, [('sheet', 'sheet', '商品', '放在 Google 試算表，第 03 章建立'), ('db', 'cf', '詢價單', '放在 Cloudflare 的 D1，第 05 章加入')])
     return finish(d, max(a, b), '金鑰、密碼和客戶名單都不能放進 public', 'bad', 'lock')
 
 
 @fig
 def catalog_gas_folders():
-    d = D('catalog-gas-folders', 1200, 2000, '第 03 章完成後的 catalog 資料夾', '這一章建立 catalog/gas。安裝 clasp 時產生工具清單與套件，建立專案時下載專案設定，最後請 AI 寫 00-setup.gs 和 01-catalog-api.gs。catalog/web 在第 02 章已完成，這一章不修改。', '第 03 章完成後的 catalog 資料夾', '這一章建立 catalog/gas，右邊標示在哪一節產生，有底色的是請 AI 寫的程式')
+    d = D('catalog-gas-folders', 1200, 2000, '第 03 章完成後的 catalog 資料夾', '這一章建立 catalog/gas。安裝 clasp 時產生工具清單與套件，還沒登入時放入識別證 clasp-creds.json，建立專案時下載專案設定，最後請 AI 寫 00-setup.gs 和 01-catalog-api.gs。catalog/web 在第 02 章已完成，這一章不修改。', '第 03 章完成後的 catalog 資料夾', '這一章建立 catalog/gas，右邊標示在哪一節產生，有底色的是請 AI 寫的程式')
     a = folder(d, 48, 122, 612, 'catalog/gas', '用 clasp 上傳到 Google', 'gas', [
         (0, 'doc', 'package.json', 'none', '工具清單', '安裝 clasp'),
         (0, 'doc', '.gitignore', 'none', '不要上傳到 GitHub 的檔案', '安裝 clasp'),
         (0, 'doc', 'package-lock.json', 'none', '自動產生，不用修改', '安裝 clasp'),
         (0, 'folder', 'node_modules', 'none', '安裝好的套件', '安裝 clasp'),
+        (0, 'key', 'clasp-creds.json', 'bad', '還沒登入時才需要', '登入 Google'),
         (0, 'doc', '.clasp.json', 'gas', '連到哪個專案', '建立專案'),
         (0, 'doc', 'appsscript.json', 'gas', '專案設定', '建立專案'),
         (0, 'code', '程式碼.gs', 'none', '下載時附的檔案', '建立專案'),
@@ -204,8 +206,8 @@ def catalog_gas_folders():
         (0, 'folder', 'public', 'web', '型錄網頁', '第 02 章'),
         (0, 'doc', 'wrangler.jsonc', 'cf', '部署設定', '第 02 章'),
         (0, 'doc', 'package.json', 'none', '工具清單', '第 02 章')], '無')
-    b = outside(d, 684, b + 18, 468, [('sheet', 'sheet', '商品', '放在「單元07商品型錄」試算表'), ('key', 'mail', 'clasp-creds.json', '放在 gas-course 最外層，登入時使用')], '不在 catalog 裡')
-    return finish(d, max(a, b), '只有 .gs 和 appsscript.json 會上傳到 Google，其他檔案留在電腦', 'gas', 'code')
+    b = outside(d, 684, b + 18, 468, [('sheet', 'sheet', '商品', '放在「單元07商品型錄」試算表')], '不在 catalog 裡')
+    return finish(d, max(a, b), 'clasp-creds.json 是你的識別證，不要上傳或分享', 'bad', 'lock')
 
 
 @fig

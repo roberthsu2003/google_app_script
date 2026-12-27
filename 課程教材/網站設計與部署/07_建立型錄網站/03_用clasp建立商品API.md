@@ -107,15 +107,19 @@ npx clasp --version
 
 2. 看到 `You are logged in as` 和你的課程信箱，就可以進行下一節。
 3. 還沒登入時，先開啟 [Apps Script 設定頁](https://script.google.com/home/usersettings)，把「Google Apps Script API」打開。
-4. 依[建立用戶端並登入](../../共用資源/clasp/04_建立用戶端並登入.md)完成步驟 1～4，把 `clasp-creds.json` 放在 `gas-course`。步驟 5 不用做，改在 `catalog/gas` 執行：
+4. 依[建立用戶端並登入](../../共用資源/clasp/04_建立用戶端並登入.md)完成步驟 1～4，取得識別證 `clasp-creds.json`。步驟 5 不用做。
+5. 把 `clasp-creds.json` 放進 `catalog/gas`。其他單元也在使用時，用複製的，`gas-course` 最外層的那一份留著。
+6. 打開 `catalog/gas/.gitignore`，確認有 `clasp-creds.json` 這一行，再執行：
 
    ```sh
-   npx clasp login --creds ../../clasp-creds.json
+   npx clasp login --creds clasp-creds.json
    ```
 
-5. 在瀏覽器選擇課程帳號並允許，再執行一次步驟 1。
+7. 在瀏覽器選擇課程帳號並允許，再執行一次步驟 1。
 
-`../../` 的意思是往上兩層，也就是 `gas-course`。登入一次後，其他專案也能使用。
+登入一次後，其他專案也能使用。課程的用戶端每 7 天要重新登入，所以這個檔案要留著，到時再執行一次步驟 6 的指令。
+
+> `clasp-creds.json` 是你的識別證。`.gitignore` 會讓 Git 略過它，`npx clasp push` 也不會上傳它。但是壓縮資料夾，或把資料夾拖曳到 GitHub 網頁時，它會一起傳出去，請先移除。
 
 <a id="area-1"></a>
 
