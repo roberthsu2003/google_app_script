@@ -459,6 +459,65 @@ def lunch_ai_folders():
     return finish(d, max(a, b), '安裝工具時產生的檔案和單元 08 相同，沒有畫在圖裡')
 
 
+def lunch_ai_gas(tags, extra):
+    """單元 09 的 lunch/gas，tags 為 {檔名: (用途, 標籤)}，extra 為第 05 章加入的檔案標籤。"""
+    rows = [('00-line-setup.gs', 'gas', '選單與設定'), ('01-gemini.gs', 'ai', '和 Gemini 連線'), ('01-knowledge.gs', 'ai', '準備知識庫'),
+            ('01-line.gs', 'line', '傳送 LINE 訊息'), ('02-memory.gs', 'ai', '記住前面的對話'), ('02-webhook.gs', 'line', '接收 LINE 訊息'),
+            ('03-ai-chat.gs', 'ai', '請 AI 擬稿'), ('03-web-app.gs', 'gas', '網址的入口'), ('04-bot-commands.gs', 'gas', '把問題交給 AI'),
+            ('05-chat-log.gs', 'ai', '留下對話紀錄'), ('05-flex.gs', 'line', '便當卡片'), ('06-users.gs', 'line', '記錄使用者'),
+            ('07-lunch-remind.gs', 'gas', '提醒還沒訂的人'), ('08-lunch-service.gs', 'gas', '訂餐的規則')]
+    ch02 = {'00-line-setup.gs', '01-gemini.gs', '01-knowledge.gs', '02-memory.gs', '03-ai-chat.gs', '04-bot-commands.gs', '05-chat-log.gs'}
+    out = [(0, 'code', f, c, *tags.get(f, (m, '第 02 章' if f in ch02 else '單元 08'))) for f, c, m in rows]
+    return out + [(0, 'code', '40-memory-check.gs', 'ai', '測試記憶有沒有分開', extra)]
+
+
+def lunch_ai_worker(d, y, now):
+    return folder(d, 684, y, 468, 'lunch/worker', '不用修改', 'cf', [(0, 'folder', 'src', 'cf', '接收 LINE 訊息', '單元 08')], now)
+
+
+@fig
+def lunch_memory_folders():
+    title, now = '第 05 章完成後的 lunch 資料夾', '新增'
+    d = D('lunch-memory-folders', 1200, 2000, title, '這一章在 lunch/gas 新增測試用的 40-memory-check.gs，其他程式不修改。對話記憶由 02-memory.gs 存在 Google 的快取，對話紀錄存在試算表。', title, '這一章只新增一個測試用的檔案，其他檔案不用動')
+    a = folder(d, 48, 122, 612, 'lunch/gas', '用 clasp 上傳到 Google', 'gas', lunch_ai_gas({}, '新增'), now)
+    b = outside(d, 684, 122, 468, [
+        ('chat', 'ai', '對話記憶', '存在快取，每人最近 5 輪、30 分鐘'),
+        ('sheet', 'sheet', '對話紀錄', '放在「單元08訂便當」試算表')])
+    b = lunch_ai_worker(d, b + 18, now)
+    return finish(d, max(a, b), '測試完可以刪除 40-memory-check.gs，不影響機器人')
+
+
+@fig
+def lunch_review_folders():
+    title, now = '第 07 章完成後的 lunch 資料夾', '修改'
+    d = D('lunch-review-folders', 1200, 2000, title, '這一章修改 lunch/gas 的 05-chat-log.gs，加上送出真人回覆與產生知識庫建議的功能，其他程式不修改。總務在試算表的對話紀錄審核，建議寫到知識庫建議，確認後再複製到知識庫。', title, '這一章只修改一個檔案，審核的工作在試算表進行')
+    a = folder(d, 48, 122, 612, 'lunch/gas', '用 clasp 上傳到 Google', 'gas', lunch_ai_gas({'05-chat-log.gs': ('送出真人回覆、整理建議', '修改')}, '第 05 章'), now)
+    b = outside(d, 684, 122, 468, [
+        ('sheet', 'sheet', '對話紀錄', '核對草稿，填寫「真人回覆」'),
+        ('sheet', 'mail', '知識庫建議', '這一章新增，每次產生都會清空'),
+        ('sheet', 'sheet', '知識庫', '確認過的建議，自己複製過來')], '「單元08訂便當」試算表')
+    b = lunch_ai_worker(d, b + 18, now)
+    return finish(d, max(a, b), 'AI 擬的草稿不會自動送出，要由真人核對')
+
+
+@fig
+def lunch_ai_practice_folders():
+    title, now = '課堂練習會用到的檔案', ('A', 'B', 'C', '三題')
+    d = D('lunch-ai-practice-folders', 1200, 2000, title, '三題選一題，每題在 lunch/gas 新增一個檔案。使用參考程式時，三題都要加入共用的 30-practice-common.gs。練習 C 想在 LINE 使用指令時，再修改 04-bot-commands.gs。每題使用自己的工作表，不改原本的知識庫。', title, '三題選一題，只看標示那一題的檔案')
+    a = folder(d, 48, 122, 612, 'lunch/gas', '用 clasp 上傳到 Google', 'gas', [
+        (0, 'code', '30-practice-common.gs', 'gas', '參考程式的工具', '三題共用'),
+        (0, 'code', '31-policy.gs', 'ai', '回答公司規章', 'A 新增'),
+        (0, 'code', '32-after-sales.gs', 'ai', '回答售後問題', 'B 新增'),
+        (0, 'code', '33-onboarding.gs', 'ai', '協助新人報到', 'C 新增'),
+        (0, 'code', '04-bot-commands.gs', 'gas', '加上報到清單的指令', 'C 選做'),
+        (0, 'code', '其他 .gs 檔', 'none', '訂便當和 AI 客服的程式', '不用動')], now)
+    b = outside(d, 684, 122, 468, [
+        ('sheet', 'sheet', '練習 A', '規章知識庫、規章測試結果'),
+        ('sheet', 'sheet', '練習 B', '產品知識庫、售後測試結果、待處理'),
+        ('sheet', 'sheet', '練習 C', '新人知識庫、報到清單、新人測試結果')], '試算表會新增的工作表')
+    return finish(d, max(a, b), '圖中是參考程式的檔名，每題都不改原本的「知識庫」')
+
+
 @fig
 def repair_folders():
     d = new('repair-folders', 'repair', '02', 'repair 分成 gas 和 web。gas 用 clasp 上傳到 Google，有報修規則、通知、LINE 指令與 AI 客服。web 用 Wrangler 部署到 Cloudflare，有報修網頁、管理頁、Worker 程式與每日統計的資料表。')
