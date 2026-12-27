@@ -232,6 +232,59 @@ def catalog_worker_folders():
     return finish(d, max(a, b), '.dev.vars 不要放進 public，也不要上傳到 GitHub', 'bad', 'lock')
 
 
+def catalog_step(name, ch, desc, rows, items, note):
+    """單元 07 某一章完成後的 catalog，這一章新增或修改的檔案加上底色。"""
+    title = f'第 {ch} 章完成後的 catalog 資料夾'
+    d = D(name, 1200, 2000, title, desc, title, '有底色的是這一章新增或修改的檔案，其他檔案不用動')
+    now = ('新增', '修改')
+    a = folder(d, 48, 122, 612, 'catalog/web', '用 Wrangler 部署到 Cloudflare', 'cf', rows, now)
+    b = folder(d, 684, 122, 468, 'catalog', '這一章不修改', 'none', [
+        (0, 'browser', 'index-static.html', 'web', '舊網頁的備份', '第 04 章'),
+        (0, 'folder', 'gas', 'gas', '商品的程式', '第 03 章')], now)
+    b = outside(d, 684, b + 18, 468, items, '資料放在哪裡')
+    return finish(d, max(a, b), note, 'bad', 'lock')
+
+
+@fig
+def catalog_d1_folders():
+    return catalog_step('catalog-d1-folders', '05', '這一章在 catalog/web 新增 migrations/0001_inquiries.sql，並修改 index.html、index.js、wrangler.jsonc 和 package.json。詢價單先存在電腦的測試資料庫，第 07 章才放到線上。', [
+        (0, 'folder', 'public', 'web', '任何人都看得到', '第 02 章'),
+        (1, 'browser', 'index.html', 'web', '加上詢價表單', '修改'),
+        (0, 'folder', 'src', 'cf', '在 Cloudflare 執行', '第 04 章'),
+        (1, 'code', 'index.js', 'cf', '檢查並儲存詢價單', '修改'),
+        (0, 'folder', 'migrations', 'cf', '資料庫的設計', '新增'),
+        (1, 'db', '0001_inquiries.sql', 'cf', '建立詢價單資料表', '新增'),
+        (0, 'doc', 'wrangler.jsonc', 'cf', '加上 D1 資料庫', '修改'),
+        (0, 'doc', 'package.json', 'none', '加上兩個 db 指令', '修改'),
+        (0, 'lock', '.dev.vars', 'bad', '商品網址，只留在電腦', '第 04 章'),
+        (0, 'doc', 'package-lock.json', 'none', '自動產生，不用修改', '第 02 章'),
+        (0, 'folder', 'node_modules', 'none', '安裝好的套件', '第 02 章'),
+        (0, 'doc', '.gitignore', 'none', '不要上傳到 GitHub 的檔案', '第 02 章')],
+        [('sheet', 'sheet', '商品', '放在「單元07商品型錄」試算表'), ('db', 'cf', '詢價單', '先存在電腦的 D1，第 07 章才放到線上')],
+        '練習只用虛構的公司和電子郵件')
+
+
+@fig
+def catalog_admin_folders():
+    return catalog_step('catalog-admin-folders', '06', '這一章在 catalog/web 新增 public/admin.html 和 test/worker.test.js，並修改 index.js、package.json 和 .dev.vars。管理密碼存在 .dev.vars，不寫進程式或網頁。', [
+        (0, 'folder', 'public', 'web', '任何人都看得到', '第 02 章'),
+        (1, 'browser', 'index.html', 'web', '客戶看的商品型錄', '第 05 章'),
+        (1, 'browser', 'admin.html', 'web', '業務查詢詢價單', '新增'),
+        (0, 'folder', 'src', 'cf', '在 Cloudflare 執行', '第 04 章'),
+        (1, 'code', 'index.js', 'cf', '檢查密碼再讀取詢價單', '修改'),
+        (0, 'folder', 'migrations', 'cf', '建立詢價單資料表', '第 05 章'),
+        (0, 'folder', 'test', 'sheet', '在自己的電腦執行', '新增'),
+        (1, 'check', 'worker.test.js', 'sheet', '檢查 Worker 的規則', '新增'),
+        (0, 'doc', 'package.json', 'none', '加上測試指令', '修改'),
+        (0, 'lock', '.dev.vars', 'bad', '加上管理密碼', '修改'),
+        (0, 'doc', 'wrangler.jsonc', 'cf', '網站名稱與部署設定', '第 05 章'),
+        (0, 'doc', 'package-lock.json', 'none', '自動產生，不用修改', '第 02 章'),
+        (0, 'folder', 'node_modules', 'none', '安裝好的套件', '第 02 章'),
+        (0, 'doc', '.gitignore', 'none', '不要上傳到 GitHub 的檔案', '第 02 章')],
+        [('db', 'cf', '詢價單', '存在電腦的 D1，密碼正確才讀得到'), ('key', 'bad', '管理密碼', '存在 .dev.vars，由你自己填入')],
+        '密碼不要寫在 admin.html 或 index.js，也不要貼給 AI')
+
+
 @fig
 def design_folders():
     old = '單元 07'
