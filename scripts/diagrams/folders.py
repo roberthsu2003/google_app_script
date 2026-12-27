@@ -286,6 +286,36 @@ def catalog_admin_folders():
 
 
 @fig
+def catalog_deploy_folders():
+    title, stay = '第 07 章部署時，檔案會去哪裡', '留在電腦'
+    d = D('catalog-deploy-folders', 1200, 2000, title, '這一章只修改 wrangler.jsonc，填入線上資料庫的編號。public 的網頁會公開，src/index.js 在 Cloudflare 執行，migrations 用來建立線上的資料表。測試、套件和 .dev.vars 留在電腦，兩個機密要另外設定。', title, '這一章只修改 wrangler.jsonc，有底色的檔案會用在線上網站')
+    now = ('公開', '執行', '建資料表', '修改')
+    a = folder(d, 48, 122, 612, 'catalog/web', '在你的電腦', 'cf', [
+        (0, 'folder', 'public', 'web', '任何人都看得到', '公開'),
+        (1, 'browser', 'index.html', 'web', '客戶看的商品型錄', '公開'),
+        (1, 'browser', 'admin.html', 'web', '業務查詢詢價單', '公開'),
+        (0, 'folder', 'src', 'cf', '在 Cloudflare 執行', '執行'),
+        (1, 'code', 'index.js', 'cf', 'Worker 程式', '執行'),
+        (0, 'folder', 'migrations', 'cf', '資料庫的設計', '建資料表'),
+        (1, 'db', '0001_inquiries.sql', 'cf', '詢價單資料表', '建資料表'),
+        (0, 'doc', 'wrangler.jsonc', 'cf', '填入線上 D1 的編號', '修改'),
+        (0, 'lock', '.dev.vars', 'bad', '網址與密碼', stay),
+        (0, 'folder', 'test', 'sheet', '檢查 Worker 的規則', stay),
+        (0, 'doc', 'package.json', 'none', '工具清單與指令', stay),
+        (0, 'doc', 'package-lock.json', 'none', '自動產生，不用修改', stay),
+        (0, 'folder', 'node_modules', 'none', '安裝好的套件', stay),
+        (0, 'doc', '.gitignore', 'none', '不要上傳到 GitHub 的檔案', stay)], now)
+    b = outside(d, 684, 122, 468, [
+        ('browser', 'web', '網頁和 Worker', '執行 npm run deploy 送出'),
+        ('db', 'cf', '詢價單', '先建立線上的 D1，再執行 db:remote'),
+        ('key', 'bad', '商品網址和管理密碼', '用 wrangler secret put 各設定一次')], '線上的 Cloudflare')
+    b = folder(d, 684, b + 18, 468, 'catalog', '這一章不修改', 'none', [
+        (0, 'browser', 'index-static.html', 'web', '舊網頁的備份', stay),
+        (0, 'folder', 'gas', 'gas', '商品的程式', '第 03 章')], now)
+    return finish(d, max(a, b), '部署不會上傳 .dev.vars，所以線上的機密要另外設定', 'bad', 'lock')
+
+
+@fig
 def design_folders():
     old = '單元 07'
     d = D('design-folders', 1200, 2000, '單元 07A 完成後的資料夾', '單元 07A 在 catalog/web 新增 DESIGN.md 和備份，並修改 public 的兩個網頁。Skill 放在 gas-course 的 .agents/skills，AGENTS.md 加上一條規則。每個檔案標示在哪一章新增或修改，第 01 章的檔案加上底色。', '單元 07A 完成後的資料夾', '右邊的數字是第幾章新增或修改，有底色的是第 01 章會完成的檔案')
