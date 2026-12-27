@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 762" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">課堂練習會用到的檔案</title>
+  <desc id="desc">三題選一題，每題在 lunch/gas 新增一個檔案。練習 A 另外修改 00-line-setup.gs 的選單，練習 B 另外修改 04-bot-commands.gs 的指令。資料放在試算表的公告、通訊錄或待辦工作表。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">課堂練習會用到的檔案</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">三題選一題，只會用到標示那一題的檔案，其他檔案不用動</text>
+  <rect x="48" y="122" width="612" height="574" rx="16" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="2"/>
+  <g transform="translate(68 139) scale(1.167)" fill="none" stroke="#22406B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="106" y="160" font-size="21" font-weight="700" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">lunch/gas</text>
+  <text x="640" y="160" font-size="18" fill="#506274" text-anchor="end" xml:space="preserve">用 clasp 上傳到 Google</text>
+  <rect x="62" y="182" width="584" height="38" rx="8" fill="#E9EEF6"/>
+  <g transform="translate(70.5 189.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="102" y="208" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">00-line-setup.gs</text>
+  <rect x="563.341" y="186" width="72.659" height="30" rx="15.0" fill="#22406B"/>
+  <text x="599.67" y="206.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">A 修改</text>
+  <text x="553.341" y="208" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">選單加上推播公告</text>
+  <g transform="translate(70.5 231.5) scale(0.958)" fill="none" stroke="#067A3C" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="102" y="250" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">01-line.gs</text>
+  <rect x="551.754" y="228" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="593.877" y="248.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
+  <text x="541.754" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">傳送 LINE 訊息</text>
+  <g transform="translate(70.5 273.5) scale(0.958)" fill="none" stroke="#067A3C" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="102" y="292" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">02-webhook.gs</text>
+  <rect x="551.754" y="270" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="593.877" y="290.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
+  <text x="541.754" y="292" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">接收 LINE 訊息</text>
+  <g transform="translate(70.5 315.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="102" y="334" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">03-web-app.gs</text>
+  <rect x="551.754" y="312" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="593.877" y="332.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
+  <text x="541.754" y="334" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">網址的入口</text>
+  <rect x="62" y="350" width="584" height="38" rx="8" fill="#E9EEF6"/>
+  <g transform="translate(70.5 357.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="102" y="376" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">04-bot-commands.gs</text>
+  <rect x="563.341" y="354" width="72.659" height="30" rx="15.0" fill="#22406B"/>
+  <text x="599.67" y="374.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">B 修改</text>
+  <text x="553.341" y="376" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">加上查分機的指令</text>
+  <g transform="translate(70.5 399.5) scale(0.958)" fill="none" stroke="#067A3C" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="102" y="418" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">05-flex.gs</text>
+  <rect x="551.754" y="396" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="593.877" y="416.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
+  <text x="541.754" y="418" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">便當卡片</text>
+  <g transform="translate(70.5 441.5) scale(0.958)" fill="none" stroke="#067A3C" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="102" y="460" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">06-users.gs</text>
+  <rect x="551.754" y="438" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="593.877" y="458.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
+  <text x="541.754" y="460" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">記錄使用者</text>
+  <g transform="translate(70.5 483.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="102" y="502" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">07-lunch-remind.gs</text>
+  <rect x="551.754" y="480" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="593.877" y="500.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 03 章</text>
+  <text x="541.754" y="502" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">提醒還沒訂的人</text>
+  <g transform="translate(70.5 525.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="102" y="544" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">08-lunch-service.gs</text>
+  <rect x="551.754" y="522" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="593.877" y="542.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
+  <text x="541.754" y="544" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">訂餐的規則</text>
+  <rect x="62" y="560" width="584" height="38" rx="8" fill="#E9EEF6"/>
+  <g transform="translate(70.5 567.5) scale(0.958)" fill="none" stroke="#067A3C" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="102" y="586" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">21-announcement.gs</text>
+  <rect x="563.341" y="564" width="72.659" height="30" rx="15.0" fill="#22406B"/>
+  <text x="599.67" y="584.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">A 新增</text>
+  <text x="553.341" y="586" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">推播部門公告</text>
+  <rect x="62" y="602" width="584" height="38" rx="8" fill="#E9EEF6"/>
+  <g transform="translate(70.5 609.5) scale(0.958)" fill="none" stroke="#067A3C" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="102" y="628" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">22-extension.gs</text>
+  <rect x="563.341" y="606" width="72.659" height="30" rx="15.0" fill="#22406B"/>
+  <text x="599.67" y="626.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">B 新增</text>
+  <text x="553.341" y="628" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">查詢分機</text>
+  <rect x="62" y="644" width="584" height="38" rx="8" fill="#E9EEF6"/>
+  <g transform="translate(70.5 651.5) scale(0.958)" fill="none" stroke="#067A3C" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="102" y="670" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">23-morning.gs</text>
+  <rect x="563.341" y="648" width="72.659" height="30" rx="15.0" fill="#22406B"/>
+  <text x="599.67" y="668.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">C 新增</text>
+  <text x="553.341" y="670" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">推播今日行程</text>
+  <rect x="684" y="122" width="468" height="288" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="708" y="157" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">「單元08訂便當」會多一張工作表</text>
+  <rect x="708" y="174" width="48" height="48" rx="12" fill="#1B7A43"/>
+  <g transform="translate(718.08 184.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="772" y="194" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">練習 A：公告</text>
+  <text x="772" y="221" font-size="17" fill="#506274" xml:space="preserve">標題、內容、狀態與發送人數</text>
+  <rect x="708" y="252" width="48" height="48" rx="12" fill="#1B7A43"/>
+  <g transform="translate(718.08 262.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="772" y="272" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">練習 B：通訊錄</text>
+  <text x="772" y="299" font-size="17" fill="#506274" xml:space="preserve">姓名、部門、職稱與分機</text>
+  <rect x="708" y="330" width="48" height="48" rx="12" fill="#1B7A43"/>
+  <g transform="translate(718.08 340.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="772" y="350" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">練習 C：待辦</text>
+  <text x="772" y="377" font-size="17" fill="#506274" xml:space="preserve">加上 Google 日曆今天的行程</text>
+  <rect x="684" y="428" width="468" height="112" rx="16" fill="#FFFFFF" stroke="#EBB98A" stroke-width="2"/>
+  <g transform="translate(704 445) scale(1.167)" fill="none" stroke="#B4560B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="742" y="466" font-size="21" font-weight="700" fill="#B4560B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">lunch/worker</text>
+  <text x="1132" y="466" font-size="18" fill="#506274" text-anchor="end" xml:space="preserve">不用修改</text>
+  <g transform="translate(706.5 495.5) scale(0.958)" fill="none" stroke="#B4560B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="738" y="514" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">src</text>
+  <rect x="1043.75" y="492" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1085.88" y="512.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 04 章</text>
+  <text x="1033.75" y="514" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">接收 LINE 訊息</text>
+  <g transform="translate(49 715) scale(1.000)" fill="none" stroke="#9A6700" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="734" font-size="19" font-weight="600" fill="#9A6700" xml:space="preserve">圖中是參考程式的檔名，自己寫的可以取名為 21-practice08.gs</text>
+</svg>

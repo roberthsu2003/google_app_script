@@ -367,6 +367,70 @@ def lunch_folders():
     return finish(d, max(a, b), PRACTICE)
 
 
+def lunch_gas(tags):
+    """lunch/gas 的 9 個程式，tags 為 {檔名編號: (用途, 標籤)}，其他標示第 02 章。"""
+    rows = [('00-line-setup.gs', 'gas', '選單與設定'), ('01-line.gs', 'line', '傳送 LINE 訊息'), ('02-webhook.gs', 'line', '接收 LINE 訊息'),
+            ('03-web-app.gs', 'gas', '網址的入口'), ('04-bot-commands.gs', 'gas', '看懂同事的指令'), ('05-flex.gs', 'line', '便當卡片'),
+            ('06-users.gs', 'line', '記錄使用者'), ('07-lunch-remind.gs', 'gas', '提醒還沒訂的人'), ('08-lunch-service.gs', 'gas', '訂餐的規則')]
+    out = []
+    for f, c, m in rows:
+        use, tag = tags.get(f[:2], (m, '第 03 章' if f[:2] == '07' else '第 02 章'))
+        out.append((0, 'code', f, c, use, tag))
+    return out
+
+
+@fig
+def lunch_remind_folders():
+    title, now = '第 03 章完成後的 lunch 資料夾', ('新增', '修改')
+    d = D('lunch-remind-folders', 1200, 2000, title, '這一章在 lunch/gas 新增 07-lunch-remind.gs，並在 00-line-setup.gs 加上三個設定用的函式。其他程式沿用第 02 章，lunch/worker 第 04 章才建立。', title, '有底色的是這一章新增或修改的檔案，其他檔案不用動')
+    a = folder(d, 48, 122, 612, 'lunch/gas', '用 clasp 上傳到 Google', 'gas', lunch_gas({
+        '00': ('加上 LINE 的設定與檢查', '修改'), '07': ('提醒還沒訂的人', '新增')}), now)
+    b = folder(d, 684, 122, 468, 'lunch/gas', '準備專案時產生', 'none', tools('第 02 章'), now)
+    b = outside(d, 684, b + 18, 468, [('sheet', 'sheet', '使用者', '放在「單元08訂便當」，記錄誰有訂閱')])
+    return finish(d, max(a, b), '第 02 章練習用的 testOrders08.gs，沒有畫在圖裡')
+
+
+@fig
+def lunch_worker_folders():
+    title, now = '第 04 章完成後的 lunch 資料夾', '新增'
+    d = D('lunch-worker-folders', 1200, 2000, title, '這一章新增 lunch/worker，用 Wrangler 部署到 Cloudflare。lunch/gas 的程式不修改，只要部署成網頁應用程式。機密分別存在 Cloudflare 和 Apps Script 的指令碼屬性，不寫進檔案。', title, '這一章新增 lunch/worker，lunch/gas 的程式不修改')
+    a = folder(d, 48, 122, 560, 'lunch/worker', '用 Wrangler 部署到 Cloudflare', 'cf', [
+        (0, 'folder', 'src', 'cf', '在 Cloudflare 執行', '新增'),
+        (1, 'code', 'index.js', 'cf', '核對 LINE 訊息再轉送', '新增'),
+        (0, 'folder', 'test', 'sheet', '在自己的電腦執行', '新增'),
+        (1, 'check', 'worker.test.js', 'sheet', '檢查會不會擋下假訊息', '新增'),
+        (0, 'doc', 'wrangler.jsonc', 'cf', '名稱與部署設定', '新增'),
+        (0, 'doc', 'package.json', 'none', '工具清單與指令', '新增'),
+        (0, 'doc', 'package-lock.json', 'none', '自動產生，不用修改', '新增'),
+        (0, 'folder', 'node_modules', 'none', '安裝好的套件', '新增'),
+        (0, 'doc', '.gitignore', 'none', '不要上傳到 GitHub 的檔案', '新增')], now)
+    b = folder(d, 632, 122, 520, 'lunch/gas', '這一章只部署，不修改', 'gas', [
+        (0, 'code', '9 個 .gs 檔', 'gas', '訂便當的程式', '第 02、03 章')], now)
+    b = outside(d, 632, b + 18, 520, [
+        ('key', 'cf', '存在 Cloudflare 的三個機密', '用 wrangler secret put 設定'),
+        ('key', 'gas', '存在指令碼屬性的兩個機密', 'LINE_TOKEN 和 LINE_RELAY_TOKEN'),
+        ('chat', 'line', 'Webhook 網址', '在 LINE 後台填入 Worker 的網址')])
+    return finish(d, max(a, b), '機密等同密碼，不要寫進程式，也不要貼給 AI', 'bad', 'lock')
+
+
+@fig
+def lunch_practice_folders():
+    title, now = '課堂練習會用到的檔案', ('A', 'B', 'C')
+    d = D('lunch-practice-folders', 1200, 2000, title, '三題選一題，每題在 lunch/gas 新增一個檔案。練習 A 另外修改 00-line-setup.gs 的選單，練習 B 另外修改 04-bot-commands.gs 的指令。資料放在試算表的公告、通訊錄或待辦工作表。', title, '三題選一題，只會用到標示那一題的檔案，其他檔案不用動')
+    a = folder(d, 48, 122, 612, 'lunch/gas', '用 clasp 上傳到 Google', 'gas', lunch_gas({
+        '00': ('選單加上推播公告', 'A 修改'), '04': ('加上查分機的指令', 'B 修改')}) + [
+        (0, 'code', '21-announcement.gs', 'line', '推播部門公告', 'A 新增'),
+        (0, 'code', '22-extension.gs', 'line', '查詢分機', 'B 新增'),
+        (0, 'code', '23-morning.gs', 'line', '推播今日行程', 'C 新增')], now)
+    b = outside(d, 684, 122, 468, [
+        ('sheet', 'sheet', '練習 A：公告', '標題、內容、狀態與發送人數'),
+        ('sheet', 'sheet', '練習 B：通訊錄', '姓名、部門、職稱與分機'),
+        ('sheet', 'sheet', '練習 C：待辦', '加上 Google 日曆今天的行程')], '「單元08訂便當」會多一張工作表')
+    b = folder(d, 684, b + 18, 468, 'lunch/worker', '不用修改', 'cf', [
+        (0, 'folder', 'src', 'cf', '接收 LINE 訊息', '第 04 章')], now)
+    return finish(d, max(a, b), '圖中是參考程式的檔名，自己寫的可以取名為 21-practice08.gs')
+
+
 @fig
 def lunch_ai_folders():
     old = '單元 08'

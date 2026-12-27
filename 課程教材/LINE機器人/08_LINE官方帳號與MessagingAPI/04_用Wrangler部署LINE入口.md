@@ -8,6 +8,10 @@
 
 模擬都正常後，就能接上真正的 LINE。機器人的網址放在網路上，任何人都能傳假訊息過來，所以先做一個入口，只讓 LINE 送來的訊息通過。
 
+這一章完成後，`lunch` 會長成下圖的樣子。現在不用自己建立這些檔案，照著每一節做就會完成有底色的部分。
+
+![第 04 章完成後的資料夾：新增 lunch/worker，lunch/gas 不修改，機密存在 Cloudflare 和指令碼屬性](../../共用資源/diagrams/lunch-worker-folders.svg)
+
 <a id="area-1"></a>
 
 ## 為什麼要多一個 Worker
