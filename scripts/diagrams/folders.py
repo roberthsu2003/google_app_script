@@ -567,3 +567,22 @@ def unit11_folders():
     b = folder(d, 632, 122, 520, 'gas-course', '最外層', 'none', [(0, 'doc', 'AGENTS.md', 'gas', '加上兩條規則', '04 修改')], '06')
     b = outside(d, 632, b + 18, 520, [('code', 'gas', '單元11 程式練習', '空白試算表，只用來放 unit11 的程式'), ('sheet', 'sheet', '單元11 MCP 練習', '活動與報名資料，第 03 章建立'), ('mail', 'mail', '提醒信草稿', '放在 Gmail 草稿匣，不會寄出')])
     return finish(d, max(a, b), PRACTICE)
+
+
+@fig
+def unit12_folders():
+    title, now = '第 02 章完成後的 unit12 資料夾', '新增'
+    d = D('unit12-folders', 1200, 2000, title, 'unit12 是練習用的 Worker 專案，有 src/index.js、wrangler.jsonc、package.json 等檔案，用 Wrangler 部署到 Cloudflare。執行記錄和第 06 章建立的 D1 都在線上，不在這個資料夾。', title, '全部都是這一章新增的檔案，右邊是線上的東西')
+    a = folder(d, 48, 122, 612, 'unit12', '用 Wrangler 部署到 Cloudflare', 'cf', [
+        (0, 'folder', 'src', 'cf', '在 Cloudflare 執行', '新增'),
+        (1, 'code', 'index.js', 'cf', '查詢活動的報名率', '新增'),
+        (0, 'doc', 'wrangler.jsonc', 'cf', '名稱，並開啟執行記錄', '新增'),
+        (0, 'doc', 'package.json', 'none', '工具清單與指令', '新增'),
+        (0, 'doc', 'package-lock.json', 'none', '自動產生，不用修改', '新增'),
+        (0, 'folder', 'node_modules', 'none', '安裝好的套件', '新增'),
+        (0, 'doc', '.gitignore', 'none', '不要上傳到 GitHub 的檔案', '新增')], now)
+    b = outside(d, 684, 122, 468, [
+        ('code', 'cf', 'unit12-practice', '部署後的 Worker，任何人都能開啟'),
+        ('clock', 'mail', '執行記錄', '只有你看得到，第 04、05 章使用'),
+        ('db', 'cf', 'D1 練習資料庫', '第 06 章建立，練習完就刪除')], '線上的 Cloudflare')
+    return finish(d, max(a, b), 'E003 故意沒有名額，後面用來練習找錯誤')

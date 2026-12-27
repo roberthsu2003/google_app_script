@@ -66,6 +66,7 @@
 主線完成後的選修內容。
 
 - [單元 11（延伸）：用模型情境協定（MCP）連接 Google Workspace](./延伸學習/11_用MCP連接GoogleWorkspace/README.md)　需要：Google Cloud、支援 MCP 的 AI 工具；第 06 章另需 clasp
+- [單元 12（延伸）：用模型情境協定（MCP）連接 Cloudflare](./延伸學習/12_用MCP連接Cloudflare/README.md)　需要：Wrangler、支援 MCP 的 AI 工具
 - [選修實驗：用 Supabase PostgreSQL 比較每日報名統計](./延伸學習/Supabase報名率報表/README.md)
 
 ## 共用資源

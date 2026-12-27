@@ -264,3 +264,21 @@ def supabase_query():
         for j, s in enumerate(ls): d.t(x + 20, 532 + j * 30, s, 18)
     d.note(48, 626, '這些資料只用在這次查詢，不會改到主線的 D1', 'sheet')
     return d
+
+
+@fig
+def cloudflare_mcp():
+    d = D('cloudflare-mcp', 1200, 640, 'Wrangler 和 Cloudflare MCP 的分工', '你用對話交辦，AI 工具有兩條路。上面用 Wrangler 把電腦裡的專案檔案部署到 Cloudflare。下面用模型情境協定（MCP）查詢線上的 Worker、執行記錄與 D1。', '人工智慧（AI）工具有兩條路連到 Cloudflare', '檔案和部署走 Wrangler，查詢線上的狀況走模型情境協定（MCP）')
+    d.card(48, 292, 170, 110, '你', ['交辦工作'], 'web', 'user')
+    d.card(276, 292, 190, 110, 'AI 工具', ['決定步驟'], 'ai', 'spark')
+    d.arrow([(224, 347), (270, 347)], c='web')
+    d.card(560, 150, 270, 124, 'Wrangler', ['在你的電腦執行', '測試、部署、設定機密'], 'gas', 'code')
+    d.card(560, 420, 270, 124, 'MCP', ['在線上執行', '查詢狀態、找出錯誤'], 'ai', 'plug')
+    d.arrow([(371, 286), (371, 212), (554, 212)], '部署', 'gas'); d.arrow([(371, 408), (371, 482), (554, 482)], '詢問', 'ai')
+    d.r(900, 122, 252, 450, 16, C['cf'][1], C['cf'][2], 1.8); d.t(1026, 160, 'Cloudflare', 22, 700, C['cf'][0], 'middle')
+    for y, ic, a, b, c in [(184, 'code', 'Worker', '網站的程式', 'cf'), (312, 'clock', '執行記錄', '錯誤的原因', 'mail'), (440, 'db', 'D1', '資料庫', 'cf')]:
+        d.card(918, y, 216, 108, a, [b], c, ic)
+    d.arrow([(836, 212), (912, 212)], c='gas')
+    d.arrow([(836, 482), (868, 482), (868, 366), (912, 366)], c='ai'); d.arrow([(836, 506), (912, 506)], c='ai')
+    d.note(48, 618, 'MCP 先只給讀取權限，密碼、部署和刪除由你自己執行', 'bad', 'lock')
+    return d

@@ -72,6 +72,7 @@
 | 單元 | 主題 | 實作成品 | 開始前要有 |
 |:---:|------|---------|---------|
 | 11 | [用模型情境協定（MCP）連接 Google Workspace](./課程教材/延伸學習/11_用MCP連接GoogleWorkspace/README.md) | 用對話處理報名資料，並判斷何時改寫成 Apps Script | Google Cloud、支援 MCP 的 AI 工具；第 06 章另需 clasp |
+| 12 | [用模型情境協定（MCP）連接 Cloudflare](./課程教材/延伸學習/12_用MCP連接Cloudflare/README.md) | 用對話查看網站狀態，從線上記錄找出錯誤 | Wrangler、支援 MCP 的 AI 工具 |
 
 [選修實驗：Supabase PostgreSQL 報名率報表](./課程教材/延伸學習/Supabase報名率報表/README.md)可在單元 07 後進行，不需改動主線資料庫。
 
