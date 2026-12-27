@@ -342,3 +342,20 @@ def post_checks():
             d.r(x, 342, 252, 76, 12, C['bad'][1], C['bad'][2]); d.t(x + 126, 387, m, 19, 700, C['bad'][0], 'middle')
     d.note(48, 482, '任何一道沒通過就回傳 ok: false，試算表不會改變', 'bad', 'bell')
     return d
+
+
+@fig
+def analyze_resume():
+    d = D('analyze-resume', 1200, 520, '哪幾列會送給 Gemini 分析', '程式逐列查看 AI 摘要欄。已有摘要的略過，不會用到額度。寫著分析失敗或空白的列才送給 Gemini，完成後立刻寫回同一列。', '再執行一次，哪幾列會重做？', '程式只看「AI 摘要」欄，決定要不要送給 Gemini')
+    d.sheet(48, 142, [320, 230], [['回饋內容', 'AI 摘要'], ['講解清楚，還想參加', '講解清楚實用'], ['冷氣太冷，投影模糊', '分析失敗：…'], ['投影片能不能下載', '']], '回饋', hl={(2, 1), (3, 1)}, rh=66, size=19, letters=False)
+    for i, (t, s, c, ic) in enumerate([
+        ('已有摘要 → 略過', '不會用到額度', 'none', 'check'),
+        ('上次失敗 → 重做', '送給 Gemini，再寫回這一列', 'ai', 'spark'),
+        ('還是空白 → 分析', '送給 Gemini，再寫回這一列', 'ai', 'spark')]):
+        y = 250 + i * 66
+        d.arrow([(612, y + 30), (694, y + 30)], c='ai' if i else 'none')
+        d.r(702, y, 450, 58, 10, C[c][1] if i else '#FFFFFF', C[c][2])
+        d.icon(ic, 730, y + 29, 24, C[c][0], 2)
+        d.t(756, y + 26, t, 19, 700, C[c][0]); d.t(756, y + 49, s, 16, fill=MUTE)
+    d.note(48, 494, '改了回饋內容，摘要還在就不會重做，要自己清空摘要', 'bad', 'bell')
+    return d
