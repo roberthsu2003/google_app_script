@@ -152,27 +152,65 @@
 
 ## 設定商品網址
 
-Worker 需要知道 Apps Script 的網址。這個設定放在 `web` 的 `.dev.vars`，只在你的電腦使用。
+Worker 需要知道 Apps Script 的網址。這個設定放在 `web` 的 `.dev.vars`，只在你的電腦使用。檔案請 AI 建立，網址由你自己填入，因為下一次修改這個檔案時會加入密碼，要養成不讓 AI 讀取它的習慣。
 
-1. 在 `catalog/web` 建立檔案。檔名以點開頭，用終端機建立最不容易出錯：
+1. 請 AI 建立設定檔。把下列提示詞貼到 AI 工具：
 
-   | 系統 | 指令 |
-   | --- | --- |
-   | Mac | `touch .dev.vars`，再執行 `open -e .dev.vars` |
-   | Windows 命令提示字元 | `type nul > .dev.vars`，再執行 `notepad .dev.vars` |
+   ```text
+   我的 Worker 要用 env.GAS_URL 讀取商品 API 的網址，
+   請幫我在 catalog/web 建立設定檔 .dev.vars。
 
-2. 貼上這一行，等號後面填入上一章的 `/exec` 網址，不加引號、空格和 `?action=list`：
-
-   ```dotenv
+   檔案裡只要這兩行，等號後面先空著，
+   網址我會自己填：
+   # 商品 API 的網址，只在這台電腦使用
    GAS_URL=
+
+   建立之前，先看檔案在不在就好。
+   如果已經有 .dev.vars，請停下來告訴我，
+   不要打開，也不要覆蓋。
+
+   另外檢查 catalog/web/.gitignore，
+   沒有 .dev.vars* 這一行就幫我加上，
+   其他內容不要動。
+
+   建立後不要再讀取 .dev.vars，
+   不要跟我要網址，也不要部署。
+   最後告訴我檔案放在哪裡。
    ```
 
-3. 存檔後執行 `npm run dev`。原本已經在執行時，先按 Ctrl+C 停止。
-4. 開啟 `http://localhost:8787/api/products`，應看到 `"ok":true` 和 6 筆商品。
-5. 開啟 `http://localhost:8787`，應看到 6 張商品卡片。
+2. 在 AI 工具的檔案清單打開 `catalog/web/.dev.vars`，在 `GAS_URL=` 後面貼上第 03 章記下的 `/exec` 網址，然後存檔。完成後像這樣：
+
+   ```dotenv
+   # 商品 API 的網址，只在這台電腦使用
+   GAS_URL=https://script.google.com/macros/s/你的部署編號/exec
+   ```
+
+   > 檔案清單看不到 `.dev.vars` 時，在 `catalog/web` 用終端機打開它。Mac 執行 `open -e .dev.vars`，Windows 執行 `notepad .dev.vars`。
+
+**自己核對**　看著檔案逐項檢查：
+
+- [ ] `.dev.vars` 在 `catalog/web` 裡，和 `wrangler.jsonc` 放在一起，不在 `public` 裡
+- [ ] 檔名是 `.dev.vars`，後面沒有 `.txt`
+- [ ] 網址以 `https://script.google.com/` 開頭，以 `/exec` 結尾，沒有 `?action=list`
+- [ ] 等號前後沒有空格，網址沒有加引號
+- [ ] `.gitignore` 裡有 `.dev.vars*`
+
+**啟動網站驗證**
+
+1. 在 `catalog/web` 執行 `npm run dev`。原本已經在執行時，先按 Ctrl+C 停止。
+2. 在終端機找到這兩行，表示 Worker 讀到設定檔了。網址會顯示成 `(hidden)`，這是正常的：
+
+   ```text
+   Using secrets defined in .dev.vars
+   env.GAS_URL ("(hidden)")      Secret        local
+   ```
+
+3. 開啟 `http://localhost:8787/api/products`，應看到 `"ok":true` 和 6 筆商品。這一步才能確認網址正確，因為網址空白或貼錯時，上一步仍會顯示 `env.GAS_URL`。
+4. 開啟 `http://localhost:8787`，應看到 6 張商品卡片。
 
 | 看到的狀況 | 處理方法 |
 | --- | --- |
+| 終端機沒有出現 `env.GAS_URL` | 檢查 `.dev.vars` 的檔名和位置，再重新啟動 |
 | 請檢查 GAS_URL 與 Apps Script 部署 | 核對 `.dev.vars` 的網址，改完要重新啟動 |
 | 找不到路徑 | 核對網址是 `/api/products` |
 | `/api/products` 正常，網頁沒有卡片 | 請 AI 核對欄位名稱，或改用參考網頁 |
