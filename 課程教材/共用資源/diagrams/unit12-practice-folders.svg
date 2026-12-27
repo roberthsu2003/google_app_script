@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 476" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">課堂練習會用到的檔案</title>
+  <desc id="desc">三題選一題，都只查詢，不修改線上的東西。只有練習 C 會在 gas-course 新增網站盤點.md，練習 A 和 B 的結果留在對話裡。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">課堂練習會用到的檔案</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">三題選一題，只有練習 C 會新增檔案</text>
+  <rect x="48" y="122" width="560" height="238" rx="16" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="2"/>
+  <g transform="translate(68 139) scale(1.167)" fill="none" stroke="#22406B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="106" y="160" font-size="21" font-weight="700" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">gas-course</text>
+  <text x="588" y="160" font-size="18" fill="#506274" text-anchor="end" xml:space="preserve">最外層</text>
+  <rect x="62" y="182" width="532" height="38" rx="8" fill="#E9EEF6"/>
+  <g transform="translate(70.5 189.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
+  <text x="102" y="208" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">網站盤點.md</text>
+  <rect x="511.341" y="186" width="72.659" height="30" rx="15.0" fill="#22406B"/>
+  <text x="547.67" y="206.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">C 新增</text>
+  <text x="501.341" y="208" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">交接用的盤點表</text>
+  <g transform="translate(70.5 231.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
+  <text x="102" y="250" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">AGENTS.md</text>
+  <rect x="511.65" y="228" width="72.35" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="547.825" y="248.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">不用動</text>
+  <text x="501.65" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">AI 要遵守的規則</text>
+  <g transform="translate(70.5 273.5) scale(0.958)" fill="none" stroke="#B4560B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="102" y="292" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">unit12</text>
+  <rect x="511.65" y="270" width="72.35" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="547.825" y="290.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">不用動</text>
+  <text x="501.65" y="292" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">練習用的網站</text>
+  <g transform="translate(70.5 315.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="102" y="334" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">其他單元</text>
+  <rect x="511.65" y="312" width="72.35" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="547.825" y="332.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">不用動</text>
+  <text x="501.65" y="334" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">C 只看網站的名稱</text>
+  <rect x="632" y="122" width="520" height="288" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="656" y="157" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">要請 AI 查的資料</text>
+  <rect x="656" y="174" width="48" height="48" rx="12" fill="#9A6700"/>
+  <g transform="translate(666.08 184.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.6 2.2"/></g>
+  <text x="720" y="194" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">練習 A</text>
+  <text x="720" y="221" font-size="17" fill="#506274" xml:space="preserve">查執行記錄，結果留在對話裡</text>
+  <rect x="656" y="252" width="48" height="48" rx="12" fill="#6B3FB5"/>
+  <g transform="translate(666.08 262.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
+  <text x="720" y="272" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">練習 B</text>
+  <text x="720" y="299" font-size="17" fill="#506274" xml:space="preserve">查官方文件，結果留在對話裡</text>
+  <rect x="656" y="330" width="48" height="48" rx="12" fill="#B4560B"/>
+  <g transform="translate(666.08 340.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="720" y="350" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">練習 C</text>
+  <text x="720" y="377" font-size="17" fill="#506274" xml:space="preserve">查所有 Worker，確認後才存成檔案</text>
+  <g transform="translate(49 429) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <text x="82" y="448" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">盤點表只寫機密的名稱，不寫內容</text>
+</svg>

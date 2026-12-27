@@ -6,6 +6,10 @@
 
 練習用的網站上線了，這一章讓人工智慧（AI）工具連到你的 Cloudflare 帳號。先只給讀取權限，AI 就算誤會你的意思，也改不了線上的東西。
 
+這一章只修改 `gas-course` 最外層的 `AGENTS.md`，其他設定在 AI 工具和 Cloudflare，如下圖。
+
+![第 03 章完成後的資料夾：AGENTS.md 加上三條規則，unit12 不用修改，連線設定在 AI 工具，授權在 Cloudflare](../../共用資源/diagrams/unit12-connect-folders.svg)
+
 <a id="area-1"></a>
 
 ## 加入伺服器並登入
