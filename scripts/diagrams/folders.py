@@ -188,6 +188,27 @@ def catalog_folders():
 
 
 @fig
+def catalog_gas_folders():
+    d = D('catalog-gas-folders', 1200, 2000, '第 03 章完成後的 catalog 資料夾', '這一章建立 catalog/gas。安裝 clasp 時產生工具清單與套件，建立專案時下載專案設定，最後請 AI 寫 00-setup.gs 和 01-catalog-api.gs。catalog/web 在第 02 章已完成，這一章不修改。', '第 03 章完成後的 catalog 資料夾', '這一章建立 catalog/gas，右邊標示在哪一節產生，有底色的是請 AI 寫的程式')
+    a = folder(d, 48, 122, 612, 'catalog/gas', '用 clasp 上傳到 Google', 'gas', [
+        (0, 'doc', 'package.json', 'none', '工具清單', '安裝 clasp'),
+        (0, 'doc', '.gitignore', 'none', '不要上傳到 GitHub 的檔案', '安裝 clasp'),
+        (0, 'doc', 'package-lock.json', 'none', '自動產生，不用修改', '安裝 clasp'),
+        (0, 'folder', 'node_modules', 'none', '安裝好的套件', '安裝 clasp'),
+        (0, 'doc', '.clasp.json', 'gas', '連到哪個專案', '建立專案'),
+        (0, 'doc', 'appsscript.json', 'gas', '專案設定', '建立專案'),
+        (0, 'code', '程式碼.gs', 'none', '下載時附的檔案', '建立專案'),
+        (0, 'code', '00-setup.gs', 'gas', '在試算表放入 6 筆商品', '寫程式'),
+        (0, 'code', '01-catalog-api.gs', 'gas', '用網址回傳商品', '寫程式')], '寫程式')
+    b = folder(d, 684, 122, 468, 'catalog/web', '這一章不修改', 'cf', [
+        (0, 'folder', 'public', 'web', '型錄網頁', '第 02 章'),
+        (0, 'doc', 'wrangler.jsonc', 'cf', '部署設定', '第 02 章'),
+        (0, 'doc', 'package.json', 'none', '工具清單', '第 02 章')], '無')
+    b = outside(d, 684, b + 18, 468, [('sheet', 'sheet', '商品', '放在「單元07商品型錄」試算表'), ('key', 'mail', 'clasp-creds.json', '放在 gas-course 最外層，登入時使用')], '不在 catalog 裡')
+    return finish(d, max(a, b), '只有 .gs 和 appsscript.json 會上傳到 Google，其他檔案留在電腦', 'gas', 'code')
+
+
+@fig
 def design_folders():
     old = '單元 07'
     d = D('design-folders', 1200, 2000, '單元 07A 完成後的資料夾', '單元 07A 在 catalog/web 新增 DESIGN.md 和備份，並修改 public 的兩個網頁。Skill 放在 gas-course 的 .agents/skills，AGENTS.md 加上一條規則。每個檔案標示在哪一章新增或修改，第 01 章的檔案加上底色。', '單元 07A 完成後的資料夾', '右邊的數字是第幾章新增或修改，有底色的是第 01 章會完成的檔案')
