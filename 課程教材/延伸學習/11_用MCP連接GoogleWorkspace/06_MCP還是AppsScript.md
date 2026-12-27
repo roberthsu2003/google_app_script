@@ -71,7 +71,7 @@
    npx clasp pull
    ```
 
-   ✅ `unit11` 裡有 `package.json`、`.clasp.json`、`appsscript.json` 和 `程式碼.gs`（英文介面是 `Code.gs`）。出現 `Not logged in.` 或 `invalid_grant` 時，執行 `npx clasp login --creds ../clasp-creds.json` 重新登入。
+   ✅ `unit11` 裡有 `package.json`、`.clasp.json`、`appsscript.json` 和 `程式碼.gs`（英文介面是 `Code.gs`）。出現 `No credentials found.` 或 `invalid_grant` 時，執行 `npx clasp login --creds ../clasp-creds.json` 重新登入。
 
 4. 依下方「動手做」請 AI 在 `unit11` 寫程式。檢查函式名稱都以 `11` 結尾，再自行於 `unit11` 執行 `npx clasp push`，在編輯器執行 `previewReminders11` 並核對記錄。
 

@@ -75,6 +75,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
 | ☐ | 🆕 用未登入 GitHub 的瀏覽器下載 `unit02-01.zip` 和 `unit10-03.zip`，在 Windows 和 Mac 各解壓縮一次 | 按連結直接下載；解壓縮後得到同名資料夾；`unit10-03` 裡有 `src`、`public`、`migrations`、`test` |
+| ☐ | 🆕🔍 依 clasp 教學第 00 章做三個範例和弄壞練習 | 報價為 2070 元，`qr.png` 用手機掃得開。在 Windows 核對中文顯示，以及刪除 `node_modules` 後的錯誤訊息 |
 | ☐ | 依 clasp 教學第 01 章準備 `gas-course` | 「文件」裡有空的 `gas-course` |
 | ☐ | 🆕🔍 依 clasp 教學第 02 章，用課堂的每一種 AI 工具開啟 `gas-course`，依提示詞在 `unit01` 建立 `package.json` 並安裝 | 內容和教材相同；`npm ls --depth=0` 只有 `@google/clasp@3.4.1`；最外層沒有 `package.json`；執行指令前會詢問。Windows 另外確認內建終端機能執行 `npx` |
 | ☐ | 🔍 在課堂使用的 AI 工具設定「終端機指令需要確認」 | 記下各工具實際的設定名稱，上課時說明 |
@@ -86,6 +87,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 指令碼 ID 故意填錯，再執行 `npx clasp pull` | 顯示 `Invalid script ID` |
 | ☐ | 資料夾已經有檔案時，再貼一次準備資料夾的提示詞 | AI 停下來說明，不會覆蓋 |
 | ☐ | clasp 教學第 05 章：AI 新增 `sayHello.gs`，自己 `npx clasp push` | AI 只新增這個檔案，沒有自己 push；線上看得到 `sayHello.gs` |
+| ☐ | 🆕🔍 clasp 教學第 05 章：三個 `pull`、`push` 實驗 | 依序是電腦的修改被蓋掉、線上的修改被蓋掉、下次上傳時 `sayHello.gs` 才消失；復原後檔案都在 |
 | ☐ | 在線上編輯器改一行 → 本機 `npx clasp pull` | 改動下載成 `.gs`，沒有多出 `.js` |
 | ☐ | 🆕🔍 單元 02～09、11 各章「把規則加進 AGENTS.md」的提示詞 | 只在最後新增規則，沒有改到其他內容；開新對話提問，回答符合教材 |
 | ☐ | 單元 02：依 clasp 教學第 06 章建立 `unit02`，用第 01 章的提示詞請 AI 寫程式並 push | 線上看得到 AI 新增的檔案，加上原本的「程式碼」；沒有 `package.json` |

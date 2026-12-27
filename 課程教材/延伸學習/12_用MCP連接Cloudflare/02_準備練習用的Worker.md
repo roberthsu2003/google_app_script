@@ -123,6 +123,8 @@ node_modules/
    npm run dev
    ```
 
+   `dev` 是 `package.json` 的 `scripts` 裡取好的名字，實際執行的是 `wrangler dev`。沒有取名字的指令才用 `npx`。
+
 2. 看到 `Ready on` 後，用瀏覽器開啟旁邊的網址，在後面加上 `/api/rate?id=E001`，應看到報名率 80。
 3. 先猜：E003 沒有名額，改成 `/api/rate?id=E003` 後，瀏覽器和終端機各會顯示什麼？
 4. 開啟網址，核對結果：

@@ -26,7 +26,7 @@
 
 **clasp** 是 Google 提供的套件（Package），負責在電腦和 Apps Script 之間下載、上傳程式。套件是別人寫好、裝了就能用的工具。
 
-安裝前要先有 `package.json`，它是一個專案的**工具清單**。電腦看了它，才知道要安裝哪些工具。單元 01 的內容如下：
+安裝前要先有 `package.json`，也就是第 00 章用過的**工具清單**。單元 01 的內容如下，這次沒有 `scripts`，因為 clasp 的指令很短，直接用 `npx` 執行：
 
 ```json
 {
@@ -118,7 +118,16 @@
 
 ✅ **檢查**　游標前面的文字有 `unit01`。清單只有 `@google/clasp@3.4.1`，下一行顯示 `3.4.1`。
 
-> **clasp 的指令要在專案資料夾裡執行。** 在 `gas-course` 最外層執行時，會出現 `Need to install the following packages`，詢問要不要安裝另一個套件。輸入 `n` 取消，先切到 `unit01` 再試。
+**先猜，再試**　clasp 裝在 `unit01`。到外面一層的 `gas-course` 執行同一個指令，會看到版本號嗎？先猜，再輸入：
+
+```bash
+cd ..
+npx clasp --version
+```
+
+答案：看不到，會出現 `Need to install the following packages`，詢問要不要安裝另一個套件。因為 `gas-course` 沒有自己的工具清單，電腦找不到剛才裝的 clasp。**輸入 `n` 取消**，再執行 `cd unit01` 回來。
+
+所以 clasp 的指令都要在專案資料夾裡執行。以後看到這個訊息，就是位置不對。
 
 > **Windows 出現「因為這個系統上已停用指令碼執行」？** 你開啟的是 PowerShell。在內建終端機的「＋」旁邊改選 `Command Prompt`，或改用電腦的「命令提示字元」。
 

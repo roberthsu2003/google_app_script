@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">clasp pull 和 clasp push 會蓋掉什麼</title>
+  <desc id="desc">pull 把線上的檔案寫到電腦，同名檔案被線上版本蓋掉，只有電腦才有的檔案會留著。push 用電腦上的檔案換掉整個線上專案，只有線上才有的檔案會消失。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">pull 和 push 都會蓋掉檔案，範圍不同</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">假設兩邊的 A.gs 不同，電腦多了 B.gs，線上多了 C.gs</text>
+  <rect x="48" y="130" width="236" height="210" rx="16" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <g transform="translate(69 146) scale(1.083)" fill="none" stroke="#506274" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="106" y="166" font-size="18" font-weight="700" fill="#506274" xml:space="preserve">電腦</text>
+  <rect x="62" y="184" width="208" height="42" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="76" y="211" font-size="17" fill="#506274" xml:space="preserve">A.gs　電腦的版本</text>
+  <rect x="62" y="234" width="208" height="42" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="76" y="261" font-size="17" fill="#506274" xml:space="preserve">B.gs</text>
+  <rect x="304" y="130" width="236" height="210" rx="16" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <g transform="translate(325 146) scale(1.083)" fill="none" stroke="#22406B" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19a4.8 4.8 0 0 1-.6-9.6 6 6 0 0 1 11.5 1.3A4.2 4.2 0 0 1 17.5 19z"/></g>
+  <text x="362" y="166" font-size="18" font-weight="700" fill="#22406B" xml:space="preserve">線上</text>
+  <rect x="318" y="184" width="208" height="42" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="332" y="211" font-size="17" fill="#506274" xml:space="preserve">A.gs　線上的版本</text>
+  <rect x="318" y="234" width="208" height="42" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="332" y="261" font-size="17" fill="#506274" xml:space="preserve">C.gs</text>
+  <path d="M556 242 L884 242" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <text x="720" y="218" font-size="20" font-weight="700" fill="#1D5FBF" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">npx clasp pull</text>
+  <text x="720" y="276" font-size="18" fill="#506274" text-anchor="middle" xml:space="preserve">線上 → 電腦</text>
+  <rect x="900" y="130" width="236" height="210" rx="16" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <g transform="translate(921 146) scale(1.083)" fill="none" stroke="#506274" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="958" y="166" font-size="18" font-weight="700" fill="#506274" xml:space="preserve">電腦上變成</text>
+  <rect x="914" y="184" width="208" height="42" rx="8" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="928" y="211" font-size="17" font-weight="600" fill="#B3261E" xml:space="preserve">A.gs　線上的版本</text>
+  <rect x="914" y="234" width="208" height="42" rx="8" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="928" y="261" font-size="17" font-weight="600" fill="#1B7A43" xml:space="preserve">B.gs　還在</text>
+  <rect x="914" y="284" width="208" height="42" rx="8" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="928" y="311" font-size="17" font-weight="600" fill="#1B7A43" xml:space="preserve">C.gs　新增</text>
+  <rect x="48" y="386" width="236" height="210" rx="16" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <g transform="translate(69 402) scale(1.083)" fill="none" stroke="#506274" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="106" y="422" font-size="18" font-weight="700" fill="#506274" xml:space="preserve">電腦</text>
+  <rect x="62" y="440" width="208" height="42" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="76" y="467" font-size="17" fill="#506274" xml:space="preserve">A.gs　電腦的版本</text>
+  <rect x="62" y="490" width="208" height="42" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="76" y="517" font-size="17" fill="#506274" xml:space="preserve">B.gs</text>
+  <rect x="304" y="386" width="236" height="210" rx="16" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <g transform="translate(325 402) scale(1.083)" fill="none" stroke="#22406B" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19a4.8 4.8 0 0 1-.6-9.6 6 6 0 0 1 11.5 1.3A4.2 4.2 0 0 1 17.5 19z"/></g>
+  <text x="362" y="422" font-size="18" font-weight="700" fill="#22406B" xml:space="preserve">線上</text>
+  <rect x="318" y="440" width="208" height="42" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="332" y="467" font-size="17" fill="#506274" xml:space="preserve">A.gs　線上的版本</text>
+  <rect x="318" y="490" width="208" height="42" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="332" y="517" font-size="17" fill="#506274" xml:space="preserve">C.gs</text>
+  <path d="M556 498 L884 498" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <text x="720" y="474" font-size="20" font-weight="700" fill="#22406B" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">npx clasp push</text>
+  <text x="720" y="532" font-size="18" fill="#506274" text-anchor="middle" xml:space="preserve">電腦 → 線上</text>
+  <rect x="900" y="386" width="236" height="210" rx="16" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <g transform="translate(921 402) scale(1.083)" fill="none" stroke="#22406B" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19a4.8 4.8 0 0 1-.6-9.6 6 6 0 0 1 11.5 1.3A4.2 4.2 0 0 1 17.5 19z"/></g>
+  <text x="958" y="422" font-size="18" font-weight="700" fill="#22406B" xml:space="preserve">線上變成</text>
+  <rect x="914" y="440" width="208" height="42" rx="8" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="928" y="467" font-size="17" font-weight="600" fill="#B3261E" xml:space="preserve">A.gs　電腦的版本</text>
+  <rect x="914" y="490" width="208" height="42" rx="8" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="928" y="517" font-size="17" font-weight="600" fill="#1B7A43" xml:space="preserve">B.gs　新增</text>
+  <rect x="914" y="540" width="208" height="42" rx="8" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="928" y="567" font-size="17" font-weight="600" fill="#B3261E" xml:space="preserve">C.gs　消失了</text>
+  <g transform="translate(49 647) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="666" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">兩個指令都不會先詢問，執行前先想清楚哪一份是最新的</text>
+</svg>

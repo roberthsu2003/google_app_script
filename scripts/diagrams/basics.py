@@ -597,3 +597,37 @@ def clasp_client_setup():
     d.arrow([(952, 294), (952, 286)], c='sheet')
     d.card(752, 180, 400, 100, '你的 Apps Script', ['可以下載和上傳程式'], 'sheet', 'code')
     return d
+
+
+@fig
+def clasp_overwrite():
+    d = D('clasp-overwrite', 1200, 700, 'clasp pull 和 clasp push 會蓋掉什麼', 'pull 把線上的檔案寫到電腦，同名檔案被線上版本蓋掉，只有電腦才有的檔案會留著。push 用電腦上的檔案換掉整個線上專案，只有線上才有的檔案會消失。', 'pull 和 push 都會蓋掉檔案，範圍不同', '假設兩邊的 A.gs 不同，電腦多了 B.gs，線上多了 C.gs')
+    def files(x, y, title, c, rows):
+        d.panel(x, y, 236, 210, title, c, 'folder' if c == 'none' else 'cloud', 18)
+        for i, (s, k) in enumerate(rows):
+            d.r(x + 14, y + 54 + i * 50, 208, 42, 8, C[k][1] if k != 'none' else '#FFFFFF', C[k][2])
+            d.t(x + 28, y + 81 + i * 50, s, 17, 600 if k != 'none' else 400, C[k][0])
+    for j, (cmd, note, end, c, rows) in enumerate([
+        ('npx clasp pull', '線上 → 電腦', '電腦上變成', 'web', [('A.gs　線上的版本', 'bad'), ('B.gs　還在', 'sheet'), ('C.gs　新增', 'sheet')]),
+        ('npx clasp push', '電腦 → 線上', '線上變成', 'gas', [('A.gs　電腦的版本', 'bad'), ('B.gs　新增', 'sheet'), ('C.gs　消失了', 'bad')])]):
+        y = 130 + j * 256
+        files(48, y, '電腦', 'none', [('A.gs　電腦的版本', 'none'), ('B.gs', 'none')]); files(304, y, '線上', 'gas', [('A.gs　線上的版本', 'none'), ('C.gs', 'none')])
+        d.arrow([(556, y + 112), (884, y + 112)], c=c); d.t(720, y + 88, cmd, 20, 700, C[c][0], 'middle', mono=True); d.t(720, y + 146, note, 18, fill=MUTE, a='middle')
+        files(900, y, end, 'none' if j == 0 else 'gas', rows)
+    d.note(48, 666, '兩個指令都不會先詢問，執行前先想清楚哪一份是最新的', 'bad', 'bell')
+    return d
+
+
+@fig
+def node_commands():
+    d = D('node-commands', 1200, 640, 'package.json 與三個指令的關係', 'devDependencies 列出要安裝的工具，npm install 照它安裝到 node_modules。scripts 是取好名字的指令，用 npm run 執行。npx 直接使用裝好的工具。npm run qr 和 npx qrcode 做同一件事。', '三個指令，都和 package.json 有關', 'npm install 裝工具，npm run 用名字執行，npx 直接使用工具')
+    d.code(48, 130, 500, [
+        '{', '  "scripts": {', ('    "qr": "qrcode -o qr.png …"', '#8AB4F8'), '  },', '',
+        '  "devDependencies": {', ('    "qrcode": "1.5.4"', '#81C995'), '  }', '}'], 'package.json', 18, 38)
+    d.card(720, 130, 432, 118, 'npm run qr', ['用名字執行，看 scripts'], 'web', 'play')
+    d.card(720, 274, 432, 118, 'npx qrcode -o qr.png …', ['直接使用工具，不看 scripts'], 'gas', 'code')
+    d.card(720, 418, 432, 118, 'npm install', ['照清單安裝到 node_modules'], 'sheet', 'folder')
+    d.arrow([(556, 266), (634, 266), (634, 189), (704, 189)], c='web')
+    d.arrow([(556, 418), (634, 418), (634, 477), (704, 477)], c='sheet')
+    d.note(48, 596, 'npm run qr 和 npx qrcode … 做同一件事，差別只在有沒有取名字', 'web', 'check')
+    return d

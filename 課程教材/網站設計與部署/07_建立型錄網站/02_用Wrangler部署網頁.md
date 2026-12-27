@@ -69,7 +69,7 @@ Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫�
 | 內容 | 用途 |
 | --- | --- |
 | `"//"` | 寫給人看的註解，npm 不會執行。`.json` 檔不能用一般的 `//` 註解，所以寫成一個欄位 |
-| `scripts` | 幫長指令取簡短的名字，例如 `npm run dev` |
+| `scripts` | 幫長指令取簡短的名字，例如 `npm run dev`，實際執行的是 `wrangler dev`。沒有取名字的指令才用 `npx` |
 | `devDependencies` | 要安裝的套件和版本。這裡只有 `wrangler`，大家用同一個版本，結果才會相同 |
 
 1. 用 AI 工具開啟 `gas-course`，貼上下方提示詞並送出。
