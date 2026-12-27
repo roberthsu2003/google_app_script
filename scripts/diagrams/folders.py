@@ -557,6 +557,107 @@ def repair_folders():
     return finish(d, max(a, b), PRACTICE)
 
 
+def repair_gas(ch, tags=None):
+    """repair/gas 做到第 ch 章時的程式，tags 為 {檔名: (用途, 標籤)}，其他標示建立的章節。"""
+    rows = [('01-gemini.gs', 'ai', '和 Gemini 連線', 6), ('01-line.gs', 'line', '傳送 LINE 訊息', 2), ('02-memory.gs', 'ai', '記住前面的對話', 6),
+            ('02-webhook.gs', 'line', '接收 LINE 訊息', 2), ('05-chat-log.gs', 'ai', '留下對話紀錄', 6), ('06-users.gs', 'line', '記錄使用者', 2),
+            ('10-setup.gs', 'gas', '選單與範例資料', 2), ('11-repair-service.gs', 'gas', '報修的規則', 2), ('12-api.gs', 'gas', '網頁和 LINE 的入口', 3),
+            ('13-notify.gs', 'gas', '寄確認信與通知', 2), ('14-ai-classify.gs', 'ai', '用 AI 分類報修', 6), ('15-bot-commands.gs', 'gas', '看懂同事的指令', 2),
+            ('16-knowledge.gs', 'gas', '客服的知識庫', 2), ('17-ai-chat.gs', 'ai', '請 AI 擬稿', 6)]
+    return [(0, 'code', f, c, *(tags or {}).get(f, (m, '新增' if n == ch else f'第 0{n} 章'))) for f, c, m, n in rows if n <= ch]
+
+
+def repair_web(ch, tags=None):
+    """repair/web 做到第 ch 章時的檔案，用法和 repair_gas 相同。"""
+    rows = [(0, 'folder', 'public', 'web', '任何人都看得到', 3), (1, 'browser', 'index.html', 'web', '報修網頁', 3), (1, 'browser', 'admin.html', 'web', '總務的管理頁', 4),
+            (0, 'folder', 'src', 'cf', '在 Cloudflare 執行', 3), (1, 'code', 'index.js', 'cf', 'Worker 程式', 3),
+            (0, 'folder', 'migrations', 'cf', '資料庫的設計', 4), (1, 'db', '0001_daily_stats.sql', 'cf', '每日統計', 4),
+            (0, 'folder', 'test', 'sheet', '在自己的電腦執行', 3), (1, 'check', 'worker.test.js', 'sheet', '檢查 Worker', 3),
+            (0, 'doc', 'wrangler.jsonc', 'cf', '名稱與部署設定', 3), (0, 'doc', 'package.json', 'none', '工具清單與指令', 3),
+            (0, 'doc', 'package-lock.json', 'none', '自動產生', 3), (0, 'folder', 'node_modules', 'none', '安裝好的套件', 3),
+            (0, 'doc', '.gitignore', 'none', '不要上傳的檔案', 3), (0, 'lock', '.dev.vars', 'bad', '網址與密碼', 3)]
+    return [(dep, ic, f, c, *(tags or {}).get(f, (m, '新增' if n == ch else f'第 0{n} 章'))) for dep, ic, f, c, m, n in rows if n <= ch]
+
+
+TOOLS_HIDDEN = '用 clasp 準備專案時產生的檔案和第 02 章相同，沒有畫在圖裡'
+
+
+@fig
+def repair_web_folders():
+    title, now = '第 03 章完成後的 repair 資料夾', '新增'
+    d = D('repair-web-folders', 1200, 2000, title, '這一章在 repair/gas 新增 12-api.gs，並新增整個 repair/web 資料夾，有報修網頁、Worker 程式、測試與設定檔。網址與密碼放在 .dev.vars，只留在自己的電腦。', title, '有底色的是這一章新增的檔案，其他檔案不用動')
+    a = folder(d, 48, 122, 560, 'repair/web', '用 Wrangler 執行', 'cf', repair_web(3), now)
+    a = outside(d, 48, a + 18, 560, [('browser', 'web', '先在自己的電腦測試', '第 04 章才部署到 Cloudflare')], '還沒放到網路上')
+    b = folder(d, 632, 122, 520, 'repair/gas', '用 clasp 上傳到 Google', 'gas', repair_gas(3), now)
+    return finish(d, max(a, b), '.dev.vars 裡是密碼，不要貼給 AI，也不要上傳到 GitHub', 'bad', 'lock')
+
+
+@fig
+def repair_admin_folders():
+    title, now = '第 04 章完成後的 repair 資料夾', ('新增', '修改')
+    d = D('repair-admin-folders', 1200, 2000, title, '這一章在 repair/web 新增管理頁與每日統計的資料表設計，修改 Worker、測試與 wrangler.jsonc。repair/gas 只修改 13-notify.gs。最後把網站部署到 Cloudflare。', title, '有底色的是這一章新增或修改的檔案，其他檔案不用動')
+    a = folder(d, 48, 122, 560, 'repair/web', '用 Wrangler 部署', 'cf', repair_web(4, {
+        'index.js': ('加上密碼與統計', '修改'), 'worker.test.js': ('多檢查密碼與統計', '修改'), 'wrangler.jsonc': ('填入資料庫編號', '修改')}), now)
+    b = folder(d, 632, 122, 520, 'repair/gas', '用 clasp 上傳到 Google', 'gas', repair_gas(4, {'13-notify.gs': ('從選單更新狀態', '修改')}), now)
+    b = outside(d, 632, b + 18, 520, [('db', 'cf', '每日統計', '放在 D1，本機和線上各有一份'), ('key', 'cf', '線上的三個機密', '用 wrangler secret put 設定')], '線上的 Cloudflare')
+    return finish(d, max(a, b), '.dev.vars 不會上傳，線上的機密要另外設定', 'bad', 'lock')
+
+
+@fig
+def repair_line_folders():
+    title, now = '第 05 章完成後的 repair 資料夾', '修改'
+    d = D('repair-line-folders', 1200, 2000, title, '這一章不新增檔案。repair/web 修改 Worker 與測試，核對 LINE 的簽章再轉送。repair/gas 修改 10-setup.gs，加上 LINE 的設定與檢查。機密存在 Cloudflare 和指令碼屬性。', title, '這一章不新增檔案，只修改有底色的三個檔案')
+    a = folder(d, 48, 122, 560, 'repair/web', '用 Wrangler 部署', 'cf', repair_web(5, {
+        'index.js': ('加上 LINE 的入口', '修改'), 'worker.test.js': ('多檢查 LINE 的簽章', '修改')}), now)
+    b = folder(d, 632, 122, 520, 'repair/gas', '用 clasp 上傳到 Google', 'gas', repair_gas(5, {'10-setup.gs': ('加上 LINE 的設定', '修改')}), now)
+    b = outside(d, 632, b + 18, 520, [('key', 'cf', '存在 Cloudflare 的兩個機密', 'LINE_CHANNEL_SECRET、LINE_RELAY_TOKEN'), ('key', 'gas', '存在指令碼屬性', 'LINE_TOKEN、LINE_RELAY_TOKEN')])
+    return finish(d, max(a, b), '機密等同密碼，不要寫進程式，也不要貼給 AI', 'bad', 'lock')
+
+
+@fig
+def repair_ai_folders():
+    title, now = '第 06 章完成後的 repair 資料夾', ('新增', '修改')
+    d = D('repair-ai-folders', 1200, 2000, title, '這一章在 repair/gas 新增五個和 AI 有關的程式，並修改 15-bot-commands.gs 與 16-knowledge.gs。repair/web 不修改。分類結果寫在報修工作表，AI 的草稿寫在對話紀錄。', title, '這一章只改 repair/gas，有底色的是新增或修改的檔案')
+    a = folder(d, 48, 122, 612, 'repair/gas', '用 clasp 上傳到 Google', 'gas', repair_gas(6, {
+        '15-bot-commands.gs': ('把問題交給 AI', '修改'), '16-knowledge.gs': ('讀取知識庫的內容', '修改')}), now)
+    b = outside(d, 684, 122, 468, [
+        ('sheet', 'sheet', '報修', 'AI 填寫最右邊的三欄'), ('sheet', 'sheet', '知識庫', 'AI 只能根據這裡的內容回答'),
+        ('sheet', 'sheet', '對話紀錄', '核對草稿，填寫「真人回覆」')], '「單元10設備報修」試算表')
+    b = outside(d, 684, b + 18, 468, [('key', 'mail', 'Gemini 金鑰', '存在指令碼屬性，不寫進程式')])
+    b = folder(d, 684, b + 18, 468, 'repair/web', '不用修改', 'cf', [(0, 'folder', 'src', 'cf', '網頁和 LINE 的入口', '第 03 章')], now)
+    return finish(d, max(a, b), TOOLS_HIDDEN)
+
+
+@fig
+def repair_remind_folders():
+    title, now = '第 07 章完成後的 repair 資料夾', ('新增', '修改')
+    d = D('repair-remind-folders', 1200, 2000, title, '這一章修改 repair/gas 的 13-notify.gs，加上逾期提醒與每日彙整，再新增練習用的 44-preview.gs。每天早上由兩個觸發器執行，repair/web 不修改。', title, '有底色的是這一章新增或修改的檔案，其他檔案不用動')
+    a = folder(d, 48, 122, 612, 'repair/gas', '用 clasp 上傳到 Google', 'gas', repair_gas(7, {'13-notify.gs': ('加上逾期提醒與彙整', '修改')}) + [
+        (0, 'code', '44-preview.gs', 'gas', '預演逾期名單', '新增')], now)
+    b = outside(d, 684, 122, 468, [('clock', 'mail', 'dailySummary', '每天 8 點多，寄出未結案清單'), ('clock', 'mail', 'remindOverdue', '每天 9 點多，提醒逾期的報修')], '每天自動執行的觸發器')
+    b = outside(d, 684, b + 18, 468, [('sheet', 'sheet', '報修', '寄出後在「已提醒」填上日期')], '「單元10設備報修」試算表')
+    b = folder(d, 684, b + 18, 468, 'repair/web', '不用修改', 'cf', [(0, 'folder', 'src', 'cf', '網頁和 LINE 的入口', '第 03 章')], now)
+    return finish(d, max(a, b), '44-preview.gs 只用來練習，測試完可以刪除')
+
+
+@fig
+def repair_practice_folders():
+    title, now = '課堂練習會用到的檔案', ('A', 'B', 'C', '三題')
+    d = D('repair-practice-folders', 1200, 2000, title, '三題選一題，每題在 repair/gas 新增一個檔案。使用參考程式時，三題都要加入共用的 40-practice-common.gs。練習 A 新增保管人工作表，A 和 B 在報修工作表最右邊各多一欄，練習 C 不改試算表。', title, '三題選一題，只看標示那一題的檔案')
+    a = folder(d, 48, 122, 612, 'repair/gas', '用 clasp 上傳到 Google', 'gas', [
+        (0, 'code', '40-practice-common.gs', 'gas', '參考程式的工具', '三題共用'),
+        (0, 'code', '41-keeper.gs', 'mail', '通知設備的保管人', 'A 新增'),
+        (0, 'code', '42-record.gs', 'mail', '寄出維修紀錄', 'B 新增'),
+        (0, 'code', '43-weekly.gs', 'ai', '寄出主管週報', 'C 新增'),
+        (0, 'code', '01-gemini.gs', 'ai', '替週報寫摘要', 'C 使用'),
+        (0, 'code', '其他 .gs 檔', 'none', '報修系統的程式', '不用動')], now)
+    b = outside(d, 684, 122, 468, [
+        ('sheet', 'sheet', '練習 A', '多「保管人」，報修多「已通知保管人」'),
+        ('sheet', 'sheet', '練習 B', '報修多一欄「紀錄寄出時間」'),
+        ('sheet', 'sheet', '練習 C', '只讀取報修，不改試算表')], '試算表的變化')
+    return finish(d, max(a, b), '圖中是參考程式的檔名，自己寫的檔案可以取別的名字')
+
+
 @fig
 def unit11_folders():
     d = new('unit11-folders', 'unit11', '06', 'unit11 有兩個請 AI 寫的程式，以及用 clasp 準備專案時產生的設定檔。程式放在「單元11 程式練習」，讀取另一份「單元11 MCP 練習」的資料。')

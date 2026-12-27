@@ -8,6 +8,10 @@
 
 沒有 LINE 測試帳號時，可以用「模擬測試 → 自己輸入訊息」完成大部分的練習。
 
+這一章不新增檔案，只修改下圖有底色的三個檔案。
+
+![第 05 章完成後的資料夾：修改 index.js、worker.test.js 與 10-setup.gs，機密存在 Cloudflare 和指令碼屬性](../../共用資源/diagrams/repair-line-folders.svg)
+
 <a id="area-code"></a>
 
 ## 請 AI 加上 LINE 入口
