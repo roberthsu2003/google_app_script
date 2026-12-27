@@ -15,7 +15,7 @@ def folder(d, x, y, w, label, sub, c, rows, now, hc=None, rh=42):
     for i, (dep, ic, s, k, m, ch) in enumerate(rows):
         yy = y + 86 + i * rh; on = ch.startswith(now)
         if on: d.r(tx - 10, yy - 7 - (rh - 4) / 2, tw + 20, rh - 4, 8, C[hc][1], None)
-        if dep: d.raw(f'<path d="M{tx + 10} {last[dep - 1] + 8}V{yy - 7}h16" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>')
+        if dep: d.raw(f'<path d="M{tx + dep * 32 - 22} {last[dep - 1] + 8}V{yy - 7}h16" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>')
         last[dep] = yy
         d.icon(ic, tx + dep * 32 + 10, yy - 7, 23, C[k][0], 1.9)
         d.t(tx + dep * 32 + 30, yy, s, 18, 700 if ic == 'folder' else 400, mono=True)
@@ -24,10 +24,10 @@ def folder(d, x, y, w, label, sub, c, rows, now, hc=None, rh=42):
     return y + h
 
 
-def outside(d, x, y, w, items):
-    """不在資料夾裡的資料，items 為 (圖示, 顏色, 名稱, 放在哪裡)。"""
+def outside(d, x, y, w, items, title='不在這個資料夾裡'):
+    """資料夾下方的補充，items 為 (圖示, 顏色, 名稱, 放在哪裡)。"""
     h = 54 + 78 * len(items)
-    d.r(x, y, w, h, 16, C['sheet'][1], C['sheet'][2]); d.t(x + 24, y + 35, '不在這個資料夾裡', 20, 700, C['sheet'][0])
+    d.r(x, y, w, h, 16, C['sheet'][1], C['sheet'][2]); d.t(x + 24, y + 35, title, 20, 700, C['sheet'][0])
     for i, (ic, c, a, b) in enumerate(items):
         yy = y + 52 + i * 78; d.tile(ic, x + 24, yy, c); d.t(x + 88, yy + 20, a, 19, 700); d.t(x + 88, yy + 47, b, 17, fill=MUTE, box=(x, x + w - 8))
     return y + h
@@ -146,6 +146,30 @@ def catalog_folders():
         *tools('03'), (0, 'doc', '.gitignore', 'none', '不要上傳的檔案', '03')], '02')
     b = outside(d, 684, b + 18, 468, [('sheet', 'sheet', '商品', '放在 Google 試算表，第 03 章建立'), ('db', 'cf', '詢價單', '放在 Cloudflare 的 D1，第 05 章加入')])
     return finish(d, max(a, b), '金鑰、密碼和客戶名單都不能放進 public', 'bad', 'lock')
+
+
+@fig
+def design_folders():
+    old = '單元 07'
+    d = D('design-folders', 1200, 2000, '單元 07A 完成後的資料夾', '單元 07A 在 catalog/web 新增 DESIGN.md 和備份，並修改 public 的兩個網頁。Skill 放在 gas-course 的 .agents/skills，AGENTS.md 加上一條規則。每個檔案標示在哪一章新增或修改，第 01 章的檔案加上底色。', '單元 07A 完成後的資料夾', '右邊的數字是第幾章新增或修改，有底色的是第 01 章會完成的檔案')
+    a = folder(d, 48, 122, 560, 'catalog/web', '網頁與設計規範', 'cf', [
+        (0, 'folder', 'public', 'web', '任何人都看得到', old),
+        (1, 'browser', 'index.html', 'web', '型錄的外觀與列印', '04、06 修改'),
+        (1, 'browser', 'admin.html', 'web', '查詢頁的外觀', '06 修改'),
+        (0, 'doc', 'DESIGN.md', 'mail', '網站的設計規範', '02 新增'),
+        (0, 'folder', 'backup', 'none', '改版前的備份', '01 新增'),
+        (1, 'browser', 'index.before.html', 'none', '型錄的備份', '01 新增'),
+        (1, 'browser', 'admin.before.html', 'none', '查詢頁的備份', '06 新增')], '01')
+    b = folder(d, 632, 122, 520, 'gas-course', '給 AI 看的規則', 'ai', [
+        (0, 'doc', 'AGENTS.md', 'gas', '加上一條規則', '03 修改'),
+        (0, 'folder', '.agents', 'ai', 'AI 工具的資料夾', '03 新增'),
+        (1, 'folder', 'skills', 'ai', '放所有的 Skill', '03 新增'),
+        (2, 'folder', 'catalog-web-design', 'ai', '修改網頁', '03 新增'),
+        (3, 'spark', 'SKILL.md', 'ai', '步驟與限制', '03 新增'),
+        (2, 'folder', 'design_md', 'ai', '產生規範，可不裝', '03 新增')], '01')
+    a = b = max(a, b)
+    a = outside(d, 48, a + 18, 1104, [('lock', 'none', 'Worker、資料庫、Apps Script 與試算表', 'catalog/web 的其他檔案和 catalog/gas 都保持原樣')], '這個單元不會修改')
+    return finish(d, a, '備份放在 backup，不要放進 public，否則任何人都能下載', 'bad', 'lock')
 
 
 @fig
