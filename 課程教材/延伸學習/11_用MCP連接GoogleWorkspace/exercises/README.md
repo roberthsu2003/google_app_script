@@ -68,7 +68,7 @@
 > ⚠️ 只在練習試算表中進行。開始前先確認 Gmail 工具清單沒有 `send_message`。練習結束後把姓名改回「測試乙」，並刪除所有練習草稿。
 
 **C5. 從對話到程式**
-選一件你在 C2 或 C3 用 MCP 完成的工作，用 [提示詞 03](../prompts/03-mcp-to-gas.md) 改寫成 Apps Script，放在第 06 章的 `unit11` 專案執行，比較兩者的結果是否一致。
+選一件你在 C2 或 C3 用 MCP 完成的工作，用 [提示詞 03](../prompts/03-mcp-to-gas.md) 改寫成 Apps Script，放在第 06 章的 `unit11` 專案執行。提示詞裡的檔名要換成新的，例如 `03-event-stats.gs`，避免蓋掉 `02-draft-reminders.gs`。最後比較兩者的結果是否一致。
 
 ## D. 應用
 

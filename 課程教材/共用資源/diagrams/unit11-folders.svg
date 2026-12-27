@@ -81,5 +81,5 @@
   <text x="720" y="480" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">提醒信草稿</text>
   <text x="720" y="507" font-size="17" fill="#506274" xml:space="preserve">放在 Gmail 草稿匣，不會寄出</text>
   <g transform="translate(49 559) scale(1.000)" fill="none" stroke="#9A6700" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
-  <text x="82" y="578" font-size="19" font-weight="600" fill="#9A6700" xml:space="preserve">AI 取的程式檔名可能不同，函式名稱都要以 11 結尾</text>
+  <text x="82" y="578" font-size="19" font-weight="600" fill="#9A6700" xml:space="preserve">課堂練習和「換你試試」新增的檔案，沒有畫在圖裡</text>
 </svg>

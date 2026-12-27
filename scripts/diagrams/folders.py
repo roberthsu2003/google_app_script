@@ -276,4 +276,4 @@ def unit11_folders():
         *tools('06')], '06')
     b = folder(d, 632, 122, 520, 'gas-course', '最外層', 'none', [(0, 'doc', 'AGENTS.md', 'gas', '加上兩條規則', '04 修改')], '06')
     b = outside(d, 632, b + 18, 520, [('code', 'gas', '單元11 程式練習', '空白試算表，只用來放 unit11 的程式'), ('sheet', 'sheet', '單元11 MCP 練習', '活動與報名資料，第 03 章建立'), ('mail', 'mail', '提醒信草稿', '放在 Gmail 草稿匣，不會寄出')])
-    return finish(d, max(a, b), 'AI 取的程式檔名可能不同，函式名稱都要以 11 結尾')
+    return finish(d, max(a, b), PRACTICE)

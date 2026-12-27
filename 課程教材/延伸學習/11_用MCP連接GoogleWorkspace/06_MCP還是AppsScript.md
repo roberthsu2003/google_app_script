@@ -28,7 +28,7 @@
 | 單元11 程式練習 | 新建的空白試算表，只用來放 `unit11` 的程式 |
 | 單元11 MCP 練習 | 第 03 章建立，提供活動與報名資料 |
 
-這一章完成後，`unit11` 會長成下圖的樣子。現在不用自己建立這些檔案，下面的步驟會依序加入。提示詞沒有指定程式的檔名，圖中用的是參考程式的名稱。
+這一章完成後，`unit11` 會長成下圖的樣子。現在不用自己建立這些檔案，下面的步驟會依序加入。
 
 ![unit11 完成後的資料夾：兩個請 AI 寫的程式與準備專案時產生的設定檔，活動與報名資料放在另一份試算表](../../共用資源/diagrams/unit11-folders.svg)
 
@@ -114,7 +114,7 @@
 
    ```text
    剛才的做法我看懂了，請幫我寫成真的程式。
-   請在 unit11 資料夾新增一個檔案，
+   請在 unit11 新增檔案 01-preview-reminders.gs，
    裡面寫 previewReminders11()。
 
    - 在函式裡放兩筆假的報名資料，
@@ -134,7 +134,7 @@
 <details>
 <summary>參考程式：previewReminders11</summary>
 
-先刪除 AI 產生的同名函式，再貼到新檔案。
+先刪除 AI 產生的同名函式，再貼到 `01-preview-reminders.gs`。
 
 ```javascript
 function previewReminders11() {
@@ -164,7 +164,7 @@ function previewReminders11() {
 這次讀取「單元11 MCP 練習」，替明天的活動建立草稿。
 
 1. 在練習試算表把 E001 的日期 `C2` 改成 `=TODAY()+1`，讓它變成明天的活動。
-2. 開啟[提示詞 03](./prompts/03-mcp-to-gas.md)，用其中的第 2 段請 AI 在 `unit11` 寫程式。做不出來時，對照本章檔案的 [`02-draft-reminders.gs`](./code/02-draft-reminders.gs)。
+2. 開啟[提示詞 03](./prompts/03-mcp-to-gas.md)，用其中的第 2 段請 AI 寫出 `02-draft-reminders.gs`。做不出來時，對照本章檔案的 [`02-draft-reminders.gs`](./code/02-draft-reminders.gs)。
 3. 開啟程式，找到 `savePracticeSpreadsheetId11`，把「在這裡貼上練習試算表網址」換成練習試算表的網址。
 4. 在 `unit11` 執行 `npx clasp push`，重新整理編輯器。
 5. 依下表由上往下執行。第一次會要求授權存取試算表與 Gmail，確認是自己的專案再同意。
