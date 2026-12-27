@@ -8,6 +8,10 @@
 
 網頁和商品 API 都做好了，這一章把兩邊接起來。中間由 **Worker** 負責傳遞，它是在 Cloudflare 上執行的程式。
 
+這一章完成後，`catalog` 會長成下圖的樣子。現在不用自己建立這些檔案，照著每一節做就會完成有底色的部分。
+
+![第 04 章完成後的資料夾：catalog/web 新增 src/index.js 和 .dev.vars，修改 index.html 和 wrangler.jsonc，舊網頁備份在 catalog](../../共用資源/diagrams/catalog-worker-folders.svg)
+
 <a id="area-1"></a>
 
 ## Worker 負責什麼

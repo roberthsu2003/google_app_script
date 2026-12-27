@@ -6,7 +6,7 @@ def fig(f): ALL.append(f); return f
 
 
 def folder(d, x, y, w, label, sub, c, rows, now, hc=None, rh=42, icon='folder'):
-    """資料夾面板，回傳底部座標。rows 為 (層級, 圖示, 檔名, 顏色, 用途, 章)，章是 now 時加底色。"""
+    """資料夾面板，回傳底部座標。rows 為 (層級, 圖示, 檔名, 顏色, 用途, 章)，章以 now 開頭時加底色，now 可以是多個文字的 tuple。"""
     hc = hc or c
     h = 70 + rh * len(rows)
     d.r(x, y, w, h, 16, '#FFFFFF', C[c][2], 2); d.icon(icon, x + 34, y + 31, 28, C[c][0], 2)
@@ -208,6 +208,28 @@ def catalog_gas_folders():
         (0, 'doc', 'package.json', 'none', '工具清單', '第 02 章')], '無')
     b = outside(d, 684, b + 18, 468, [('sheet', 'sheet', '商品', '放在「單元07商品型錄」試算表')], '不在 catalog 裡')
     return finish(d, max(a, b), 'clasp-creds.json 是你的識別證，不要上傳或分享', 'bad', 'lock')
+
+
+@fig
+def catalog_worker_folders():
+    old = '第 02 章'
+    d = D('catalog-worker-folders', 1200, 2000, '第 04 章完成後的 catalog 資料夾', '這一章在 catalog/web 新增 Worker 程式 src/index.js 和存放網址的 .dev.vars，並修改 index.html 與 wrangler.jsonc。修改前先把舊網頁備份成 catalog/index-static.html。catalog/gas 不修改。', '第 04 章完成後的 catalog 資料夾', '有底色的是這一章新增或修改的檔案，其他檔案不用動')
+    a = folder(d, 48, 122, 612, 'catalog/web', '用 Wrangler 部署到 Cloudflare', 'cf', [
+        (0, 'folder', 'public', 'web', '任何人都看得到', old),
+        (1, 'browser', 'index.html', 'web', '改成讀取最新的商品', '修改'),
+        (0, 'folder', 'src', 'cf', '在 Cloudflare 執行', '新增'),
+        (1, 'code', 'index.js', 'cf', 'Worker 程式', '新增'),
+        (0, 'doc', 'wrangler.jsonc', 'cf', '加上 Worker 的位置', '修改'),
+        (0, 'lock', '.dev.vars', 'bad', '商品網址，只留在電腦', '新增'),
+        (0, 'doc', 'package.json', 'none', '工具清單與指令', old),
+        (0, 'doc', 'package-lock.json', 'none', '自動產生，不用修改', old),
+        (0, 'folder', 'node_modules', 'none', '安裝好的套件', old),
+        (0, 'doc', '.gitignore', 'none', '不要上傳到 GitHub 的檔案', old)], ('新增', '修改'))
+    b = folder(d, 684, 122, 468, 'catalog', '最外層', 'none', [
+        (0, 'browser', 'index-static.html', 'web', '舊網頁的備份', '新增'),
+        (0, 'folder', 'gas', 'gas', '這一章不修改', '第 03 章')], ('新增', '修改'), 'cf')
+    b = outside(d, 684, b + 18, 468, [('sheet', 'sheet', '商品', '放在「單元07商品型錄」試算表')], '不在 catalog 裡')
+    return finish(d, max(a, b), '.dev.vars 不要放進 public，也不要上傳到 GitHub', 'bad', 'lock')
 
 
 @fig

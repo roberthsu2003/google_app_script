@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 678" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">第 04 章完成後的 catalog 資料夾</title>
+  <desc id="desc">這一章在 catalog/web 新增 Worker 程式 src/index.js 和存放網址的 .dev.vars，並修改 index.html 與 wrangler.jsonc。修改前先把舊網頁備份成 catalog/index-static.html。catalog/gas 不修改。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">第 04 章完成後的 catalog 資料夾</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">有底色的是這一章新增或修改的檔案，其他檔案不用動</text>
+  <rect x="48" y="122" width="612" height="490" rx="16" fill="#FFFFFF" stroke="#EBB98A" stroke-width="2"/>
+  <g transform="translate(68 139) scale(1.167)" fill="none" stroke="#B4560B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="106" y="160" font-size="21" font-weight="700" fill="#B4560B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">catalog/web</text>
+  <text x="640" y="160" font-size="18" fill="#506274" text-anchor="end" xml:space="preserve">用 Wrangler 部署到 Cloudflare</text>
+  <g transform="translate(70.5 189.5) scale(0.958)" fill="none" stroke="#1D5FBF" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="102" y="208" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">public</text>
+  <rect x="551.754" y="186" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="593.877" y="206.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
+  <text x="541.754" y="208" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">任何人都看得到</text>
+  <rect x="62" y="224" width="584" height="38" rx="8" fill="#FDF0E3"/>
+  <path d="M82 216V243h16" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
+  <g transform="translate(102.5 231.5) scale(0.958)" fill="none" stroke="#1D5FBF" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
+  <text x="134" y="250" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">index.html</text>
+  <rect x="579.1" y="228" width="56.9" height="30" rx="15.0" fill="#B4560B"/>
+  <text x="607.55" y="248.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">修改</text>
+  <text x="569.1" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">改成讀取最新的商品</text>
+  <rect x="62" y="266" width="584" height="38" rx="8" fill="#FDF0E3"/>
+  <g transform="translate(70.5 273.5) scale(0.958)" fill="none" stroke="#B4560B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="102" y="292" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">src</text>
+  <rect x="579.1" y="270" width="56.9" height="30" rx="15.0" fill="#B4560B"/>
+  <text x="607.55" y="290.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">新增</text>
+  <text x="569.1" y="292" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">在 Cloudflare 執行</text>
+  <rect x="62" y="308" width="584" height="38" rx="8" fill="#FDF0E3"/>
+  <path d="M82 300V327h16" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
+  <g transform="translate(102.5 315.5) scale(0.958)" fill="none" stroke="#B4560B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="134" y="334" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">index.js</text>
+  <rect x="579.1" y="312" width="56.9" height="30" rx="15.0" fill="#B4560B"/>
+  <text x="607.55" y="332.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">新增</text>
+  <text x="569.1" y="334" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">Worker 程式</text>
+  <rect x="62" y="350" width="584" height="38" rx="8" fill="#FDF0E3"/>
+  <g transform="translate(70.5 357.5) scale(0.958)" fill="none" stroke="#B4560B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
+  <text x="102" y="376" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">wrangler.jsonc</text>
+  <rect x="579.1" y="354" width="56.9" height="30" rx="15.0" fill="#B4560B"/>
+  <text x="607.55" y="374.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">修改</text>
+  <text x="569.1" y="376" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">加上 Worker 的位置</text>
+  <rect x="62" y="392" width="584" height="38" rx="8" fill="#FDF0E3"/>
+  <g transform="translate(70.5 399.5) scale(0.958)" fill="none" stroke="#B3261E" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <text x="102" y="418" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">.dev.vars</text>
+  <rect x="579.1" y="396" width="56.9" height="30" rx="15.0" fill="#B4560B"/>
+  <text x="607.55" y="416.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">新增</text>
+  <text x="569.1" y="418" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">商品網址，只留在電腦</text>
+  <g transform="translate(70.5 441.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
+  <text x="102" y="460" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">package.json</text>
+  <rect x="551.754" y="438" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="593.877" y="458.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
+  <text x="541.754" y="460" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">工具清單與指令</text>
+  <g transform="translate(70.5 483.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
+  <text x="102" y="502" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">package-lock.json</text>
+  <rect x="551.754" y="480" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="593.877" y="500.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
+  <text x="541.754" y="502" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">自動產生，不用修改</text>
+  <g transform="translate(70.5 525.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="102" y="544" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">node_modules</text>
+  <rect x="551.754" y="522" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="593.877" y="542.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
+  <text x="541.754" y="544" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">安裝好的套件</text>
+  <g transform="translate(70.5 567.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
+  <text x="102" y="586" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">.gitignore</text>
+  <rect x="551.754" y="564" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="593.877" y="584.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
+  <text x="541.754" y="586" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">不要上傳到 GitHub 的檔案</text>
+  <rect x="684" y="122" width="468" height="154" rx="16" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="2"/>
+  <g transform="translate(704 139) scale(1.167)" fill="none" stroke="#506274" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="742" y="160" font-size="21" font-weight="700" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">catalog</text>
+  <text x="1132" y="160" font-size="18" fill="#506274" text-anchor="end" xml:space="preserve">最外層</text>
+  <rect x="698" y="182" width="440" height="38" rx="8" fill="#FDF0E3"/>
+  <g transform="translate(706.5 189.5) scale(0.958)" fill="none" stroke="#1D5FBF" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
+  <text x="738" y="208" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">index-static.html</text>
+  <rect x="1071.1" y="186" width="56.9" height="30" rx="15.0" fill="#B4560B"/>
+  <text x="1099.55" y="206.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">新增</text>
+  <text x="1061.1" y="208" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">舊網頁的備份</text>
+  <g transform="translate(706.5 231.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="738" y="250" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">gas</text>
+  <rect x="1043.75" y="228" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1085.88" y="248.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 03 章</text>
+  <text x="1033.75" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">這一章不修改</text>
+  <rect x="684" y="294" width="468" height="132" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="708" y="329" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">不在 catalog 裡</text>
+  <rect x="708" y="346" width="48" height="48" rx="12" fill="#1B7A43"/>
+  <g transform="translate(718.08 356.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="772" y="366" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">商品</text>
+  <text x="772" y="393" font-size="17" fill="#506274" xml:space="preserve">放在「單元07商品型錄」試算表</text>
+  <g transform="translate(49 631) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <text x="82" y="650" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">.dev.vars 不要放進 public，也不要上傳到 GitHub</text>
+</svg>
