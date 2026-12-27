@@ -2,11 +2,11 @@
 
 # 04 用 Worker 連接試算表
 
-**本章導覽** ｜ [Worker 負責什麼](#area-1) ｜ [加入 Worker 與網頁](#area-2) ｜ [設定商品網址](#area-3) ｜ [看懂資料怎麼走](#area-4) ｜ [動手做｜改價格，看網頁更新](#area-5)
+**本章導覽** ｜ [Worker 負責什麼](#area-1) ｜ [加入 Worker 與網頁](#area-2) ｜ [設定商品網址](#area-3) ｜ [看懂資料怎麼走](#area-4) ｜ [動手做｜改價格，看網頁更新](#area-5) ｜ [部署到 Cloudflare](#area-6)
 
 **本章檔案** ｜ [下載 unit07-04.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07-04.zip)　`src/index.js` 和 `public/index.html` 的完成檔，只用來對照。這兩個檔案由你請 AI 寫。
 
-網頁和商品 API 都做好了，這一章把兩邊接起來。中間由 **Worker** 負責傳遞，它是在 Cloudflare 上執行的程式。
+網頁和商品 API 都做好了，這一章把兩邊接起來，先在電腦測試，最後部署到 Cloudflare。中間由 **Worker** 負責傳遞，它是在 Cloudflare 上執行的程式。
 
 這一章完成後，`catalog` 會長成下圖的樣子。現在不用自己建立這些檔案，照著每一節做就會完成有底色的部分。
 
@@ -246,9 +246,57 @@ async function getProducts(env) {
 4. 把 P003 的庫存改成 5，重新整理，「缺貨」應變成庫存 5。
 5. 測完改回 690 和 0。
 
-**換你試試**　現在用手機開啟第 02 章的網址，會看到試算表的價格嗎？
+<a id="area-6"></a>
 
-答案：不會。線上仍是第 02 章部署的靜態網頁。Worker 和新網頁還在你的電腦，第 07 章才一起部署。
+## 部署到 Cloudflare
+
+電腦上都正常了，但用手機開啟第 02 章的網址，看到的還是舊網頁。Worker 和新網頁要部署後，別人才能使用。
+
+部署不會上傳 `.dev.vars`，所以線上的商品網址要另外設定，存在 Cloudflare 的 **機密設定（Secrets）** 。部署會更新公開的網站，這些指令請自己執行，不要交給 AI。
+
+1. 部署前先核對：
+
+   - [ ] 本機網站有 6 張商品卡片
+   - [ ] `public` 裡沒有 `.dev.vars` 或 `index-static.html`
+
+2. 按 Ctrl+C 停止本機網站。在 `catalog/web` 確認登入的是自己的帳號，再部署：
+
+   ```sh
+   npx wrangler whoami
+   npm run deploy
+   ```
+
+   還沒登入時，先執行 `npx wrangler login`。
+
+3. 開啟終端機列出的 `https://catalog-web.你的子網域.workers.dev`。畫面應顯示「讀取失敗：請檢查 GAS_URL 與 Apps Script 部署」。這是正常的，因為線上還不知道商品的網址。
+4. 設定線上的商品網址：
+
+   ```sh
+   npx wrangler secret put GAS_URL
+   ```
+
+   看到提示後，貼上和 `.dev.vars` 相同的 `/exec` 網址，再按 Enter。只貼網址，不要貼 `GAS_URL=`。輸入時畫面可能不顯示文字。
+
+✅ **檢查**　終端機顯示 `Success`。設定完馬上生效，不用再部署一次。
+
+**用手機驗證**
+
+| 操作 | 預期結果 |
+| --- | --- |
+| 開啟首頁 | 6 張商品卡片，價格和試算表相同 |
+| 網址加上 `/api/products` | `"ok":true` 和 6 筆商品，沒有成本 |
+| 把試算表的 P004 改成 590，再重新整理 | 無線滑鼠變成 NT$ 590，測完改回 690 |
+
+| 看到的狀況 | 處理方法 |
+| --- | --- |
+| 仍顯示「請檢查 GAS_URL 與 Apps Script 部署」 | 重新執行步驟 4，核對網址以 `/exec` 結尾 |
+| 還是第 02 章的舊網頁 | 確認位置是 `catalog/web`，重新部署後再整理網頁 |
+
+第 05、06 章會加入詢價單和管理密碼，先在電腦完成就好，不用部署。第 07 章建立線上的資料庫後，再一起更新。
+
+**換你試試**　改了試算表的價格，和改了 `index.html` 的標題，哪一個要重新部署？
+
+答案：改標題才要。商品是打開網頁時才去試算表讀取，網頁檔案則要執行 `npm run deploy`，線上才會更新。
 
 ---
 

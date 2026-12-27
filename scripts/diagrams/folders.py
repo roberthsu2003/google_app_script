@@ -288,7 +288,7 @@ def catalog_admin_folders():
 @fig
 def catalog_deploy_folders():
     title, stay = '第 07 章部署時，檔案會去哪裡', '留在電腦'
-    d = D('catalog-deploy-folders', 1200, 2000, title, '這一章只修改 wrangler.jsonc，填入線上資料庫的編號。public 的網頁會公開，src/index.js 在 Cloudflare 執行，migrations 用來建立線上的資料表。測試、套件和 .dev.vars 留在電腦，兩個機密要另外設定。', title, '這一章只修改 wrangler.jsonc，有底色的檔案會用在線上網站')
+    d = D('catalog-deploy-folders', 1200, 2000, title, '這一章只修改 wrangler.jsonc，填入線上資料庫的編號。public 的網頁會公開，src/index.js 在 Cloudflare 執行，migrations 用來建立線上的資料表。測試、套件和 .dev.vars 留在電腦，管理密碼要另外設定，商品網址在第 04 章已設定過。', title, '這一章只修改 wrangler.jsonc，有底色的檔案會用在線上網站')
     now = ('公開', '執行', '建資料表', '修改')
     a = folder(d, 48, 122, 612, 'catalog/web', '在你的電腦', 'cf', [
         (0, 'folder', 'public', 'web', '任何人都看得到', '公開'),
@@ -308,11 +308,11 @@ def catalog_deploy_folders():
     b = outside(d, 684, 122, 468, [
         ('browser', 'web', '網頁和 Worker', '執行 npm run deploy 送出'),
         ('db', 'cf', '詢價單', '先建立線上的 D1，再執行 db:remote'),
-        ('key', 'bad', '商品網址和管理密碼', '用 wrangler secret put 各設定一次')], '線上的 Cloudflare')
+        ('key', 'bad', '管理密碼', '用 secret put 設定，商品網址已設定過')], '線上的 Cloudflare')
     b = folder(d, 684, b + 18, 468, 'catalog', '這一章不修改', 'none', [
         (0, 'browser', 'index-static.html', 'web', '舊網頁的備份', stay),
         (0, 'folder', 'gas', 'gas', '商品的程式', '第 03 章')], now)
-    return finish(d, max(a, b), '部署不會上傳 .dev.vars，所以線上的機密要另外設定', 'bad', 'lock')
+    return finish(d, max(a, b), '部署不會上傳 .dev.vars，所以線上的管理密碼要另外設定', 'bad', 'lock')
 
 
 @fig
