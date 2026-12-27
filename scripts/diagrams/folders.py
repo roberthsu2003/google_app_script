@@ -1,0 +1,243 @@
+"""各單元專案完成後的資料夾。每個檔案標示用途與建立的章節。"""
+from kit import D, C, MUTE, width
+
+ALL = []
+def fig(f): ALL.append(f); return f
+
+
+def folder(d, x, y, w, label, sub, c, rows, now, hc=None, rh=42):
+    """資料夾面板，回傳底部座標。rows 為 (層級, 圖示, 檔名, 顏色, 用途, 章)，章是 now 時加底色。"""
+    hc = hc or c
+    h = 70 + rh * len(rows)
+    d.r(x, y, w, h, 16, '#FFFFFF', C[c][2], 2); d.icon('folder', x + 34, y + 31, 28, C[c][0], 2)
+    d.t(x + 58, y + 38, label, 21, 700, C[c][0], mono=True); d.t(x + w - 20, y + 38, sub, 18, fill=MUTE, a='end')
+    tx, tw, last = x + 24, w - 48, {}
+    for i, (dep, ic, s, k, m, ch) in enumerate(rows):
+        yy = y + 86 + i * rh; on = ch.startswith(now)
+        if on: d.r(tx - 10, yy - 7 - (rh - 4) / 2, tw + 20, rh - 4, 8, C[hc][1], None)
+        if dep: d.raw(f'<path d="M{tx + 10} {last[dep - 1] + 8}V{yy - 7}h16" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>')
+        last[dep] = yy
+        d.icon(ic, tx + dep * 32 + 10, yy - 7, 23, C[k][0], 1.9)
+        d.t(tx + dep * 32 + 30, yy, s, 18, 700 if ic == 'folder' else 400, mono=True)
+        d.pill(tx + tw, yy - 22, ch, hc if on else 'none', 15, on, 'end')
+        d.t(tx + tw - width(ch, 15, bold=True) - 36, yy, m, 17, fill=MUTE, a='end')
+    return y + h
+
+
+def outside(d, x, y, w, items):
+    """不在資料夾裡的資料，items 為 (圖示, 顏色, 名稱, 放在哪裡)。"""
+    h = 54 + 78 * len(items)
+    d.r(x, y, w, h, 16, C['sheet'][1], C['sheet'][2]); d.t(x + 24, y + 35, '不在這個資料夾裡', 20, 700, C['sheet'][0])
+    for i, (ic, c, a, b) in enumerate(items):
+        yy = y + 52 + i * 78; d.tile(ic, x + 24, yy, c); d.t(x + 88, yy + 20, a, 19, 700); d.t(x + 88, yy + 47, b, 17, fill=MUTE, box=(x, x + w - 8))
+    return y + h
+
+
+def new(name, folder_name, ch, desc):
+    return D(name, 1200, 2000, f'{folder_name} 專案完成後的資料夾', desc + f'每個檔案都標示在哪一章建立，第 {ch} 章的檔案加上底色。',
+             f'{folder_name} 專案完成後的資料夾', f'右邊的數字是第幾章建立，有底色的是第 {ch} 章會完成的檔案')
+
+
+def finish(d, bottom, text, c='mail', icon='bell'):
+    d.h = bottom + 66
+    d.note(48, bottom + 38, text, c, icon)
+    return d
+
+
+def tools(ch):
+    """用 clasp 準備專案時產生的檔案。"""
+    return [(0, 'code', '程式碼.gs', 'none', '下載時附的檔案', ch),
+            (0, 'doc', 'appsscript.json', 'gas', '專案設定', ch),
+            (0, 'doc', '.clasp.json', 'gas', '連到哪個專案', ch),
+            (0, 'doc', 'package.json', 'none', '工具清單', ch),
+            (0, 'doc', 'package-lock.json', 'none', '自動產生', ch),
+            (0, 'folder', 'node_modules', 'none', '安裝好的套件', ch)]
+
+
+PRACTICE = '課堂練習和「換你試試」新增的檔案，沒有畫在圖裡'
+
+
+def gas_unit(name, unit, ch, desc, rows, items):
+    """只有一個 Apps Script 資料夾的單元：左邊是程式，右邊是準備專案時產生的檔案。"""
+    d = new(name, unit, ch, desc)
+    a = folder(d, 48, 122, 612, unit, '請 AI 寫的程式', 'gas', [(0, 'browser' if s.endswith('.html') else 'code', s, 'web' if s.endswith('.html') else 'gas', m, c) for s, m, c in rows], ch)
+    b = folder(d, 684, 122, 468, unit, '準備專案時產生', 'none', tools(ch), ch, 'gas')
+    b = outside(d, 684, b + 18, 468, items)
+    return finish(d, max(a, b), PRACTICE)
+
+
+@fig
+def unit02_folders():
+    return gas_unit('unit02-folders', 'unit02', '01', 'unit02 有六個請 AI 寫的程式，以及用 clasp 準備專案時產生的設定檔。', [
+        ('00-sample-data.gs', '建立業績和訂單', '01'), ('01-sheet-basics.gs', '讀寫儲存格的基本練習', '02'),
+        ('02-rows-to-objects.gs', '把資料列轉成物件', '05'), ('03-sales-report.gs', '業績統計表與選單', '06'),
+        ('04-custom-functions.gs', '自訂函式', '07'), ('05-batch-vs-loop.gs', '比較兩種寫入速度', '04')],
+        [('sheet', 'sheet', '業績、訂單', '放在「單元02練習」試算表')])
+
+
+@fig
+def unit03_folders():
+    return gas_unit('unit03-folders', 'unit03', '01', 'unit03 有七個請 AI 寫的程式，以及用 clasp 準備專案時產生的設定檔。', [
+        ('00-sample-data.gs', '建立測試名單', '01'), ('01-mail-basics.gs', '寄信的基本練習', '02'),
+        ('02-template.gs', '把姓名與金額填入範本', '03'), ('03-send-notifications.gs', '寄出個人化繳費通知', '04'),
+        ('04-calendar.gs', '建立日曆活動', '05'), ('05-drive.gs', '整理雲端硬碟的檔案', '06'),
+        ('06-pdf-from-template.gs', '用文件範本產生 PDF', '07')],
+        [('sheet', 'sheet', '測試名單', '放在「單元03練習」試算表'), ('doc', 'mail', '文件範本與 PDF', '放在 Google 雲端硬碟')])
+
+
+@fig
+def unit04_folders():
+    return gas_unit('unit04-folders', 'unit04', '03', 'unit04 有七個請 AI 寫的程式，以及用 clasp 準備專案時產生的設定檔。', [
+        ('00-config.gs', '場次與名額', '04'), ('01-helpers.gs', '各章共用的函式', '03'),
+        ('02-setup-form.gs', '建立報名表單', '04'), ('03-simple-triggers.gs', '選單與自動填時間', '03'),
+        ('04-form-auto-reply.gs', '處理報名並寄確認信', '05'), ('05-daily-summary.gs', '寄出每日彙整', '07'),
+        ('06-setup-triggers.gs', '安裝觸發器', '05')],
+        [('form', 'ai', '報名表單', '放在 Google 表單，第 04 章建立'), ('sheet', 'sheet', '報名資料', '放在「單元04報名系統」試算表')])
+
+
+@fig
+def unit05_folders():
+    return gas_unit('unit05-folders', 'event-system', '03', 'event-system 有六個請 AI 寫的程式，以及用 clasp 準備專案時產生的設定檔。測試網頁放在 gas-course 最外層。', [
+        ('00-setup.gs', '建立活動資料', '03'), ('01-json-basics.gs', '練習轉換資料格式', '02'),
+        ('02-events-service.gs', '查詢與新增活動', '03'), ('03-api.gs', '接收網址的請求', '04'),
+        ('04-test-client.gs', '測試部署好的網址', '05'), ('05-fetch-open-data.gs', '讀取外部的資料', '07')],
+        [('sheet', 'sheet', '活動資料', '放在「單元05活動API」試算表'), ('browser', 'web', 'api-tester.html', '放在 gas-course 最外層，第 05 章建立')])
+
+
+@fig
+def unit05a_folders():
+    return gas_unit('unit05a-folders', 'unit05A', '02', 'unit05A 有三個程式和一個網頁，以及用 clasp 準備專案時產生的設定檔。', [
+        ('00-setup.gs', '建立用品資料', '02'), ('01-supply-service.gs', '查詢庫存與登記領用', '03'),
+        ('02-page.gs', '打開網頁的入口', '02'), ('index.html', '網頁畫面，後兩章再修改', '02')],
+        [('sheet', 'sheet', '用品、領用紀錄', '放在「單元05A用品領用」試算表')])
+
+
+@fig
+def unit06_folders():
+    return gas_unit('unit06-folders', 'unit06', '02', 'unit06 有六個請 AI 寫的程式，以及用 clasp 準備專案時產生的設定檔。', [
+        ('00-setup.gs', '選單與保存金鑰', '02'), ('01-gemini.gs', '和 Gemini 連線', '02'),
+        ('02-prompt-basics.gs', '比較不同的提示詞', '04'), ('03-analyze-feedback.gs', '分析課程回饋', '06'),
+        ('04-custom-function.gs', '在儲存格使用 AI', '07'), ('05-reply-drafts.gs', '撰寫回覆草稿', '08')],
+        [('sheet', 'sheet', '課程回饋', '放在「單元06 AI 分析」試算表'), ('key', 'mail', 'Gemini 金鑰', '存在指令碼屬性，不寫進程式')])
+
+
+@fig
+def catalog_folders():
+    d = new('catalog-folders', 'catalog', '02', 'catalog 分成 web 和 gas。web 用 Wrangler 部署到 Cloudflare，有網頁、Worker 程式、建立資料表的檔案、測試和設定檔。gas 用 clasp 上傳到 Google，有建立商品和回傳商品的程式。')
+    a = folder(d, 48, 122, 612, 'catalog/web', '用 Wrangler 部署到 Cloudflare', 'cf', [
+        (0, 'folder', 'public', 'web', '任何人都看得到', '02'),
+        (1, 'browser', 'index.html', 'web', '客戶看的商品型錄', '02'),
+        (1, 'browser', 'admin.html', 'web', '業務查詢詢價單', '06'),
+        (0, 'folder', 'src', 'cf', '在 Cloudflare 執行', '04'),
+        (1, 'code', 'index.js', 'cf', 'Worker 程式', '04'),
+        (0, 'folder', 'migrations', 'cf', '資料庫的設計', '05'),
+        (1, 'db', '0001_inquiries.sql', 'cf', '建立詢價單資料表', '05'),
+        (0, 'folder', 'test', 'sheet', '在自己的電腦執行', '06'),
+        (1, 'check', 'worker.test.js', 'sheet', '檢查 Worker 的規則', '06'),
+        (0, 'doc', 'wrangler.jsonc', 'cf', '網站名稱與部署設定', '02'),
+        (0, 'doc', 'package.json', 'none', '工具清單與指令', '02'),
+        (0, 'doc', 'package-lock.json', 'none', '自動產生，不用修改', '02'),
+        (0, 'folder', 'node_modules', 'none', '安裝好的套件，不用打開', '02'),
+        (0, 'doc', '.gitignore', 'none', '不要上傳到 GitHub 的檔案', '02'),
+        (0, 'lock', '.dev.vars', 'bad', '網址與密碼，只留在電腦', '04')], '02')
+    b = folder(d, 684, 122, 468, 'catalog/gas', '用 clasp 上傳到 Google', 'gas', [
+        (0, 'code', '00-setup.gs', 'gas', '放入範例商品', '03'),
+        (0, 'code', '01-catalog-api.gs', 'gas', '用網址回傳商品', '03'),
+        *tools('03'), (0, 'doc', '.gitignore', 'none', '不要上傳的檔案', '03')], '02')
+    b = outside(d, 684, b + 18, 468, [('sheet', 'sheet', '商品', '放在 Google 試算表，第 03 章建立'), ('db', 'cf', '詢價單', '放在 Cloudflare 的 D1，第 05 章加入')])
+    return finish(d, max(a, b), '金鑰、密碼和客戶名單都不能放進 public', 'bad', 'lock')
+
+
+@fig
+def lunch_folders():
+    d = new('lunch-folders', 'lunch', '02', 'lunch 分成 gas 和 worker。gas 用 clasp 上傳到 Google，有菜單、訂單與回覆訊息的程式。worker 用 Wrangler 部署到 Cloudflare，負責接收 LINE 訊息。')
+    a = folder(d, 48, 122, 560, 'lunch/gas', '用 clasp 上傳到 Google', 'gas', [
+        (0, 'code', '00-line-setup.gs', 'gas', '選單與設定', '02'),
+        (0, 'code', '01-line.gs', 'line', '傳送 LINE 訊息', '02'),
+        (0, 'code', '02-webhook.gs', 'line', '接收 LINE 訊息', '02'),
+        (0, 'code', '03-web-app.gs', 'gas', '網址的入口', '02'),
+        (0, 'code', '04-bot-commands.gs', 'gas', '看懂同事的指令', '02'),
+        (0, 'code', '05-flex.gs', 'line', '便當卡片', '02'),
+        (0, 'code', '06-users.gs', 'line', '記錄使用者', '02'),
+        (0, 'code', '07-lunch-remind.gs', 'gas', '提醒還沒訂的人', '03'),
+        (0, 'code', '08-lunch-service.gs', 'gas', '訂餐的規則', '02'),
+        *tools('02')], '02')
+    b = folder(d, 632, 122, 520, 'lunch/worker', '用 Wrangler 部署', 'cf', [
+        (0, 'folder', 'src', 'cf', '在 Cloudflare 執行', '04'),
+        (1, 'code', 'index.js', 'cf', '核對 LINE 訊息再轉送', '04'),
+        (0, 'folder', 'test', 'sheet', '在自己的電腦執行', '04'),
+        (1, 'check', 'worker.test.js', 'sheet', '檢查 Worker', '04'),
+        (0, 'doc', 'wrangler.jsonc', 'cf', '名稱與部署設定', '04'),
+        (0, 'doc', 'package.json', 'none', '工具清單與指令', '04'),
+        (0, 'doc', 'package-lock.json', 'none', '自動產生', '04'),
+        (0, 'folder', 'node_modules', 'none', '安裝好的套件', '04'),
+        (0, 'doc', '.gitignore', 'none', '不要上傳的檔案', '04')], '02')
+    b = outside(d, 632, b + 18, 520, [('sheet', 'sheet', '菜單、訂單、使用者', '放在「單元08訂便當」試算表'), ('key', 'mail', 'LINE 的金鑰', '存在線上的設定，不寫進程式')])
+    return finish(d, max(a, b), PRACTICE)
+
+
+@fig
+def lunch_ai_folders():
+    old = '單元 08'
+    d = D('lunch-ai-folders', 1200, 2000, '加入 AI 客服後的 lunch 資料夾', '單元 09 在 lunch/gas 新增五個程式並修改兩個，第 02 章的檔案加上底色。其他程式與 lunch/worker 沿用單元 08。', '加入 AI 客服後的 lunch 資料夾', '有底色的是第 02 章會新增或修改的檔案，其他沿用單元 08')
+    a = folder(d, 48, 122, 612, 'lunch/gas', '用 clasp 上傳到 Google', 'gas', [
+        (0, 'code', '00-line-setup.gs', 'gas', '選單加上客服的選項', '02 修改'),
+        (0, 'code', '01-gemini.gs', 'ai', '和 Gemini 連線', '02 新增'),
+        (0, 'code', '01-knowledge.gs', 'ai', '準備知識庫', '02 新增'),
+        (0, 'code', '01-line.gs', 'line', '傳送 LINE 訊息', old),
+        (0, 'code', '02-memory.gs', 'ai', '記住前面的對話', '02 新增'),
+        (0, 'code', '02-webhook.gs', 'line', '接收 LINE 訊息', old),
+        (0, 'code', '03-ai-chat.gs', 'ai', '請 AI 擬稿', '02 新增'),
+        (0, 'code', '03-web-app.gs', 'gas', '網址的入口', old),
+        (0, 'code', '04-bot-commands.gs', 'gas', '把問題交給 AI', '02 修改'),
+        (0, 'code', '05-chat-log.gs', 'ai', '留下對話紀錄', '02 新增'),
+        (0, 'code', '05-flex.gs', 'line', '便當卡片', old),
+        (0, 'code', '06-users.gs', 'line', '記錄使用者', old),
+        (0, 'code', '07-lunch-remind.gs', 'gas', '提醒還沒訂的人', old),
+        (0, 'code', '08-lunch-service.gs', 'gas', '訂餐的規則', old)], '02')
+    b = folder(d, 684, 122, 468, 'lunch/worker', '不用修改', 'cf', [
+        (0, 'folder', 'src', 'cf', '接收 LINE 訊息', old),
+        (0, 'folder', 'test', 'sheet', '檢查 Worker', old),
+        (0, 'doc', 'wrangler.jsonc', 'cf', '部署設定', old),
+        (0, 'doc', 'package.json', 'none', '工具清單', old)], '02')
+    b = outside(d, 684, b + 18, 468, [('sheet', 'sheet', '知識庫、對話紀錄', '放在「單元08訂便當」試算表'), ('key', 'mail', 'Gemini 金鑰', '存在指令碼屬性，不寫進程式')])
+    return finish(d, max(a, b), '安裝工具時產生的檔案和單元 08 相同，沒有畫在圖裡')
+
+
+@fig
+def repair_folders():
+    d = new('repair-folders', 'repair', '02', 'repair 分成 gas 和 web。gas 用 clasp 上傳到 Google，有報修規則、通知、LINE 指令與 AI 客服。web 用 Wrangler 部署到 Cloudflare，有報修網頁、管理頁、Worker 程式與每日統計的資料表。')
+    a = folder(d, 48, 122, 560, 'repair/gas', '用 clasp 上傳到 Google', 'gas', [
+        (0, 'code', '01-gemini.gs', 'ai', '和 Gemini 連線', '06'),
+        (0, 'code', '01-line.gs', 'line', '傳送 LINE 訊息', '02'),
+        (0, 'code', '02-memory.gs', 'ai', '記住前面的對話', '06'),
+        (0, 'code', '02-webhook.gs', 'line', '接收 LINE 訊息', '02'),
+        (0, 'code', '05-chat-log.gs', 'ai', '留下對話紀錄', '06'),
+        (0, 'code', '06-users.gs', 'line', '記錄使用者', '02'),
+        (0, 'code', '10-setup.gs', 'gas', '選單與範例資料', '02'),
+        (0, 'code', '11-repair-service.gs', 'gas', '報修的規則', '02'),
+        (0, 'code', '12-api.gs', 'gas', '網頁和 LINE 的入口', '03'),
+        (0, 'code', '13-notify.gs', 'gas', '寄確認信與通知', '02'),
+        (0, 'code', '14-ai-classify.gs', 'ai', '用 AI 分類報修', '06'),
+        (0, 'code', '15-bot-commands.gs', 'gas', '看懂同事的指令', '02'),
+        (0, 'code', '16-knowledge.gs', 'gas', '客服的知識庫', '02'),
+        (0, 'code', '17-ai-chat.gs', 'ai', '請 AI 擬稿', '06'),
+        *tools('02')], '02', rh=39)
+    b = folder(d, 632, 122, 520, 'repair/web', '用 Wrangler 部署', 'cf', [
+        (0, 'folder', 'public', 'web', '任何人都看得到', '03'),
+        (1, 'browser', 'index.html', 'web', '報修網頁', '03'),
+        (1, 'browser', 'admin.html', 'web', '總務的管理頁', '04'),
+        (0, 'folder', 'src', 'cf', '在 Cloudflare 執行', '03'),
+        (1, 'code', 'index.js', 'cf', 'Worker 程式', '03'),
+        (0, 'folder', 'migrations', 'cf', '資料庫的設計', '04'),
+        (1, 'db', '0001_daily_stats.sql', 'cf', '每日統計', '04'),
+        (0, 'folder', 'test', 'sheet', '在自己的電腦執行', '03'),
+        (1, 'check', 'worker.test.js', 'sheet', '檢查 Worker', '03'),
+        (0, 'doc', 'wrangler.jsonc', 'cf', '名稱與部署設定', '03'),
+        (0, 'doc', 'package.json', 'none', '工具清單與指令', '03'),
+        (0, 'doc', 'package-lock.json', 'none', '自動產生', '03'),
+        (0, 'folder', 'node_modules', 'none', '安裝好的套件', '03'),
+        (0, 'doc', '.gitignore', 'none', '不要上傳的檔案', '03'),
+        (0, 'lock', '.dev.vars', 'bad', '網址與密碼', '03')], '02', rh=39)
+    b = outside(d, 632, b + 18, 520, [('sheet', 'sheet', '設備、報修、知識庫', '放在「單元10設備報修」試算表'), ('db', 'cf', '每日統計', '放在 Cloudflare 的 D1，第 04 章加入')])
+    return finish(d, max(a, b), PRACTICE)

@@ -34,6 +34,10 @@ Worker 是一種 **無伺服器（Serverless）** 程式：有人開啟網址時
 | `catalog/web` | 網站，用 Wrangler | 本章 |
 | `catalog/gas` | Apps Script，用 clasp | 第 03 章 |
 
+整個單元完成後，`catalog` 會長成下圖的樣子。現在不用自己建立這些檔案，之後每一章會加入幾個。這一章先完成有底色的部分。
+
+![catalog 完成後的資料夾：web 放網頁、Worker 程式與部署設定，gas 放 Apps Script 程式，每個檔案標示在哪一章建立](../../共用資源/diagrams/catalog-folders.svg)
+
 <a id="area-2"></a>
 
 ## 請 AI 安裝 Wrangler
