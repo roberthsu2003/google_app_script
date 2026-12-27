@@ -349,7 +349,8 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 🆕 第 03 章加入三列假帳號 → 預覽提醒名單 | 只有測試丁 |
 | ☐ | 🆕🔍 用提示詞在 `lunch/worker` 安裝 Wrangler，請 AI 寫 Worker 和測試，執行 `npm test`、`npm run deploy` | `npm ls --depth=0` 只有 `wrangler@4.176.0`；pass 3；網址顯示「LINE 入口運作中」 |
 | ☐ | 🆕🔍 無痕視窗開啟 `/exec` | 「訂便當機器人運作中」 |
-| ☐ | 🆕🔍 設定三個 Secrets 與指令碼屬性，LINE 後台 Verify | Verify 成功；故意改錯轉送憑證時失敗 |
+| ☐ | 🆕🔍 第 04 章自己輸入最小的入口，執行 `npx wrangler dev` | 顯示「LINE 入口運作中」；`main` 改錯時顯示 `was not found` |
+| ☐ | 🆕🔍 設定三個 Secrets 與指令碼屬性，LINE 後台 Verify | Verify 成功；改錯 `LINE_CHANNEL_SECRET` 是 401，改錯 `LINE_RELAY_TOKEN` 是 502 |
 | ☐ | 🆕 手機傳「菜單」、按卡片的「訂 1 份」、傳「訂 E 1」 | 5 張卡片；改單成功；滷肉飯今天沒有供應 |
 | ☐ | 🆕 手機「訂閱」並「取消訂單」→ 提醒還沒訂的人，執行兩次 📣 | 收到一次提醒；第二次沒有需要提醒的人 |
 | ☐ | 🆕 安裝平日早上提醒，按兩次 | 觸發器只有一個，測完刪除 |
@@ -391,6 +392,8 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 🆕 模擬報修投影機（執行兩次） | 第一次是 F004；第二次顯示已有人報修 |
 | ☐ | 🆕🔍 部署後開 `/exec?action=equipment` | 5 項設備，沒有碎紙機和保管人 |
 | ☐ | 🆕 用提示詞在 `repair/web` 安裝 Wrangler，請 AI 寫 Worker、網頁與測試，執行 `npm test`、設定 `.dev.vars`、`npm run dev` | `npm ls --depth=0` 只有 `wrangler@4.176.0`；第 03 章 `pass 2`，第 04 章 `pass 3`，第 05 章 `pass 4`；網頁列出 5 項設備 |
+| ☐ | 🆕🔍 第 03 章弄壞 `main`、`GAS_URL` 的名稱與 `GAS_API_KEY` | 依序是沒有啟動、設備讀取失敗、設備正常但不能報修；改回後恢復 |
+| ☐ | 🆕 第 04 章把 `binding` 改成 `DB2` | 首頁正常，統計失敗；改回後統計還在 |
 | ☐ | 🆕 網頁報修、查詢、取消 ✉️ | 收到確認信；錯誤的 Email 查不到；取消後那一列仍在 |
 | ☐ | 🆕 `/?item=EQ04` | 自動選好飲水機 |
 | ☐ | 🆕 `/admin` 更新成處理中、已完成 ✉️ | 沒寫說明不能完成；報修人收到兩封信；結案後沒有按鈕 |

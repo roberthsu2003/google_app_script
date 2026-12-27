@@ -2,7 +2,7 @@
 
 # 04 用 Wrangler 部署 LINE 入口
 
-**本章導覽** ｜ [為什麼要多一個 Worker](#area-1) ｜ [請 AI 安裝 Wrangler](#area-2) ｜ [在電腦測試 Worker](#area-3) ｜ [部署 Apps Script](#area-4) ｜ [部署 Worker 並設定機密](#area-5) ｜ [接上 LINE](#area-6) ｜ [用手機訂便當](#area-7) ｜ [動手做｜提醒還沒訂的人](#area-8)
+**本章導覽** ｜ [為什麼要多一個 Worker](#area-1) ｜ [請 AI 安裝 Wrangler](#area-2) ｜ [建立設定檔](#area-config) ｜ [動手做｜自己寫最小的入口](#area-mini) ｜ [在電腦測試 Worker](#area-3) ｜ [部署 Apps Script](#area-4) ｜ [部署 Worker 並設定機密](#area-5) ｜ [接上 LINE](#area-6) ｜ [動手做｜弄錯機密，再修好](#area-break) ｜ [用手機訂便當](#area-7) ｜ [動手做｜提醒還沒訂的人](#area-8)
 
 **本章檔案** ｜ [下載 unit08-04.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit08-04.zip)　`src` 和 `test` 的完成檔，只用來對照。這兩個檔案由你請 AI 寫。
 
@@ -136,9 +136,21 @@ npx wrangler --version
 | `EJSONPARSE` | `package.json` 的格式有錯，請 AI 核對逗號和引號 |
 | `npm warn` | 可以略過，版本號正確就好 |
 
-**建立 Wrangler 的設定檔**
+<a id="area-config"></a>
 
-Wrangler 裝好了，但它還不知道入口叫什麼名字、程式放在哪裡。把這些事寫進 `wrangler.jsonc`，它就會照著做。這種檔案可以直接用 `//` 寫註解。
+## 建立 Wrangler 的設定檔
+
+**先懂原理**　Wrangler 不會猜你想做什麼，它只看 `wrangler.jsonc`。這個檔案像一張**工作單**，Wrangler 照著它找檔案，再執行或部署。這個入口只需要三項：
+
+| 設定 | 告訴 Wrangler 什麼 | 寫錯會怎樣 |
+| --- | --- | --- |
+| `name` | 入口的名稱，也是網址的第一段 | 部署成另一個 Worker，LINE 填的網址就不對了 |
+| `main` | 程式在 `src/index.js` | 找不到程式，無法執行 |
+| `compatibility_date` | 依哪一天的規則執行 | 日期太新或太舊，結果可能和教材不同 |
+
+機器人沒有網頁，所以不用指定網頁資料夾。密碼也不寫在這裡，因為這個檔案常會和程式一起分享。
+
+`wrangler.jsonc` 可以直接用 `//` 寫註解。原理懂了，接著請 AI 幫你寫。
 
 **練習提示詞**　像跟同事說話一樣，把需要的設定告訴 AI。
 
@@ -152,7 +164,7 @@ Wrangler 裝好了，但它還不知道入口叫什麼名字、程式放在哪�
 我的需求是：
 - 名字叫 lunch-bot
 - 用 main 指定 Worker 程式在 src/index.js，
-  這個檔案下一步再請你寫
+  這個檔案我等一下會自己寫
 - Cloudflare 的規則日期用 2026-10-01
 - 讓編輯器能提示有哪些設定可以用，
   設定說明在 node_modules/wrangler/config-schema.json
@@ -184,6 +196,43 @@ Wrangler 裝好了，但它還不知道入口叫什麼名字、程式放在哪�
 
 不一樣時，把上面的內容貼給 AI，請它修正。也可以直接貼進檔案，再存檔。
 
+<a id="area-mini"></a>
+
+## 動手做｜自己寫最小的入口
+
+請 AI 寫正式的程式之前，先**不用 AI**，自己輸入一個最小的 Worker，看懂工作單和程式怎麼配合。
+
+1. 在 `lunch/worker` 建立 `src` 資料夾，裡面新增 `index.js`，輸入：
+
+   ```javascript
+   export default {
+     fetch(request) {
+       return new Response('LINE 入口運作中');
+     },
+   };
+   ```
+
+   有人開啟網址時，Cloudflare 就執行 `fetch`，把 `return` 後面的內容送回去。
+
+2. 在 `lunch/worker` 執行：
+
+   ```sh
+   npx wrangler dev
+   ```
+
+3. 看到 `Ready on` 後，用瀏覽器開啟旁邊的網址，應顯示「LINE 入口運作中」。這只在你的電腦執行，別人打不開。
+
+**先猜，再試**　先寫下答案，再動手做：
+
+| 做什麼 | 先猜會怎樣 | 實際結果 |
+| --- | --- | --- |
+| 在網址後面加上 `/api/line` | 會出錯嗎？ | 一樣顯示「LINE 入口運作中」。程式沒有檢查，誰來都放行 |
+| 把 `wrangler.jsonc` 的 `src/index.js` 改成 `src/indx.js`，按 Ctrl+C 停止，再執行一次 | 哪裡會出錯？ | 沒有啟動，顯示 `The entry-point file at "src/indx.js" was not found.`，意思是找不到程式檔案 |
+
+✅ **檢查**　改回 `src/index.js` 後恢復正常，再按 Ctrl+C 停止。
+
+第一項就是現在的問題：假訊息也會通過。下一節請 AI 加上檢查。
+
 <a id="area-3"></a>
 
 ## 在電腦測試 Worker
@@ -194,7 +243,8 @@ Wrangler 裝好了，但它還不知道入口叫什麼名字、程式放在哪�
    我要寫 LINE 機器人的入口，放在 Cloudflare Worker。
    它要確認訊息真的來自 LINE，才轉給 Apps Script。
 
-   請新增 lunch/worker/src/index.js：
+   lunch/worker/src/index.js 現在只有我練習的幾行，
+   請整個換成正式的程式：
    1. GET / 回傳文字「LINE 入口運作中」
    2. /api/line 只接受 POST，其他方法回傳 405
    3. 其他路徑回傳 404
@@ -269,6 +319,10 @@ Wrangler 裝好了，但它還不知道入口叫什麼名字、程式放在哪�
 
    最後一行應是 `--dry-run: exiting now.`。出現黃色的 `WARNING`，建議改用 `cf` 或更新版本時，可以略過。找不到 `src/index.js` 時，確認資料夾的位置。
 
+4. 執行 `npx wrangler dev`，再開啟一次 `/api/line`。先猜：結果和剛才一樣嗎？
+
+   答案：不一樣，不再顯示「LINE 入口運作中」。瀏覽器用 `GET` 開啟網址，正式的程式只接受 LINE 使用的 `POST`，所以回傳 405。看完按 Ctrl+C 停止。
+
 **先預測三種請求的結果**
 
 **練習提示詞**　這段提示詞請 AI 工具說明測試內容。只看回答，不改檔。
@@ -309,6 +363,15 @@ Wrangler 裝好了，但它還不知道入口叫什麼名字、程式放在哪�
 <a id="area-5"></a>
 
 ## 部署 Worker 並設定機密
+
+**先懂原理**　程式裡只寫 `env.LINE_CHANNEL_SECRET` 這樣的名稱，像表單上的空格。真正的值用 `wrangler secret put` 存在 Cloudflare，執行時才填進去。名稱要完全相同，程式才找得到。
+
+這裡有兩道檢查，各用一個機密：
+
+| 檢查 | 誰在檢查 | 使用的機密 |
+| --- | --- | --- |
+| 訊息真的來自 LINE 嗎？ | Worker | `LINE_CHANNEL_SECRET` |
+| 訊息真的由 Worker 轉送嗎？ | Apps Script | `LINE_RELAY_TOKEN`，兩邊要相同 |
 
 1. 依[LINE 測試帳號設定](./docs/line-setup.md)完成步驟 ①～⑤，再回到這裡。完成後你會有 Channel secret，選單的 LINE Token 也已設定好。
 2. 產生一組轉送憑證並複製：
@@ -361,6 +424,27 @@ Wrangler 裝好了，但它還不知道入口叫什麼名字、程式放在哪�
 | 404 | 網址結尾是否為 `/api/line` |
 | 502 | 兩邊的 `LINE_RELAY_TOKEN` 是否相同，`GAS_URL` 是否為 `/exec` 網址，「誰可以存取」是否為「所有人」 |
 | 503 | Worker 少了其中一個機密 |
+
+<a id="area-break"></a>
+
+## 動手做｜弄錯機密，再修好
+
+一切正常時，看不出兩個機密的差別。趁還沒有同事使用，故意弄錯，看哪一道檢查會擋下來。先蓋住「實際結果」，寫下自己的猜測。
+
+每次只改一個。在 `lunch/worker` 執行指令，輸入 `wrong` 再按 Enter，等幾秒後到 LINE 後台按「Verify」：
+
+| 執行的指令 | 先猜哪裡擋下 | 實際結果 |
+| --- | --- | --- |
+| `npx wrangler secret put LINE_CHANNEL_SECRET` | Worker 還是 Apps Script？ | 401，Worker 算出的簽章不符，沒有轉送 |
+| `npx wrangler secret put LINE_RELAY_TOKEN` | Worker 還是 Apps Script？ | 502，Worker 放行並轉送，Apps Script 核對憑證時不接受 |
+
+看完第一項，先用同一個指令填回正確的值，Verify 成功後再做第二項。兩項都不用重新部署，機密設定完就會生效。
+
+✅ **檢查**　兩個機密都填回正確的值，Verify 顯示成功。
+
+**換你試試**　Verify 出現 401，重新部署 Apps Script 有用嗎？
+
+答案：沒有用。401 表示停在 Worker，訊息還沒送到 Apps Script。要檢查的是 `LINE_CHANNEL_SECRET`。
 
 <a id="area-7"></a>
 

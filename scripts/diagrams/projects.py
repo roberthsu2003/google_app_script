@@ -284,28 +284,39 @@ def cloudflare_mcp():
     return d
 
 
-@fig
-def wrangler_config():
-    d = D('wrangler-config', 1200, 726, 'wrangler.jsonc 的設定各指向哪裡', '左邊是 wrangler.jsonc。name 決定網址的第一段，assets 的 directory 指向 public 資料夾，main 指向 src/index.js，d1_databases 的 binding 讓程式用 env.DB 找到資料庫。前兩項第 02 章寫，main 第 04 章寫，binding 第 05 章寫。', 'wrangler.jsonc 是 Wrangler 的工作單', '每一項設定都指向一樣東西，寫錯就找不到')
+def wrangler_map(name, site, page, tags, when, last):
+    """wrangler.jsonc 每項設定指向的東西，tags 為四張卡片右上角的文字。"""
+    d = D(name, 1200, 726, 'wrangler.jsonc 的設定各指向哪裡', '左邊是 wrangler.jsonc。name 決定網址的第一段，assets 的 directory 指向 public 資料夾，main 指向 src/index.js，d1_databases 的 binding 讓程式用 env.DB 找到資料庫。' + when, 'wrangler.jsonc 是 Wrangler 的工作單', '每一項設定都指向一樣東西，寫錯就找不到')
     Y, N = '#F7D774', '#E6EDF5'
-    d.code(48, 130, 470, ['{', ('  "name": "catalog-web",', Y), '', '  "assets": {', ('    "directory": "./public"', Y), '  },', '', ('  "main": "src/index.js",', Y), '', '  "d1_databases": [{', ('    "binding": "DB"', Y), '  }]', '}'], 'wrangler.jsonc', 18, 36)
+    d.code(48, 130, 470, ['{', (f'  "name": "{site}",', Y), '', '  "assets": {', ('    "directory": "./public"', Y), '  },', '', ('  "main": "src/index.js",', Y), '', '  "d1_databases": [{', ('    "binding": "DB"', Y), '  }]', '}'], 'wrangler.jsonc', 18, 36)
     for i, (sy, c, ic, a, b, ch) in enumerate([
-        (223, 'web', 'browser', '網址的第一段', 'catalog-web.你的子網域.workers.dev', '第 02 章'), (331, 'web', 'folder', 'public 資料夾', '客戶看得到的網頁', '第 02 章'),
-        (439, 'cf', 'code', 'src/index.js', '在 Cloudflare 執行的 Worker 程式', '第 04 章'), (547, 'cf', 'db', 'D1 資料庫（Database）', '程式用 env.DB 找到它', '第 05 章')]):
+        (223, 'web', 'browser', '網址的第一段', site + '.你的子網域.workers.dev', tags[0]), (331, 'web', 'folder', 'public 資料夾', page, tags[1]),
+        (439, 'cf', 'code', 'src/index.js', '在 Cloudflare 執行的 Worker 程式', tags[2]), (547, 'cf', 'db', 'D1 資料庫（Database）', '程式用 env.DB 找到它', tags[3])]):
         y = sy - 55
         d.card(640, y, 512, 96, a, [b], c, ic); d.pill(1136, y + 9, ch, c, 15, a='end')
         d.arrow([(524, sy - 7), (634, sy - 7)], c=c)
-    d.note(48, 696, '圖中只列出重點，實際的檔案還有規則日期和註解', 'none', 'doc')
+    d.note(48, 696, last, 'none', 'doc')
     return d
 
 
 @fig
-def local_online():
-    d = D('local-online', 1200, 650, '本機和線上各有一套設定與資料', '同一份程式可以在本機和線上執行。本機用 npm run dev 啟動，設定放在 .dev.vars，資料庫是 .wrangler 裡的檔案。線上用 npm run deploy 更新，設定用 wrangler secret put 存入，資料庫是 Cloudflare 的 D1。兩邊的設定與資料互不相通。', '同一份程式，在兩個地方執行', '程式可以部署過去，設定和資料要各自準備')
+def wrangler_config():
+    return wrangler_map('wrangler-config', 'catalog-web', '客戶看得到的網頁', ('第 02 章', '第 02 章', '第 04 章', '第 05 章'),
+                        '前兩項第 02 章寫，main 第 04 章寫，binding 第 05 章寫。', '圖中只列出重點，實際的檔案還有規則日期和註解')
+
+
+@fig
+def repair_wrangler_config():
+    return wrangler_map('repair-wrangler-config', 'repair-web', '同事和總務看得到的網頁', ('本章使用', '本章使用', '本章使用', '第 04 章使用'),
+                        '四項都在第 03 章寫好，資料庫第 04 章才使用。', '圖中只列出重點，實際的檔案還有 run_worker_first、規則日期和註解')
+
+
+def two_places(name, who, data, real):
+    d = D(name, 1200, 650, '本機和線上各有一套設定與資料', '同一份程式可以在本機和線上執行。本機用 npm run dev 啟動，設定放在 .dev.vars，資料庫是 .wrangler 裡的檔案。線上用 npm run deploy 更新，設定用 wrangler secret put 存入，資料庫是 Cloudflare 的 D1。兩邊的設定與資料互不相通。', '同一份程式，在兩個地方執行', '程式可以部署過去，設定和資料要各自準備')
     d.panel(48, 122, 440, 450, '本機：你的電腦', 'web', 'user'); d.panel(712, 122, 440, 450, '線上：Cloudflare', 'cf', 'cloud')
-    rows = [('網頁與程式', 'code', 'npm run dev', '只有自己看得到', 'npm run deploy', '客戶用手機就能開啟'),
+    rows = [('網頁與程式', 'code', 'npm run dev', '只有自己看得到', 'npm run deploy', who),
             ('網址與密碼', 'key', '.dev.vars', '放在電腦裡的檔案', 'wrangler secret put', '存在 Cloudflare'),
-            ('資料庫（Database）', 'db', '.wrangler', '電腦裡的測試資料', 'D1', '真正的詢價單')]
+            ('資料庫（Database）', 'db', '.wrangler', data, 'D1', real)]
     for i, (n, ic, a, b, e, f) in enumerate(rows):
         y = 184 + i * 126
         d.card(68, y, 400, 108, a, [b], 'web', ic); d.card(732, y, 400, 108, e, [f], 'cf', ic)
@@ -314,3 +325,13 @@ def local_online():
         else: d.icon('cross', 600, y + 62, 26, C['bad'][0], 2.6); d.t(600, y + 98, '不會帶過去', 17, 600, C['bad'][0], 'middle')
     d.note(48, 618, '在本機測試，不會改到線上的設定和資料', 'sheet', 'check')
     return d
+
+
+@fig
+def local_online():
+    return two_places('local-online', '客戶用手機就能開啟', '電腦裡的測試資料', '真正的詢價單')
+
+
+@fig
+def repair_local_online():
+    return two_places('repair-local-online', '同事用手機就能開啟', '電腦裡的每日統計', '線上的每日統計')
