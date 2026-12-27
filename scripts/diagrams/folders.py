@@ -468,7 +468,7 @@ def lunch_ai_gas(tags, extra):
             ('07-lunch-remind.gs', 'gas', '提醒還沒訂的人'), ('08-lunch-service.gs', 'gas', '訂餐的規則')]
     ch02 = {'00-line-setup.gs', '01-gemini.gs', '01-knowledge.gs', '02-memory.gs', '03-ai-chat.gs', '04-bot-commands.gs', '05-chat-log.gs'}
     out = [(0, 'code', f, c, *tags.get(f, (m, '第 02 章' if f in ch02 else '單元 08'))) for f, c, m in rows]
-    return out + [(0, 'code', '40-memory-check.gs', 'ai', '測試記憶有沒有分開', extra)]
+    return out + [(0, 'code', '39-show-letter.gs', 'ai', '印出寄給 AI 的內容', '第 03 章'), (0, 'code', '40-memory-check.gs', 'ai', '測試記憶有沒有分開', extra)]
 
 
 def lunch_ai_worker(d, y, now):
@@ -484,7 +484,7 @@ def lunch_memory_folders():
         ('chat', 'ai', '對話記憶', '存在快取，每人最近 5 輪、30 分鐘'),
         ('sheet', 'sheet', '對話紀錄', '放在「單元08訂便當」試算表')])
     b = lunch_ai_worker(d, b + 18, now)
-    return finish(d, max(a, b), '測試完可以刪除 40-memory-check.gs，不影響機器人')
+    return finish(d, max(a, b), '39 和 40 開頭的檔案只用來測試，不影響機器人')
 
 
 @fig

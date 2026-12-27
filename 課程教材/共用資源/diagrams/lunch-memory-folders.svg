@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 888" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 930" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">第 05 章完成後的 lunch 資料夾</title>
   <desc id="desc">這一章在 lunch/gas 新增測試用的 40-memory-check.gs，其他程式不修改。對話記憶由 02-memory.gs 存在 Google 的快取，對話紀錄存在試算表。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs></defs>
   <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">第 05 章完成後的 lunch 資料夾</text>
   <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">這一章只新增一個測試用的檔案，其他檔案不用動</text>
-  <rect x="48" y="122" width="612" height="700" rx="16" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="2"/>
+  <rect x="48" y="122" width="612" height="742" rx="16" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="2"/>
   <g transform="translate(68 139) scale(1.167)" fill="none" stroke="#22406B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="106" y="160" font-size="21" font-weight="700" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">lunch/gas</text>
   <text x="640" y="160" font-size="18" fill="#506274" text-anchor="end" xml:space="preserve">用 clasp 上傳到 Google</text>
@@ -79,12 +79,17 @@
   <rect x="556.697" y="732" width="79.3025" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
   <text x="596.349" y="752.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">單元 08</text>
   <text x="546.697" y="754" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">訂餐的規則</text>
-  <rect x="62" y="770" width="584" height="38" rx="8" fill="#E9EEF6"/>
   <g transform="translate(70.5 777.5) scale(0.958)" fill="none" stroke="#6B3FB5" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
-  <text x="102" y="796" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">40-memory-check.gs</text>
-  <rect x="579.1" y="774" width="56.9" height="30" rx="15.0" fill="#22406B"/>
-  <text x="607.55" y="794.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">新增</text>
-  <text x="569.1" y="796" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">測試記憶有沒有分開</text>
+  <text x="102" y="796" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">39-show-letter.gs</text>
+  <rect x="551.754" y="774" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="593.877" y="794.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 03 章</text>
+  <text x="541.754" y="796" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">印出寄給 AI 的內容</text>
+  <rect x="62" y="812" width="584" height="38" rx="8" fill="#E9EEF6"/>
+  <g transform="translate(70.5 819.5) scale(0.958)" fill="none" stroke="#6B3FB5" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="102" y="838" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">40-memory-check.gs</text>
+  <rect x="579.1" y="816" width="56.9" height="30" rx="15.0" fill="#22406B"/>
+  <text x="607.55" y="836.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">新增</text>
+  <text x="569.1" y="838" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">測試記憶有沒有分開</text>
   <rect x="684" y="122" width="468" height="210" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
   <text x="708" y="157" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">不在這個資料夾裡</text>
   <rect x="708" y="174" width="48" height="48" rx="12" fill="#6B3FB5"/>
@@ -104,6 +109,6 @@
   <rect x="1048.7" y="414" width="79.3025" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
   <text x="1088.35" y="434.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">單元 08</text>
   <text x="1038.7" y="436" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">接收 LINE 訊息</text>
-  <g transform="translate(49 841) scale(1.000)" fill="none" stroke="#9A6700" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
-  <text x="82" y="860" font-size="19" font-weight="600" fill="#9A6700" xml:space="preserve">測試完可以刪除 40-memory-check.gs，不影響機器人</text>
+  <g transform="translate(49 883) scale(1.000)" fill="none" stroke="#9A6700" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="902" font-size="19" font-weight="600" fill="#9A6700" xml:space="preserve">39 和 40 開頭的檔案只用來測試，不影響機器人</text>
 </svg>

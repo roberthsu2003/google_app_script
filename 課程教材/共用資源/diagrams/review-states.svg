@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 670" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">一筆提問的三個階段</title>
+  <desc id="desc">人工智慧擬稿後，處理狀態是待處理，同事只收到收件通知。總務填寫真人回覆時還沒有送出。按下選單且送出成功後，狀態才改成已回覆，並存入對話記憶。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">先送出，成功了才改成「已回覆」</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">同一列「對話紀錄」在三個階段的變化</text>
+  <text x="48" y="146" font-size="21" font-weight="700" fill="#6B3FB5" xml:space="preserve">1 人工智慧（AI）擬稿</text>
+  <rect x="48" y="166" width="128.04" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(59.5 173.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="86" y="189" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">對話紀錄</text>
+  <rect x="48" y="204" width="328" height="80" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="48" y="204" width="328" height="40" rx="0" fill="#DCEFE3"/>
+  <text x="130" y="230.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">真人回覆</text>
+  <text x="294" y="230.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">處理狀態</text>
+  <text x="130" y="270.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">（空白）</text>
+  <text x="294" y="270.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">待處理</text>
+  <path d="M48 244h328M212 204v80" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="48" y="306" width="328" height="246" rx="26" fill="#1B2B3A"/>
+  <rect x="56" y="314" width="312" height="230" rx="19" fill="#DCE7F1"/>
+  <rect x="56" y="314" width="312" height="42" rx="19" fill="#FFFFFF"/>
+  <rect x="56" y="338" width="312" height="18" rx="0" fill="#FFFFFF"/>
+  <text x="212" y="342" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">同事的手機</text>
+  <rect x="192" y="370" width="164" height="40.65" rx="14" fill="#A9EBC2"/>
+  <text x="206" y="396.36" font-size="17" fill="#1B2B3A" xml:space="preserve">便當要去哪裡拿？</text>
+  <rect x="68" y="422.65" width="156.605" height="40.65" rx="14" fill="#FFFFFF"/>
+  <text x="82" y="449.01" font-size="17" fill="#1B2B3A" xml:space="preserve">已收到你的問題…</text>
+  <text x="212" y="584" font-size="17" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">對話記憶：還沒有記憶</text>
+  <path d="M382 226 L430 226" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <text x="436" y="146" font-size="21" font-weight="700" fill="#9A6700" xml:space="preserve">2 總務核對並填寫</text>
+  <rect x="436" y="166" width="128.04" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(447.5 173.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="474" y="189" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">對話紀錄</text>
+  <rect x="436" y="204" width="328" height="80" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="436" y="204" width="328" height="40" rx="0" fill="#DCEFE3"/>
+  <text x="518" y="230.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">真人回覆</text>
+  <text x="682" y="230.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">處理狀態</text>
+  <rect x="436" y="244" width="164" height="40" rx="0" fill="#FFF6DB"/>
+  <text x="518" y="270.12" font-size="17" font-weight="700" fill="#9A6700" text-anchor="middle" xml:space="preserve">1 樓茶水間</text>
+  <text x="682" y="270.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">待處理</text>
+  <path d="M436 244h328M600 204v80" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="436" y="306" width="328" height="246" rx="26" fill="#1B2B3A"/>
+  <rect x="444" y="314" width="312" height="230" rx="19" fill="#DCE7F1"/>
+  <rect x="444" y="314" width="312" height="42" rx="19" fill="#FFFFFF"/>
+  <rect x="444" y="338" width="312" height="18" rx="0" fill="#FFFFFF"/>
+  <text x="600" y="342" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">同事的手機</text>
+  <rect x="580" y="370" width="164" height="40.65" rx="14" fill="#A9EBC2"/>
+  <text x="594" y="396.36" font-size="17" fill="#1B2B3A" xml:space="preserve">便當要去哪裡拿？</text>
+  <rect x="456" y="422.65" width="156.605" height="40.65" rx="14" fill="#FFFFFF"/>
+  <text x="470" y="449.01" font-size="17" fill="#1B2B3A" xml:space="preserve">已收到你的問題…</text>
+  <text x="600" y="584" font-size="17" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">對話記憶：還沒有記憶</text>
+  <path d="M770 226 L818 226" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <text x="824" y="146" font-size="21" font-weight="700" fill="#1B7A43" xml:space="preserve">3 按選單，送出成功</text>
+  <rect x="824" y="166" width="128.04" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(835.5 173.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="862" y="189" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">對話紀錄</text>
+  <rect x="824" y="204" width="328" height="80" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="824" y="204" width="328" height="40" rx="0" fill="#DCEFE3"/>
+  <text x="906" y="230.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">真人回覆</text>
+  <text x="1070" y="230.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">處理狀態</text>
+  <text x="906" y="270.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">1 樓茶水間</text>
+  <rect x="988" y="244" width="164" height="40" rx="0" fill="#FFF6DB"/>
+  <text x="1070" y="270.12" font-size="17" font-weight="700" fill="#9A6700" text-anchor="middle" xml:space="preserve">已回覆</text>
+  <path d="M824 244h328M988 204v80" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="824" y="306" width="328" height="246" rx="26" fill="#1B2B3A"/>
+  <rect x="832" y="314" width="312" height="230" rx="19" fill="#DCE7F1"/>
+  <rect x="832" y="314" width="312" height="42" rx="19" fill="#FFFFFF"/>
+  <rect x="832" y="338" width="312" height="18" rx="0" fill="#FFFFFF"/>
+  <text x="988" y="342" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">同事的手機</text>
+  <rect x="968" y="370" width="164" height="40.65" rx="14" fill="#A9EBC2"/>
+  <text x="982" y="396.36" font-size="17" fill="#1B2B3A" xml:space="preserve">便當要去哪裡拿？</text>
+  <rect x="844" y="422.65" width="156.605" height="40.65" rx="14" fill="#FFFFFF"/>
+  <text x="858" y="449.01" font-size="17" fill="#1B2B3A" xml:space="preserve">已收到你的問題…</text>
+  <rect x="844" y="475.3" width="111.045" height="40.65" rx="14" fill="#FFFFFF"/>
+  <text x="858" y="501.66" font-size="17" fill="#1B2B3A" xml:space="preserve">1 樓茶水間</text>
+  <text x="988" y="584" font-size="17" font-weight="600" fill="#1B7A43" text-anchor="middle" xml:space="preserve">對話記憶：存入這一輪對話</text>
+  <g transform="translate(49 617) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="636" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">送出失敗時停在第 2 階段，狀態仍是「待處理」，修正後可以再送一次</text>
+</svg>
