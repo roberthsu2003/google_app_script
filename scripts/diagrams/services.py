@@ -324,3 +324,21 @@ def workspace_mcp_gates():
         d.t(x + 20, 392, m, 19, 700, C['bad'][0]); d.t(x + 20, 428, '→ ' + n, 18, fill=INK)
     d.note(48, 512, '工具清單在登入前就看得到，能讀出工作表名稱才算連接成功', 'sheet', 'check')
     return d
+
+
+@fig
+def post_checks():
+    d = D('post-checks', 1200, 540, '修改活動要通過的三道檢查', '收到修改活動的請求後，依序檢查功能名稱、金鑰與資料內容。全部通過才寫入試算表，任何一道沒通過就回傳錯誤，試算表不會改變。', '修改資料要依序通過三道檢查', '應用程式介面（API）收到提交請求（POST）後，全部通過才寫入試算表')
+    for i, (ic, h, a, c, m) in enumerate([
+        ('code', '1 功能名稱', '有沒有這個 action', 'web', '不支援的 action'),
+        ('lock', '2 金鑰', '有沒有權限修改', 'gas', 'API 金鑰錯誤'),
+        ('check', '3 資料內容', '日期、名額對不對', 'gas', '「日期」為必填'),
+        ('sheet', '寫入試算表', '回傳 ok: true', 'sheet', None)]):
+        x = 48 + i * 284
+        d.card(x, 140, 252, 116, h, [a], c, ic, 20, 17)
+        if i < 3:
+            d.arrow([(x + 256, 198), (x + 280, 198)], c='sheet')
+            d.arrow([(x + 126, 262), (x + 126, 334)], c='bad')
+            d.r(x, 342, 252, 76, 12, C['bad'][1], C['bad'][2]); d.t(x + 126, 387, m, 19, 700, C['bad'][0], 'middle')
+    d.note(48, 482, '任何一道沒通過就回傳 ok: false，試算表不會改變', 'bad', 'bell')
+    return d

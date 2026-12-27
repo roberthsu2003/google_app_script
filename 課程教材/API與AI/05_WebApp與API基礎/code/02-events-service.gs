@@ -14,7 +14,6 @@ function readEvents() {
   const values = sheet.getDataRange().getValues();
   const header = values[0];
   return values.slice(1)
-    .filter(row => row[0] !== '')
     .map((row, i) => {
       const record = { _row: i + 2 }; // 記住在第幾列（內部使用，不回傳給前端）
       header.forEach((name, j) => {
@@ -23,7 +22,8 @@ function readEvents() {
       });
       record['剩餘名額'] = Math.max(Number(record['名額']) - Number(record['已報名']), 0);
       return record;
-    });
+    })
+    .filter(record => record['編號'] !== ''); // 記好列號才略過空白列，否則會改到別的活動
 }
 
 // 移除內部欄位，準備回傳給 API 使用者

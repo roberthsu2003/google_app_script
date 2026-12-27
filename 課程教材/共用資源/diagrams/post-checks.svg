@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">修改活動要通過的三道檢查</title>
+  <desc id="desc">收到修改活動的請求後，依序檢查功能名稱、金鑰與資料內容。全部通過才寫入試算表，任何一道沒通過就回傳錯誤，試算表不會改變。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#B3261E"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">修改資料要依序通過三道檢查</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">應用程式介面（API）收到提交請求（POST）後，全部通過才寫入試算表</text>
+  <rect x="48" y="140" width="252" height="116" rx="14" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <rect x="64" y="156" width="48" height="48" rx="12" fill="#1D5FBF"/>
+  <g transform="translate(74.08 166.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="126" y="192.45" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">1 功能名稱</text>
+  <text x="126" y="218.95" font-size="17" fill="#506274" xml:space="preserve">有沒有這個 action</text>
+  <path d="M304 198 L328 198" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <path d="M174 262 L174 334" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
+  <rect x="48" y="342" width="252" height="76" rx="12" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="174" y="387" font-size="19" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">不支援的 action</text>
+  <rect x="332" y="140" width="252" height="116" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="348" y="156" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(358.08 166.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <text x="410" y="192.45" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">2 金鑰</text>
+  <text x="410" y="218.95" font-size="17" fill="#506274" xml:space="preserve">有沒有權限修改</text>
+  <path d="M588 198 L612 198" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <path d="M458 262 L458 334" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
+  <rect x="332" y="342" width="252" height="76" rx="12" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="458" y="387" font-size="19" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">API 金鑰錯誤</text>
+  <rect x="616" y="140" width="252" height="116" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="632" y="156" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(642.08 166.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="694" y="192.45" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">3 資料內容</text>
+  <text x="694" y="218.95" font-size="17" fill="#506274" xml:space="preserve">日期、名額對不對</text>
+  <path d="M872 198 L896 198" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <path d="M742 262 L742 334" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
+  <rect x="616" y="342" width="252" height="76" rx="12" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="742" y="387" font-size="19" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">「日期」為必填</text>
+  <rect x="900" y="140" width="252" height="116" rx="14" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.8"/>
+  <rect x="916" y="156" width="48" height="48" rx="12" fill="#1B7A43"/>
+  <g transform="translate(926.08 166.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="978" y="192.45" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">寫入試算表</text>
+  <text x="978" y="218.95" font-size="17" fill="#506274" xml:space="preserve">回傳 ok: true</text>
+  <g transform="translate(49 463) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="482" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">任何一道沒通過就回傳 ok: false，試算表不會改變</text>
+</svg>

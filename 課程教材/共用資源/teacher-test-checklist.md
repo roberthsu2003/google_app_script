@@ -255,6 +255,11 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | `testApiWrite` | 新增 → 修改 → 刪除成功；錯誤金鑰被拒絕；最後仍是 6 筆 |
 | ☐ | `api-tester.html`（瀏覽器直接開啟） | 貼上網址後讀取請求（GET）、提交請求（POST）都正常 |
 | ☐ | `updateRateSheet` | 「匯率」工作表寫入幣別匯率 |
+| ☐ | 🆕 第 03 章弄壞練習，各執行 `testService` | 找不到「活動」工作表；E003 剩餘名額是 `NaN`；5 筆活動 |
+| ☐ | 🆕🔍 第 05 章弄壞練習，用無痕視窗測試 | 改資料不用部署；`/dev` 和「只有我自己」都要求登入；復原後是 6 筆 |
+| ☐ | 🆕 第 06 章：`checkApiKey` 加上 `//` 後執行 `testDoPost`，金鑰為 `wrong` | 錯誤從「API 金鑰錯誤」變成「日期」必填；測完復原，沒有部署 |
+| ☐ | 🆕 第 06 章：E001 下方插入空白列，把 E004 名額改成 31 | 只有 E004 改變；測完刪除空白列並改回 30 |
+| ☐ | 🆕 第 07 章三項弄壞練習 | 依序是使用快取資料、404、200 但 `result` 是 `error` |
 | ☐ | 🆕 課堂練習 A（新專案 `unit05-practice`）：`createSampleDirectory` → `testSearch` | 搜尋「業務」3 筆；回應沒有「私人手機」；部署後瀏覽器可查詢 |
 | ☐ | 🆕 課堂練習 B：`createSampleStock` → `testGet` → `testShip` | P002 有 `low`；P001 只在第 3 次測試時從 20 變 15；出貨紀錄 1 列 |
 | ☐ | 🆕 課堂練習 C：`createSampleStaff` → `testPunch` → `testToday` | 打卡紀錄 3 列；重複打卡不新增；回應沒有打卡碼 |
