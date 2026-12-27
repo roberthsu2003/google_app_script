@@ -265,3 +265,15 @@ def repair_folders():
         (0, 'lock', '.dev.vars', 'bad', '網址與密碼', '03')], '02', rh=39)
     b = outside(d, 632, b + 18, 520, [('sheet', 'sheet', '設備、報修、知識庫', '放在「單元10設備報修」試算表'), ('db', 'cf', '每日統計', '放在 Cloudflare 的 D1，第 04 章加入')])
     return finish(d, max(a, b), PRACTICE)
+
+
+@fig
+def unit11_folders():
+    d = new('unit11-folders', 'unit11', '06', 'unit11 有兩個請 AI 寫的程式，以及用 clasp 準備專案時產生的設定檔。程式放在「單元11 程式練習」，讀取另一份「單元11 MCP 練習」的資料。')
+    a = folder(d, 48, 122, 560, 'unit11', '用 clasp 上傳到 Google', 'gas', [
+        (0, 'code', '01-preview-reminders.gs', 'gas', '計算有效報名數', '06'),
+        (0, 'code', '02-draft-reminders.gs', 'gas', '建立提醒信草稿', '06'),
+        *tools('06')], '06')
+    b = folder(d, 632, 122, 520, 'gas-course', '最外層', 'none', [(0, 'doc', 'AGENTS.md', 'gas', '加上兩條規則', '04 修改')], '06')
+    b = outside(d, 632, b + 18, 520, [('code', 'gas', '單元11 程式練習', '空白試算表，只用來放 unit11 的程式'), ('sheet', 'sheet', '單元11 MCP 練習', '活動與報名資料，第 03 章建立'), ('mail', 'mail', '提醒信草稿', '放在 Gmail 草稿匣，不會寄出')])
+    return finish(d, max(a, b), 'AI 取的程式檔名可能不同，函式名稱都要以 11 結尾')
