@@ -302,6 +302,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 |---|------|---------|
 | ☐ | 🆕 開啟 `unit07-01.zip` 的 `index.html` | 6 張卡片；「電腦周邊」2 張；只顯示有庫存 5 張 |
 | ☐ | 🆕🔍 第 02 章用提示詞安裝 Wrangler，不使用 zip | `npm ls --depth=0` 只列出 `wrangler@4.176.0`；`package.json` 有 `"//"` 說明 |
+| ☐ | 🆕🔍 第 02 章不用 AI，寫出 `hello` 並部署，再刪除 | `main` 改錯時顯示 `was not found`；`hello-worker` 和 `catalog-web` 是兩個網址；刪除後型錄仍正常 |
 | ☐ | 🆕🔍 第 02 章只部署靜態網頁 | 手機能開啟，`/wrangler.jsonc` 看不到設定檔 |
 | ☐ | 🆕🔍 `gas-course` 最外層沒有 `package.json` 時，第 03 章用提示詞在 `catalog/gas` 安裝 clasp | `npm ls --depth=0` 只列出 `@google/clasp@3.4.1`；最外層仍沒有 `package.json` |
 | ☐ | 🆕🔍 建立 `.clasp.json`，執行 `npx clasp pull`，請 AI 寫程式後 `npx clasp push` | 下載的程式是 `.gs`；檔案上傳到新專案 |
@@ -309,6 +310,8 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 🆕 無痕視窗開 `/exec?action=list` | 6 筆商品，沒有「成本」 |
 | ☐ | 🆕 改試算表的價格，重新整理本機網站 | 價格更新 |
 | ☐ | 🆕🔍 第 04 章部署 Worker，再設定線上的 `GAS_URL` | 設定前顯示「讀取失敗」；設定後手機有 6 張卡片，改價後重新整理就更新 |
+| ☐ | 🆕 第 04 章弄壞 `main` 與 `GAS_URL` 的名稱 | 前者沒有啟動；後者首頁正常、商品讀取失敗；改回後恢復 |
+| ☐ | 🆕 第 05 章把 `binding` 改成 `DB2` | 商品正常，詢價失敗；改回後先前的詢價單還在 |
 | ☐ | 🆕 送出詢價，改價後再送出一次 | D1 有兩筆，各自是當時的單價 |
 | ☐ | 🆕 `/admin` 輸入錯誤和正確的密碼 | 403；列出詢價單 |
 | ☐ | 🆕🔍 第 07 章部署並設定 `ADMIN_PASSWORD` | 商品仍正常，手機送出詢價，`--remote` 查得到 |

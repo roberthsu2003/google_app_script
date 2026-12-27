@@ -2,7 +2,7 @@
 
 # 02 用 Wrangler 部署網頁
 
-**本章導覽** ｜ [clasp 和 Wrangler 各做什麼](#area-1) ｜ [請 AI 安裝 Wrangler](#area-2) ｜ [動手做｜把規則加進 AGENTS.md](#area-3) ｜ [在自己的電腦開啟](#area-4) ｜ [部署到 Cloudflare](#area-5) ｜ [動手做｜改標題，再部署一次](#area-6) ｜ [動手做｜刪除 Worker，再建立一次](#area-7)
+**本章導覽** ｜ [clasp 和 Wrangler 各做什麼](#area-1) ｜ [請 AI 安裝 Wrangler](#area-2) ｜ [動手做｜自己寫一個最小的 Worker](#area-mini) ｜ [建立網站的設定檔](#area-config) ｜ [動手做｜把規則加進 AGENTS.md](#area-3) ｜ [在自己的電腦開啟](#area-4) ｜ [部署到 Cloudflare](#area-5) ｜ [動手做｜改標題，再部署一次](#area-6) ｜ [動手做｜部署 hello，看懂名稱](#area-hello) ｜ [動手做｜刪除 Worker，再建立一次](#area-7)
 
 網頁現在只有你的電腦打得開。這一章把它放到 Cloudflare，讓客戶用手機也能看。
 
@@ -160,9 +160,75 @@ npx wrangler --version
 
 > `public` 裡的檔案，任何人都能下載。金鑰、客戶名單和成本表都不能放進去。
 
-**建立 Wrangler 的設定檔**
+<a id="area-mini"></a>
 
-Wrangler 裝好了，但它還不知道網站叫什麼名字、網頁放在哪裡。把這些事寫進 `wrangler.jsonc`，它就會照著做。這種檔案可以直接用 `//` 寫註解。
+## 動手做｜自己寫一個最小的 Worker
+
+請 AI 做設定之前，先弄懂 Wrangler 怎麼運作。這一節**不用 AI**，自己輸入兩個很短的檔案。
+
+Wrangler 不會猜你想做什麼，它只看 `wrangler.jsonc`。這個檔案像一張**工作單**，寫著名稱和程式的位置，Wrangler 照著它找檔案，再執行或部署。
+
+1. 在 `catalog/web` 建立資料夾 `hello`，裡面新增 `index.js`，輸入：
+
+   ```javascript
+   export default {
+     fetch(request) {
+       return new Response('你好，這是我的第一個 Worker');
+     },
+   };
+   ```
+
+   有人開啟網址時，Cloudflare 就執行 `fetch`，把 `return` 後面的內容送回去。這就是一個完整的 Worker。
+
+2. 在 `hello` 新增 `wrangler.jsonc`，輸入：
+
+   ```jsonc
+   {
+     // 名稱，部署後會出現在網址裡
+     "name": "hello-worker",
+     // 程式在哪裡
+     "main": "index.js",
+     // 依哪一天的規則執行
+     "compatibility_date": "2026-10-01"
+   }
+   ```
+
+3. 在 `catalog/web` 執行：
+
+   ```sh
+   cd hello
+   npx wrangler dev
+   ```
+
+4. 看到 `Ready on` 後，用瀏覽器開啟旁邊的網址，應顯示「你好，這是我的第一個 Worker」。
+5. 把「你好」改成自己的名字，存檔後重新整理，文字跟著改變。
+
+**先猜，再試**
+
+先寫下你的答案，再動手做。每次試完都改回來：
+
+| 改什麼 | 先猜會怎樣 | 實際結果 |
+| --- | --- | --- |
+| 在網址後面加上 `/abc` | 會出錯嗎？ | 一樣顯示你好。程式沒有檢查網址，所以每個網址都得到相同的回答 |
+| 把 `main` 改成 `indx.js`，按 Ctrl+C 停止，再執行 `npx wrangler dev` | 哪裡會出錯？ | 沒有啟動，顯示 `The entry-point file at "indx.js" was not found.`，意思是找不到程式檔案 |
+
+第二項說明了工作單的作用：檔案還在，但工作單寫錯，Wrangler 就找不到。
+
+✅ **檢查**　改回 `index.js` 後，網頁恢復正常。按 Ctrl+C 停止，再執行 `cd ..` 回到 `catalog/web`。
+
+`hello` 先留著，本章後面會部署它一次。
+
+<a id="area-config"></a>
+
+## 建立網站的設定檔
+
+型錄網站也需要自己的工作單。和 `hello` 不同的是，它現在只有網頁，還沒有 Worker 程式，所以不寫 `main`，改用 `assets` 告訴 Wrangler 網頁放在哪裡。
+
+下圖是整個單元完成後的設定。每一行都指向一樣東西，這一章只會寫前兩項：
+
+![wrangler.jsonc 的四項設定：name 對應網址，assets 對應 public 資料夾，main 對應 src/index.js，d1_databases 對應資料庫](../../共用資源/diagrams/wrangler-config.svg)
+
+`wrangler.jsonc` 可以直接用 `//` 寫註解。原理懂了，接著請 AI 幫你寫。
 
 **練習提示詞**　像跟同事說話一樣，把需要的設定告訴 AI。
 
@@ -218,6 +284,10 @@ npx wrangler deploy --dry-run
 `--dry-run` 是試跑，不會真的把網站放到網路上。
 
 ✅ **檢查**　最後一行是 `--dry-run: exiting now.`，而且沒有 `ERROR`。
+
+**先猜，再試**　把 `./public` 改成 `./publik`，再試跑一次。先猜 Wrangler 會說什麼。
+
+答案：出現 `ERROR`，說明 `assets.directory` 指定的資料夾不存在（`does not exist`）。看到這種訊息，就回工作單核對資料夾名稱。測完改回 `./public`，再試跑一次確認正常。
 
 > 畫面可能出現黃色的 `WARNING`，建議改用另一個工具 `cf`，或提示有新版本。這不是錯誤，課程使用 Wrangler，不用安裝或更新。
 
@@ -354,6 +424,38 @@ Worker 的名稱像門牌上的店名，子網域像整棟樓的名字。之後�
 **換你試試**　在網址後面加上 `/wrangler.jsonc`，看得到設定檔嗎？
 
 答案：看不到。設定檔在 `web`，不在 `public`，所以沒有公開。
+
+<a id="area-hello"></a>
+
+## 動手做｜部署 hello，看懂名稱
+
+`catalog-web` 和 `hello-worker` 是兩張不同的工作單。先猜：部署 `hello` 後，型錄網站會被換掉嗎？
+
+1. 在 `catalog/web` 執行：
+
+   ```sh
+   cd hello
+   npx wrangler deploy
+   ```
+
+2. 開啟終端機列出的 `https://hello-worker.你的子網域.workers.dev`，應顯示你好。剛部署時打不開，等幾分鐘再試。
+3. 再開啟型錄的網址，6 張卡片都還在。
+
+✅ **檢查**　兩個網址只有第一段不同，因為第一段來自各自的 `name`。`name` 不同就是兩個網站，`name` 相同才會更新原本的網站。
+
+4. 練習完刪除 `hello-worker`。確認終端機還在 `hello`，再執行：
+
+   ```sh
+   npx wrangler delete
+   ```
+
+   詢問時核對名稱是 `hello-worker`，才輸入 `y`。看到 `catalog-web` 就輸入 `n`，表示位置不對。
+
+5. 執行 `cd ..` 回到 `catalog/web`，再刪除電腦裡的 `hello` 資料夾。
+
+**換你試試**　用自己的話，向同事說明 `wrangler.jsonc` 是做什麼的。
+
+答案：它是 Wrangler 的工作單，寫著網站的名稱，以及網頁和程式放在哪裡。Wrangler 照著它找檔案，再部署到 Cloudflare。
 
 <a id="area-7"></a>
 

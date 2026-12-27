@@ -282,3 +282,35 @@ def cloudflare_mcp():
     d.arrow([(836, 482), (868, 482), (868, 366), (912, 366)], c='ai'); d.arrow([(836, 506), (912, 506)], c='ai')
     d.note(48, 618, 'MCP 先只給讀取權限，密碼、部署和刪除由你自己執行', 'bad', 'lock')
     return d
+
+
+@fig
+def wrangler_config():
+    d = D('wrangler-config', 1200, 726, 'wrangler.jsonc 的設定各指向哪裡', '左邊是 wrangler.jsonc。name 決定網址的第一段，assets 的 directory 指向 public 資料夾，main 指向 src/index.js，d1_databases 的 binding 讓程式用 env.DB 找到資料庫。前兩項第 02 章寫，main 第 04 章寫，binding 第 05 章寫。', 'wrangler.jsonc 是 Wrangler 的工作單', '每一項設定都指向一樣東西，寫錯就找不到')
+    Y, N = '#F7D774', '#E6EDF5'
+    d.code(48, 130, 470, ['{', ('  "name": "catalog-web",', Y), '', '  "assets": {', ('    "directory": "./public"', Y), '  },', '', ('  "main": "src/index.js",', Y), '', '  "d1_databases": [{', ('    "binding": "DB"', Y), '  }]', '}'], 'wrangler.jsonc', 18, 36)
+    for i, (sy, c, ic, a, b, ch) in enumerate([
+        (223, 'web', 'browser', '網址的第一段', 'catalog-web.你的子網域.workers.dev', '第 02 章'), (331, 'web', 'folder', 'public 資料夾', '客戶看得到的網頁', '第 02 章'),
+        (439, 'cf', 'code', 'src/index.js', '在 Cloudflare 執行的 Worker 程式', '第 04 章'), (547, 'cf', 'db', 'D1 資料庫（Database）', '程式用 env.DB 找到它', '第 05 章')]):
+        y = sy - 55
+        d.card(640, y, 512, 96, a, [b], c, ic); d.pill(1136, y + 9, ch, c, 15, a='end')
+        d.arrow([(524, sy - 7), (634, sy - 7)], c=c)
+    d.note(48, 696, '圖中只列出重點，實際的檔案還有規則日期和註解', 'none', 'doc')
+    return d
+
+
+@fig
+def local_online():
+    d = D('local-online', 1200, 650, '本機和線上各有一套設定與資料', '同一份程式可以在本機和線上執行。本機用 npm run dev 啟動，設定放在 .dev.vars，資料庫是 .wrangler 裡的檔案。線上用 npm run deploy 更新，設定用 wrangler secret put 存入，資料庫是 Cloudflare 的 D1。兩邊的設定與資料互不相通。', '同一份程式，在兩個地方執行', '程式可以部署過去，設定和資料要各自準備')
+    d.panel(48, 122, 440, 450, '本機：你的電腦', 'web', 'user'); d.panel(712, 122, 440, 450, '線上：Cloudflare', 'cf', 'cloud')
+    rows = [('網頁與程式', 'code', 'npm run dev', '只有自己看得到', 'npm run deploy', '客戶用手機就能開啟'),
+            ('網址與密碼', 'key', '.dev.vars', '放在電腦裡的檔案', 'wrangler secret put', '存在 Cloudflare'),
+            ('資料庫（Database）', 'db', '.wrangler', '電腦裡的測試資料', 'D1', '真正的詢價單')]
+    for i, (n, ic, a, b, e, f) in enumerate(rows):
+        y = 184 + i * 126
+        d.card(68, y, 400, 108, a, [b], 'web', ic); d.card(732, y, 400, 108, e, [f], 'cf', ic)
+        d.t(600, y + 38, n, 18, 700, a='middle')
+        if i == 0: d.arrow([(474, y + 62), (726, y + 62)], c='sheet'); d.t(600, y + 92, '部署會更新', 17, 600, C['sheet'][0], 'middle')
+        else: d.icon('cross', 600, y + 62, 26, C['bad'][0], 2.6); d.t(600, y + 98, '不會帶過去', 17, 600, C['bad'][0], 'middle')
+    d.note(48, 618, '在本機測試，不會改到線上的設定和資料', 'sheet', 'check')
+    return d

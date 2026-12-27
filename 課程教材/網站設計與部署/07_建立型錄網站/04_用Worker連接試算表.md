@@ -2,7 +2,7 @@
 
 # 04 用 Worker 連接試算表
 
-**本章導覽** ｜ [Worker 負責什麼](#area-1) ｜ [加入 Worker 與網頁](#area-2) ｜ [設定商品網址](#area-3) ｜ [看懂資料怎麼走](#area-4) ｜ [動手做｜改價格，看網頁更新](#area-5) ｜ [部署到 Cloudflare](#area-6)
+**本章導覽** ｜ [Worker 負責什麼](#area-1) ｜ [加入 Worker 與網頁](#area-2) ｜ [設定商品網址](#area-3) ｜ [看懂資料怎麼走](#area-4) ｜ [動手做｜改價格，看網頁更新](#area-5) ｜ [動手做｜弄壞設定，再修好](#area-break) ｜ [部署到 Cloudflare](#area-6)
 
 **本章檔案** ｜ [下載 unit07-04.zip](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07-04.zip)　`src/index.js` 和 `public/index.html` 的完成檔，只用來對照。這兩個檔案由你請 AI 寫。
 
@@ -66,7 +66,16 @@
    - [ ] 搜尋 `script.google.com`，找不到
    - [ ] 找得到 404 和 502 兩個狀態碼
 
-3. 告訴 Wrangler 有 Worker 了。把下列提示詞貼到 AI 工具：
+3. 告訴 Wrangler 有 Worker 了。
+
+   **先懂原理**　程式寫好了，但工作單 `wrangler.jsonc` 還沒提到它，Wrangler 不會自己發現。這次要加兩項：
+
+   | 設定 | 告訴 Wrangler 什麼 | 為什麼需要 |
+   | --- | --- | --- |
+   | `main` | Worker 程式在 `src/index.js` | 和第 02 章的 `hello` 相同，沒寫就沒有程式可以執行 |
+   | `run_worker_first` | `/api/` 開頭的網址直接交給 Worker | 現在有網頁也有程式，要說清楚誰先處理。其他網址照舊先找 `public` 裡的檔案 |
+
+   把下列提示詞貼到 AI 工具：
 
    ```text
    catalog/web/src 裡有剛寫好的 Worker 程式 index.js，
@@ -152,7 +161,16 @@
 
 ## 設定商品網址
 
-Worker 需要知道 Apps Script 的網址。這個設定放在 `web` 的 `.dev.vars`，只在你的電腦使用。檔案請 AI 建立，網址由你自己填入，因為下一次修改這個檔案時會加入密碼，要養成不讓 AI 讀取它的習慣。
+Worker 需要知道 Apps Script 的網址，才能去拿商品。
+
+**先懂原理**　為什麼不把網址直接寫在程式裡？
+
+- 程式常會分享給同事或上傳到 GitHub，寫在裡面的內容也會一起公開。
+- 電腦和線上可以使用不同的設定，不用改程式。
+
+所以程式只寫一個名稱 `env.GAS_URL`，像表單上的空格。執行時，Wrangler 才把真正的內容填進去。`env` 是 **環境變數（Environment Variable）** 的縮寫，後面的名稱要和設定檔裡的完全相同。
+
+在電腦測試時，真正的網址放在 `web` 的 `.dev.vars`，只在你的電腦使用。檔案請 AI 建立，網址由你自己填入，因為下一次修改這個檔案時會加入密碼，要養成不讓 AI 讀取它的習慣。
 
 1. 請 AI 建立設定檔。把下列提示詞貼到 AI 工具：
 
@@ -245,6 +263,30 @@ async function getProducts(env) {
 3. 核對結果：網頁顯示 NT$ 590。你沒有改程式，也沒有上傳任何檔案。
 4. 把 P003 的庫存改成 5，重新整理，「缺貨」應變成庫存 5。
 5. 測完改回 690 和 0。
+
+<a id="area-break"></a>
+
+## 動手做｜弄壞設定，再修好
+
+網站正常時，看不出每項設定的作用。這一節故意弄壞，看哪裡會停下來。先蓋住「實際結果」，寫下自己的猜測。
+
+每次只改一項，按 Ctrl+C 停止，再執行 `npm run dev`。看完就改回來，再做下一項。
+
+| 改什麼 | 先猜 | 實際結果 |
+| --- | --- | --- |
+| `wrangler.jsonc` 的 `src/index.js` 改成 `src/indx.js` | 首頁打得開嗎？ | 網站沒有啟動，顯示 `The entry-point file at "src/indx.js" was not found.` |
+| `.dev.vars` 的 `GAS_URL` 改成 `GAS_URLX` | 首頁打得開嗎？商品呢？ | 首頁打得開，但沒有商品，顯示「讀取失敗：請檢查 GAS_URL 與 Apps Script 部署」 |
+
+**為什麼結果不同？**
+
+- `main` 寫錯，Wrangler 找不到程式，還沒啟動就停了。
+- `GAS_URL` 的名稱不同，網站照常啟動。Worker 執行到 `env.GAS_URL` 時是空的，才出錯。首頁由 `public` 提供，不經過 Worker，所以不受影響。
+
+✅ **檢查**　兩項都改回來，網頁又有 6 張商品卡片。
+
+**換你試試**　首頁打得開，但商品讀不到。要先檢查 `index.html` 還是 Worker 的設定？
+
+答案：先檢查 Worker 的設定。畫面打得開，表示 `public` 正常，問題在 `/api/products` 這一段。
 
 <a id="area-6"></a>
 
