@@ -6,11 +6,13 @@
 
 > 本章為 **OpenCode Desktop 2.x** 專用。使用 Antigravity App 請略過本章，直接前往下一章。
 
+![從啟用服務、網址、登入到指定試算表的四個檢查點](../../共用資源/diagrams/workspace-mcp-gates.svg)
+
 <a id="area-1"></a>
 
 ## 建立 Google Cloud 與 OAuth 用戶端
 
-1. 在 `workspace-mcp` 建立 `.gitignore`，加入 `/opencode.jsonc` 與 `/client_secret*.json`，避免設定檔與憑證被納入版本控制。
+1. 建立空資料夾 `workspace-mcp` 並加入 `.gitignore`，寫入 `/opencode.jsonc` 與 `/client_secret*.json`，避免設定檔與憑證被納入版本控制。
 2. 用練習帳號開啟 [Google 官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers)，在「Quick setup for personal use」按「Set up personal mode」。
 3. 建立新專案（Project），名稱填入 `Workspace 練習`，用戶端類型選 `Web application`。
 4. 在「Authorized redirect URIs」加入回呼網址（Redirect URI）：`http://127.0.0.1:19876/callback`。
