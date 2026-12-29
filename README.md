@@ -4,12 +4,6 @@
 >
 > 適合會操作 Google 試算表、想把重複工作自動化的上班族。
 
-## 最終成品
-
-公司設備壞了，同事用網頁或 LINE 報修。總務更新進度後，系統自動通知，並提醒還沒處理的報修。
-
-![網站和 LINE 經 Cloudflare Worker 串接 Apps Script，試算表保存設備與報修，D1 記錄每日統計，Gemini 協助分類，Gmail 與 LINE 發通知。](./課程教材/共用資源/diagrams/course-architecture.svg)
-
 ## 課程大綱
 
 **學習路線：** 開始之前 → 辦公自動化 → API與AI → 網站設計與部署 → LINE機器人 → 綜合專案 → 延伸學習
