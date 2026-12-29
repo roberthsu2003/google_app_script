@@ -1,4 +1,4 @@
-[課程總覽](../../../README.md) › [單元 12（延伸） 用模型情境協定（MCP）連接 Cloudflare](./README.md) › 02 準備練習用的 Worker
+[課程總覽](../../../README.md) › [單元 12（選修） 用模型情境協定（MCP）連接 Cloudflare](./README.md) › 02 準備練習用的 Worker
 
 # 02 準備練習用的 Worker
 
@@ -23,6 +23,7 @@
 | 設定 | 告訴 Wrangler 什麼 | 之後在哪裡用到 |
 | --- | --- | --- |
 | `name` | 網站的名稱，也是網址的第一段 | 請 AI 查詢時，要說出這個名稱 |
+| `compatibility_date` | 指定執行時採用的相容性日期 | 沿用已測試的行為，無須每次部署都更新 |
 | `main` | 程式在 `src/index.js` | 部署時上傳這個檔案 |
 | `observability` | 把執行記錄存在 Cloudflare | AI 從記錄找出錯誤 |
 
@@ -84,6 +85,32 @@ node_modules/
 不要登入 Cloudflare，也不要部署，我會自己來。
 ```
 
+在終端機切到 `gas-course/unit12`，執行 `npm ls --depth=0`，應只列出 `wrangler@4.176.0`。
+
+`package.json` 可逐項對照下方內容。`scripts` 有名字用 `npm run`，沒有就用 `npx`。例如 `npm run dev` 會執行 `wrangler dev`。
+
+```json
+{
+  "//": [
+    "這個檔案是工具清單，npm 依照它安裝套件",
+    "套件 wrangler：在電腦測試網站，並部署到 Cloudflare",
+    "指令 npm run dev：在自己的電腦開啟網站",
+    "指令 npm run deploy：把網站部署到 Cloudflare",
+    "type 是 module：讓程式可以用 import 讀取其他檔案"
+  ],
+  "name": "unit12-practice",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  }
+}
+```
+
 **自己核對**　打開檔案逐項檢查：
 
 - [ ] `unit12` 裡有 `package.json`、`.gitignore`、`wrangler.jsonc`、`node_modules` 和 `src/index.js`
@@ -116,10 +143,9 @@ node_modules/
 
 部署之前，先在自己的電腦看清楚：網站出錯時，使用者和你各看到什麼。
 
-1. 開啟終端機（Terminal）並切到 `gas-course`，執行：
+1. 開啟終端機（Terminal）並留在 `gas-course/unit12`，執行：
 
    ```sh
-   cd unit12
    npm run dev
    ```
 
@@ -167,7 +193,7 @@ node_modules/
 
    最後一行應是 `--dry-run: exiting now.`。黃色的 `WARNING` 可以略過。
 
-2. 確認登入的帳號，再部署。還沒登入時，先執行 `npx wrangler login`：
+2. Wrangler 和 MCP 分開登入。先執行第一行，與第 01 章核對帳號，並確認後台沒有同名 Worker，才執行第二行部署。還沒登入時，先執行 `npx wrangler login`：
 
    ```sh
    npx wrangler whoami
@@ -199,6 +225,8 @@ node_modules/
 **換你試試**　為什麼不直接把「E003 沒有設定名額」顯示給使用者？
 
 答案：錯誤內容可能包含網址、欄位名稱等內部資訊，使用者看了也不能處理。所以對外只說暫時不能使用，詳細原因留在記錄。
+
+接著做[補充實作｜用 Wrangler 預覽 Pages 活動公告](./02A_Pages活動公告.md)，完成後回到這裡進入第 03 章。
 
 ---
 

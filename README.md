@@ -6,7 +6,7 @@
 
 ## 課程大綱
 
-**學習路線：** 開始之前 → 辦公自動化 → API與AI → 網站設計與部署 → LINE機器人 → 綜合專案 → 延伸學習
+**學習路線：** 開始之前 → 辦公自動化 → API與AI → 網站設計與部署 → LINE機器人 → 綜合專案
 
 **想直接跳到某個單元？** 先看各單元的「開始前要有」，缺少的項目依下方說明準備：
 
@@ -56,6 +56,9 @@
 
 ### 網站設計與部署
 
+- **單元 12**：[用模型情境協定（MCP）連接 Cloudflare，認識 Wrangler](./課程教材/網站設計與部署/12_用MCP連接Cloudflare/README.md)（選修）
+  - 實作成品：Pages 活動公告、Worker 報名率查詢與 D1 報名統計
+  - 開始前要有：Cloudflare 帳號、Node.js、可改本機檔案並支援遠端 MCP 與 OAuth 的 AI 工具
 - **單元 07**：[用 clasp 與 Wrangler 建立商品型錄網站](./課程教材/網站設計與部署/07_建立型錄網站/README.md)
   - 實作成品：商品取自試算表、詢價單存進 D1 的型錄網站
   - 開始前要有：clasp、Wrangler
@@ -77,23 +80,3 @@
 - **單元 10**：[綜合專案：設備報修系統](./課程教材/綜合專案/10_設備報修系統/README.md)
   - 實作成品：網頁與 LINE 報修、進度通知、AI 分類與逾期提醒
   - 開始前要有：clasp、Wrangler、LINE 官方帳號、Gemini API 金鑰
-
-### 延伸學習
-
-- **單元 12**：[用模型情境協定（MCP）連接 Cloudflare](./課程教材/延伸學習/12_用MCP連接Cloudflare/README.md)
-  - 實作成品：用對話查看網站狀態，從線上記錄找出錯誤
-  - 開始前要有：Wrangler、支援 MCP 的 AI 工具
-
-[選修實驗：Supabase PostgreSQL 報名率報表](./課程教材/延伸學習/Supabase報名率報表/README.md)可在單元 07 後進行，不需改動主線資料庫。
-
-## 共用資源
-
-- [課程 Skill](./skills/README.md)：型錄網站設計與設計規範產生
-- [AI 提示詞撰寫指南](./課程教材/共用資源/ai-prompt-guide.md)：如何向 AI 描述需求、要求修改、請它除錯
-- [JavaScript 基本觀念速查](./課程教材/共用資源/js-concepts.md)：看得懂 AI 程式碼所需的最少觀念
-- [常見錯誤與除錯](./課程教材/共用資源/troubleshooting.md)：權限、部署、LINE Webhook 等常見問題
-- [名詞解釋](./課程教材/共用資源/glossary.md)
-
-## 授權
-
-本課程的教材與程式碼採用 [MIT 授權](./LICENSE)，可以自由使用、修改與分享，並請保留原本的著作權聲明。

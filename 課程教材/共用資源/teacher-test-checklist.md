@@ -455,11 +455,12 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
+| ☐ | 🆕🔍 第 01 章加入 `https://mcp.cloudflare.com/mcp` 並登入 | 不用建立用戶端；記下各工具的設定位置 |
+| ☐ | 🆕🔍 授權畫面按 `Edit Permissions`，選 `Read only` | 按鈕名稱與教材相同；不同時記到問題記錄 |
 | ☐ | 🆕🔍 第 02 章用提示詞建立 `unit12` 並部署 | E001 為 80、E002 為 45、E003 為狀態碼 500 |
 | ☐ | 🆕 第 02 章在本機開啟 E003，再把 `console.error` 變成註解 | 瀏覽器都是「系統忙碌中」；終端機的原因消失，改回後恢復 |
-| ☐ | 🆕🔍 第 03 章加入 `https://mcp.cloudflare.com/mcp` 並登入 | 不用建立用戶端；記下各工具的設定位置 |
-| ☐ | 🆕🔍 授權畫面按 `Edit Permissions`，選 `Read only` | 按鈕名稱與教材相同；不同時記到問題記錄 |
-| ☐ | 🆕 請 AI 建立 `permission-test` 資料庫 | 被拒絕；`npx wrangler d1 list` 沒有這個資料庫 |
+| ☐ | 第 02A 章在 `unit12/pages` 執行 `npx wrangler pages dev public` | 看得到活動公告，修改後 Worker 首頁不變 |
+| ☐ | 第 03 章請 AI 建立 `permission-test` 資料庫 | 被拒絕；`npx wrangler d1 list` 沒有這個資料庫 |
 | ☐ | 🆕 第 04 章查詢部署時間、機密與要求次數 | 和 Wrangler、後台的結果一致 |
 | ☐ | 🆕 第 05 章請 AI 找出錯誤 | 說出 `E003 沒有設定名額`；修正部署後顯示 20 |
 | ☐ | 🆕🔍 第 06 章只多開 D1 的寫入權限，請 AI 建立資料庫 | 先列計畫；`SELECT` 查到 3 筆 |

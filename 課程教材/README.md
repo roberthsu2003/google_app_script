@@ -44,8 +44,9 @@
 
 ## 網站設計與部署
 
-用 clasp 和 Wrangler 做出商品型錄網站，再用 Skill 統一外觀。
+先用 Cloudflare 練習連線與部署，再用 clasp 和 Wrangler 做出商品型錄網站，再用 Skill 統一外觀。
 
+- [單元 12（選修）：用模型情境協定（MCP）連接 Cloudflare，認識 Wrangler](./網站設計與部署/12_用MCP連接Cloudflare/README.md)　需要：Cloudflare 帳號、Node.js、可改本機檔案並支援遠端 MCP 與 OAuth 的 AI 工具
 - [單元 07：用 clasp 與 Wrangler 建立商品型錄網站](./網站設計與部署/07_建立型錄網站/README.md)　需要：clasp、Wrangler
 - [單元 07A（選修）：用 Skill 設計型錄網站](./網站設計與部署/07A_用Skill設計型錄網站/README.md)　需要：Wrangler，以及單元 07 的 `catalog`
 
@@ -61,20 +62,3 @@
 把網站、LINE、試算表、AI 與通知串成一套設備報修系統。
 
 - [單元 10：綜合專案：設備報修系統](./綜合專案/10_設備報修系統/README.md)　需要：clasp、Wrangler、LINE 官方帳號、Gemini API 金鑰
-
-## 延伸學習
-
-主線完成後的選修內容。
-
-- [單元 12（延伸）：用模型情境協定（MCP）連接 Cloudflare](./延伸學習/12_用MCP連接Cloudflare/README.md)　需要：Wrangler、支援 MCP 的 AI 工具
-- [選修實驗：用 Supabase PostgreSQL 比較每日報名統計](./延伸學習/Supabase報名率報表/README.md)
-
-## 共用資源
-
-- [AI 提示詞撰寫指南](./共用資源/ai-prompt-guide.md)
-- [JavaScript 基本觀念速查](./共用資源/js-concepts.md)
-- [常見錯誤與除錯](./共用資源/troubleshooting.md)
-- [名詞解釋](./共用資源/glossary.md)
-- [課堂實作紀錄表](./共用資源/practice-record.md)
-- [逐單元授課表](./共用資源/teaching-guide.md)
-- [教師測試清單](./共用資源/teacher-test-checklist.md)
