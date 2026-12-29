@@ -11,11 +11,25 @@
 ## 建立 Google Cloud 與 OAuth 用戶端
 
 1. 在 Google Cloud 專案（Project）啟用要使用的服務。以 Google Sheets 為例，需啟用 `Sheets MCP API` 與 `Google Drive API`（畫面顯示「API 已啟用」即可），或透過 [Google 官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers) 的個人模式一併啟用。
+
+   ![在 Google Cloud 確認 Sheets MCP API 與 Google Drive API 皆顯示 API 已啟用](./images/01-enable-apis.svg)
+
 2. 建立類型為 `Web application` 的開放授權（OAuth）用戶端。
+
+   ![建立開放授權用戶端時選擇網路應用程式類型並填入名稱](./images/02-create-oauth-client.svg)
+
 3. 在「已授權的重新導向 URI」填入：`http://127.0.0.1:19876/callback`。
    - OpenCode Desktop 2.x 官方支援遠端 MCP 的使用者開放授權（User OAuth）自動授權，搭配這個回呼網址（Redirect URI）與下方 `opencode.json` 的 `oauth` 區塊就是 OpenCode 官方標準寫法，不需要另外寫登入程式或使用第三方代理。
+
+   ![在已授權的重新導向 URI 欄位填入 http://127.0.0.1:19876/callback](./images/03-redirect-uri.svg)
+
 4. 勾選 **「讓 AI 代理使用這個用戶端」**（`Use this client for an AI-powered agent`），按下「儲存」。
+
+   ![勾選讓 AI 代理使用這個用戶端並按下儲存按鈕](./images/04-ai-agent-checkbox.svg)
+
 5. 先把畫面上的用戶端識別碼（`Client ID`）與用戶端金鑰（`Client Secret`）暫存在身旁（不要貼進 AI 對話或截圖）。
+
+   ![複製用戶端 ID 與用戶端密鑰並妥善暫存，不要貼進 AI 對話](./images/05-save-client-secrets.svg)
 
 <a id="area-2"></a>
 
@@ -41,14 +55,11 @@ OpenCode 支援遠端 MCP 的 User OAuth 自動授權，
    - google-mcp-client-secret
 2. 在 .gitignore 加入 .secret/（沒有 .gitignore 就新建，
    有的話保留原本內容）。
-3. 在專案根目錄建立 opencode.json：
-   - "$schema" 設為 "https://opencode.ai/config.json"
-   - mcp.servers.sheets 設為 "type": "remote"
-   - url 設為 "https://sheetsmcp.googleapis.com/mcp/v1"
-   - oauth.client_id 設為 "{file:.secret/google-mcp-client-id}"
-   - oauth.client_secret 設為 "{file:.secret/google-mcp-client-secret}"
-   - oauth.scope 設為 "https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets offline_access"
-   - oauth.callback_port 設為 19876
+3. 在專案根目錄建立 opencode.json，設定名稱叫 sheets 的遠端 MCP：
+   - 連到 https://sheetsmcp.googleapis.com/mcp/v1
+   - 從 .secret 裡的兩個檔案讀取用戶端 ID 和用戶端金鑰
+   - 權限要能讀寫 Google 試算表，並記住登入狀態（不要每小時重登）
+   - 本機等待登入回傳的連接埠用 19876
 
 不要跟我要金鑰或密碼，建完後告訴我接下來要把哪兩個值貼到哪裡。
 ```

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1100 350"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>勾選讓 AI 代理使用這個用戶端並儲存</title>
+  <desc>示意 Google Cloud 用戶端頁面勾選「讓 AI 代理使用這個用戶端」選項，並按下藍色儲存按鈕。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <!-- 標題列 -->
+  <text x="50" y="54" font-size="26" font-weight="700" fill="#1E293B">步驟 4：勾選「讓 AI 代理使用這個用戶端」並儲存</text>
+  <text x="50" y="86" font-size="17" fill="#64748B">沒勾選這個選項，之後用 OpenCode 連線可能會被 Google 拒絕</text>
+
+  <!-- 卡片外框 -->
+  <rect x="50" y="114" width="1000" height="202" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" />
+
+  <!-- 勾選框高亮 -->
+  <rect x="78" y="140" width="540" height="64" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" />
+  <rect x="98" y="156" width="32" height="32" rx="6" fill="#2563EB" />
+  <path d="M105 172 L111 178 L123 165" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="148" y="179" font-size="22" font-weight="700" fill="#1E293B">讓 AI 代理使用這個用戶端</text>
+
+  <!-- 英文對照說明 -->
+  <rect x="646" y="144" width="374" height="56" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5" />
+  <text x="666" y="169" font-size="15" font-weight="700" fill="#6D28D9">英文介面顯示：</text>
+  <text x="666" y="191" font-size="14" fill="#5B21B6">Use this client for an AI-powered agent</text>
+
+  <!-- 提示文字 -->
+  <text x="98" y="236" font-size="16" fill="#475569">注意：設定可能需要 5 分鐘至數小時才會生效</text>
+
+  <!-- 儲存與取消按鈕 -->
+  <rect x="98" y="256" width="106" height="44" rx="22" fill="#3B66D1" />
+  <text x="151" y="284" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">儲存</text>
+
+  <rect x="220" y="256" width="106" height="44" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="273" y="284" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">取消</text>
+
+  <text x="350" y="284" font-size="15" fill="#15803D" font-weight="600">← 勾選後別忘了按「儲存」</text>
+</svg>
