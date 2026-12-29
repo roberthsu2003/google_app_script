@@ -119,6 +119,8 @@ node_modules/
 
 **自己核對**　先打開 `lunch/worker`，應該有 `package.json`、`package-lock.json`、`.gitignore` 和 `node_modules`。`package.json` 的內容和上方相同，`"//"` 的說明文字可以不同。
 
+> **為什麼這樣寫 Prompt**　動手前先要求檢查 `lunch/gas` 存在，確認 `lunch/gas`（clasp）和 `lunch/worker`（Wrangler）放在同一個專案底下、各管各的工具不混淆。
+
 再檢查套件。開啟終端機（Terminal）並切到 `gas-course`，執行：
 
 ```sh
