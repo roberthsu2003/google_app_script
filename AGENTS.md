@@ -222,7 +222,7 @@ GitHub 的程式碼區塊不會自動換行，過長的行只能左右捲動。�
 - Antigravity App 直接安裝官方 Google Workspace 外掛程式（`Google Sheets`、`Google Drive`、`Gmail`、`Google Calendar`）並登入練習帳號，不需自建 Google Cloud 專案
 - OpenCode Desktop 2.x 使用 Google 官方 Workspace MCP 伺服器（`https://<產品>mcp.googleapis.com/mcp/v1`），以官方設定指南為準：https://developers.google.com/workspace/guides/configure-mcp-servers；用戶端金鑰只由學生自己貼進本機設定檔，不可出現在對話、程式碼或教材範例
 - Gmail 使用 `https://gmailmcp.googleapis.com/mcp/v1self`，`v1self` 仍有 `trash_message` 與 `create_filter`，要在工具設定關閉；`gmail.compose` 權限包含寄信，不可寫成「只給草稿權限就寄不出去」
-- 練習一律用沒有公司或客戶資料的練習帳號與第 03 章自己建立的測試資料；Antigravity 外掛具備讀寫與寄信權限，務必搭配 `AGENTS.md` 規則並在工具確認時只允許查詢，防範提示詞注入
+- 練習一律用沒有公司或客戶資料的練習帳號與空白測試資料；Antigravity 外掛具備讀寫與寄信權限，務必搭配操作確認，防範提示詞注入
 - 本單元**不修改**其他單元的 Apps Script 專案；設定畫面與配額變動快，教材不寫死畫面細節與價格，提醒以官方文件為準
 
 ## Cloudflare MCP 慣例（單元 12，選修）

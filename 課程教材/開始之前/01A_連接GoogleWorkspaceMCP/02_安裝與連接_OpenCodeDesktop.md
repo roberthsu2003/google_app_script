@@ -2,9 +2,9 @@
 
 # 02 安裝與連接：OpenCode Desktop
 
-**本章導覽** ｜ [建立 Google Cloud 與 OAuth 用戶端](#area-1) ｜ [用提示詞建立 opencode.json 並登入](#area-2)
+**本章導覽** ｜ [建立 Google Cloud 與 OAuth 用戶端](#area-1) ｜ [用提示詞建立 opencode.json 並登入](#area-2) ｜ [延伸建立另外 3 組 MCP](#area-3)
 
-> 本章為 **OpenCode Desktop 2.x** 專用。使用 Antigravity App 請略過本章，直接前往下一章。
+> 本章為 **OpenCode Desktop 2.x** 專用。使用 Antigravity App 只要完成上一章即可，不需要閱讀本章。
 
 <a id="area-1"></a>
 
@@ -99,10 +99,57 @@ OpenCode 支援遠端 MCP 的 User OAuth 自動授權，
 
 > 這組 `scope` 包含 `spreadsheets`（可讀寫試算表）與 `offline_access`（維持登入狀態，不用每小時重登），完成後就能透過 MCP 操作 Google Sheets 內容。
 
-<details>
-<summary>展開補充：一次加入 Drive、Gmail 與 Calendar 的同格式設定</summary>
+### 填入憑證並登入
 
-如需在第 03 章一併測試四項服務，可在 `"servers"` 內照相同格式加入以下三項（Gmail 使用 `v1self`，不含寄信、回覆與轉寄，但仍有 `trash_message` 與 `create_filter`，請在工具設定停用）：
+1. 自己打開 `.secret/google-mcp-client-id`，貼上 `Client ID` 並存檔（不要有多餘空白或換行）。
+2. 自己打開 `.secret/google-mcp-client-secret`，貼上 `Client Secret` 並存檔。
+3. 在 OpenCode Desktop 點右上角 **「擴充功能」** → **「MCP」** → **「管理 MCP 伺服器」**。
+4. 開啟 `sheets` 開關，在瀏覽器用練習用 Google 帳號完成授權。
+5. 回到清單確認 `sheets` 左側亮起 **綠燈**。點右側 `...` 若看到 `Sign out`，就代表已登入成功。
+
+> 不同版本的介面或欄位若有調整，以 [OpenCode 官方設定說明](https://opencode.ai/docs/mcp-servers/) 為準。若登入遇到 `redirect_uri_mismatch`，請檢查 Google Cloud 的重新導向 URI 是否為 `http://127.0.0.1:19876/callback`。
+
+**換你試試**　建一份空白練習試算表，請 OpenCode Desktop 幫你在 `A1` 寫入「連線測試成功」，再到瀏覽器確認文字有沒有出現。
+
+<a id="area-3"></a>
+
+## 延伸建立另外 3 組 MCP（Drive、Gmail、Calendar）
+
+第一組 `sheets` 成功亮綠燈後，就可以繼續把 Google Drive、Gmail 與 Google Calendar 加進同一個專案。設定前先記住 **User OAuth 與 MCP 的四個重點**：
+
+1. **OAuth 用戶端不用重建**：4 個服務共用原本那 1 組 `.secret/google-mcp-client-id`、`.secret/google-mcp-client-secret` 與 `http://127.0.0.1:19876/callback`。
+2. **先在 Google Cloud 補開對應的 API 與 MCP API**：只開傳統 API 不夠，每一個服務都要把對應的 MCP API 一起啟用。
+
+| 服務 | 要啟用的 API | 遠端 MCP 網址 |
+| --- | --- | --- |
+| Google Drive | `Drive MCP API` + `Google Drive API` | `https://drivemcp.googleapis.com/mcp/v1` |
+| Gmail | `Gmail MCP API` + `Gmail API` | `https://gmailmcp.googleapis.com/mcp/v1self` |
+| Google Calendar | `Calendar MCP API` + `Google Calendar API` | `https://calendarmcp.googleapis.com/mcp/v1` |
+
+3. **每一組都要獨立設一個 MCP 伺服器**：因為 Google 官方把四項產品做成四個不同的遠端網址，所以 `opencode.json` 裡會有 `sheets`、`drive`、`gmail`、`calendar` 共 4 個伺服器，各自設定需要的權限並加上 `offline_access`。
+4. **逐一開啟授權（一次開一個）**：在 **「擴充功能」→「MCP」→「管理 MCP 伺服器」** 中，等一個服務完成登入、亮起 **綠燈** 後，再開下一個，避免共用連接埠 `19876` 互相衝突。Gmail 使用 `v1self`（不含寄信、回覆與轉寄），但仍有 `trash_message` 與 `create_filter`，請在工具設定停用。
+
+準備好後，直接貼上下方提示詞，請 OpenCode Desktop 幫你補齊另外 3 組設定：
+
+```text
+我已經成功設定好 sheets 的專案等級 MCP 了。
+請保留原本的 sheets 設定不要動，
+用相同的官方 User OAuth 寫法，在同一個 opencode.json
+再幫我新增下面三個遠端 MCP 伺服器：
+1. drive：連到 https://drivemcp.googleapis.com/mcp/v1，
+   先給唯讀權限並記住登入狀態。
+2. gmail：連到 https://gmailmcp.googleapis.com/mcp/v1self，
+   先給唯讀權限並記住登入狀態。
+3. calendar：連到 https://calendarmcp.googleapis.com/mcp/v1，
+   先給讀取日曆清單與行程的唯讀權限，並記住登入狀態。
+
+三個都共用原本 .secret 裡的兩個檔案，
+本機等待登入回傳的連接埠一樣用 19876。
+不要跟我要金鑰，改完後告訴我要去哪裡逐一登入。
+```
+
+<details>
+<summary>展開核對：新增 Drive、Gmail 與 Calendar 後應包含的設定內容</summary>
 
 ```json
 {
@@ -141,16 +188,4 @@ OpenCode 支援遠端 MCP 的 User OAuth 自動授權，
 
 </details>
 
-### 填入憑證並登入
-
-1. 自己打開 `.secret/google-mcp-client-id`，貼上 `Client ID` 並存檔（不要有多餘空白或換行）。
-2. 自己打開 `.secret/google-mcp-client-secret`，貼上 `Client Secret` 並存檔。
-3. 在 OpenCode Desktop 點右上角 **「擴充功能」** → **「MCP」** → **「管理 MCP 伺服器」**。
-4. 開啟 `sheets` 開關，在瀏覽器用練習用 Google 帳號完成授權。
-5. 回到清單確認 `sheets` 左側亮起 **綠燈**。點右側 `...` 若看到 `Sign out`，就代表已登入成功。
-
-> 不同版本的介面或欄位若有調整，以 [OpenCode 官方設定說明](https://opencode.ai/docs/mcp-servers/) 為準。若登入遇到 `redirect_uri_mismatch`，請檢查 Google Cloud 的重新導向 URI 是否為 `http://127.0.0.1:19876/callback`。
-
-**換你試試**　建一份空白練習試算表，請 OpenCode Desktop 幫你在 `A1` 寫入「連線測試成功」，再到瀏覽器確認文字有沒有出現。
-
-[⬅️ 上一章](./01_安裝與連接_Antigravity外掛程式.md) ｜ [下一章 ➔](./03_測試四項服務連線.md)
+[⬅️ 上一章](./01_安裝與連接_Antigravity外掛程式.md)

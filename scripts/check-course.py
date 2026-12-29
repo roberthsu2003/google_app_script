@@ -61,11 +61,14 @@ for unit in sorted(p for p in (root / '課程教材').glob('*/*') if re.match(r'
     pages = sorted(unit.glob('[0-9][0-9]_*.md'))
     home = unit / 'README.md'
     full = '\n'.join(docs[p] for p in [home, *pages])
-    for section in ('常見問題', '自我檢核', '課堂練習（三選一）' if not pages else '課堂練習'):
-        check(section in full, home, f'缺少{section}')
+    setup_only = unit.name == '01A_連接GoogleWorkspaceMCP'
+    if not setup_only:
+        for section in ('常見問題', '自我檢核', '課堂練習（三選一）' if not pages else '課堂練習'):
+            check(section in full, home, f'缺少{section}')
     # 每題都能獨立取得提示詞和驗收條件，避免只在單元總覽提到提示詞。
-    practice = [p for p in pages if '課堂練習' in p.name] if pages else [home]
-    check(len(practice) == 1, home, '應有一份課堂練習')
+    practice = [] if setup_only else ([p for p in pages if '課堂練習' in p.name] if pages else [home])
+    if not setup_only:
+        check(len(practice) == 1, home, '應有一份課堂練習')
     for page in practice:
         tasks = re.split(r'^#{2,3} 練習 [ABC]', docs[page], flags=re.M)[1:]
         check(len(tasks) == 3, page, '課堂練習應有三題')
