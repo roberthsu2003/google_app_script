@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 846" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
-  <title id="title">第 07 章部署時，檔案會去哪裡</title>
-  <desc id="desc">這一章只修改 wrangler.jsonc，填入線上資料庫的編號。public 的網頁會公開，src/index.js 在 Cloudflare 執行，migrations 用來建立線上的資料表。測試、套件和 .dev.vars 留在電腦，管理密碼要另外設定，商品網址在第 04 章已設定過。</desc>
+  <title id="title">上線部署時，檔案會去哪裡</title>
+  <desc id="desc">這一章只修改 wrangler.jsonc，填入線上資料庫的編號。public 的網頁會公開，src/index.js 在 Cloudflare 執行，migrations 用來建立線上的資料表。測試、套件和 .dev.vars 留在電腦，管理密碼要另外設定，商品網址在串接已設定過。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs></defs>
-  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">第 07 章部署時，檔案會去哪裡</text>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">上線部署時，檔案會去哪裡</text>
   <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">這一章只修改 wrangler.jsonc，有底色的檔案會用在線上網站</text>
   <rect x="48" y="122" width="612" height="658" rx="16" fill="#FFFFFF" stroke="#EBB98A" stroke-width="2"/>
   <g transform="translate(68 139) scale(1.167)" fill="none" stroke="#B4560B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
@@ -116,9 +116,9 @@
   <text x="1030.2" y="514" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">舊網頁的備份</text>
   <g transform="translate(706.5 537.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="738" y="556" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">gas</text>
-  <rect x="1043.75" y="534" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1085.88" y="554.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 03 章</text>
-  <text x="1033.75" y="556" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">商品的程式</text>
+  <rect x="1071.1" y="534" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1099.55" y="554.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">商品</text>
+  <text x="1061.1" y="556" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">商品的程式</text>
   <g transform="translate(49 799) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
   <text x="82" y="818" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">部署不會上傳 .dev.vars，所以線上的管理密碼要另外設定</text>
 </svg>

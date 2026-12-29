@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 738" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">unit03 專案完成後的資料夾</title>
-  <desc id="desc">unit03 有七個請 AI 寫的程式，以及用 clasp 準備專案時產生的設定檔。每個檔案都標示在哪一章建立，第 01 章的檔案加上底色。</desc>
+  <desc id="desc">unit03 有七個請 AI 寫的程式，以及用 clasp 準備專案時產生的設定檔。每個檔案都標示在哪一章建立，「準備」的檔案加上底色。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs></defs>
   <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">unit03 專案完成後的資料夾</text>
-  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">右邊的數字是第幾章建立，有底色的是第 01 章會完成的檔案</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">右欄標示在哪個主題建立，有底色的是「準備」會完成的檔案</text>
   <rect x="48" y="122" width="612" height="364" rx="16" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="2"/>
   <g transform="translate(68 139) scale(1.167)" fill="none" stroke="#22406B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="106" y="160" font-size="21" font-weight="700" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">unit03</text>
@@ -12,39 +12,39 @@
   <rect x="62" y="182" width="584" height="38" rx="8" fill="#E9EEF6"/>
   <g transform="translate(70.5 189.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="102" y="208" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">00-sample-data.gs</text>
-  <rect x="592.542" y="186" width="43.4585" height="30" rx="15.0" fill="#22406B"/>
-  <text x="614.271" y="206.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">01</text>
-  <text x="582.542" y="208" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">建立測試名單</text>
+  <rect x="579.1" y="186" width="56.9" height="30" rx="15.0" fill="#22406B"/>
+  <text x="607.55" y="206.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">準備</text>
+  <text x="569.1" y="208" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">建立測試名單</text>
   <g transform="translate(70.5 231.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="102" y="250" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">01-mail-basics.gs</text>
-  <rect x="592.542" y="228" width="43.4585" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="614.271" y="248.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">02</text>
-  <text x="582.542" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">寄信的基本練習</text>
+  <rect x="579.1" y="228" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="607.55" y="248.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">寄信</text>
+  <text x="569.1" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">寄信的基本練習</text>
   <g transform="translate(70.5 273.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="102" y="292" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">02-template.gs</text>
-  <rect x="592.542" y="270" width="43.4585" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="614.271" y="290.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">03</text>
-  <text x="582.542" y="292" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">把姓名與金額填入範本</text>
+  <rect x="579.1" y="270" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="607.55" y="290.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">範本</text>
+  <text x="569.1" y="292" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">把姓名與金額填入範本</text>
   <g transform="translate(70.5 315.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="102" y="334" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">03-send-notifications.gs</text>
-  <rect x="592.542" y="312" width="43.4585" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="614.271" y="332.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">04</text>
-  <text x="582.542" y="334" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">寄出個人化繳費通知</text>
+  <rect x="579.1" y="312" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="607.55" y="332.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">通知</text>
+  <text x="569.1" y="334" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">寄出個人化繳費通知</text>
   <g transform="translate(70.5 357.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="102" y="376" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">04-calendar.gs</text>
-  <rect x="592.542" y="354" width="43.4585" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="614.271" y="374.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">05</text>
-  <text x="582.542" y="376" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">建立日曆活動</text>
+  <rect x="579.1" y="354" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="607.55" y="374.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">日曆</text>
+  <text x="569.1" y="376" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">建立日曆活動</text>
   <g transform="translate(70.5 399.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="102" y="418" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">05-drive.gs</text>
-  <rect x="592.542" y="396" width="43.4585" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="614.271" y="416.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">06</text>
-  <text x="582.542" y="418" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">整理雲端硬碟的檔案</text>
+  <rect x="579.1" y="396" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="607.55" y="416.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">雲端</text>
+  <text x="569.1" y="418" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">整理雲端硬碟的檔案</text>
   <g transform="translate(70.5 441.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="102" y="460" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">06-pdf-from-template.gs</text>
-  <rect x="592.542" y="438" width="43.4585" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="614.271" y="458.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">07</text>
-  <text x="582.542" y="460" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">用文件範本產生 PDF</text>
+  <rect x="579.1" y="438" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="607.55" y="458.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">文件</text>
+  <text x="569.1" y="460" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">用文件範本產生 PDF</text>
   <rect x="684" y="122" width="468" height="322" rx="16" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="2"/>
   <g transform="translate(704 139) scale(1.167)" fill="none" stroke="#506274" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="742" y="160" font-size="21" font-weight="700" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">unit03</text>
@@ -52,45 +52,45 @@
   <rect x="698" y="182" width="440" height="38" rx="8" fill="#E9EEF6"/>
   <g transform="translate(706.5 189.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="738" y="208" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">程式碼.gs</text>
-  <rect x="1084.54" y="186" width="43.4585" height="30" rx="15.0" fill="#22406B"/>
-  <text x="1106.27" y="206.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">01</text>
-  <text x="1074.54" y="208" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">下載時附的檔案</text>
+  <rect x="1071.1" y="186" width="56.9" height="30" rx="15.0" fill="#22406B"/>
+  <text x="1099.55" y="206.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">準備</text>
+  <text x="1061.1" y="208" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">下載時附的檔案</text>
   <rect x="698" y="224" width="440" height="38" rx="8" fill="#E9EEF6"/>
   <g transform="translate(706.5 231.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
   <text x="738" y="250" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">appsscript.json</text>
-  <rect x="1084.54" y="228" width="43.4585" height="30" rx="15.0" fill="#22406B"/>
-  <text x="1106.27" y="248.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">01</text>
-  <text x="1074.54" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">專案設定</text>
+  <rect x="1071.1" y="228" width="56.9" height="30" rx="15.0" fill="#22406B"/>
+  <text x="1099.55" y="248.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">準備</text>
+  <text x="1061.1" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">專案設定</text>
   <rect x="698" y="266" width="440" height="38" rx="8" fill="#E9EEF6"/>
   <g transform="translate(706.5 273.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
   <text x="738" y="292" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">.clasp.json</text>
-  <rect x="1084.54" y="270" width="43.4585" height="30" rx="15.0" fill="#22406B"/>
-  <text x="1106.27" y="290.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">01</text>
-  <text x="1074.54" y="292" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">連到哪個專案</text>
+  <rect x="1071.1" y="270" width="56.9" height="30" rx="15.0" fill="#22406B"/>
+  <text x="1099.55" y="290.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">準備</text>
+  <text x="1061.1" y="292" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">連到哪個專案</text>
   <rect x="698" y="308" width="440" height="38" rx="8" fill="#E9EEF6"/>
   <g transform="translate(706.5 315.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
   <text x="738" y="334" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">package.json</text>
-  <rect x="1084.54" y="312" width="43.4585" height="30" rx="15.0" fill="#22406B"/>
-  <text x="1106.27" y="332.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">01</text>
-  <text x="1074.54" y="334" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">工具清單</text>
+  <rect x="1071.1" y="312" width="56.9" height="30" rx="15.0" fill="#22406B"/>
+  <text x="1099.55" y="332.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">準備</text>
+  <text x="1061.1" y="334" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">工具清單</text>
   <rect x="698" y="350" width="440" height="38" rx="8" fill="#E9EEF6"/>
   <g transform="translate(706.5 357.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
   <text x="738" y="376" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">package-lock.json</text>
-  <rect x="1084.54" y="354" width="43.4585" height="30" rx="15.0" fill="#22406B"/>
-  <text x="1106.27" y="374.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">01</text>
-  <text x="1074.54" y="376" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">自動產生</text>
+  <rect x="1071.1" y="354" width="56.9" height="30" rx="15.0" fill="#22406B"/>
+  <text x="1099.55" y="374.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">準備</text>
+  <text x="1061.1" y="376" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">自動產生</text>
   <rect x="698" y="392" width="440" height="38" rx="8" fill="#E9EEF6"/>
   <g transform="translate(706.5 399.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="738" y="418" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">node_modules</text>
-  <rect x="1084.54" y="396" width="43.4585" height="30" rx="15.0" fill="#22406B"/>
-  <text x="1106.27" y="416.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">01</text>
-  <text x="1074.54" y="418" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">安裝好的套件</text>
+  <rect x="1071.1" y="396" width="56.9" height="30" rx="15.0" fill="#22406B"/>
+  <text x="1099.55" y="416.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">準備</text>
+  <text x="1061.1" y="418" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">安裝好的套件</text>
   <rect x="684" y="462" width="468" height="210" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
   <text x="708" y="497" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">不在這個資料夾裡</text>
   <rect x="708" y="514" width="48" height="48" rx="12" fill="#1B7A43"/>
   <g transform="translate(718.08 524.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
   <text x="772" y="534" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">測試名單</text>
-  <text x="772" y="561" font-size="17" fill="#506274" xml:space="preserve">放在「單元03練習」試算表</text>
+  <text x="772" y="561" font-size="17" fill="#506274" xml:space="preserve">放在「郵件日曆練習」試算表</text>
   <rect x="708" y="592" width="48" height="48" rx="12" fill="#9A6700"/>
   <g transform="translate(718.08 602.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
   <text x="772" y="612" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">文件範本與 PDF</text>

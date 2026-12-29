@@ -1,4 +1,4 @@
-"""單元 07、07A、10、11 的圖解。"""
+"""網站與報修系統 的圖解。"""
 from kit import D, C, INK, MUTE, LINE
 
 ALL = []
@@ -233,14 +233,14 @@ def wrangler_map(name, site, page, tags, when, last):
 
 @fig
 def wrangler_config():
-    return wrangler_map('wrangler-config', 'catalog-web', '客戶看得到的網頁', ('第 02 章', '第 02 章', '第 04 章', '第 05 章'),
-                        '前兩項第 02 章寫，main 第 04 章寫，binding 第 05 章寫。', '圖中只列出重點，實際的檔案還有規則日期和註解')
+    return wrangler_map('wrangler-config', 'catalog-web', '客戶看得到的網頁', ('部署網頁', '部署網頁', '串接程式', '儲存詢價'),
+                        '部署網頁時寫前兩項，串接程式時加上 main，儲存詢價時加上 binding。', '圖中只列出重點，實際的檔案還有規則日期和註解')
 
 
 @fig
 def repair_wrangler_config():
-    return wrangler_map('repair-wrangler-config', 'repair-web', '同事和總務看得到的網頁', ('本章使用', '本章使用', '本章使用', '第 04 章使用'),
-                        '四項都在第 03 章寫好，資料庫第 04 章才使用。', '圖中只列出重點，實際的檔案還有 run_worker_first、規則日期和註解')
+    return wrangler_map('repair-wrangler-config', 'repair-web', '同事和總務看得到的網頁', ('本章使用', '本章使用', '本章使用', '管理頁使用'),
+                        '建立報修網頁時寫好四項設定，管理頁才用到資料庫。', '圖中只列出重點，實際的檔案還有 run_worker_first、規則日期和註解')
 
 
 def two_places(name, who, data, real):

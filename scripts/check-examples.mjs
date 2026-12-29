@@ -1,17 +1,16 @@
 // 只在本機解析教學程式，使用模擬服務檢查客服流程，不會寄信、上傳或推播。
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { Script, runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 
 const read = file => readFileSync(file, 'utf8');
-// 單元分散在各部資料夾，依單元編號排序。05A 這類選修單元使用獨立專案。
+// 依主題資料夾找出教材，排除共用資源。
 const root = '課程教材';
 const units = readdirSync(root, { withFileTypes: true }).filter(part => part.isDirectory())
   .flatMap(part => readdirSync(join(root, part.name)).map(name => join(root, part.name, name)))
-  .filter(path => /^\d\d[A-Z]?_/.test(basename(path)))
-  .sort((a, b) => basename(a).localeCompare(basename(b)));
-const unitOf = id => units.find(path => basename(path).startsWith(id + '_'));
+  .filter(path => basename(dirname(path)) !== '共用資源' && existsSync(join(path, 'README.md')));
+const unitOf = name => units.find(path => basename(path) === name);
 let count = 0;
 for (const unit of units) {
   for (const path of readdirSync(unit, { recursive: true })) {
@@ -24,13 +23,13 @@ for (const unit of units) {
 // 兩個會逐章累積檔案的專案。files 是學生最後會有的檔案，同名時後面的取代前面的。
 const inCode = (id, only = () => true) => readdirSync(join(unitOf(id), 'code'))
   .filter(name => name.endsWith('.gs') && only(name)).map(name => join(unitOf(id), 'code', name));
-const gemini = inCode('06', name => name === '01-gemini.gs');
-const shared = [...inCode('08', name => ['01-line.gs', '02-webhook.gs', '06-users.gs'].includes(name)),
-  ...inCode('09', name => ['02-memory.gs', '05-chat-log.gs'].includes(name))];
+const gemini = inCode('在AppsScript使用Gemini', name => name === '01-gemini.gs');
+const shared = [...inCode('LINE官方帳號與MessagingAPI', name => ['01-line.gs', '02-webhook.gs', '06-users.gs'].includes(name)),
+  ...inCode('LINE智慧客服機器人', name => ['02-memory.gs', '05-chat-log.gs'].includes(name))];
 const projects = {
-  'lunch/gas（單元 08）': inCode('08'),
-  'lunch/gas（單元 09）': [...inCode('08'), ...gemini, ...inCode('09')],
-  'repair/gas（單元 10）': [...gemini, ...shared, ...inCode('10')],
+  'lunch/gas（「LINE 訂便當」）': inCode('LINE官方帳號與MessagingAPI'),
+  'lunch/gas（「LINE 智慧客服」）': [...inCode('LINE官方帳號與MessagingAPI'), ...gemini, ...inCode('LINE智慧客服機器人')],
+  'repair/gas（「設備報修系統」）': [...gemini, ...shared, ...inCode('設備報修系統')],
 };
 const merged = {};
 for (const [title, files] of Object.entries(projects)) {
@@ -51,7 +50,7 @@ for (const [title, files] of Object.entries(projects)) {
 console.log(count + ' 個指令碼通過語法檢查，lunch 與 repair 專案無重複宣告');
 
 // 即使模型判定無須轉接，也不能把未確認的草稿傳給真實使用者。
-for (const [title, file] of [['lunch/gas（單元 09）', '03-ai-chat.gs'], ['repair/gas（單元 10）', '17-ai-chat.gs']])
+for (const [title, file] of [['lunch/gas（「LINE 智慧客服」）', '03-ai-chat.gs'], ['repair/gas（「設備報修系統」）', '17-ai-chat.gs']])
 for (const test of [true, false]) {
   for (const handoff of [true, false]) {
     const calls = [];
@@ -91,7 +90,7 @@ for (const moved of [false, true]) {
     REG_CONFIG: { sessions: { 測試場: 2 } },
     getColumnMap: () => Object.fromEntries(headers.map((name, i) => [name, i + 1])),
   };
-  runInNewContext(read('課程教材/辦公自動化/04_觸發器與Google表單/code/04-form-auto-reply.gs'), context);
+  runInNewContext(read('課程教材/辦公自動化/觸發器與Google表單/code/04-form-auto-reply.gs'), context);
   context.sendMail = () => {};
   context.updateSessionChoices = () => {};
   let writes = 0;
@@ -112,9 +111,9 @@ for (const moved of [false, true]) {
 }
 console.log('報名欄位連續與移動後寫入測試通過');
 
-// 單元 05A：用模擬試算表檢查領用與三題練習，並解析網頁內的程式。
+// 「HtmlService 內部工具」：用模擬試算表檢查領用與三題練習，並解析網頁內的程式。
 {
-  const unit = units.find(path => basename(path).startsWith('05A_'));
+  const unit = unitOf('用HtmlService做內部小工具');
   const pages = readdirSync(unit, { recursive: true }).filter(path => path.endsWith('.html'));
   for (const path of pages) {
     const [, script] = read(join(unit, path)).match(/<script>([\s\S]*)<\/script>/);
@@ -200,11 +199,11 @@ console.log('報名欄位連續與移動後寫入測試通過');
   assert.deepEqual([...todo.listTodos().map(item => item['編號'] + item.late)], ['T002true', 'T001false']);
   todo.finishTodo('T002');
   assert.equal(todo.listTodos().length, 1);
-  console.log(`單元 05A 的 ${pages.length} 個網頁與領用、借用、訪客、待辦規則通過檢查`);
+  console.log(`「HtmlService 內部工具」的 ${pages.length} 個網頁與領用、借用、訪客、待辦規則通過檢查`);
 }
 
 // 用模擬試算表執行整個專案，信件與推播只記下來，不會送出。
-const loadProject = (extra = [], title = 'lunch/gas（單元 08）') => {
+const loadProject = (extra = [], title = 'lunch/gas（「LINE 訂便當」）') => {
   const sheets = {}, props = {}, pushed = [], mails = [];
   const clock = { day: '2027-01-05', time: '09:00', weekday: '2' };
   const makeSheet = name => {
@@ -251,7 +250,7 @@ const loadProject = (extra = [], title = 'lunch/gas（單元 08）') => {
   return { context, sheets, props, pushed, mails, clock, say };
 };
 
-// 單元 08、09：用模擬試算表檢查訂便當的規則、提醒名單與知識庫。
+// 「LINE 訂便當」、「LINE 智慧客服」：用模擬試算表檢查訂便當的規則、提醒名單與知識庫。
 {
   const { context: lunch, sheets, props, pushed, clock, say } = loadProject();
   lunch.setup08();
@@ -304,7 +303,7 @@ const loadProject = (extra = [], title = 'lunch/gas（單元 08）') => {
   assert.equal(post(null), 'ignored');
 
   // 課後練習答案與課堂練習 B
-  const extra = loadProject([join(unitOf('08'), 'exercises/answers-unit08.gs'), join(unitOf('08'), 'code/practice/22-extension.gs')]);
+  const extra = loadProject([join(unitOf('LINE官方帳號與MessagingAPI'), 'exercises/answers-unit08.gs'), join(unitOf('LINE官方帳號與MessagingAPI'), 'code/practice/22-extension.gs')]);
   extra.context.setup08();
   extra.context.handleTextMessage = (original => (e, text) => extra.context.handleExtraCommands(e, text) || original(e, text))(extra.context.handleTextMessage);
   assert.match(extra.say('我的訂閱'), /沒有訂閱/);
@@ -315,8 +314,8 @@ const loadProject = (extra = [], title = 'lunch/gas（單元 08）') => {
   extra.props.ADMIN_USER_ID = 'U_TEST_USER';
   assert.match(extra.say('統計'), /合計 6 份，630 元/);
 
-  // 單元 09：知識庫包含菜單，未知文字交給 AI
-  const chat = loadProject([], 'lunch/gas（單元 09）');
+  // 「LINE 智慧客服」：知識庫包含菜單，未知文字交給 AI
+  const chat = loadProject([], 'lunch/gas（「LINE 智慧客服」）');
   const cache = {};
   chat.context.CacheService = { getScriptCache: () => ({ get: k => cache[k] || null,
     put: (k, v) => { cache[k] = v; }, remove: k => { delete cache[k]; } }) };
@@ -335,13 +334,13 @@ const loadProject = (extra = [], title = 'lunch/gas（單元 08）') => {
   chat.say('菜單'); chat.say('訂 A 1');
   assert.equal(asked.length, 2); // 指令不經過 AI
   assert.equal(chat.sheets['對話紀錄'].getLastRow(), 3);
-  console.log('單元 08、09 的訂餐、截止、提醒、轉送憑證與知識庫規則通過檢查');
+  console.log('「LINE 訂便當」、「LINE 智慧客服」的訂餐、截止、提醒、轉送憑證與知識庫規則通過檢查');
 }
 
-// 單元 10：用模擬試算表檢查報修規則、通知、LINE 指令、AI 分類與課堂練習。
+// 「設備報修系統」：用模擬試算表檢查報修規則、通知、LINE 指令、AI 分類與課堂練習。
 {
-  const unit = unitOf('10');
-  const title = 'repair/gas（單元 10）';
+  const unit = unitOf('設備報修系統');
+  const title = 'repair/gas（「設備報修系統」）';
   const files = ['code/practice/40-practice-common.gs', 'code/practice/41-keeper.gs', 'code/practice/42-record.gs',
     'code/practice/43-weekly.gs', 'exercises/answers-unit10.gs'].map(file => join(unit, file));
   const { context: repair, sheets, props, pushed, mails, clock, say } = loadProject(files, title);
@@ -483,5 +482,5 @@ const loadProject = (extra = [], title = 'lunch/gas（單元 08）') => {
     const [, script] = read(join(unit, 'code/web/public', page)).match(/<script>([\s\S]*)<\/script>/);
     new Script(script, { filename: page });
   }
-  console.log('單元 10 的報修、通知、LINE 指令、AI 分類與課堂練習規則通過檢查');
+  console.log('「設備報修系統」的報修、通知、LINE 指令、AI 分類與課堂練習規則通過檢查');
 }

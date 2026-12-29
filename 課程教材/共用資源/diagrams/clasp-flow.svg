@@ -4,7 +4,7 @@
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
   <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">用 clasp 同步電腦與雲端的程式</text>
-  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">從單元 02 起，人工智慧（AI）直接修改電腦上的檔案</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">從試算表自動化 起，人工智慧（AI）直接修改電腦上的檔案</text>
   <rect x="48" y="126" width="400" height="350" rx="16" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.5"/>
   <g transform="translate(69 142) scale(1.083)" fill="none" stroke="#1D5FBF" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="106" y="162" font-size="20" font-weight="700" fill="#1D5FBF" xml:space="preserve">電腦上的 gas-course</text>

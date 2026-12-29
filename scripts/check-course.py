@@ -57,11 +57,17 @@ for path, text in docs.items():
     check(not code, path, '程式碼區塊未關閉')
     check(text.count('<details>') == text.count('</details>'), path, '折疊區塊不成對')
 
-for unit in sorted(p for p in (root / '課程教材').glob('*/*') if re.match(r'\d\d[A-Z]?_', p.name)):
-    pages = sorted(unit.glob('[0-9][0-9]_*.md'))
+for unit in sorted(p for p in (root / '課程教材').glob('*/*') if p.parent.name != '共用資源' and (p / 'README.md').is_file()):
     home = unit / 'README.md'
+    check(not re.match(r'^[0-9]+[A-Z]?_', unit.name), home, '單元資料夾請直接使用主題名稱')
+    check(f'](./{unit.name}/README.md)' in docs[unit.parent / 'README.md'], home, '部首頁缺少單元入口')
+    # 以首頁導覽表決定閱讀順序，檔案系統的排序不代表篇章順序。
+    chapter_files = {p for p in unit.glob('*.md') if p != home and p.name not in {'planning-template.md', 'presentation-guide.md'}}
+    pages = [unit / name for name in re.findall(r'\]\(\./([^/]+\.md)\)', docs[home])
+             if unit / name in chapter_files]
+    check(set(pages) == chapter_files, home, '章節導覽與實際檔案不一致')
     full = '\n'.join(docs[p] for p in [home, *pages])
-    setup_only = unit.name == '01A_連接GoogleWorkspaceMCP'
+    setup_only = unit.name == '連接GoogleWorkspaceMCP'
     if not setup_only:
         for section in ('常見問題', '自我檢核', '課堂練習（三選一）' if not pages else '課堂練習'):
             check(section in full, home, f'缺少{section}')
@@ -92,7 +98,7 @@ for unit in sorted(p for p in (root / '課程教材').glob('*/*') if re.match(r'
                 diagnostics += 1
             else:
                 examples += 1
-        check(page.name.startswith(f'{index + 1:02}_'), page, '章節編號不連續')
+        check(not re.match(r'^[0-9]+[A-Z]?_', page.name), page, '章節檔名請直接使用主題')
         check(f'](./{page.name})' in docs[home], home, f'未列出 {page.name}')
         check(text.startswith('[課程總覽]') and '](./README.md)' in text.split('\n', 1)[0],
               page, '缺少麵包屑')
@@ -121,13 +127,13 @@ for path in images:
 
 # 學生分次建立的 package.json 與 AGENTS.md，要和 clasp-starter 的完成版一致。
 starter = root / '課程教材/共用資源/clasp-starter'
-page = root / '課程教材/共用資源/clasp/02_安裝clasp.md'
+page = root / '課程教材/共用資源/clasp/安裝clasp.md'
 check(json.loads(re.search(r'```json\n(.+?)\n```', docs[page], re.S)[1])
       == json.loads((starter / 'package.json').read_text(encoding='utf-8')), page, 'package.json 和完成版不同')
 
 # 章節請 AI 建立的 package.json，要和參考程式一致。
-for page, name in (('LINE機器人/08_LINE官方帳號與MessagingAPI/04_用Wrangler部署LINE入口.md', 'code/worker'),
-                   ('綜合專案/10_設備報修系統/03_做出報修網頁.md', 'code/web')):
+for page, name in (('LINE機器人/LINE官方帳號與MessagingAPI/用Wrangler部署LINE入口.md', 'code/worker'),
+                   ('綜合專案/設備報修系統/做出報修網頁.md', 'code/web')):
     page = root / '課程教材' / page
     check(json.loads(re.search(r'```json\n(.+?)\n```', docs[page], re.S)[1])
           == json.loads((page.parent / name / 'package.json').read_text(encoding='utf-8')), page, 'package.json 和參考程式不同')

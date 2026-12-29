@@ -9,56 +9,56 @@
 | 部分 | clasp | Wrangler 與 Cloudflare | LINE 官方帳號 | Gemini API 金鑰 |
 | --- | :---: | :---: | :---: | :---: |
 | 辦公自動化 | 需要 | — | — | — |
-| API與AI | 需要 | — | — | 單元 06 |
-| 網站設計與部署 | 需要 | 需要 | — | — |
-| LINE機器人 | 需要 | 需要 | 需要 | 單元 09 |
+| API與AI | 需要 | — | — | 「Gemini 回饋分析」 |
+| 網站設計與部署 | 建立型錄網站時需要 | 需要 | — | — |
+| LINE機器人 | 需要 | 需要 | 需要 | 「LINE 智慧客服」 |
 | 綜合專案 | 需要 | 需要 | 需要 | 需要 |
 
 - **clasp** 把程式上傳到 Apps Script，**Wrangler** 把網站與 LINE 入口部署到 Cloudflare。
-- LINE 官方帳號要啟用 Messaging API。單元 08 第 02、03 章用模擬訊息練習，只要有 clasp 就能開始，第 04 章才需要 Wrangler 和 LINE 帳號。
+- LINE 官方帳號要啟用 Messaging API。「LINE 訂便當」〈準備專案並模擬訂餐〉、〈回覆與推播〉用模擬訊息練習，只要有 clasp 就能開始，〈用 Wrangler 部署 LINE 入口〉才需要 Wrangler 和 LINE 帳號。
 
 ## 開始之前
 
 準備帳號與工具，寫出第一支程式。
 
-- [單元 00：課前準備](./開始之前/00_課前準備/README.md)　需要：Google 帳號、AI 工具
-- [單元 01：認識 Apps Script 與人工智慧（AI）協作寫程式](./開始之前/01_認識AppsScript與AI協作/README.md)　需要：Google 帳號、AI 工具
-- [單元 01A：連接 Google Workspace MCP](./開始之前/01A_連接GoogleWorkspaceMCP/README.md)　需要：練習用 Google 帳號、Antigravity App（或 OpenCode Desktop 2.x 與 Google Cloud）
-- [單元 02 前的設定：clasp](./共用資源/clasp-sync.md)　需要：Node.js、能修改本機檔案的 AI 工具
+- [課前準備](./開始之前/課前準備/README.md)　需要：Google 帳號、AI 工具
+- [認識 Apps Script 與人工智慧（AI）協作寫程式](./開始之前/認識AppsScript與AI協作/README.md)　需要：Google 帳號、AI 工具
+- [連接 Google Workspace MCP](./開始之前/連接GoogleWorkspaceMCP/README.md)　需要：練習用 Google 帳號、Antigravity App（或 OpenCode Desktop 2.x 與 Google Cloud）
+- [設定 clasp，同步 Apps Script 專案](./共用資源/clasp-sync.md)　需要：Node.js、能修改本機檔案的 AI 工具
 
 ## 辦公自動化
 
 把試算表、信件、日曆與表單的重複工作交給程式。
 
-- [單元 02：Google 試算表自動化](./辦公自動化/02_Google試算表自動化/README.md)　需要：clasp（直接查資料另用單元 01A 的 MCP 連線）
-- [單元 03：Gmail、日曆與雲端硬碟](./辦公自動化/03_Gmail日曆與雲端硬碟/README.md)　需要：clasp（直接查資料另用單元 01A 的 MCP 連線）
-- [單元 04：觸發器與 Google 表單整合](./辦公自動化/04_觸發器與Google表單/README.md)　需要：clasp（直接查資料另用單元 01A 的 MCP 連線）
+- [Google 試算表自動化](./辦公自動化/Google試算表自動化/README.md)　需要：clasp（直接查資料另用「Google Workspace MCP」的連線）
+- [Gmail、日曆與雲端硬碟](./辦公自動化/Gmail日曆與雲端硬碟/README.md)　需要：clasp（直接查資料另用「Google Workspace MCP」的連線）
+- [觸發器與 Google 表單整合](./辦公自動化/觸發器與Google表單/README.md)　需要：clasp（直接查資料另用「Google Workspace MCP」的連線）
 
 ## API與AI
 
 讓試算表可供網頁查詢，並在程式中使用 Gemini。
 
-- [單元 05：網頁應用程式（Web App）與應用程式介面（API）基礎](./API與AI/05_WebApp與API基礎/README.md)　需要：clasp（直接查資料另用單元 01A 的 MCP 連線）
-- [單元 05A（選修）：用 HtmlService 做內部小工具](./API與AI/05A_用HtmlService做內部小工具/README.md)　需要：clasp（直接查資料另用單元 01A 的 MCP 連線）
-- [單元 06：在 Apps Script 中使用 Gemini AI](./API與AI/06_在AppsScript使用Gemini/README.md)　需要：clasp、Gemini API 金鑰（直接查資料另用單元 01A 的 MCP 連線）
+- [網頁應用程式（Web App）與應用程式介面（API）基礎](./API與AI/WebApp與API基礎/README.md)　需要：clasp（直接查資料另用「Google Workspace MCP」的連線）
+- [用 HtmlService 做內部小工具](./API與AI/用HtmlService做內部小工具/README.md)　需要：clasp（直接查資料另用「Google Workspace MCP」的連線）
+- [在 Apps Script 中使用 Gemini AI](./API與AI/在AppsScript使用Gemini/README.md)　需要：clasp、Gemini API 金鑰（直接查資料另用「Google Workspace MCP」的連線）
 
 ## 網站設計與部署
 
 先用 Cloudflare 練習連線與部署，再用 clasp 和 Wrangler 做出商品型錄網站，再用 Skill 統一外觀。
 
-- [單元 12（選修）：用模型情境協定（MCP）連接 Cloudflare，認識 Wrangler](./網站設計與部署/12_用MCP連接Cloudflare/README.md)　需要：Cloudflare 帳號、Node.js、可改本機檔案並支援遠端 MCP 與 OAuth 的 AI 工具
-- [單元 07：用 clasp 與 Wrangler 建立商品型錄網站](./網站設計與部署/07_建立型錄網站/README.md)　需要：clasp、Wrangler
-- [單元 07A（選修）：用 Skill 設計型錄網站](./網站設計與部署/07A_用Skill設計型錄網站/README.md)　需要：Wrangler，以及單元 07 的 `catalog`
+- [用模型情境協定（MCP）連接 Cloudflare，認識 Wrangler](./網站設計與部署/用MCP連接Cloudflare/README.md)　需要：Cloudflare 帳號、Node.js、可改本機檔案並支援遠端 MCP 與 OAuth 的 AI 工具
+- [用 clasp 與 Wrangler 建立商品型錄網站](./網站設計與部署/建立型錄網站/README.md)　需要：clasp、Wrangler
+- [用 Skill 設計型錄網站](./網站設計與部署/用Skill設計型錄網站/README.md)　需要：Wrangler，以及「建立型錄網站」的 `catalog`
 
 ## LINE機器人
 
 用 LINE 訂便當、提醒還沒訂的人，並回答常見問題。
 
-- [單元 08：LINE 官方帳號與 Messaging API](./LINE機器人/08_LINE官方帳號與MessagingAPI/README.md)　需要：clasp、Wrangler、LINE 官方帳號
-- [單元 09：LINE × Gemini 智慧客服機器人](./LINE機器人/09_LINE智慧客服機器人/README.md)　需要：clasp、Gemini API 金鑰，以及單元 08 的 `lunch`
+- [LINE 官方帳號與 Messaging API](./LINE機器人/LINE官方帳號與MessagingAPI/README.md)　需要：clasp、Wrangler、LINE 官方帳號
+- [LINE × Gemini 智慧客服機器人](./LINE機器人/LINE智慧客服機器人/README.md)　需要：clasp、Gemini API 金鑰，以及「LINE 訂便當」的 `lunch`
 
 ## 綜合專案
 
 把網站、LINE、試算表、AI 與通知串成一套設備報修系統。
 
-- [單元 10：綜合專案：設備報修系統](./綜合專案/10_設備報修系統/README.md)　需要：clasp、Wrangler、LINE 官方帳號、Gemini API 金鑰
+- [綜合專案：設備報修系統](./綜合專案/設備報修系統/README.md)　需要：clasp、Wrangler、LINE 官方帳號、Gemini API 金鑰

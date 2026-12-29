@@ -1,4 +1,4 @@
-"""單元 05、06、08、09 的圖解。"""
+"""活動 API、06、08、09 的圖解。"""
 from kit import D, C, INK, MUTE, LINE
 
 ALL = []
@@ -29,7 +29,7 @@ def api_and_webhook():
 def data_layer():
     d = D('data-layer', 1200, 580, '入口與資料層的分工', '網頁、LINE 與編輯器從不同入口進來，都呼叫 02-events-service.gs 的資料層函式，再讀寫活動工作表。', '三個入口，共用同一套活動規則', '資料層負責驗證與讀寫，修改一次，三邊都會更新')
     for x, s in ((48, '使用者'), (300, '入口：接收請求'), (648, '資料層：處理活動'), (960, '資料')): d.t(x, 142, s, 19, 700, MUTE)
-    for i, (a, ic, c, fn, m) in enumerate([('活動網站', 'browser', 'web', 'doGet／doPost', '03-api.gs'), ('LINE', 'chat', 'line', 'doPost', '單元 08 的做法'), ('編輯器', 'code', 'gas', 'testService', '部署前先測試')]):
+    for i, (a, ic, c, fn, m) in enumerate([('活動網站', 'browser', 'web', 'doGet／doPost', '03-api.gs'), ('LINE', 'chat', 'line', 'doPost', '訂便當 的做法'), ('編輯器', 'code', 'gas', 'testService', '部署前先測試')]):
         y = 162 + i * 112; d.card(48, y, 190, 90, a, (), c, ic, 20); d.r(300, y, 250, 90, 14, '#1E2B3A', None)
         d.t(320, y + 40, fn, 19, 700, '#FFFFFF', mono=True); d.t(320, y + 68, m, 17, fill='#B9C8D8')
         d.arrow([(244, y + 45), (294, y + 45)], c=c)
@@ -91,12 +91,12 @@ def deploy_version():
 
 @fig
 def program_calls_ai():
-    d = D('program-calls-ai', 1200, 620, '從 AI 幫你寫程式到程式使用 AI', '單元 01 到 05 由你向 AI 取得程式，單元 06 起由 Apps Script 把每筆回饋送給 Gemini，再將分類結果寫回試算表。', '人工智慧（AI）從寫程式的助手，變成程式的一部分', '單元 06 起，程式會自己把資料送給 Gemini')
-    d.t(48, 142, '單元 01～05：你請 AI 寫程式', 21, 700, C['web'][0])
+    d = D('program-calls-ai', 1200, 620, '從 AI 幫你寫程式到程式使用 AI', '學習 Gemini 前 由你向 AI 取得程式，回饋分析 起由 Apps Script 把每筆回饋送給 Gemini，再將分類結果寫回試算表。', '人工智慧（AI）從寫程式的助手，變成程式的一部分', '回饋分析 起，程式會自己把資料送給 Gemini')
+    d.t(48, 142, '學習 Gemini 前：你請 AI 寫程式', 21, 700, C['web'][0])
     d.r(48, 158, 1104, 142, 16, C['web'][1], None)
     d.card(68, 180, 230, 98, '你', ['描述需求'], 'web', 'user'); d.card(424, 180, 250, 98, 'AI', ['產生程式碼'], 'ai', 'spark'); d.card(800, 180, 332, 98, 'Apps Script', ['檢查後執行，不再需要 AI'], 'gas', 'code')
     d.arrow([(304, 229), (418, 229)], '提示詞', 'web'); d.arrow([(680, 229), (794, 229)], '程式碼', 'ai')
-    d.t(48, 348, '單元 06 起：程式呼叫 AI', 21, 700, C['ai'][0])
+    d.t(48, 348, '回饋分析 起：程式呼叫 AI', 21, 700, C['ai'][0])
     d.r(48, 364, 1104, 226, 16, C['ai'][1], None)
     s = d.sheet(68, 388, [230], [['意見回饋'], ['冷氣太冷了'], ['老師講得很清楚'], ['可以提供講義嗎？']], '回饋', letters=False, rh=36)
     d.card(376, 424, 200, 98, '程式', ['逐筆處理'], 'gas', 'code', 20); d.card(376 + 288, 424, 200, 98, 'Gemini', ['閱讀與判斷'], 'ai', 'spark', 20)

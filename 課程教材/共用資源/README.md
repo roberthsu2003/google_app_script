@@ -10,7 +10,7 @@
 | 看不懂程式中的某個寫法 | [JavaScript 基本觀念速查](./js-concepts.md) |
 | 執行時出現錯誤訊息 | [常見錯誤與除錯](./troubleshooting.md) |
 | 忘記某個名詞的意思 | [名詞解釋](./glossary.md) |
-| 完成單元 01，準備在電腦上管理程式 | [用人工智慧（AI）工具 + clasp 管理 Apps Script 專案](./clasp-sync.md) |
+| 完成「Apps Script 入門」，準備在電腦上管理程式 | [用人工智慧（AI）工具 + clasp 管理 Apps Script 專案](./clasp-sync.md) |
 | 做完課堂練習，要留下驗收紀錄 | [課堂實作紀錄表](./practice-record.md) |
 
 以下兩份供老師備課使用：

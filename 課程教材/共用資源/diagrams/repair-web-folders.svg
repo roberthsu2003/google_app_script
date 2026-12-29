@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 912" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
-  <title id="title">第 03 章完成後的 repair 資料夾</title>
+  <title id="title">網頁完成後的 repair 資料夾</title>
   <desc id="desc">這一章在 repair/gas 新增 12-api.gs，並新增整個 repair/web 資料夾，有報修網頁、Worker 程式、測試與設定檔。網址與密碼放在 .dev.vars，只留在自己的電腦。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs></defs>
-  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">第 03 章完成後的 repair 資料夾</text>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">網頁完成後的 repair 資料夾</text>
   <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">有底色的是這一章新增的檔案，其他檔案不用動</text>
   <rect x="48" y="122" width="560" height="574" rx="16" fill="#FFFFFF" stroke="#EBB98A" stroke-width="2"/>
   <g transform="translate(68 139) scale(1.167)" fill="none" stroke="#B4560B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
@@ -89,36 +89,36 @@
   <rect x="72" y="766" width="48" height="48" rx="12" fill="#1D5FBF"/>
   <g transform="translate(82.08 776.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
   <text x="136" y="786" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">先在自己的電腦測試</text>
-  <text x="136" y="813" font-size="17" fill="#506274" xml:space="preserve">第 04 章才部署到 Cloudflare</text>
+  <text x="136" y="813" font-size="17" fill="#506274" xml:space="preserve">管理才部署到 Cloudflare</text>
   <rect x="632" y="122" width="520" height="448" rx="16" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="2"/>
   <g transform="translate(652 139) scale(1.167)" fill="none" stroke="#22406B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="690" y="160" font-size="21" font-weight="700" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">repair/gas</text>
   <text x="1132" y="160" font-size="18" fill="#506274" text-anchor="end" xml:space="preserve">用 clasp 上傳到 Google</text>
   <g transform="translate(654.5 189.5) scale(0.958)" fill="none" stroke="#067A3C" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="686" y="208" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">01-line.gs</text>
-  <rect x="1043.75" y="186" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1085.88" y="206.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
-  <text x="1033.75" y="208" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">傳送 LINE 訊息</text>
+  <rect x="1071.1" y="186" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1099.55" y="206.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">報修</text>
+  <text x="1061.1" y="208" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">傳送 LINE 訊息</text>
   <g transform="translate(654.5 231.5) scale(0.958)" fill="none" stroke="#067A3C" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="686" y="250" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">02-webhook.gs</text>
-  <rect x="1043.75" y="228" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1085.88" y="248.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
-  <text x="1033.75" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">接收 LINE 訊息</text>
+  <rect x="1071.1" y="228" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1099.55" y="248.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">報修</text>
+  <text x="1061.1" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">接收 LINE 訊息</text>
   <g transform="translate(654.5 273.5) scale(0.958)" fill="none" stroke="#067A3C" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="686" y="292" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">06-users.gs</text>
-  <rect x="1043.75" y="270" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1085.88" y="290.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
-  <text x="1033.75" y="292" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">記錄使用者</text>
+  <rect x="1071.1" y="270" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1099.55" y="290.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">報修</text>
+  <text x="1061.1" y="292" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">記錄使用者</text>
   <g transform="translate(654.5 315.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="686" y="334" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">10-setup.gs</text>
-  <rect x="1043.75" y="312" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1085.88" y="332.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
-  <text x="1033.75" y="334" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">選單與範例資料</text>
+  <rect x="1071.1" y="312" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1099.55" y="332.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">報修</text>
+  <text x="1061.1" y="334" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">選單與範例資料</text>
   <g transform="translate(654.5 357.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="686" y="376" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">11-repair-service.gs</text>
-  <rect x="1043.75" y="354" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1085.88" y="374.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
-  <text x="1033.75" y="376" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">報修的規則</text>
+  <rect x="1071.1" y="354" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1099.55" y="374.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">報修</text>
+  <text x="1061.1" y="376" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">報修的規則</text>
   <rect x="646" y="392" width="492" height="38" rx="8" fill="#E9EEF6"/>
   <g transform="translate(654.5 399.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="686" y="418" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">12-api.gs</text>
@@ -127,19 +127,19 @@
   <text x="1061.1" y="418" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">網頁和 LINE 的入口</text>
   <g transform="translate(654.5 441.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="686" y="460" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">13-notify.gs</text>
-  <rect x="1043.75" y="438" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1085.88" y="458.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
-  <text x="1033.75" y="460" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">寄確認信與通知</text>
+  <rect x="1071.1" y="438" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1099.55" y="458.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">報修</text>
+  <text x="1061.1" y="460" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">寄確認信與通知</text>
   <g transform="translate(654.5 483.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="686" y="502" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">15-bot-commands.gs</text>
-  <rect x="1043.75" y="480" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1085.88" y="500.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
-  <text x="1033.75" y="502" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">看懂同事的指令</text>
+  <rect x="1071.1" y="480" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1099.55" y="500.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">報修</text>
+  <text x="1061.1" y="502" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">看懂同事的指令</text>
   <g transform="translate(654.5 525.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="686" y="544" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">16-knowledge.gs</text>
-  <rect x="1043.75" y="522" width="84.2465" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1085.88" y="542.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">第 02 章</text>
-  <text x="1033.75" y="544" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">客服的知識庫</text>
+  <rect x="1071.1" y="522" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1099.55" y="542.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">報修</text>
+  <text x="1061.1" y="544" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">客服的知識庫</text>
   <g transform="translate(49 865) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
   <text x="82" y="884" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">.dev.vars 裡是密碼，不要貼給 AI，也不要上傳到 GitHub</text>
 </svg>

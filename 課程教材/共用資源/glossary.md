@@ -2,7 +2,7 @@
 
 # 名詞解釋
 
-**本頁導覽** ｜ [寫程式與 Apps Script](#area-1) ｜ [在電腦上管理程式](#area-2) ｜ [網頁與資料交換](#area-3) ｜ [人工智慧（AI）](#area-4) ｜ [LINE](#area-5) ｜ [用 AI 操作外部服務（單元 01A、12）](#area-6)
+**本頁導覽** ｜ [寫程式與 Apps Script](#area-1) ｜ [在電腦上管理程式](#area-2) ｜ [網頁與資料交換](#area-3) ｜ [人工智慧（AI）](#area-4) ｜ [LINE](#area-5) ｜ [用 AI 操作外部服務（「Google Workspace MCP」、「Cloudflare MCP 與 Wrangler」）](#area-6)
 
 忘記名詞時，按 `Ctrl + F`（Mac 為 `Command + F`）搜尋中文或英文。
 
@@ -70,13 +70,13 @@
 | 名詞 | 說明 |
 |------|------|
 | 人工智慧（AI） | 本課程用來協助寫程式，並在程式中呼叫 Gemini 整理文字、分類回饋與產生草稿 |
-| AI 工具 | 你用來對話、產生程式的軟體。單元 02 起要能直接修改電腦上的檔案，單元 01A、12 還要支援 MCP 或外掛程式 |
+| AI 工具 | 你用來對話、產生程式的軟體。「試算表自動化」起要能直接修改電腦上的檔案，「Google Workspace MCP」、「Cloudflare MCP 與 Wrangler」還要支援 MCP 或外掛程式 |
 | 提示詞（Prompt） | 給 AI 的指令或問題 |
 | 系統指示（System Instruction） | 設定 AI 角色與規則的提示詞 |
 | 模型（Model） | 實際產生回答的 AI，例如 `gemini-flash-latest` |
 | Gemini API | 讓程式呼叫 Google Gemini 模型的介面 |
 | 結構化輸出（Structured Output） | 要求 AI 依指定格式（如 JSON）回傳結果 |
-| 檢索增強生成（RAG） | 先找出相關資料放進提示詞，再請 AI 依資料回答，單元 09 的客服採用這種做法 |
+| 檢索增強生成（RAG） | 先找出相關資料放進提示詞，再請 AI 依資料回答，「LINE 智慧客服」的客服採用這種做法 |
 | 常見問題（FAQ） | 整理後的常見提問與核對過的答案 |
 | 人在迴圈中（Human in the Loop） | AI 產生的內容先由人確認，才寄出或送給別人 |
 | 技能（Skill） | 教 AI 處理某類工作的資料夾，核心檔案是 `SKILL.md` |
@@ -99,11 +99,11 @@
 
 <a id="area-6"></a>
 
-## 用 AI 操作外部服務（單元 01A、12）
+## 用 AI 操作外部服務（「Google Workspace MCP」、「Cloudflare MCP 與 Wrangler」）
 
 | 名詞 | 說明 |
 |------|------|
-| 模型情境協定（MCP） | 讓 AI 工具連接外部服務的標準協定，單元 01A 用它操作 Workspace，單元 12 用它查看 Cloudflare |
+| 模型情境協定（MCP） | 讓 AI 工具連接外部服務的標準協定，「Google Workspace MCP」用它操作 Workspace，「Cloudflare MCP 與 Wrangler」用它查看 Cloudflare |
 | 人工智慧代理（AI Agent） | 能依你的指示自己決定步驟、使用工具完成工作的 AI |
 | 開放授權用戶端（OAuth Client） | 讓程式或 AI 代理人以你的身分、經你同意存取 Google 服務的設定 |
 | 權限範圍（Scope） | OAuth 授權時，允許存取的資料與動作範圍 |

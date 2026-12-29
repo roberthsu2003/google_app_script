@@ -1,93 +1,93 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 702" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
-  <title id="title">單元 07A 完成後的資料夾</title>
-  <desc id="desc">單元 07A 在 catalog/web 新增 DESIGN.md 和備份，並修改 public 的兩個網頁。Skill 放在 gas-course 的 .agents/skills，AGENTS.md 加上一條規則。每個檔案標示在哪一章新增或修改，第 01 章的檔案加上底色。</desc>
+  <title id="title">型錄設計完成後的資料夾</title>
+  <desc id="desc">型錄設計在 catalog/web 新增 DESIGN.md 和備份，並修改 public 的兩個網頁。Skill 放在 gas-course 的 .agents/skills，AGENTS.md 加上一條規則。每個檔案標示在哪一章新增或修改，備份的檔案加上底色。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs></defs>
-  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">單元 07A 完成後的資料夾</text>
-  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">右邊的數字是第幾章新增或修改，有底色的是第 01 章會完成的檔案</text>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">型錄設計完成後的資料夾</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">右欄標示在哪個主題新增或修改，有底色的是備份會完成的檔案</text>
   <rect x="48" y="122" width="560" height="364" rx="16" fill="#FFFFFF" stroke="#EBB98A" stroke-width="2"/>
   <g transform="translate(68 139) scale(1.167)" fill="none" stroke="#B4560B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="106" y="160" font-size="21" font-weight="700" fill="#B4560B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">catalog/web</text>
   <text x="588" y="160" font-size="18" fill="#506274" text-anchor="end" xml:space="preserve">網頁與設計規範</text>
   <g transform="translate(70.5 189.5) scale(0.958)" fill="none" stroke="#1D5FBF" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="102" y="208" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">public</text>
-  <rect x="504.697" y="186" width="79.3025" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="544.349" y="206.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">單元 07</text>
-  <text x="494.697" y="208" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">任何人都看得到</text>
+  <rect x="496.2" y="186" width="87.8" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="540.1" y="206.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">型錄網站</text>
+  <text x="486.2" y="208" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">任何人都看得到</text>
   <path d="M82 216V243h16" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
   <g transform="translate(102.5 231.5) scale(0.958)" fill="none" stroke="#1D5FBF" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
   <text x="134" y="250" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">index.html</text>
-  <rect x="471.789" y="228" width="112.211" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="527.894" y="248.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">04、06 修改</text>
-  <text x="461.789" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">型錄的外觀與列印</text>
+  <rect x="480.75" y="228" width="103.25" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="532.375" y="248.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">套用與列印</text>
+  <text x="470.75" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">型錄的外觀與列印</text>
   <path d="M82 216V285h16" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
   <g transform="translate(102.5 273.5) scale(0.958)" fill="none" stroke="#1D5FBF" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
   <text x="134" y="292" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">admin.html</text>
-  <rect x="504.697" y="270" width="79.3025" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="544.349" y="290.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">06 修改</text>
-  <text x="494.697" y="292" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">查詢頁的外觀</text>
+  <rect x="491.256" y="270" width="92.744" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="537.628" y="290.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">列印 修改</text>
+  <text x="481.256" y="292" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">查詢頁的外觀</text>
   <g transform="translate(70.5 315.5) scale(0.958)" fill="none" stroke="#9A6700" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
   <text x="102" y="334" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">DESIGN.md</text>
-  <rect x="504.697" y="312" width="79.3025" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="544.349" y="332.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">02 新增</text>
-  <text x="494.697" y="334" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">網站的設計規範</text>
+  <rect x="491.256" y="312" width="92.744" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="537.628" y="332.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">規範 新增</text>
+  <text x="481.256" y="334" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">網站的設計規範</text>
   <rect x="62" y="350" width="532" height="38" rx="8" fill="#FDF0E3"/>
   <g transform="translate(70.5 357.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="102" y="376" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">backup</text>
-  <rect x="504.697" y="354" width="79.3025" height="30" rx="15.0" fill="#B4560B"/>
-  <text x="544.349" y="374.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">01 新增</text>
-  <text x="494.697" y="376" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">改版前的備份</text>
+  <rect x="491.256" y="354" width="92.744" height="30" rx="15.0" fill="#B4560B"/>
+  <text x="537.628" y="374.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">備份 新增</text>
+  <text x="481.256" y="376" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">改版前的備份</text>
   <rect x="62" y="392" width="532" height="38" rx="8" fill="#FDF0E3"/>
   <path d="M82 384V411h16" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
   <g transform="translate(102.5 399.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
   <text x="134" y="418" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">index.before.html</text>
-  <rect x="504.697" y="396" width="79.3025" height="30" rx="15.0" fill="#B4560B"/>
-  <text x="544.349" y="416.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">01 新增</text>
-  <text x="494.697" y="418" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">型錄的備份</text>
+  <rect x="491.256" y="396" width="92.744" height="30" rx="15.0" fill="#B4560B"/>
+  <text x="537.628" y="416.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">備份 新增</text>
+  <text x="481.256" y="418" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">型錄的備份</text>
   <path d="M82 384V453h16" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
   <g transform="translate(102.5 441.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
   <text x="134" y="460" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">admin.before.html</text>
-  <rect x="504.697" y="438" width="79.3025" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="544.349" y="458.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">06 新增</text>
-  <text x="494.697" y="460" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">查詢頁的備份</text>
+  <rect x="491.256" y="438" width="92.744" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="537.628" y="458.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">列印 新增</text>
+  <text x="481.256" y="460" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">查詢頁的備份</text>
   <rect x="632" y="122" width="520" height="322" rx="16" fill="#FFFFFF" stroke="#C1A9E8" stroke-width="2"/>
   <g transform="translate(652 139) scale(1.167)" fill="none" stroke="#6B3FB5" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="690" y="160" font-size="21" font-weight="700" fill="#6B3FB5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">gas-course</text>
   <text x="1132" y="160" font-size="18" fill="#506274" text-anchor="end" xml:space="preserve">給 AI 看的規則</text>
   <g transform="translate(654.5 189.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
   <text x="686" y="208" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">AGENTS.md</text>
-  <rect x="1048.7" y="186" width="79.3025" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1088.35" y="206.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">03 修改</text>
-  <text x="1038.7" y="208" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">加上一條規則</text>
+  <rect x="1035.26" y="186" width="92.744" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1081.63" y="206.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">安裝 修改</text>
+  <text x="1025.26" y="208" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">加上一條規則</text>
   <g transform="translate(654.5 231.5) scale(0.958)" fill="none" stroke="#6B3FB5" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="686" y="250" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">.agents</text>
-  <rect x="1048.7" y="228" width="79.3025" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1088.35" y="248.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">03 新增</text>
-  <text x="1038.7" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">AI 工具的資料夾</text>
+  <rect x="1035.26" y="228" width="92.744" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1081.63" y="248.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">安裝 新增</text>
+  <text x="1025.26" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">AI 工具的資料夾</text>
   <path d="M666 258V285h16" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
   <g transform="translate(686.5 273.5) scale(0.958)" fill="none" stroke="#6B3FB5" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="718" y="292" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">skills</text>
-  <rect x="1048.7" y="270" width="79.3025" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1088.35" y="290.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">03 新增</text>
-  <text x="1038.7" y="292" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">放所有的 Skill</text>
+  <rect x="1035.26" y="270" width="92.744" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1081.63" y="290.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">安裝 新增</text>
+  <text x="1025.26" y="292" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">放所有的 Skill</text>
   <path d="M698 300V327h16" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
   <g transform="translate(718.5 315.5) scale(0.958)" fill="none" stroke="#6B3FB5" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="750" y="334" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">catalog-web-design</text>
-  <rect x="1048.7" y="312" width="79.3025" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1088.35" y="332.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">03 新增</text>
-  <text x="1038.7" y="334" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">修改網頁</text>
+  <rect x="1035.26" y="312" width="92.744" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1081.63" y="332.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">安裝 新增</text>
+  <text x="1025.26" y="334" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">修改網頁</text>
   <path d="M730 342V369h16" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
   <g transform="translate(750.5 357.5) scale(0.958)" fill="none" stroke="#6B3FB5" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.1 6.9L20 12l-6.9 2.1L11 21l-2.1-6.9L2 12l6.9-2.1zM19.5 2.5v4M17.5 4.5h4"/></g>
   <text x="782" y="376" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">SKILL.md</text>
-  <rect x="1048.7" y="354" width="79.3025" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1088.35" y="374.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">03 新增</text>
-  <text x="1038.7" y="376" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">步驟與限制</text>
+  <rect x="1035.26" y="354" width="92.744" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1081.63" y="374.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">安裝 新增</text>
+  <text x="1025.26" y="376" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">步驟與限制</text>
   <path d="M698 300V411h16" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
   <g transform="translate(718.5 399.5) scale(0.958)" fill="none" stroke="#6B3FB5" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="750" y="418" font-size="18" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">design_md</text>
-  <rect x="1048.7" y="396" width="79.3025" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1088.35" y="416.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">03 新增</text>
-  <text x="1038.7" y="418" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">產生規範，可不裝</text>
+  <rect x="1035.26" y="396" width="92.744" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1081.63" y="416.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">安裝 新增</text>
+  <text x="1025.26" y="418" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">產生規範，可不裝</text>
   <rect x="48" y="504" width="1104" height="132" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
   <text x="72" y="539" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">這個單元不會修改</text>
   <rect x="72" y="556" width="48" height="48" rx="12" fill="#506274"/>

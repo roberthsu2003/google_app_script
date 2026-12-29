@@ -1,4 +1,4 @@
-"""單元 01 第 03 章「看懂程式的 8 個觀念」的圖解。資料與 02-concepts-tour.gs 相同。"""
+"""程式入門 「看懂程式的 8 個觀念」的圖解。資料與 02-concepts-tour.gs 相同。"""
 from kit import D, C, INK, MUTE, LINE, width
 
 ALL = []

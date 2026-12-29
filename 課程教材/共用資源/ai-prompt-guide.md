@@ -22,16 +22,16 @@
 
 | 單元 | 如何操作 |
 | --- | --- |
-| 00～01 | 在 AI 工具產生資料或程式。資料貼到空白工作表，程式只貼程式碼本身，儲存後選取指定函式執行。 |
-| 01A | 用 AI 工具和練習帳號。先核對查詢範圍，確認只查詢指定測試資料，不修改也不寄送。 |
-| 02～06 | 用 AI 工具開啟 `gas-course`。依[同步指南](./clasp/06_每個單元的操作.md)準備子資料夾，沿用專案時先保留未同步修改，再自行執行 `npx clasp pull`。 |
-| 07 | Apps Script 放在 `catalog/gas` 用 clasp 上傳，網站放在 `catalog/web` 用 Wrangler 測試。 |
-| 08～09 | Apps Script 使用 `lunch/gas`，LINE 入口在 `lunch/worker` 用 Wrangler 部署。兩者分開操作。 |
-| 10 | Apps Script 放在 `repair/gas` 用 clasp 上傳，網站和 LINE 入口放在 `repair/web` 用 Wrangler 部署。兩者分開操作。 |
+| 課前準備與 Apps Script 入門 | 在 AI 工具產生資料或程式。資料貼到空白工作表，程式只貼程式碼本身，儲存後選取指定函式執行。 |
+| Google Workspace MCP | 用 AI 工具和練習帳號。先核對查詢範圍，確認只查詢指定測試資料，不修改也不寄送。 |
+| 辦公自動化與 API 與 AI | 用 AI 工具開啟 `gas-course`。依[同步指南](./clasp/每個單元的操作.md)準備子資料夾，沿用專案時先保留未同步修改，再自行執行 `npx clasp pull`。 |
+| 建立型錄網站 | Apps Script 放在 `catalog/gas` 用 clasp 上傳，網站放在 `catalog/web` 用 Wrangler 測試。 |
+| LINE 機器人 | Apps Script 使用 `lunch/gas`，LINE 入口在 `lunch/worker` 用 Wrangler 部署。兩者分開操作。 |
+| 設備報修系統 | Apps Script 放在 `repair/gas` 用 clasp 上傳，網站和 LINE 入口放在 `repair/web` 用 Wrangler 部署。兩者分開操作。 |
 
 **讓 AI 工具實際改檔**
 
-以下以單元 02 為例。先完成[準備範例資料](../辦公自動化/02_Google試算表自動化/01_準備範例資料.md)，再貼入這一段。
+以下以「試算表自動化」為例。先完成[準備範例資料](../辦公自動化/Google試算表自動化/準備範例資料.md)，再貼入這一段。
 
 ```text
 主管常常問我某一位業務這一季的業績，
@@ -114,7 +114,7 @@ function selfCheck02() {
 填好後，前半段會像這樣，後面的文字不用改：
 
 ```text
-我正在做單元 02 第 04 章的 selfCheck02，
+我正在做「試算表自動化」〈批次讀取與寫入〉的 selfCheck02，
 結果和我想的不一樣。
 
 我以為會看到：林志明的季合計是 255、月平均是 85
@@ -168,14 +168,14 @@ function selfCheck02() {
 
 ## 常用提示詞範本
 
-範本在單元 01，依情況選用：
+範本在「Apps Script 入門」，依情況選用：
 
 | 想做的事 | 範本 |
 |---------|------|
-| 請 AI 寫程式 | [提示詞 01](../開始之前/01_認識AppsScript與AI協作/prompts/01-first-program.md) |
-| 看不懂程式 | [提示詞 02](../開始之前/01_認識AppsScript與AI協作/prompts/02-explain-code.md) |
-| 出現錯誤或結果不對 | [提示詞 03](../開始之前/01_認識AppsScript與AI協作/prompts/03-fix-error.md) |
-| 在現有程式加功能 | [提示詞 04](../開始之前/01_認識AppsScript與AI協作/prompts/04-modify-code.md) |
+| 請 AI 寫程式 | [提示詞 01](../開始之前/認識AppsScript與AI協作/prompts/01-first-program.md) |
+| 看不懂程式 | [提示詞 02](../開始之前/認識AppsScript與AI協作/prompts/02-explain-code.md) |
+| 出現錯誤或結果不對 | [提示詞 03](../開始之前/認識AppsScript與AI協作/prompts/03-fix-error.md) |
+| 在現有程式加功能 | [提示詞 04](../開始之前/認識AppsScript與AI協作/prompts/04-modify-code.md) |
 
 <a id="area-4"></a>
 

@@ -37,7 +37,7 @@
   <text x="674" y="162" font-size="20" font-weight="700" fill="#B4560B" xml:space="preserve">gas-course 裡的網站專案</text>
   <g transform="translate(638.5 186.5) scale(0.958)" fill="none" stroke="#1D5FBF" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="670" y="204" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">catalog</text>
-  <text x="1128" y="204" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">單元 07</text>
+  <text x="1128" y="204" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">型錄網站</text>
   <path d="M654 218V244h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
   <g transform="translate(670.5 232.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="702" y="250" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">gas</text>

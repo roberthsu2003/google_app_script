@@ -39,9 +39,9 @@
 
 | 來源 | 需要更新的檔案 |
 |------|---------------|
-| 單元 05 | `00-setup.gs`、`02-events-service.gs`。若專案仍停在單元 05，也更新 `03-api.gs` 的模擬測試 |
-| 單元 08 | `02-webhook.gs`、`06-users.gs`、`08-lunch-service.gs` |
-| 單元 09 | `01-knowledge.gs`、`05-chat-log.gs` |
+| 「Web App 與 API 基礎」 | `00-setup.gs`、`02-events-service.gs`。若專案仍停在「Web App 與 API 基礎」，也更新 `03-api.gs` 的模擬測試 |
+| 「LINE 訂便當」 | `02-webhook.gs`、`06-users.gs`、`08-lunch-service.gs` |
+| 「LINE 智慧客服」 | `01-knowledge.gs`、`05-chat-log.gs` |
 | 目前單元（08 或 09） | 各自版本的 `00-line-setup.gs` |
 
 從原本的試算表開啟 Apps Script，執行 `saveCourseSpreadsheetId`。它只更新指令碼屬性。接著部署新版本，再用 `/exec?action=list` 確認原有活動仍可讀取。
@@ -68,9 +68,9 @@
 | 教學事件通知（Webhook）的 Verify 顯示 302 或逾時 | Apps Script 的文字回應可能轉址 | 對照 LINE 後台和 Apps Script「執行項目」，必要時用 `simulateList` 繼續練習。正式入口須通過 Verify |
 | `Invalid reply token` | replyToken 已使用過或逾時 | 每個 replyToken 只回覆一次，處理太久時改用 Push |
 | 推播失敗 | 超過當月訊息則數 | 查看官方帳號方案與用量 |
-| 不確定 LINE 有沒有送到程式 | — | 看「LINE紀錄」工作表：沒有紀錄＝Webhook 設定或部署問題；有紀錄但沒回覆＝看備註欄的錯誤（單元 08） |
-| 人工智慧（AI）客服一直回「暫時無法回答」 | Gemini 金鑰、額度或部署版本 | 看「對話紀錄」AI回答欄的錯誤訊息（單元 09） |
-| Apps Script 不允許新增同名檔案 | 不同單元的檔案同名 | 同一個功能只留一份檔案；單元 08 起 LINE 的設定檔名為 `00-line-setup.gs` |
+| 不確定 LINE 有沒有送到程式 | — | 看「LINE紀錄」工作表：沒有紀錄＝Webhook 設定或部署問題；有紀錄但沒回覆＝看備註欄的錯誤（「LINE 訂便當」） |
+| 人工智慧（AI）客服一直回「暫時無法回答」 | Gemini 金鑰、額度或部署版本 | 看「對話紀錄」AI回答欄的錯誤訊息（「LINE 智慧客服」） |
+| Apps Script 不允許新增同名檔案 | 不同單元的檔案同名 | 同一個功能只留一份檔案；「LINE 訂便當」起 LINE 的設定檔名為 `00-line-setup.gs` |
 
 <a id="area-5"></a>
 
@@ -78,14 +78,14 @@
 
 這兩類問題有專門的說明，依出現錯誤的位置查找：
 
-- 執行 `npm`、`npx clasp` 時出錯，看[clasp 常見問題](./clasp/07_常見問題.md)
-- 執行 `npx wrangler` 或網站沒有資料，看[依順序找出問題](../網站設計與部署/07_建立型錄網站/08_依順序找出問題.md)
+- 執行 `npm`、`npx clasp` 時出錯，看[clasp 常見問題](./clasp/常見問題.md)
+- 執行 `npx wrangler` 或網站沒有資料，看[依順序找出問題](../網站設計與部署/建立型錄網站/依順序找出問題.md)
 
 <a id="area-6"></a>
 
 ## 動手做｜從一則錯誤訊息找到原因
 
-1. 在「單元01練習」的 Apps Script 新增檔案，貼上下列程式並儲存。
+1. 在「程式入門練習」的 Apps Script 新增檔案，貼上下列程式並儲存。
 
    ```javascript
    function demoFindError() {

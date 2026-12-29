@@ -1,4 +1,4 @@
-"""單元 01～04 與 clasp 的圖解。"""
+"""入門及辦公自動化 與 clasp 的圖解。"""
 from kit import D, C, INK, MUTE, LINE
 
 ALL = []
@@ -33,7 +33,7 @@ def gas_editor():
     d = D('gas-editor', 1200, 640, 'Apps Script 編輯器與執行結果', '在編輯器選擇函式並執行。執行記錄顯示文字，helloSheet 函式另外把文字寫進試算表的 A1。', '在編輯器執行第一支程式', '畫面為示意，按鈕位置可能隨 Google 改版調整')
     d.r(48, 122, 690, 470, 14, '#FFFFFF', C['gas'][2], 1.8)
     d.r(48, 122, 690, 52, 14, C['gas'][1], None); d.r(48, 150, 690, 24, 0, C['gas'][1], None)
-    d.t(70, 156, '單元01', 19, 700, C['gas'][0])
+    d.t(70, 156, '程式入門', 19, 700, C['gas'][0])
     d.r(300, 130, 100, 36, 8, C['web'][0], None); d.icon('play', 324, 148, 17, '#FFFFFF', 2); d.t(342, 155, '執行', 18, 700, '#FFFFFF')
     d.r(412, 130, 190, 36, 8, '#FFFFFF', C['mail'][0], 2.4); d.t(428, 155, 'helloSheet', 18, 600, mono=True); d.t(580, 154, '▾', 18, fill=MUTE)
     d.t(66, 208, '檔案', 16, 700, MUTE); d.r(58, 220, 134, 36, 8, C['gas'][1], None); d.t(70, 244, '程式碼.gs', 17, 600)
@@ -68,7 +68,7 @@ def error_message():
 
 @fig
 def clasp_flow():
-    d = D('clasp-flow', 1200, 600, '用 clasp 同步電腦與 Apps Script', 'AI 工具修改電腦上的 gs 檔，檢查差異後執行 clasp push 上傳。線上編輯器的修改用 clasp pull 下載。上傳後重新整理編輯器，就能看到新的程式。', '用 clasp 同步電腦與雲端的程式', '從單元 02 起，人工智慧（AI）直接修改電腦上的檔案')
+    d = D('clasp-flow', 1200, 600, '用 clasp 同步電腦與 Apps Script', 'AI 工具修改電腦上的 gs 檔，檢查差異後執行 clasp push 上傳。線上編輯器的修改用 clasp pull 下載。上傳後重新整理編輯器，就能看到新的程式。', '用 clasp 同步電腦與雲端的程式', '從試算表自動化 起，人工智慧（AI）直接修改電腦上的檔案')
     d.panel(48, 126, 400, 350, '電腦上的 gas-course', 'web', 'folder')
     d.code(68, 176, 360, ['unit02/', '  .clasp.json', '  00-sample-data.gs', ('  03-sales-report.gs　已修改', '#F7D774')], 'AI 工具')
     d.card(68, 352, 360, 104, 'AI 修改，你檢查差異', ['確認後再自己執行上傳'], 'ai', 'spark')
@@ -95,7 +95,7 @@ def course_folders():
     d.panel(48, 126, 536, 420, 'gas-course 最外層與一般單元', 'web', 'folder')
     tree(72, 204, 488, [(0, 'doc', 'AGENTS.md', 'none', '人工智慧（AI）要遵守的規則'), (0, 'doc', '.gitignore', 'none', '不要上傳的檔案'), (0, 'key', 'clasp-creds.json', 'mail', 'clasp 的識別證'), (0, 'folder', 'unit02', 'web', '一個專案'), (1, 'doc', 'package.json', 'none', '安裝 clasp'), (1, 'doc', '.clasp.json', 'none', '對應線上專案'), (1, 'code', '00-sample-data.gs', 'gas', '請 AI 寫的程式')])
     d.panel(616, 126, 536, 420, 'gas-course 裡的網站專案', 'cf', 'folder')
-    tree(640, 204, 488, [(0, 'folder', 'catalog', 'web', '單元 07'), (1, 'folder', 'gas', 'gas', 'Apps Script 專案'), (2, 'doc', 'package.json', 'none', '安裝 clasp'), (2, 'doc', '.clasp.json', 'none', '對應線上專案'), (1, 'folder', 'web', 'cf', 'Cloudflare 專案'), (2, 'doc', 'package.json', 'none', '安裝 Wrangler'), (2, 'doc', 'wrangler.jsonc', 'none', '部署的設定')])
+    tree(640, 204, 488, [(0, 'folder', 'catalog', 'web', '型錄網站'), (1, 'folder', 'gas', 'gas', 'Apps Script 專案'), (2, 'doc', 'package.json', 'none', '安裝 clasp'), (2, 'doc', '.clasp.json', 'none', '對應線上專案'), (1, 'folder', 'web', 'cf', 'Cloudflare 專案'), (2, 'doc', 'package.json', 'none', '安裝 Wrangler'), (2, 'doc', 'wrangler.jsonc', 'none', '部署的設定')])
     d.note(48, 594, '一個 Apps Script 專案對應一個資料夾，不要混放', 'mail', 'bell')
     return d
 
@@ -104,8 +104,8 @@ def course_folders():
 def project_types():
     d = D('project-types', 1200, 640, '綁定專案與獨立專案', '從試算表選單開啟的綁定專案屬於那一份試算表，用 getActiveSpreadsheet 取得它。獨立專案在 script.google.com 建立，不屬於任何試算表。兩種專案都能用 openById 開啟其他有權限的試算表。', '程式放在哪裡？兩種 Apps Script 專案', '綁定專案跟著一份試算表，獨立專案自己存在雲端硬碟')
     d.panel(48, 122, 500, 440, '綁定專案（Container-bound）', 'sheet', 'sheet')
-    s = d.sheet(76, 178, [120, 90, 90], [['品名', '數量', '單價'], ['鉛筆', '3', '12']], '單元01練習')
-    d.code(76, 404, 444, [('getActiveSpreadsheet()', '#F7D774'), '// 取得綁定的這份試算表'], '專案「單元01」')
+    s = d.sheet(76, 178, [120, 90, 90], [['品名', '數量', '單價'], ['鉛筆', '3', '12']], '程式入門練習')
+    d.code(76, 404, 444, [('getActiveSpreadsheet()', '#F7D774'), '// 取得綁定的這份試算表'], '專案「程式入門」')
     d.arrow([(170, s['end'] + 6), (170, 398)], '擴充功能 → Apps Script', 'gas', both=True, at=(290, 360))
     d.panel(652, 122, 500, 186, '獨立專案（Standalone）', 'gas', 'code')
     d.code(680, 178, 444, [("openById('試算表ID')", '#F7D774'), '// 用 ID 指定要開啟的試算表'], '在 script.google.com 建立')
@@ -316,7 +316,7 @@ def oauth_warning():
     d = D(
         'oauth-warning', 1200, 640,
         'Google 授權時的未驗證應用程式警告畫面',
-        '第一次執行讀寫試算表的程式時，Google 會顯示未驗證應用程式警告。先確認開發人員是自己的帳號，不要按返回安全頁面，而是點選進階後按前往「單元01」(不安全)繼續授權。',
+        '第一次執行讀寫試算表的程式時，Google 會顯示未驗證應用程式警告。先確認開發人員是自己的帳號，不要按返回安全頁面，而是點選進階後按前往「程式入門」(不安全)繼續授權。',
         '遇到「未經 Google 驗證」怎麼點？',
         '自己寫的程式未送 Google 審核，第一次授權時會看到這個畫面',
     )
@@ -350,7 +350,7 @@ def oauth_warning():
     d.t(138, 401, '(you@gmail.com)，否則請勿繼續操作。', 17, 600, C['bad'][0], box=(134, 634))
     # 綠色虛線高亮框標出連結
     d.r(130, 417, 292, 42, 8, '#FFFFFF', C['sheet'][0], 2.2, dash=True)
-    d.t(144, 445, '前往「單元01」(不安全)', 19, 700, C['bad'][0])
+    d.t(144, 445, '前往「程式入門」(不安全)', 19, 700, C['bad'][0])
     d.raw(f'<path d="M144 450H406" stroke="{C["bad"][0]}" stroke-width="1.6"/>')
     d.badge(2, 440, 438, 'sheet', 15)
 
@@ -361,7 +361,7 @@ def oauth_warning():
 
     # 右側三張說明卡片
     d.card(736, 196, 416, 108, '1 確認開發人員是自己', ['信箱應是你的 Google 帳號，', '專案名稱也與你命名的一致'], 'mail')
-    d.card(736, 336, 416, 108, '2 點這裡繼續授權', ['先點「進階」展開紅框區塊，', '再點「前往『單元01』(不安全)」'], 'sheet')
+    d.card(736, 336, 416, 108, '2 點這裡繼續授權', ['先點「進階」展開紅框區塊，', '再點「前往『程式入門』(不安全)」'], 'sheet')
     d.card(736, 476, 416, 102, '3 不要按「返回安全頁面」', ['按這個藍色按鈕會取消授權，', '程式就無法執行'], 'bad')
 
     # 箭頭連接左側與右側卡片
