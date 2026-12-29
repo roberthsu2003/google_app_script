@@ -6,8 +6,6 @@
 
 > 本章為 **OpenCode Desktop 2.x** 專用。使用 Antigravity App 請略過本章，直接前往下一章。
 
-![從啟用服務、網址、登入到指定試算表的四個檢查點](../../共用資源/diagrams/workspace-mcp-gates.svg)
-
 <a id="area-1"></a>
 
 ## 建立 Google Cloud 與 OAuth 用戶端
@@ -15,6 +13,7 @@
 1. 在 Google Cloud 專案（Project）啟用要使用的服務。以 Google Sheets 為例，需啟用 `Sheets MCP API` 與 `Google Drive API`（畫面顯示「API 已啟用」即可），或透過 [Google 官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers) 的個人模式一併啟用。
 2. 建立類型為 `Web application` 的開放授權（OAuth）用戶端。
 3. 在「已授權的重新導向 URI」填入：`http://127.0.0.1:19876/callback`。
+   - OpenCode Desktop 2.x 官方支援遠端 MCP 的使用者開放授權（User OAuth）自動授權，搭配這個回呼網址（Redirect URI）與下方 `opencode.json` 的 `oauth` 區塊就是 OpenCode 官方標準寫法，不需要另外寫登入程式或使用第三方代理。
 4. 勾選 **「讓 AI 代理使用這個用戶端」**（`Use this client for an AI-powered agent`），按下「儲存」。
 5. 先把畫面上的用戶端識別碼（`Client ID`）與用戶端金鑰（`Client Secret`）暫存在身旁（不要貼進 AI 對話或截圖）。
 
@@ -32,6 +31,9 @@
 ```text
 我想在這個專案資料夾設定專案等級的 Google Sheets MCP，
 讓我之後可以直接用對話讀取與修改試算表內容。
+OpenCode 支援遠端 MCP 的 User OAuth 自動授權，
+請直接依 OpenCode 官方寫法設定 opencode.json，
+不要另外寫登入腳本。
 
 請幫我建立以下檔案，不要修改其他既有檔案：
 1. 建立 .secret 資料夾，裡面新增兩個空白純文字檔：
