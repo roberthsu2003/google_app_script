@@ -30,17 +30,17 @@
 
 把試算表、信件、日曆與表單的重複工作交給程式。
 
-- [單元 02：Google 試算表自動化](./辦公自動化/02_Google試算表自動化/README.md)　需要：clasp
-- [單元 03：Gmail、日曆與雲端硬碟](./辦公自動化/03_Gmail日曆與雲端硬碟/README.md)　需要：clasp
-- [單元 04：觸發器與 Google 表單整合](./辦公自動化/04_觸發器與Google表單/README.md)　需要：clasp
+- [單元 02：Google 試算表自動化](./辦公自動化/02_Google試算表自動化/README.md)　需要：clasp（直接查資料另用單元 01A 的 MCP 連線）
+- [單元 03：Gmail、日曆與雲端硬碟](./辦公自動化/03_Gmail日曆與雲端硬碟/README.md)　需要：clasp（直接查資料另用單元 01A 的 MCP 連線）
+- [單元 04：觸發器與 Google 表單整合](./辦公自動化/04_觸發器與Google表單/README.md)　需要：clasp（直接查資料另用單元 01A 的 MCP 連線）
 
 ## API與AI
 
 讓試算表可供網頁查詢，並在程式中使用 Gemini。
 
-- [單元 05：網頁應用程式（Web App）與應用程式介面（API）基礎](./API與AI/05_WebApp與API基礎/README.md)　需要：clasp
-- [單元 05A（選修）：用 HtmlService 做內部小工具](./API與AI/05A_用HtmlService做內部小工具/README.md)　需要：clasp
-- [單元 06：在 Apps Script 中使用 Gemini AI](./API與AI/06_在AppsScript使用Gemini/README.md)　需要：clasp、Gemini API 金鑰
+- [單元 05：網頁應用程式（Web App）與應用程式介面（API）基礎](./API與AI/05_WebApp與API基礎/README.md)　需要：clasp（直接查資料另用單元 01A 的 MCP 連線）
+- [單元 05A（選修）：用 HtmlService 做內部小工具](./API與AI/05A_用HtmlService做內部小工具/README.md)　需要：clasp（直接查資料另用單元 01A 的 MCP 連線）
+- [單元 06：在 Apps Script 中使用 Gemini AI](./API與AI/06_在AppsScript使用Gemini/README.md)　需要：clasp、Gemini API 金鑰（直接查資料另用單元 01A 的 MCP 連線）
 
 ## 網站設計與部署
 

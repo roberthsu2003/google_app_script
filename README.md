@@ -34,25 +34,25 @@
 
 - **單元 02**：[Google 試算表自動化](./課程教材/辦公自動化/02_Google試算表自動化/README.md)
   - 實作成品：業績／訂單資料自動整理與統計
-  - 開始前要有：clasp
+  - 開始前要有：clasp（直接查資料另用單元 01A 的 MCP 連線）
 - **單元 03**：[Gmail、日曆與雲端硬碟](./課程教材/辦公自動化/03_Gmail日曆與雲端硬碟/README.md)
   - 實作成品：自動寄送個人化通知信
-  - 開始前要有：clasp
+  - 開始前要有：clasp（直接查資料另用單元 01A 的 MCP 連線）
 - **單元 04**：[觸發器與 Google 表單整合](./課程教材/辦公自動化/04_觸發器與Google表單/README.md)
   - 實作成品：報名表單自動回覆與每日彙整
-  - 開始前要有：clasp
+  - 開始前要有：clasp（直接查資料另用單元 01A 的 MCP 連線）
 
 ### API與AI
 
 - **單元 05**：[Web App 與 API 基礎](./課程教材/API與AI/05_WebApp與API基礎/README.md)
   - 實作成品：把試算表變成一個網路應用程式介面（API）
-  - 開始前要有：clasp
+  - 開始前要有：clasp（直接查資料另用單元 01A 的 MCP 連線）
 - **單元 05A**：[用 HtmlService 做內部小工具](./課程教材/API與AI/05A_用HtmlService做內部小工具/README.md)（選修）
   - 實作成品：辦公用品領用登記網頁
-  - 開始前要有：clasp
+  - 開始前要有：clasp（直接查資料另用單元 01A 的 MCP 連線）
 - **單元 06**：[在 Apps Script 中使用 Gemini AI](./課程教材/API與AI/06_在AppsScript使用Gemini/README.md)
   - 實作成品：AI 自動摘要與分類意見回饋
-  - 開始前要有：clasp、Gemini API 金鑰
+  - 開始前要有：clasp、Gemini API 金鑰（直接查資料另用單元 01A 的 MCP 連線）
 
 ### 網站設計與部署
 
