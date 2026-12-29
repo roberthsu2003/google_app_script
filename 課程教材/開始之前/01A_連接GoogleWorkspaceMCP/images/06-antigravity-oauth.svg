@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 810" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+<title>Antigravity App 的授權憑證與 Google Workspace 查詢流程</title>
+<desc>你在瀏覽器同意授權後，Antigravity App 管理登入權杖。查詢時工具帶上存取權杖，Google 檢查權限後傳回試算表 A1 的值。不可分享權杖。</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="34" y="48" font-size="32" font-weight="700" fill="#192E48" text-anchor="start">Antigravity App  ｜  授權後，誰能讀取我的試算表？</text>
+<text x="35" y="87" font-size="22" font-weight="500" fill="#415875" text-anchor="start">以 Google Sheets 為例，透過模型情境協定（MCP）查詢一格資料。</text>
+<rect x="32" y="112" width="1136" height="146" rx="15" fill="#EEF6FF" stroke="none" stroke-width="2"/>
+<rect x="53" y="131" width="355" height="108" rx="10" fill="white" stroke="#B8D4F1" stroke-width="2"/>
+<rect x="68" y="145" width="325" height="28" rx="7" fill="#EAF2FD" stroke="none" stroke-width="2"/>
+<text x="82" y="166" font-size="18" font-weight="700" fill="#1556A4" text-anchor="start">accounts.google.com</text>
+<text x="74" y="214" font-size="20" font-weight="700" fill="#192E48" text-anchor="start">練習帳號</text>
+<rect x="281" y="185" width="110" height="40" rx="20" fill="#1556A4" stroke="none" stroke-width="2"/>
+<text x="336" y="212" font-size="20" font-weight="700" fill="white" text-anchor="middle">同意</text>
+<text x="444" y="157" font-size="25" font-weight="700" fill="#1556A4" text-anchor="start">1   在瀏覽器完成開放授權（OAuth）</text>
+<text x="444" y="194" font-size="21" font-weight="500" fill="#192E48" text-anchor="start">選擇練習帳號，核對要求的權限，再按「同意」。</text>
+<text x="444" y="227" font-size="21" font-weight="500" fill="#415875" text-anchor="start">工具用一次性授權碼（Authorization Code）交換權杖。</text>
+<rect x="32" y="281" width="478" height="390" rx="15" fill="#F6F1FF" stroke="#D9C7F6" stroke-width="2"/>
+<text x="54" y="322" font-size="25" font-weight="700" fill="#6635AA" text-anchor="start">2   Antigravity App</text>
+<rect x="52" y="344" width="438" height="134" rx="10" fill="white" stroke="#DDCFF2" stroke-width="2"/>
+<text x="70" y="377" font-size="21" font-weight="700" fill="#6635AA" text-anchor="start">外掛程式（Plugins） › Installed</text>
+<text x="70" y="417" font-size="23" font-weight="700" fill="#192E48" text-anchor="start">Google Sheets</text>
+<rect x="337" y="389" width="133" height="39" rx="19" fill="#E1F5EA" stroke="none" stroke-width="2"/>
+<text x="403" y="416" font-size="19" font-weight="700" fill="#096748" text-anchor="middle">已連線</text>
+<text x="70" y="454" font-size="20" font-weight="500" fill="#415875" text-anchor="start">在外掛程式詳細頁管理已連結的帳號。</text>
+<path d="M65 518 v-8 a10 10 0 0 1 20 0 v8" fill="none" stroke="#6635AA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="59" y="518" width="32" height="25" rx="5" fill="#6635AA" stroke="none" stroke-width="2"/>
+<path d="M75 527v6" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="106" y="531" font-size="22" font-weight="700" fill="#6635AA" text-anchor="start">由工具管理的登入憑證</text>
+<text x="56" y="574" font-size="21" font-weight="700" fill="#192E48" text-anchor="start">存取權杖（Access Token）</text>
+<text x="56" y="609" font-size="21" font-weight="500" fill="#415875" text-anchor="start">由已登入的外掛程式代管。</text>
+<text x="56" y="645" font-size="20" font-weight="500" fill="#415875" text-anchor="start">不用把權杖貼進對話。</text>
+<rect x="832" y="281" width="336" height="390" rx="15" fill="#EAF8F1" stroke="#B0DFCB" stroke-width="2"/>
+<text x="1000" y="323" font-size="25" font-weight="700" fill="#096748" text-anchor="middle">Google Workspace</text>
+<text x="1000" y="370" font-size="23" font-weight="700" fill="#192E48" text-anchor="middle">Google Sheets</text>
+<text x="1000" y="404" font-size="20" font-weight="700" fill="#096748" text-anchor="middle">核對權杖與檔案權限</text>
+<rect x="854" y="438" width="292" height="153" rx="7" fill="white" stroke="#9ECFBC" stroke-width="2"/>
+<rect x="855" y="439" width="290" height="43" rx="5" fill="#D2F0E1" stroke="none" stroke-width="2"/>
+<path d="M900 439 V590 M1056 439 V590 M855 482 H1145 M855 536 H1145" fill="none" stroke="#A2CFBD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="978" y="470" font-size="20" font-weight="700" fill="#096748" text-anchor="middle">A</text>
+<text x="1100" y="470" font-size="20" font-weight="700" fill="#096748" text-anchor="middle">B</text>
+<text x="878" y="516" font-size="20" font-weight="700" fill="#096748" text-anchor="middle">1</text>
+<text x="878" y="571" font-size="20" font-weight="700" fill="#096748" text-anchor="middle">2</text>
+<rect x="901" y="483" width="154" height="52" rx="0" fill="#F1FCF7" stroke="#096748" stroke-width="2"/>
+<text x="978" y="516" font-size="20" font-weight="700" fill="#096748" text-anchor="middle">連線測試成功</text>
+<text x="1000" y="635" font-size="19" font-weight="500" fill="#415875" text-anchor="middle">試算表示意畫面</text>
+<text x="671" y="371" font-size="25" font-weight="700" fill="#1556A4" text-anchor="middle">3   讀取 A1</text>
+<text x="671" y="411" font-size="21" font-weight="500" fill="#1556A4" text-anchor="middle">請求附上存取權杖</text>
+<path d="M533 435 H808 m-10 -7 l10 7 l-10 7" fill="none" stroke="#1556A4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="671" y="518" font-size="23" font-weight="700" fill="#096748" text-anchor="middle">4   傳回查詢結果</text>
+<path d="M808 542 H533 m10 -7 l-10 7 l10 7" fill="none" stroke="#096748" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="671" y="588" font-size="21" font-weight="700" fill="#096748" text-anchor="middle">「連線測試成功」</text>
+<rect x="32" y="696" width="1136" height="93" rx="15" fill="#FFF0ED" stroke="none" stroke-width="2"/>
+<path d="M64 735 v-8 a10 10 0 0 1 20 0 v8" fill="none" stroke="#AE2825" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="58" y="735" width="32" height="25" rx="5" fill="#AE2825" stroke="none" stroke-width="2"/>
+<path d="M74 744v6" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="114" y="734" font-size="23" font-weight="700" fill="#AE2825" text-anchor="start">持有有效權杖的人，可能在授權範圍內讀取或修改你的資料。</text>
+<text x="114" y="769" font-size="21" font-weight="500" fill="#AE2825" text-anchor="start">不要分享權杖、憑證檔或含有金鑰的截圖。懷疑外洩時，先到 Google 帳戶撤銷授權。</text>
+</svg>
