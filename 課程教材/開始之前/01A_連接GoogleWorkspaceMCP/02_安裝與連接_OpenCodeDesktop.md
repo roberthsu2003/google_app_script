@@ -2,7 +2,7 @@
 
 # 02 安裝與連接：OpenCode Desktop
 
-**本章導覽** ｜ [建立 Google Cloud 與 OAuth 用戶端](#area-1) ｜ [設定專案等級 opencode.json 並登入](#area-2)
+**本章導覽** ｜ [建立 Google Cloud 與 OAuth 用戶端](#area-1) ｜ [用提示詞建立 opencode.json 並登入](#area-2)
 
 > 本章為 **OpenCode Desktop 2.x** 專用。使用 Antigravity App 請略過本章，直接前往下一章。
 
@@ -16,25 +16,53 @@
 2. 建立類型為 `Web application` 的開放授權（OAuth）用戶端。
 3. 在「已授權的重新導向 URI」填入：`http://127.0.0.1:19876/callback`。
 4. 勾選 **「讓 AI 代理使用這個用戶端」**（`Use this client for an AI-powered agent`），按下「儲存」。
-5. 在練習資料夾（例如 `workspace-mcp`）建立 `.secret` 資料夾與兩個純文字檔，分別填入用戶端識別碼與金鑰（Key），不要多留空白或換行：
-   - `.secret/google-mcp-client-id`
-   - `.secret/google-mcp-client-secret`
-6. 在 `.gitignore` 加入 `.secret/`，避免憑證被納入版本控制（`opencode.json` 本身不會存放明文金鑰）。
-
-> 不要將 `Client ID` 或 `Client Secret` 貼到對話或截圖中。
+5. 先把畫面上的用戶端識別碼（`Client ID`）與用戶端金鑰（`Client Secret`）暫存在身旁（不要貼進 AI 對話或截圖）。
 
 <a id="area-2"></a>
 
-## 設定專案等級 opencode.json 並登入
+## 用提示詞建立 opencode.json 並登入
 
-先確認專案資料夾根目錄有以下檔案：
+不用自己手打設定檔。先貼上提示詞，請 OpenCode Desktop 幫你把資料夾、空白憑證檔與專案等級的 `opencode.json` 建好，金鑰（Key）再由你自己貼進檔案裡，這樣既簡單又不會把密碼交給對話工具。
+
+1. 用 OpenCode Desktop 開啟你的練習資料夾（例如 `workspace-mcp`）。
+2. 在新對話貼上下方提示詞：
+
+**練習提示詞**　在 OpenCode Desktop 工具的新對話中使用。
+
+```text
+我想在這個專案資料夾設定專案等級的 Google Sheets MCP，
+讓我之後可以直接用對話讀取與修改試算表內容。
+
+請幫我建立以下檔案，不要修改其他既有檔案：
+1. 建立 .secret 資料夾，裡面新增兩個空白純文字檔：
+   - google-mcp-client-id
+   - google-mcp-client-secret
+2. 在 .gitignore 加入 .secret/（沒有 .gitignore 就新建，
+   有的話保留原本內容）。
+3. 在專案根目錄建立 opencode.json：
+   - "$schema" 設為 "https://opencode.ai/config.json"
+   - mcp.servers.sheets 設為 "type": "remote"
+   - url 設為 "https://sheetsmcp.googleapis.com/mcp/v1"
+   - oauth.client_id 設為 "{file:.secret/google-mcp-client-id}"
+   - oauth.client_secret 設為 "{file:.secret/google-mcp-client-secret}"
+   - oauth.scope 設為 "https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets offline_access"
+   - oauth.callback_port 設為 19876
+
+不要跟我要金鑰或密碼，建完後告訴我接下來要把哪兩個值貼到哪裡。
+```
+
+**自己核對**　對照下方「完成後的設定應該長什麼樣子」，確認檔案位置、欄位與網址完全一致，且 AI 沒有向你索取金鑰。
+
+### 完成後的設定應該長什麼樣子
+
+專案根目錄應出現以下檔案與資料夾：
 
 - `.secret/google-mcp-client-id`
 - `.secret/google-mcp-client-secret`
-- `.gitignore`
+- `.gitignore`（裡面有 `.secret/`）
 - `opencode.json`
 
-1. 在專案根目錄建立 `opencode.json`，貼入下方已實測通過的 `sheets` 設定（`{file:...}` 會自動讀取 `.secret` 裡的內容，`offline_access` 可維持登入狀態）：
+`opencode.json` 的完整內容如下：
 
 ```json
 {
@@ -47,7 +75,7 @@
         "oauth": {
           "client_id": "{file:.secret/google-mcp-client-id}",
           "client_secret": "{file:.secret/google-mcp-client-secret}",
-          "scope": "https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets.readonly https://www.googleapis.com/auth/spreadsheets offline_access",
+          "scope": "https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets offline_access",
           "callback_port": 19876
         }
       }
@@ -55,6 +83,8 @@
   }
 }
 ```
+
+> 這組 `scope` 包含 `spreadsheets`（可讀寫試算表）與 `offline_access`（維持登入狀態，不用每小時重登），完成後就能透過 MCP 操作 Google Sheets 內容。
 
 <details>
 <summary>展開補充：一次加入 Drive、Gmail 與 Calendar 的同格式設定</summary>
@@ -98,24 +128,16 @@
 
 </details>
 
-2. 用 OpenCode Desktop 開啟這個專案資料夾。
-3. 點右上角 **「擴充功能」** → **「MCP」** → **「管理 MCP 伺服器」**。
-4. 開啟 `sheets`（及其他新增服務）的開關，在瀏覽器用練習帳號完成授權。
-5. 回到清單確認服務左側亮起 **綠燈**。點右側 `...` 若看到 `Sign out`，就代表已登入成功。
+### 填入憑證並登入
 
-> 不同版本的介面或欄位若有調整，以 [OpenCode 官方設定說明](https://opencode.ai/docs/mcp-servers/) 為準。
+1. 自己打開 `.secret/google-mcp-client-id`，貼上 `Client ID` 並存檔（不要有多餘空白或換行）。
+2. 自己打開 `.secret/google-mcp-client-secret`，貼上 `Client Secret` 並存檔。
+3. 在 OpenCode Desktop 點右上角 **「擴充功能」** → **「MCP」** → **「管理 MCP 伺服器」**。
+4. 開啟 `sheets` 開關，在瀏覽器用練習用 Google 帳號完成授權。
+5. 回到清單確認 `sheets` 左側亮起 **綠燈**。點右側 `...` 若看到 `Sign out`，就代表已登入成功。
 
-**練習提示詞**　在工具的新對話模擬排錯。
+> 不同版本的介面或欄位若有調整，以 [OpenCode 官方設定說明](https://opencode.ai/docs/mcp-servers/) 為準。若登入遇到 `redirect_uri_mismatch`，請檢查 Google Cloud 的重新導向 URI 是否為 `http://127.0.0.1:19876/callback`。
 
-```text
-我用 OpenCode Desktop 2.x 登入時遇到 redirect_uri_mismatch
-或瀏覽器沒有回到工具。
-請列出我可以自己檢查的地方。
-只說明，不讀取設定檔、不改檔也不上傳。
-```
-
-**自己核對**　確認 Google Cloud 的重新導向 URI 為 `http://127.0.0.1:19876/callback`，且「管理 MCP 伺服器」中的服務亮起綠燈。
-
-**換你試試**　開啟另一個空白資料夾，確認沒有載入這個專案等級的 MCP，再切回原資料夾。
+**換你試試**　建一份空白練習試算表，請 OpenCode Desktop 幫你在 `A1` 寫入「連線測試成功」，再到瀏覽器確認文字有沒有出現。
 
 [⬅️ 上一章](./01_安裝與連接_Antigravity外掛程式.md) ｜ [下一章 ➔](./03_測試四項服務連線.md)
