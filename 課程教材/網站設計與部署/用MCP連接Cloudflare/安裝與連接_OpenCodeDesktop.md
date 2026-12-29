@@ -25,14 +25,11 @@ Cloudflare 的模型情境協定（MCP）比 Google Workspace 更簡單：官方
 我想在這個專案資料夾設定專案等級的 Cloudflare MCP，
 讓我可以用對話查詢官方文件、帳號與線上服務狀態。
 OpenCode 支援遠端 MCP 的 User OAuth 自動授權，
-請直接依 OpenCode 官方寫法設定 opencode.json，
-不要另外寫登入腳本，也不要跟我索取金鑰。
+請直接依 OpenCode 官方寫法設定 opencode.json。
 
 請在專案根目錄的 opencode.json（保留原本既有設定，
 沒有檔案就新建）新增一個遠端 MCP 伺服器：
 - 名稱：cloudflare
-- 網址：https://mcp.cloudflare.com/mcp
-- 不需要填金鑰或用戶端 ID，直接使用自動授權
 
 改完後告訴我要去哪裡登入。
 ```
