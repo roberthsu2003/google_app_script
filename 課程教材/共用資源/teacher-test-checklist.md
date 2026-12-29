@@ -63,7 +63,7 @@ node --test 課程教材/綜合專案/10_設備報修系統/code/web/test/worker
 - [ ] 🔍 單元 10 報修網站發布到 Cloudflare、填入 Secrets，用手機報修一筆
 - [ ] 📣 單元 08～10 的手機收發，包含 Webhook 的 Verify、綁定與取消
 - [ ] 單元 09 的 AI 回答，確認查無資料時沒有編造
-- [ ] 🔍 核對單元 01A 的 Antigravity App 外掛程式安裝與登入，以及 OpenCode Desktop 2.x 的授權範圍與 Gmail 工具設定（OpenCode 尚未實測）
+- [ ] 🔍 核對單元 01A 的 Antigravity App 外掛程式安裝與登入，以及 OpenCode Desktop 2.x 專案等級 `opencode.json` 與 Google Cloud OAuth 連線
 - [ ] 🔍 單元 12 的授權畫面有 `Read only`，選擇後 AI 不能建立 D1
 
 ---
@@ -445,7 +445,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 ## 單元 01A：連接 Google Workspace MCP
 
 - [ ] Antigravity App：開啟 `workspace-mcp`，從市集安裝 `Google Sheets`、`Google Drive`、`Gmail`、`Google Calendar` 四個官方外掛程式並登入練習帳號。
-- [ ] 🔍 OpenCode Desktop 2.x：尚未實測，開課前需實測 Google Cloud OAuth 用戶端、`opencode.jsonc` 與 `/mcps` 四條連線。
+- [ ] OpenCode Desktop 2.x：已實測 `.secret/` 憑證檔、專案等級 `opencode.json`（`{file:...}` 與 `callback_port: 19876`）及「擴充功能 → MCP → 管理 MCP 伺服器」亮綠燈（開課前可視版本再複測）。
 - [ ] 比對 B2、檔案識別碼、Gmail 標籤與測試日曆名稱。
 - [ ] 確認未寄信，也未將憑證加入版本控制。
 
