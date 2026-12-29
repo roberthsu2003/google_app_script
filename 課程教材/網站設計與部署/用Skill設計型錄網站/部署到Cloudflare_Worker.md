@@ -35,6 +35,8 @@
 
 **自己核對**　`clasp push` 更新 Apps Script，`wrangler deploy` 更新網站與 Worker。這次只改網頁，不需要執行 `clasp push`。
 
+> **為什麼這樣寫 Prompt**　部署前先確認「這次只改了哪個檔案、需要執行哪一個指令」，能分清 `clasp push` 與 `wrangler deploy` 的分工，少做錯一步。
+
 1. 複製上方的提示詞，貼到 AI 工具並送出。
 2. 把它列出的部署前檢查和上方清單比較，看看有沒有漏掉的項目。
 3. 確認部署後的檢查包含用手機開啟正式網址。

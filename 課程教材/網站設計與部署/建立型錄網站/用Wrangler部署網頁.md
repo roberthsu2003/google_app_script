@@ -133,6 +133,8 @@ node_modules/
 
 **自己核對**　先打開 `catalog/web`，檢查檔案：
 
+> **為什麼這樣寫 Prompt**　在動手安裝前先要求 AI「檢查 `catalog/index.html` 在不在、已有 `package.json` 就停下來」，能防止 AI 覆蓋你原本的設定或把專案建錯地方。
+
 | 檔案或資料夾 | 應該看到 |
 | --- | --- |
 | `package.json` | 內容和上方相同，`"//"` 的說明文字可以不同 |

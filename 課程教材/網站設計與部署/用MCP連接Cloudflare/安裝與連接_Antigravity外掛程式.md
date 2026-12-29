@@ -30,6 +30,8 @@
 
 **自己核對**　對照 Cloudflare 後台的帳號名稱與識別碼，且回覆包含 `wrangler pages dev`。
 
+> **為什麼這樣寫 Prompt**　第一次連線先用完全唯讀的 `whoami` 與 `docs`，並寫明「不要新增、修改或刪除」，能安全確認連對練習帳號且工具正常運作。
+
 > 若帳號接錯或授權失效，回到外掛程式管理員重新連結練習帳號即可。
 
 **換你試試**　請 Antigravity App 用 `docs` 查詢如何部署 Worker，核對回覆包含 `wrangler deploy`，且沒有改動任何線上設定。

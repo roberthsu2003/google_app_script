@@ -85,6 +85,8 @@ client_secret*.json
 
 **自己核對**　開啟新的終端機（Terminal）並切到 `gas-course`，執行：
 
+> **為什麼這樣寫 Prompt**　特別交代「`catalog/web` 已經裝好 Wrangler，這次要在另一個資料夾 `catalog/gas` 裝 clasp」，讓兩個工具各管各的資料夾、不會互相污染。
+
 ```sh
 cd catalog/gas
 npm ls --depth=0

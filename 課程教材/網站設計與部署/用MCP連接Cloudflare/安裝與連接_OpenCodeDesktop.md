@@ -37,6 +37,8 @@ OpenCode 支援遠端 MCP 的 User OAuth 自動授權，
 
 **自己核對**　對照下方「完成後的設定應該長什麼樣子」，確認網址為 `https://mcp.cloudflare.com/mcp`，且只開放讀取權限。
 
+> **為什麼這樣寫 Prompt**　寫明「保留原本既有設定、依官方 User OAuth 自動授權、只給讀取權限」，能避免 AI 覆蓋掉先前設好的 `sheets`，也能防止一開始就開過大的寫入權限。
+
 ### 完成後的設定應該長什麼樣子
 
 若 `opencode.json` 原本沒有其他設定，內容如下（原本已有 `sheets` 等設定時會保留在 `"servers"` 內）：
