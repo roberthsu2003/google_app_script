@@ -20,8 +20,8 @@
 - [課前準備](./課程教材/開始之前/課前準備/README.md)
   - 實作成品：帳號、工具與 AI 助手就緒
   - 開始前要有：Google 帳號、AI 工具
-- [認識 Apps Script 與 AI 協作寫程式](./課程教材/開始之前/認識AppsScript與AI協作/README.md)
-  - 實作成品：用 AI 寫出第一支自動化程式
+- [認識 Apps Script：用 Workspace AI 做出一鍵自動化](./課程教材/開始之前/認識AppsScript與AI協作/README.md)
+  - 實作成品：用 Workspace AI 建立「訂單」表並寫出「訂單工具」選單與催款草稿
   - 開始前要有：Google 帳號、AI 工具
 - [連接 Google Workspace MCP](./課程教材/開始之前/連接GoogleWorkspaceMCP/README.md)
   - 實作成品：核對 Google Sheets、Google Drive、Gmail 與 Google Calendar 的連線

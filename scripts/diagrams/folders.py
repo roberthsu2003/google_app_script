@@ -67,27 +67,6 @@ def gas_unit(name, unit, ch, desc, rows, items):
 
 
 @fig
-def unit01_files():
-    d = D('unit01-files', 1200, 2000, '程式入門完成後的專案與試算表', '「程式入門」專案有六個程式檔，都放在 Google 線上。「程式入門練習」試算表有六張工作表。每個檔案與工作表都標示在哪一章建立。電腦裡還沒有檔案，完成程式入門後才用 clasp 下載。', '程式入門完成後，會有哪些檔案？', '右欄標示在哪個主題建立或使用，程式和資料都放在 Google 線上')
-    a = folder(d, 48, 122, 560, '程式入門', 'Apps Script 專案', 'gas', [
-        (0, 'code', '程式碼.gs', 'gas', '第一支程式', '編輯器'),
-        (0, 'code', '02-concepts-tour.gs', 'gas', '8 個觀念的範例', '語法'),
-        (0, 'code', 'quote-practice.gs', 'gas', '小報價表', '協作'),
-        (0, 'code', '03-quote-table.gs', 'gas', '報價速查表', '報價'),
-        (0, 'code', '04-todo-template.gs', 'gas', '今日待辦清單', '待辦'),
-        (0, 'code', '05-buggy.gs', 'bad', '有錯誤的練習程式', '除錯')], '無', icon='code')
-    b = folder(d, 632, 122, 520, '程式入門練習', 'Google 試算表', 'sheet', [
-        (0, 'sheet', '第一張工作表', 'sheet', '寫入第一筆資料', '編輯器'),
-        (0, 'sheet', '文具採購', 'sheet', '之前練習的資料', '課前準備'),
-        (0, 'sheet', '小報價', 'sheet', '第一份報價', '協作'),
-        (0, 'sheet', '報價表', 'sheet', '含折扣的報價', '報價'),
-        (0, 'sheet', '今天的日期', 'sheet', '由程式建立', '待辦'),
-        (0, 'sheet', '除錯練習', 'sheet', '測試修好的程式', '除錯')], '無', icon='sheet')
-    b = outside(d, 48, max(a, b) + 18, 1104, [('folder', 'none', '這個單元不用在電腦建立資料夾', '完成後，再用 clasp 把程式下載到 gas-course/unit01')], '電腦裡還沒有檔案')
-    return finish(d, b, '課堂練習新增的檔案，沒有畫在圖裡')
-
-
-@fig
 def unit02_folders():
     return gas_unit('unit02-folders', 'unit02', '資料', 'unit02 有六個請 AI 寫的程式，以及用 clasp 準備專案時產生的設定檔。', [
         ('00-sample-data.gs', '建立業績和訂單', '資料'), ('01-sheet-basics.gs', '讀寫儲存格的基本練習', '階層'),
