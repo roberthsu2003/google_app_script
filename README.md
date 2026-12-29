@@ -11,6 +11,7 @@
 **想直接跳到某個單元？** 先看各單元的「開始前要有」，缺少的項目依下方說明準備：
 
 - **clasp**：把程式上傳到 Apps Script，「試算表自動化」起都會用到（在下方「開始之前」的 clasp 設定準備）
+- **Google Workspace MCP**：讓 AI 直接讀取試算表欄位並驗收結果，「辦公自動化」與「API與AI」單元皆可搭配使用（在下方「開始之前」準備）
 - **Wrangler**：把網站與 LINE 入口部署到 Cloudflare，需要 Cloudflare 帳號（在「建立型錄網站」準備）
 - **Gemini API 金鑰**：讓程式使用 AI（在「Gemini 回饋分析」〈取得應用程式介面（API）金鑰〉準備）
 - **LINE 官方帳號**：收發 LINE 訊息，要啟用 Messaging API（在「LINE 訂便當」〈用 Wrangler 部署 LINE 入口〉準備）
@@ -34,25 +35,25 @@
 
 - [自動整理業績報表（Google 試算表自動化）](./課程教材/辦公自動化/Google試算表自動化/README.md)
   - 實作成品：業績／訂單資料自動整理與統計
-  - 開始前要有：clasp（搭配 Google Workspace MCP 直接讀表與驗收）
+  - 開始前要有：clasp
 - [自動寄信、排行程與產生 PDF（Gmail、日曆與雲端硬碟）](./課程教材/辦公自動化/Gmail日曆與雲端硬碟/README.md)
   - 實作成品：自動寄送個人化通知信、建立行程與產生 PDF
-  - 開始前要有：clasp（搭配 Google Workspace MCP 直接讀表與驗收）
+  - 開始前要有：clasp
 - [表單送出就自動回信與每日彙整（觸發器與 Google 表單）](./課程教材/辦公自動化/觸發器與Google表單/README.md)
   - 實作成品：報名表單自動回覆與每日彙整
-  - 開始前要有：clasp（搭配 Google Workspace MCP 直接讀表與驗收）
+  - 開始前要有：clasp
 
 ### API與AI
 
 - [把試算表變成查詢網址（Web App 與 API 基礎）](./課程教材/API與AI/WebApp與API基礎/README.md)
   - 實作成品：把試算表變成只回傳指定資料的查詢網址（API）
-  - 開始前要有：clasp（搭配 Google Workspace MCP 直接讀表與驗收）
+  - 開始前要有：clasp
 - [做一個公司內部登記網頁（用品領用小工具）](./課程教材/API與AI/用HtmlService做內部小工具/README.md)
   - 實作成品：辦公用品領用登記網頁，送出後自動扣庫存
-  - 開始前要有：clasp（搭配 Google Workspace MCP 直接讀表與驗收）
+  - 開始前要有：clasp
 - [讓試算表自己摘要與擬稿（串接 Gemini AI）](./課程教材/API與AI/在AppsScript使用Gemini/README.md)
   - 實作成品：AI 自動摘要、分類意見回饋並建立回覆草稿
-  - 開始前要有：clasp、Gemini API 金鑰（搭配 Google Workspace MCP 直接讀表與驗收）
+  - 開始前要有：clasp、Gemini API 金鑰
 
 ### 網站設計與部署
 
