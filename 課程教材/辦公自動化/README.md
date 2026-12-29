@@ -2,18 +2,19 @@
 
 [課程總覽](../../README.md) › 辦公自動化
 
-把試算表、信件、日曆與表單的重複工作交給程式。
+把試算表、信件、日曆與表單的重複工作交給程式。全程不需要背語法，只要在同一個工作區下提示詞（Prompt），就能完成從讀表、寫程式到驗收的流程。
 
-**需要的工具**　clasp。 直接查資料時使用[Google Workspace MCP](../開始之前/連接GoogleWorkspaceMCP/README.md) 的模型情境協定（MCP）連線。
+**需要的工具**　clasp，以及 [Google Workspace MCP](../開始之前/連接GoogleWorkspaceMCP/README.md) 的模型情境協定（MCP）連線。
 
-用已連線的人工智慧（AI）工具查一次練習資料，再用 Apps Script 完成需要重複執行的工作。clasp 負責同步程式碼。兩邊可以開不同的對話，請確認使用同一個練習帳號。
+**本部的統一操作流程**
 
-| 單元 | 你可以怎麼驗證 |
-| --- | --- |
-| 試算表自動化 | 從原始業績算出關懷名單，再用相同門檻驗收自動報表。 |
-| Gmail、日曆與雲端硬碟 | 先查待寄筆數，再分別到 Gmail、Google Calendar 和 Google Drive 查證程式做了什麼。 |
-| 觸發器與表單 | 用試算表追蹤一筆回覆從送出到取得編號的過程，再驗算昨天的報名人數。 |
+1. **用 MCP 看表**：請人工智慧（AI）工具直接讀取試算表欄位，不用自己複製貼上描述欄位。
+2. **下 Prompt 寫程式**：AI 依實際欄位寫好 `.gs` 程式檔，放進對應的專案資料夾。
+3. **自己上傳執行**：你檢查後執行 `npx clasp push`，再到 Apps Script 執行或按選單測試。
+4. **用 MCP 驗收**：請 AI 直接查試算表、Gmail 草稿、日曆或雲端硬碟，確認結果沒有漏掉。
 
-- [Google 試算表自動化](./Google試算表自動化/README.md)
-- [Gmail、日曆與雲端硬碟](./Gmail日曆與雲端硬碟/README.md)
-- [觸發器與 Google 表單整合](./觸發器與Google表單/README.md)
+> Antigravity App 的外掛程式全域可用；OpenCode Desktop 只要把 `opencode.json` 放在 `gas-course`，就能在同一個工作區直接讀表又改程式，不用來回切換資料夾。
+
+- [自動整理業績報表（Google 試算表自動化）](./Google試算表自動化/README.md)
+- [自動寄信、排行程與產生 PDF（Gmail、日曆與雲端硬碟）](./Gmail日曆與雲端硬碟/README.md)
+- [表單送出就自動回信與每日彙整（觸發器與 Google 表單）](./觸發器與Google表單/README.md)

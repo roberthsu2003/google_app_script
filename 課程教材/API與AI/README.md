@@ -2,18 +2,17 @@
 
 [課程總覽](../../README.md) › API與AI
 
-讓試算表可供網頁查詢，並在程式中使用 Gemini。
+把試算表變成可查詢的網址、做成內部登記小網頁，並串接 Gemini AI 自動摘要與擬稿。
 
-**需要的工具**　clasp。「Gemini 回饋分析」另需 Gemini API 金鑰。 直接查資料時使用[Google Workspace MCP](../開始之前/連接GoogleWorkspaceMCP/README.md) 的模型情境協定（MCP）連線。
+**需要的工具**　clasp，以及 [Google Workspace MCP](../開始之前/連接GoogleWorkspaceMCP/README.md) 的模型情境協定（MCP）連線。「讓試算表自己摘要與擬稿」另需 Gemini 應用程式介面（API）金鑰。
 
-用已連線的人工智慧（AI）工具查一次練習資料，再用 Apps Script 完成需要重複執行的工作。clasp 負責同步程式碼。兩邊可以開不同的對話，請確認使用同一個練習帳號。
+**本部的統一操作流程**
 
-| 單元 | 你可以怎麼驗證 |
-| --- | --- |
-| Web App 與 API 基礎 | 先從活動表算出剩餘名額，再比對瀏覽器查詢同一個編號的結果。 |
-| HtmlService 內部工具 | 對照網頁、用品庫存與領用紀錄，檢查一次送出是否只扣一次庫存。 |
-| Gemini 回饋分析 | 先看十筆範例回饋還有幾筆待處理，再查 Gemini 寫回的分類與分數，最後人工抽查語意。 |
+1. **用 MCP 看表**：請人工智慧（AI）工具直接讀取試算表的欄位結構與範例資料。
+2. **下 Prompt 寫程式**：AI 依實際欄位產出 `.gs` 與網頁檔，放進對應專案資料夾。
+3. **自己上傳部署**：檢查後執行 `npx clasp push`（需要網址時手動更新部署）。
+4. **用 MCP 驗收**：請 AI 直接查試算表或 Gmail 草稿匣，核對寫入與扣庫存是否正確。
 
-- [網頁應用程式（Web App）與應用程式介面（API）基礎](./WebApp與API基礎/README.md)
-- [用 HtmlService 做內部小工具](./用HtmlService做內部小工具/README.md)
-- [在 Apps Script 中使用 Gemini AI](./在AppsScript使用Gemini/README.md)
+- [把試算表變成查詢網址（Web App 與 API 基礎）](./WebApp與API基礎/README.md)
+- [做一個公司內部登記網頁（用品領用小工具）](./用HtmlService做內部小工具/README.md)
+- [讓試算表自己摘要與擬稿（串接 Gemini AI）](./在AppsScript使用Gemini/README.md)

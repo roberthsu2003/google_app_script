@@ -30,17 +30,17 @@
 
 把試算表、信件、日曆與表單的重複工作交給程式。
 
-- [Google 試算表自動化](./辦公自動化/Google試算表自動化/README.md)　需要：clasp（直接查資料另用「Google Workspace MCP」的連線）
-- [Gmail、日曆與雲端硬碟](./辦公自動化/Gmail日曆與雲端硬碟/README.md)　需要：clasp（直接查資料另用「Google Workspace MCP」的連線）
-- [觸發器與 Google 表單整合](./辦公自動化/觸發器與Google表單/README.md)　需要：clasp（直接查資料另用「Google Workspace MCP」的連線）
+- [自動整理業績報表（Google 試算表自動化）](./辦公自動化/Google試算表自動化/README.md)　需要：clasp、Google Workspace MCP
+- [自動寄信、排行程與產生 PDF（Gmail、日曆與雲端硬碟）](./辦公自動化/Gmail日曆與雲端硬碟/README.md)　需要：clasp、Google Workspace MCP
+- [表單送出就自動回信與每日彙整（觸發器與 Google 表單）](./辦公自動化/觸發器與Google表單/README.md)　需要：clasp、Google Workspace MCP
 
 ## API與AI
 
 讓試算表可供網頁查詢，並在程式中使用 Gemini。
 
-- [網頁應用程式（Web App）與應用程式介面（API）基礎](./API與AI/WebApp與API基礎/README.md)　需要：clasp（直接查資料另用「Google Workspace MCP」的連線）
-- [用 HtmlService 做內部小工具](./API與AI/用HtmlService做內部小工具/README.md)　需要：clasp（直接查資料另用「Google Workspace MCP」的連線）
-- [在 Apps Script 中使用 Gemini AI](./API與AI/在AppsScript使用Gemini/README.md)　需要：clasp、Gemini API 金鑰（直接查資料另用「Google Workspace MCP」的連線）
+- [把試算表變成查詢網址（Web App 與 API 基礎）](./API與AI/WebApp與API基礎/README.md)　需要：clasp、Google Workspace MCP
+- [做一個公司內部登記網頁（用品領用小工具）](./API與AI/用HtmlService做內部小工具/README.md)　需要：clasp、Google Workspace MCP
+- [讓試算表自己摘要與擬稿（串接 Gemini AI）](./API與AI/在AppsScript使用Gemini/README.md)　需要：clasp、Gemini API 金鑰、Google Workspace MCP
 
 ## 網站設計與部署
 
