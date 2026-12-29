@@ -59,6 +59,9 @@
 - [連接 Cloudflare MCP](./課程教材/網站設計與部署/用MCP連接Cloudflare/README.md)
   - 實作成品：完成 Antigravity 外掛程式或 OpenCode Desktop 的 Cloudflare MCP 連線與帳號查詢
   - 開始前要有：Cloudflare 練習帳號、Antigravity App 或 OpenCode Desktop 2.x
+- [認識 Wrangler](./課程教材/網站設計與部署/認識Wrangler/README.md)
+  - 實作成品：建立本機測試、線上部署、Worker、D1 與機密設定的基本觀念
+  - 開始前要有：無（觀念導讀，實際安裝在「建立型錄網站」進行）
 - [用 clasp 與 Wrangler 建立商品型錄網站](./課程教材/網站設計與部署/建立型錄網站/README.md)
   - 實作成品：商品取自試算表、詢價單存進 D1 的型錄網站
   - 開始前要有：clasp、Wrangler

@@ -67,7 +67,7 @@ for unit in sorted(p for p in (root / '課程教材').glob('*/*') if p.parent.na
              if unit / name in chapter_files]
     check(set(pages) == chapter_files, home, '章節導覽與實際檔案不一致')
     full = '\n'.join(docs[p] for p in [home, *pages])
-    setup_only = unit.name in {'連接GoogleWorkspaceMCP', '用MCP連接Cloudflare'}
+    setup_only = unit.name in {'連接GoogleWorkspaceMCP', '用MCP連接Cloudflare', '認識Wrangler'}
     if not setup_only:
         for section in ('常見問題', '自我檢核', '課堂練習（三選一）' if not pages else '課堂練習'):
             check(section in full, home, f'缺少{section}')
