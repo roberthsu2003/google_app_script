@@ -452,7 +452,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 ## 連接 Cloudflare MCP🔍
 
 - [ ] Antigravity App：從市集安裝官方合作夥伴 `Cloudflare` 外掛程式，以練習帳號登入並選 `Read only`，用 `whoami` 與 `docs` 確認連線成功。
-- [ ] OpenCode Desktop 2.x：用提示詞在 `opencode.json` 加入 `https://mcp.cloudflare.com/mcp`，在「擴充功能 → MCP → 管理 MCP 伺服器」完成 OAuth 登入並亮綠燈，再用 `whoami` 與 `docs` 確認連線成功。
+- [ ] OpenCode Desktop 2.x：用提示詞在 `opencode.json` 加入 `https://mcp.cloudflare.com/mcp`，執行 `opencode mcp auth cloudflare` 完成 OAuth 登入並確認亮綠燈，再用 `whoami` 與 `docs` 確認連線成功。
 
 ---
 

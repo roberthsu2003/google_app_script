@@ -30,11 +30,12 @@ OpenCode 支援遠端 MCP 的 User OAuth 自動授權，
 請在專案根目錄的 opencode.json（保留原本既有設定，
 沒有檔案就新建）新增一個遠端 MCP 伺服器：
 - 名稱：cloudflare
+- 我要查詢的範圍（只給讀取權限）：D1、Worker、User、Account
 
-改完後告訴我要去哪裡登入。
+改完後告訴我怎麼用 opencode mcp auth cloudflare 登入。
 ```
 
-**自己核對**　對照下方「完成後的設定應該長什麼樣子」，確認網址為 `https://mcp.cloudflare.com/mcp`，且沒有要求填寫金鑰。
+**自己核對**　對照下方「完成後的設定應該長什麼樣子」，確認網址為 `https://mcp.cloudflare.com/mcp`，且只開放讀取權限。
 
 ### 完成後的設定應該長什麼樣子
 
@@ -47,21 +48,40 @@ OpenCode 支援遠端 MCP 的 User OAuth 自動授權，
     "servers": {
       "cloudflare": {
         "type": "remote",
-        "url": "https://mcp.cloudflare.com/mcp"
+        "url": "https://mcp.cloudflare.com/mcp",
+        "oauth": {
+          "scope": "user:read account:read workers-scripts.read"
+        }
       }
     }
   }
 }
 ```
 
+> 實際的權限名稱若隨 Cloudflare 更新而不同，或需要補上 D1 的讀取權限，也可以在授權畫面直接勾選。
+
+### 權限範圍（`scope`）的四種選擇方式
+
+| 選項 | 說明 | 適合誰 |
+| --- | --- | --- |
+| `Minimal` | 最小權限，只看基本帳號資訊 | 只想確認帳號連線 |
+| `Read only` | 唯讀，可查詢服務但不能修改 | 本課程建議 |
+| `Full access` | 完整權限，可修改與刪除 | 不建議初學者使用 |
+| 自行選擇 | 在 `oauth.scope` 指定項目，或在授權畫面點 `Edit Permissions` 勾選 | 只想開放 D1、Worker、User、Account 等指定項目 |
+
 <a id="area-2"></a>
 
 ## 在 OpenCode Desktop 登入並測試
 
-1. 在 OpenCode Desktop 點右上角 **「擴充功能」** → **「MCP」** → **「管理 MCP 伺服器」**。
-2. 開啟 `cloudflare` 的開關，瀏覽器會開啟 Cloudflare 授權頁。
-3. 登入 Cloudflare 練習帳號，在「Additional access」按 `Edit Permissions` 選擇 **`Read only`**（只給讀取權限），再按 `Authorize`。
-4. 回到清單確認 `cloudflare` 左側亮起 **綠燈**。點右側 `...` 若看到 `Sign out`，就代表已登入成功。
+1. 在專案資料夾打開終端機（Terminal），執行以下指令開啟授權流程：
+
+```sh
+opencode mcp auth cloudflare
+```
+
+2. 瀏覽器開啟 Cloudflare 授權頁後，登入 Cloudflare 練習帳號。
+3. 在授權畫面核對權限範圍（可選 `Minimal`、`Read only`、`Full access`，或點 `Edit Permissions` 自行勾選需要的讀取項目），確認只開放查詢權限後按 `Authorize`。
+4. 回到 OpenCode Desktop，點右上角 **「擴充功能」** → **「MCP」** → **「管理 MCP 伺服器」**，確認 `cloudflare` 左側亮起 **綠燈**。
 
 > 不同版本的介面或欄位若有調整，以 [OpenCode 官方設定說明](https://opencode.ai/docs/mcp-servers/) 為準。即使只開讀取權限，也看得到 Worker 程式與 D1 資料，請使用練習帳號。
 
