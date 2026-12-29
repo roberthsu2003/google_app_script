@@ -4,13 +4,13 @@
 
 ## 課程原則
 - 全部使用繁體中文
-- 由淺至深：「課前準備」到「設備報修系統」為主線，後面單元會重複使用前面單元的共用函式（`gemini.gs`、`line.gs`）；「Google Workspace MCP」（連接 Google Workspace MCP）放在「開始之前」，「HtmlService 內部工具」（用 HtmlService 做內部小工具）、「型錄網站設計」（用 Skill 設計型錄網站）與「Cloudflare MCP 與 Wrangler」為選修延伸
+- 由淺至深：「課前準備」到「設備報修系統」為主線，後面單元會重複使用前面單元的共用函式（`gemini.gs`、`line.gs`）；「Google Workspace MCP」（連接 Google Workspace MCP）放在「開始之前」，「HtmlService 內部工具」（用 HtmlService 做內部小工具）、「型錄網站設計」（用 Skill 設計型錄網站）與「連接 Cloudflare MCP」為選修延伸
 - 學生不需要會 JavaScript，但要懂基本觀念；範例程式以「AI 產生 → 學生讀懂、修改」的方式教學，每個實作都附 AI 提示詞
 - 每個單元都要有實作成品，步驟完整，讀者可自行完成並核對（附自我檢核）
 - 教材同時是**上課講義**，學員多為上班族：範例與練習優先使用職場情境（報表、催款、請假、會議、客服…）
 - 每個單元都有「課堂練習（三選一）」：3 題職場情境，學生上課選 1 題做；每題含情境、要做出、AI 提示詞、完成標準；原有 `exercises/` 為課後練習
-- 「課前準備」和「Apps Script 入門」用複製貼上；**「試算表自動化」起一律用 AI 工具 + clasp**，見 `課程教材/共用資源/clasp-sync.md`（入口）與 `clasp/` 各章。課程資料夾 `gas-course` 最外層只放 `AGENTS.md`、`.gitignore` 與 `clasp-creds.json`，**不放 `package.json`**。每個專案資料夾自帶 `package.json`，Apps Script 專案只裝 `@google/clasp` 3.4.1，Cloudflare 專案只裝 Wrangler。`.clasp.json` 固定寫 `scriptId`、`rootDir`（空白）與 `scriptExtensions`（`.gs` 在前），再執行 `npx clasp pull`，本機副檔名就是 `.gs`。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`；「Web App 與 API 基礎」用 `event-system`；「LINE 訂便當」、「LINE 智慧客服」共用獨立專案 `lunch`，Apps Script 放 `lunch/gas`（clasp），LINE 入口放 `lunch/worker`（Wrangler）；「建立型錄網站」是獨立專案 `catalog`，Apps Script 放 `catalog/gas`（clasp），網站放 `catalog/web`（Wrangler）；「設備報修系統」是獨立專案 `repair`，Apps Script 放 `repair/gas`（clasp），網站與 LINE 入口放 `repair/web`（Wrangler）；「Cloudflare MCP 與 Wrangler」用 `unit12`（Wrangler，獨立的練習 Worker）；「Web App 與 API 基礎」課堂練習用 `unit05-practice`；「HtmlService 內部工具」用 `unit05A`，課堂練習用 `unit05A-practice`。建立專案的步驟寫成「建立試算表 → 複製指令碼 ID → 用提示詞建立資料夾並安裝 clasp → `clasp pull` → 請 AI 寫程式 → `clasp push`」，各單元使用相同的提示詞；沿用專案時先 `clasp pull` 再請 AI 修改。clasp 一律用學生自己建立的用戶端登入（在專案資料夾執行 `npx clasp login --creds ../clasp-creds.json`，兩層的資料夾用 `../../`；「建立型錄網站」例外，把識別證放進 `catalog/gas`，由該資料夾的 `.gitignore` 排除，執行 `npx clasp login --creds clasp-creds.json`），不教內建用戶端的 `npx clasp login`，它在 2027 年 3 月 1 日停用。AI 不可自行 `clasp push`；push 不等於部署
-- AI 工具**不指定品牌**：老師上課會使用多種工具（例如 Antigravity、opencode）。教材一律寫「AI 工具」，操作步驟寫成通用做法，工具專屬的設定請學生查該工具的官方文件。「課前準備」和「Apps Script 入門」用對話產生程式；「試算表自動化」起用能直接修改本機檔案的工具；「Google Workspace MCP」使用 Antigravity App（內建外掛程式）或 OpenCode Desktop 2.x（遠端 MCP 與 OAuth 登入）；「Cloudflare MCP 與 Wrangler」的工具需支援遠端 MCP 與 OAuth 登入。只有 `共用資源/clasp/安裝clasp.md` 可以舉例工具名稱。「Gemini 回饋分析」起程式呼叫的 Gemini API 是成品功能，不在此限
+- 「課前準備」和「Apps Script 入門」用複製貼上；**「試算表自動化」起一律用 AI 工具 + clasp**，見 `課程教材/共用資源/clasp-sync.md`（入口）與 `clasp/` 各章。課程資料夾 `gas-course` 最外層只放 `AGENTS.md`、`.gitignore` 與 `clasp-creds.json`，**不放 `package.json`**。每個專案資料夾自帶 `package.json`，Apps Script 專案只裝 `@google/clasp` 3.4.1，Cloudflare 專案只裝 Wrangler。`.clasp.json` 固定寫 `scriptId`、`rootDir`（空白）與 `scriptExtensions`（`.gs` 在前），再執行 `npx clasp pull`，本機副檔名就是 `.gs`。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`；「Web App 與 API 基礎」用 `event-system`；「LINE 訂便當」、「LINE 智慧客服」共用獨立專案 `lunch`，Apps Script 放 `lunch/gas`（clasp），LINE 入口放 `lunch/worker`（Wrangler）；「建立型錄網站」是獨立專案 `catalog`，Apps Script 放 `catalog/gas`（clasp），網站放 `catalog/web`（Wrangler）；「設備報修系統」是獨立專案 `repair`，Apps Script 放 `repair/gas`（clasp），網站與 LINE 入口放 `repair/web`（Wrangler）；「Web App 與 API 基礎」課堂練習用 `unit05-practice`；「HtmlService 內部工具」用 `unit05A`，課堂練習用 `unit05A-practice`。建立專案的步驟寫成「建立試算表 → 複製指令碼 ID → 用提示詞建立資料夾並安裝 clasp → `clasp pull` → 請 AI 寫程式 → `clasp push`」，各單元使用相同的提示詞；沿用專案時先 `clasp pull` 再請 AI 修改。clasp 一律用學生自己建立的用戶端登入（在專案資料夾執行 `npx clasp login --creds ../clasp-creds.json`，兩層的資料夾用 `../../`；「建立型錄網站」例外，把識別證放進 `catalog/gas`，由該資料夾的 `.gitignore` 排除，執行 `npx clasp login --creds clasp-creds.json`），不教內建用戶端的 `npx clasp login`，它在 2027 年 3 月 1 日停用。AI 不可自行 `clasp push`；push 不等於部署
+- AI 工具**不指定品牌**：老師上課會使用多種工具（例如 Antigravity、opencode）。教材一律寫「AI 工具」，操作步驟寫成通用做法，工具專屬的設定請學生查該工具的官方文件。「課前準備」和「Apps Script 入門」用對話產生程式；「試算表自動化」起用能直接修改本機檔案的工具；「Google Workspace MCP」與「連接 Cloudflare MCP」使用 Antigravity App（內建外掛程式）或 OpenCode Desktop 2.x（遠端 MCP 與 OAuth 登入）。只有 `共用資源/clasp/安裝clasp.md` 可以舉例工具名稱。「Gemini 回饋分析」起程式呼叫的 Gemini API 是成品功能，不在此限
 - 必須整合 Cloudflare（`catalog/web`、`lunch/worker` 與 `repair/web` 各自安裝 Wrangler，Static Assets 搭配 Worker 轉送 GAS；型錄的 D1 儲存詢價單，報修系統的 D1 儲存每日統計）與 LINE（Messaging API，LINE Notify 已停止服務）
 
 - 教材以「你」為對象，寫成讀者自己照著做的步驟。內文不用「老師示範」「學生跟做」「全班驗收」等分工標籤，也不用「自學」一詞。給老師看的授課安排只放在 `課程教材/共用資源/teaching-guide.md` 與 `teacher-test-checklist.md`
@@ -187,7 +187,7 @@ GitHub 的程式碼區塊不會自動換行，過長的行只能左右捲動。�
 - 「LINE 智慧客服」也依同樣的方式教：每次提問都是一封新的信，裡面有規則、資料、之前的對話和問題；指令是櫃台，Gemini 是顧問；知識庫是開書考試；記憶是附上之前的信；「對話紀錄」是簽核單，先送出成功才改狀態。〈知識庫：讓人工智慧（AI）依據你的資料回答〉的 `showLetter09` 印出信的內容，後面各章用它找原因
 - 「設備報修系統」也依同樣的方式教：網頁、LINE 和選單是窗口，`11-repair-service.gs` 是唯一的作業手冊，試算表是登記簿；鎖是登記室的鑰匙；AI 只能貼便條，不能蓋章；提醒是巡邏員，先寄信再留記號。〈驗收與展示〉用「哪一項抓得到」檢查驗收清單的漏洞
 - clasp 教學也依同樣的方式教：`.clasp.json` 是地址條，〈第一次下載與上傳〉用 `sayHello.gs` 實驗 `pull` 與 `push` 會蓋掉什麼。只刪除本機檔案時 `push` 不會上傳，下次有其他修改才一起從線上消失
-- 每項 Wrangler 設定依「先懂原理 → 請 AI 做 → 核對 → 先猜再弄壞、修好」教。「LINE 訂便當」、「設備報修系統」、「Cloudflare MCP 與 Wrangler」也用同樣的方式。〈用 Wrangler 部署網頁〉的 `hello` 與「LINE 訂便當」最小的入口由學生自己輸入，不用 AI。弄壞的結果與錯誤訊息都要實測，更新 Wrangler 版本時重測
+- 每項 Wrangler 設定依「先懂原理 → 請 AI 做 → 核對 → 先猜再弄壞、修好」教。「LINE 訂便當」、「設備報修系統」也用同樣的方式。〈用 Wrangler 部署網頁〉的 `hello` 與「LINE 訂便當」最小的入口由學生自己輸入，不用 AI。弄壞的結果與錯誤訊息都要實測，更新 Wrangler 版本時重測
 - `package.json` 的指令在用到的章節才加入（儲存詢價單時加 `db:*`，設定管理密碼時加 `test`）
 - 每章只加入一樣新東西：靜態網頁 → 部署 → 商品 API → Worker（本機完成後部署，設定線上的 `GAS_URL`）→ D1 → 管理密碼 → 完整部署。〈用 D1 儲存詢價單〉、〈用密碼保護詢價單〉只在本機操作
 - 商品只放試算表，詢價單只放 D1。API 以 `PUBLIC_FIELDS` 列出可公開的欄位，不回傳成本
@@ -225,9 +225,8 @@ GitHub 的程式碼區塊不會自動換行，過長的行只能左右捲動。�
 - 練習一律用沒有公司或客戶資料的練習帳號與空白測試資料；Antigravity 外掛具備讀寫與寄信權限，務必搭配操作確認，防範提示詞注入
 - 本單元**不修改**其他單元的 Apps Script 專案；設定畫面與配額變動快，教材不寫死畫面細節與價格，提醒以官方文件為準
 
-## Cloudflare MCP 慣例（「Cloudflare MCP 與 Wrangler」）
-- 只使用官方的 `https://mcp.cloudflare.com/mcp`，工具為 `docs`、`search`、`execute`、`whoami`。`observability`、`bindings` 等專用伺服器已被官方標示為停用，`/sse` 網址也不能使用。以官方說明為準：https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/
-- 授權先選 `Read only`，查詢記錄與 D1 已經足夠。〈用人工智慧（AI）建立 D1 並核對報名資料〉只多開 D1 的寫入權限，練習完撤銷，不使用 `Full access`
-- 部署、刪除與設定機密由學生用 Wrangler 執行。修正錯誤時改本機檔案再部署，不讓 AI 直接改線上的程式
-- 使用獨立的 `unit12`，不依賴「建立型錄網站」的專案。E003 故意沒有名額，參考程式不可補上
-- AI 查到的數字都要用 Wrangler 或後台核對。額度與保留天數可能調整，教材請學生用 `docs` 查並附網址
+## Cloudflare MCP 慣例（「連接 Cloudflare MCP」）
+- 單元放在 `課程教材/網站設計與部署/用MCP連接Cloudflare/`，比照「連接 Google Workspace MCP」只保留兩章（Antigravity 外掛程式 + OpenCode Desktop），連線完直接測試
+- Antigravity App 從市集安裝官方合作夥伴 `Cloudflare` 外掛程式並登入；OpenCode Desktop 2.x 直接使用官方的 `https://mcp.cloudflare.com/mcp` 遠端 OAuth 自動授權，不需自建用戶端或 `.secret` 金鑰檔
+- `observability`、`bindings` 等專用伺服器已被官方標示為停用，`/sse` 網址也不能使用。以官方說明為準：https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/
+- 授權選擇 `Read only`，用 `whoami` 與 `docs` 查詢核對連線成功；部署、刪除與設定機密仍由學生自己執行

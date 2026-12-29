@@ -46,7 +46,7 @@
 
 先用 Cloudflare 練習連線與部署，再用 clasp 和 Wrangler 做出商品型錄網站，再用 Skill 統一外觀。
 
-- [用模型情境協定（MCP）連接 Cloudflare，認識 Wrangler](./網站設計與部署/用MCP連接Cloudflare/README.md)　需要：Cloudflare 帳號、Node.js、可改本機檔案並支援遠端 MCP 與 OAuth 的 AI 工具
+- [連接 Cloudflare MCP](./網站設計與部署/用MCP連接Cloudflare/README.md)　需要：Cloudflare 練習帳號、Antigravity App 或 OpenCode Desktop 2.x
 - [用 clasp 與 Wrangler 建立商品型錄網站](./網站設計與部署/建立型錄網站/README.md)　需要：clasp、Wrangler
 - [用 Skill 設計型錄網站](./網站設計與部署/用Skill設計型錄網站/README.md)　需要：Wrangler，以及「建立型錄網站」的 `catalog`
 

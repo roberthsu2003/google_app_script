@@ -11,7 +11,7 @@
 **想直接跳到某個單元？** 先看各單元的「開始前要有」，缺少的項目依下方說明準備：
 
 - **clasp**：把程式上傳到 Apps Script，「試算表自動化」起都會用到（在下方「開始之前」的 clasp 設定準備）
-- **Wrangler**：把網站與 LINE 入口部署到 Cloudflare，需要 Cloudflare 帳號（可在「Cloudflare MCP 與 Wrangler」或「建立型錄網站」準備）
+- **Wrangler**：把網站與 LINE 入口部署到 Cloudflare，需要 Cloudflare 帳號（在「建立型錄網站」準備）
 - **Gemini API 金鑰**：讓程式使用 AI（在「Gemini 回饋分析」〈取得應用程式介面（API）金鑰〉準備）
 - **LINE 官方帳號**：收發 LINE 訊息，要啟用 Messaging API（在「LINE 訂便當」〈用 Wrangler 部署 LINE 入口〉準備）
 
@@ -56,9 +56,9 @@
 
 ### 網站設計與部署
 
-- [用模型情境協定（MCP）連接 Cloudflare，認識 Wrangler](./課程教材/網站設計與部署/用MCP連接Cloudflare/README.md)
-  - 實作成品：Pages 活動公告、Worker 報名率查詢與 D1 報名統計
-  - 開始前要有：Cloudflare 帳號、Node.js、可改本機檔案並支援遠端 MCP 與 OAuth 的 AI 工具
+- [連接 Cloudflare MCP](./課程教材/網站設計與部署/用MCP連接Cloudflare/README.md)
+  - 實作成品：完成 Antigravity 外掛程式或 OpenCode Desktop 的 Cloudflare MCP 連線與帳號查詢
+  - 開始前要有：Cloudflare 練習帳號、Antigravity App 或 OpenCode Desktop 2.x
 - [用 clasp 與 Wrangler 建立商品型錄網站](./課程教材/網站設計與部署/建立型錄網站/README.md)
   - 實作成品：商品取自試算表、詢價單存進 D1 的型錄網站
   - 開始前要有：clasp、Wrangler

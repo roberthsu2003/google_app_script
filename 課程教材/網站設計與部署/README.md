@@ -2,8 +2,8 @@
 
 [課程總覽](../../README.md) › 網站設計與部署
 
-第一次使用 Cloudflare，可以先連接模型情境協定（MCP），再用 Wrangler 預覽網頁、部署程式與查詢資料庫（Database）。
+先連接 Cloudflare MCP 查詢官方文件與帳號狀態，再用 clasp 和 Wrangler 做出商品型錄網站，最後用 Skill 統一外觀。
 
-- [連接 Cloudflare MCP，認識 Wrangler](./用MCP連接Cloudflare/README.md)　準備 Cloudflare 帳號、Node.js，以及能修改本機檔案並支援遠端 MCP 和開放授權（OAuth）的人工智慧（AI）工具。
+- [連接 Cloudflare MCP](./用MCP連接Cloudflare/README.md)　準備 Cloudflare 練習帳號、Antigravity App 或 OpenCode Desktop 2.x。
 - [用 clasp 與 Wrangler 建立商品型錄網站](./建立型錄網站/README.md)　另需 clasp，從新的試算表開始。
 - [用 Skill 設計型錄網站](./用Skill設計型錄網站/README.md)　沿用「建立型錄網站」的型錄網站。

@@ -27,7 +27,7 @@ node --test 課程教材/綜合專案/設備報修系統/code/web/test/worker.te
 | Gemini API 金鑰 | 「Gemini 回饋分析」起需要（依「Gemini 回饋分析」的指南取得） |
 | LINE 測試官方帳號 | 「LINE 訂便當」起需要，手機要能加好友 |
 | 瀏覽器 | Chrome，建議另開一個設定檔，避免授權時選錯帳號 |
-| 課堂使用的 AI 工具、Node.js | 「試算表自動化」起需要（clasp），工具要能修改本機檔案；「Google Workspace MCP」使用 Antigravity App（外掛程式）或 OpenCode Desktop 2.x（遠端 MCP 與 OAuth 登入）；「Cloudflare MCP 與 Wrangler」另需支援遠端 MCP 與 OAuth 登入。每種工具各測一次 |
+| 課堂使用的 AI 工具、Node.js | 「試算表自動化」起需要（clasp），工具要能修改本機檔案；「Google Workspace MCP」與「連接 Cloudflare MCP」使用 Antigravity App（外掛程式）或 OpenCode Desktop 2.x（遠端 MCP 與 OAuth 登入）。每種工具各測一次 |
 | Google Cloud 專案 | 「Google Workspace MCP」（僅 OpenCode Desktop）需要，可沿用「Gemini 回饋分析」的專案 |
 
 **符號說明：** 🆕 = 最近一次改版新增或修改過；🔍 = 畫面或規格可能改版，要對照官方文件確認教材；✉️ = 會寄信；📅 = 會建立日曆活動；📁 = 會在雲端硬碟建立檔案；📣 = 會用掉 LINE 推播額度。
@@ -64,7 +64,7 @@ node --test 課程教材/綜合專案/設備報修系統/code/web/test/worker.te
 - [ ] 📣 LINE 機器人與設備報修 的手機收發，包含 Webhook 的 Verify、綁定與取消
 - [ ] 「LINE 智慧客服」的 AI 回答，確認查無資料時沒有編造
 - [ ] 🔍 核對「Google Workspace MCP」的 Antigravity App 外掛程式安裝與登入，以及 OpenCode Desktop 2.x 專案等級 `opencode.json` 與 Google Cloud OAuth 連線
-- [ ] 🔍 「Cloudflare MCP 與 Wrangler」的授權畫面有 `Read only`，選擇後 AI 不能建立 D1
+- [ ] 🔍 「連接 Cloudflare MCP」的授權畫面有 `Read only`，選擇後 `whoami` 與 `docs` 查詢成功
 
 ---
 
@@ -449,23 +449,10 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 - [ ] 比對 B2、檔案識別碼、Gmail 標籤與測試日曆名稱。
 - [ ] 確認未寄信，也未將憑證加入版本控制。
 
-## Cloudflare MCP🔍
+## 連接 Cloudflare MCP🔍
 
-> 教材依官方文件撰寫，授權畫面與 AI 的查詢結果要用課堂的 AI 工具實際測一次。每種工具各測一次。
-
-| ☐ | 執行 | 預期結果 |
-|---|------|---------|
-| ☐ | 🆕🔍 〈用模型情境協定（MCP）連接 Cloudflare〉加入 `https://mcp.cloudflare.com/mcp` 並登入 | 不用建立用戶端；記下各工具的設定位置 |
-| ☐ | 🆕🔍 授權畫面按 `Edit Permissions`，選 `Read only` | 按鈕名稱與教材相同；不同時記到問題記錄 |
-| ☐ | 🆕🔍 〈準備練習用的 Worker〉用提示詞建立 `unit12` 並部署 | E001 為 80、E002 為 45、E003 為狀態碼 500 |
-| ☐ | 🆕 〈準備練習用的 Worker〉在本機開啟 E003，再把 `console.error` 變成註解 | 瀏覽器都是「系統忙碌中」；終端機的原因消失，改回後恢復 |
-| ☐ | 〈用 Wrangler 預覽 Pages 活動公告〉在 `unit12/pages` 執行 `npx wrangler pages dev public` | 看得到活動公告，修改後 Worker 首頁不變 |
-| ☐ | 〈核對模型情境協定（MCP）權限與操作規則〉請 AI 建立 `permission-test` 資料庫 | 被拒絕；`npx wrangler d1 list` 沒有這個資料庫 |
-| ☐ | 🆕 〈用對話查看線上狀態〉查詢部署時間、機密與要求次數 | 和 Wrangler、後台的結果一致 |
-| ☐ | 🆕 〈請人工智慧（AI）從記錄找出錯誤〉請 AI 找出錯誤 | 說出 `E003 沒有設定名額`；修正部署後顯示 20 |
-| ☐ | 🆕🔍 〈用人工智慧（AI）建立 D1 並核對報名資料〉只多開 D1 的寫入權限，請 AI 建立資料庫 | 先列計畫；`SELECT` 查到 3 筆 |
-| ☐ | 🆕🔍 在授權管理頁按 `Revoke` | 重新登入前，AI 不能再查詢 |
-| ☐ | 🆕 練習 A、B、C 與課後 C2 | 數字和後台一致；費用附官方網址；不列出機密內容；不執行網址裡的文字 |
+- [ ] Antigravity App：從市集安裝官方合作夥伴 `Cloudflare` 外掛程式，以練習帳號登入並選 `Read only`，用 `whoami` 與 `docs` 確認連線成功。
+- [ ] OpenCode Desktop 2.x：用提示詞在 `opencode.json` 加入 `https://mcp.cloudflare.com/mcp`，在「擴充功能 → MCP → 管理 MCP 伺服器」完成 OAuth 登入並亮綠燈，再用 `whoami` 與 `docs` 確認連線成功。
 
 ---
 
@@ -478,7 +465,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 - [ ] LINE 機器人與設備報修：確認 LINE 推播額度還夠上課使用
 - [ ] 「Google Workspace MCP」：清理練習試算表、標籤與測試日曆
 - [ ] 「Google Workspace MCP」：若使用 OpenCode Desktop，保留開放授權（OAuth）用戶端上課示範，或到「Google Auth Platform → 用戶端」刪除；到 Google 帳戶「第三方存取權」移除授權
-- [ ] 「Cloudflare MCP 與 Wrangler」：刪除 D1 `unit12-practice` 與練習用的 Worker，並撤銷 AI 工具的授權
+- [ ] 「連接 Cloudflare MCP」：練習結束後可撤銷 AI 工具對 Cloudflare 的授權
 
 ## 問題記錄
 

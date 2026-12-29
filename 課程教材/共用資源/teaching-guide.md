@@ -21,7 +21,7 @@
 | [Web App 與 API 基礎](../API與AI/WebApp與API基礎/README.md) | 從試算表追到 JavaScript 物件表示法（JSON）欄位 | 部署活動查詢，修改關鍵字 | 搜尋「線上」只有兩場 |
 | [HtmlService 內部工具](../API與AI/用HtmlService做內部小工具/README.md) | 比較 HtmlService 與 ContentService，示範 `/dev` 網址 | 做出用品領用登記，測試庫存不足 | 領用 3 支，庫存從 20 變 17，紀錄只多一筆 |
 | [Gemini 回饋分析](../API與AI/在AppsScript使用Gemini/README.md) | 示範一般文字與結構化輸出 | 將測試意見分類並摘要 | 檢查分類欄位與人工判斷是否一致 |
-| [Cloudflare MCP 與 Wrangler](../網站設計與部署/用MCP連接Cloudflare/README.md) | 示範授權時選 `Read only`，再請 AI 建立資料庫，讓學生看到被拒絕 | 部署練習網站，請 AI 從記錄找出錯誤，修正後自己部署 | AI 說出 E003 沒有設定名額，修正後報名率顯示 20 |
+| [連接 Cloudflare MCP](../網站設計與部署/用MCP連接Cloudflare/README.md) | 示範 Antigravity 外掛程式與 OpenCode Desktop 的連線及 `Read only` 授權 | 完成登入並用 `whoami` 與 `docs` 查詢 | 對照後台帳號識別碼，回覆包含 `wrangler pages dev` |
 | [建立型錄網站](../網站設計與部署/建立型錄網站/README.md) | 改試算表的價格，讓學生看網頁跟著變 | 從靜態型錄開始，依序接上商品 API、Worker 與 D1 | 手機送出詢價，正確密碼查得到，錯誤密碼收到 403 |
 | [型錄網站設計](../網站設計與部署/用Skill設計型錄網站/README.md) | 示範設計規範與 Skill 如何限制修改範圍 | 依規範改版型錄，再精修一處 | 搜尋「電腦周邊」仍為兩項，AI 只改了指定網頁 |
 | [LINE 訂便當](../LINE機器人/LINE官方帳號與MessagingAPI/README.md) | 比較回覆與推播，說明簽章 | 先模擬訂便當，再部署 LINE 入口並用手機訂餐 | 模擬不發訊息，手機訂餐後試算表多一筆訂單 |

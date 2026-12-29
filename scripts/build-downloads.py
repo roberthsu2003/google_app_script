@@ -22,7 +22,6 @@ U07A = '網站設計與部署/用Skill設計型錄網站'
 U08 = 'LINE機器人/LINE官方帳號與MessagingAPI'
 U09 = 'LINE機器人/LINE智慧客服機器人'
 U10 = '綜合專案/設備報修系統'
-U12 = '網站設計與部署/用MCP連接Cloudflare'
 
 # zip 檔名: (使用的單元, 頁面, 檔案)。檔案是單元資料夾內的路徑，../ 開頭表示從「課程教材」算起。
 # 用「來源 > 名稱」改名。來源以 / 結尾時收整個資料夾，名稱是 . 表示直接放在最外層。
@@ -98,7 +97,6 @@ ZIPS = {
                   'code/practice/42-record.gs', 'code/practice/43-weekly.gs'),
     'repair-web': (U10, '常見問題與自我檢核.md', 'code/web/ > web'),
     'unit10-exercise': (U10, 'exercises/README.md', 'exercises/answers-unit10.gs'),
-    'unit12-02': (U12, '準備練習用的Worker.md', 'code/worker/src/index.js > src/index.js'),
 }
 
 

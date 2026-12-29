@@ -342,7 +342,7 @@ AI 常把天數算錯，用公式檢查：
 | --- | --- | --- |
 | 試算表自動化 | 能直接修改電腦檔案的 AI 工具、Node.js | Node.js 免費，AI 工具依各家方案 |
 | Gemini 回饋分析 | Gemini 應用程式介面（API）金鑰 | 有免費額度 |
-| Cloudflare MCP 與 Wrangler、建立型錄網站 | Cloudflare 帳號 | 先在自己的電腦練習，部署前確認免費方案 |
+| 連接 Cloudflare MCP、建立型錄網站 | Cloudflare 帳號 | 先在自己的電腦練習，部署前確認免費方案 |
 | LINE 訂便當 | LINE 官方帳號與 Messaging API | 免費方案有每月推播則數限制 |
 | Google Workspace MCP | 練習帳號與支援連線的工具，使用 OpenCode 時另需 Google Cloud 開放授權（OAuth）用戶端 | 以官方文件為準 |
 
