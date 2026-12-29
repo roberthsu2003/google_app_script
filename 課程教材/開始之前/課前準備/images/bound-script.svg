@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1100 420"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>試算表與 Apps Script 專案綁定關係</title>
+  <desc>從 Google 試算表「程式入門練習」的「擴充功能 → Apps Script」開啟編輯器後，Apps Script 專案會嵌在這份試算表裡面，兩者成為綁定（Bound）關係，程式能直接操作這份試算表。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <!-- 標題 -->
+  <text x="48" y="54" font-size="26" font-weight="700" fill="#1E293B">試算表與 Apps Script 專案「綁定（Bound）」在一起</text>
+  <text x="48" y="84" font-size="16" fill="#64748B">從試算表的「擴充功能 → Apps Script」開啟，兩者就連成一體</text>
+
+  <!-- 左側：外層試算表容器 -->
+  <rect x="48" y="108" width="540" height="276" rx="18" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5" />
+  <rect x="72" y="128" width="34" height="34" rx="6" fill="#16A34A" />
+  <path d="M79 138 H99 M79 145 H99 M79 152 H99 M89 138 V152" stroke="#FFFFFF" stroke-width="2" fill="none" />
+  <text x="118" y="146" font-size="19" font-weight="700" fill="#166534">Google 試算表：程式入門練習</text>
+  <text x="118" y="168" font-size="14" fill="#15803D">Google 雲端硬碟裡看得到的檔案</text>
+
+  <!-- 入口提示膠囊 -->
+  <rect x="72" y="186" width="238" height="34" rx="17" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" />
+  <text x="191" y="209" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="middle">選單：擴充功能 → Apps Script</text>
+  <line x1="191" y1="220" x2="191" y2="244" stroke="#2563EB" stroke-width="2.5" />
+  <polygon points="191,250 184,238 198,238" fill="#2563EB" />
+
+  <!-- 綁定標籤 -->
+  <rect x="408" y="186" width="156" height="34" rx="17" fill="#1E3A8A" />
+  <text x="486" y="209" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">已綁定（Bound）</text>
+
+  <!-- 內層 Apps Script 專案 -->
+  <rect x="72" y="250" width="492" height="110" rx="14" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.5" />
+  <rect x="94" y="274" width="38" height="38" rx="8" fill="#1E3A8A" />
+  <text x="113" y="300" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">&lt;/&gt;</text>
+  <text x="148" y="288" font-size="19" font-weight="700" fill="#1E3A8A">Apps Script 專案：程式入門練習</text>
+  <text x="148" y="314" font-size="15" fill="#1E40AF">程式檔：程式碼.gs（住在試算表裡面）</text>
+  <text x="148" y="338" font-size="13" fill="#475569">兩邊取同一個名字，自己看了最清楚</text>
+
+  <!-- 右側：三個白話重點卡 -->
+  <rect x="620" y="108" width="432" height="82" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="654" cy="140" r="15" fill="#2563EB" />
+  <text x="654" y="146" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="682" y="140" font-size="17" font-weight="700" fill="#1E293B">怎麼綁在一起的？</text>
+  <text x="682" y="166" font-size="14" fill="#475569">是從「擴充功能 → Apps Script」開啟才綁定，</text>
+  <text x="682" y="183" font-size="14" fill="#475569">不是因為兩個名稱取成一樣。</text>
+
+  <rect x="620" y="205" width="432" height="82" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="654" cy="237" r="15" fill="#1E3A8A" />
+  <text x="654" y="243" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="682" y="237" font-size="17" font-weight="700" fill="#1E293B">之後去哪裡找程式？</text>
+  <text x="682" y="263" font-size="14" fill="#475569">程式住在試算表裡（雲端硬碟不會多出一個檔），</text>
+  <text x="682" y="280" font-size="14" fill="#475569">以後打開這份試算表就能回到同一個專案。</text>
+
+  <rect x="620" y="302" width="432" height="82" rx="14" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5" />
+  <circle cx="654" cy="334" r="15" fill="#16A34A" />
+  <text x="654" y="340" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="682" y="334" font-size="17" font-weight="700" fill="#166534">綁定有什麼好處？</text>
+  <text x="682" y="360" font-size="14" fill="#14532D">程式能直接操作這份試算表的資料與選單，</text>
+  <text x="682" y="377" font-size="14" fill="#14532D">不必另外貼上試算表網址或識別碼。</text>
+</svg>
