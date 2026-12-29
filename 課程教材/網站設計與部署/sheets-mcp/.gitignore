@@ -1,0 +1,4 @@
+/.agents/mcp_config.json
+/opencode.jsonc
+/client_secret*.json
+/.env*
