@@ -61,7 +61,7 @@
 
 不用自己手打設定檔。先貼上提示詞，請 OpenCode Desktop 幫你把資料夾、空白憑證檔與專案等級的 `opencode.json` 建好，金鑰（Key）再由你自己貼進檔案裡，這樣既簡單又不會把密碼交給對話工具。
 
-1. 用 OpenCode Desktop 開啟你的練習資料夾（例如 `workspace-mcp`）。
+1. 用 OpenCode Desktop 開啟你的練習資料夾（例如 `workspace-mcp`）。若你之後會繼續做「辦公自動化」並使用 clasp，建議直接把 `.secret/` 與 `opencode.json` 建立在課程共用資料夾 `gas-course`（或日後整組複製過去），就能在同一個工作區同時用 MCP 讀表與改程式。
 2. 在新對話貼上下方提示詞：
 
 **練習提示詞**　在 OpenCode Desktop 工具的新對話中使用。
