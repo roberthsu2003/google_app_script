@@ -23,11 +23,11 @@
 | 單元 | 如何操作 |
 | --- | --- |
 | 00～01 | 在 AI 工具產生資料或程式。資料貼到空白工作表，程式只貼程式碼本身，儲存後選取指定函式執行。 |
+| 01A | 用 AI 工具和練習帳號。先核對查詢範圍，確認只查詢指定測試資料，不修改也不寄送。 |
 | 02～06 | 用 AI 工具開啟 `gas-course`。依[同步指南](./clasp/06_每個單元的操作.md)準備子資料夾，沿用專案時先保留未同步修改，再自行執行 `npx clasp pull`。 |
 | 07 | Apps Script 放在 `catalog/gas` 用 clasp 上傳，網站放在 `catalog/web` 用 Wrangler 測試。 |
 | 08～09 | Apps Script 使用 `lunch/gas`，LINE 入口在 `lunch/worker` 用 Wrangler 部署。兩者分開操作。 |
 | 10 | Apps Script 放在 `repair/gas` 用 clasp 上傳，網站和 LINE 入口放在 `repair/web` 用 Wrangler 部署。兩者分開操作。 |
-| 11 | 用 AI 工具和練習試算表。先預覽工具操作與範圍，確認後才允許指定操作。程式練習只放在 `unit11`。 |
 
 **讓 AI 工具實際改檔**
 

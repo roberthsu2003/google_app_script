@@ -23,6 +23,7 @@
 
 - [單元 00：課前準備](./開始之前/00_課前準備/README.md)　需要：Google 帳號、AI 工具
 - [單元 01：認識 Apps Script 與人工智慧（AI）協作寫程式](./開始之前/01_認識AppsScript與AI協作/README.md)　需要：Google 帳號、AI 工具
+- [單元 01A：連接 Google Workspace MCP](./開始之前/01A_連接GoogleWorkspaceMCP/README.md)　需要：練習用 Google 帳號、Antigravity App（或 OpenCode Desktop 2.x 與 Google Cloud）
 - [單元 02 前的設定：clasp](./共用資源/clasp-sync.md)　需要：Node.js、能修改本機檔案的 AI 工具
 
 ## 辦公自動化
@@ -65,7 +66,6 @@
 
 主線完成後的選修內容。
 
-- [單元 11（延伸）：用模型情境協定（MCP）連接 Google Workspace](./延伸學習/11_用MCP連接GoogleWorkspace/README.md)　需要：練習用 Google 帳號、Google Cloud、Antigravity App 或 OpenCode Desktop 2.x
 - [單元 12（延伸）：用模型情境協定（MCP）連接 Cloudflare](./延伸學習/12_用MCP連接Cloudflare/README.md)　需要：Wrangler、支援 MCP 的 AI 工具
 - [選修實驗：用 Supabase PostgreSQL 比較每日報名統計](./延伸學習/Supabase報名率報表/README.md)
 

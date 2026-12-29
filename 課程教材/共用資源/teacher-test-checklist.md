@@ -1,9 +1,9 @@
 [課程總覽](../../README.md) › [共用資源](./README.md) › 教師測試清單
 
-# 參考程式測試清單（老師用，單元 00～11）
+# 參考程式測試清單（老師用，單元 00～12）
 
 > 用途：開課前把每個單元的參考程式實際跑一次，確認程式可以執行、結果和教材一致。
-> 單元 11 只測四個服務的連線與查詢。
+> 單元 01A 只測四個服務的連線與查詢。
 
 ## 本機檢查
 
@@ -27,8 +27,8 @@ node --test 課程教材/綜合專案/10_設備報修系統/code/web/test/worker
 | Gemini API 金鑰 | 單元 06 起需要（依單元 06 的指南取得） |
 | LINE 測試官方帳號 | 單元 08 起需要，手機要能加好友 |
 | 瀏覽器 | Chrome，建議另開一個設定檔，避免授權時選錯帳號 |
-| 課堂使用的 AI 工具、Node.js | 單元 02 起需要（clasp），工具要能修改本機檔案；單元 11、12 另需支援遠端 MCP 與 OAuth 登入。每種工具各測一次 |
-| Google Cloud 專案 | 單元 11 需要，可沿用單元 06 的專案 |
+| 課堂使用的 AI 工具、Node.js | 單元 02 起需要（clasp），工具要能修改本機檔案；單元 01A 使用 Antigravity App（外掛程式）或 OpenCode Desktop 2.x（遠端 MCP 與 OAuth 登入）；單元 12 另需支援遠端 MCP 與 OAuth 登入。每種工具各測一次 |
+| Google Cloud 專案 | 單元 01A（僅 OpenCode Desktop）需要，可沿用單元 06 的專案 |
 
 **符號說明：** 🆕 = 最近一次改版新增或修改過；🔍 = 畫面或規格可能改版，要對照官方文件確認教材；✉️ = 會寄信；📅 = 會建立日曆活動；📁 = 會在雲端硬碟建立檔案；📣 = 會用掉 LINE 推播額度。
 
@@ -37,13 +37,13 @@ node --test 課程教材/綜合專案/10_設備報修系統/code/web/test/worker
 | 單元 | Apps Script 專案 | 本機資料夾（`gas-course`） |
 |------|-----------------|------------------------|
 | 01 | 新試算表，複製貼上 | 設定完成後下載成 `unit01` |
+| 01A | 練習帳號與四項查詢 | `workspace-mcp` |
 | 02、03、04、06 | 各自一份新試算表 | `unit02`、`unit03`、`unit04`、`unit06` |
 | 05A（選修） | 「單元05A用品領用」，練習另用一份 | `unit05A`、`unit05A-practice` |
 | 07 | 新試算表「單元07商品型錄」 | `catalog/gas`、`catalog/web` |
 | 08、09 | 新試算表「單元08訂便當」 | `lunch/gas`、`lunch/worker` |
 | 05 | 新試算表「單元05活動API」 | `event-system` |
 | 10 | 新試算表「單元10設備報修」 | `repair/gas`、`repair/web` |
-| 11 | 練習帳號與四項查詢 | `sheets-mcp` |
 
 單元 02 起依 clasp 教學的[每個單元的操作](./clasp/06_每個單元的操作.md)建立專案：用提示詞建立資料夾並安裝 clasp → `npx clasp pull` → 用章節的提示詞請 AI 寫程式 → `npx clasp push`。只想快速測試參考程式時，改放入該章 zip 的完成檔。
 
@@ -63,7 +63,7 @@ node --test 課程教材/綜合專案/10_設備報修系統/code/web/test/worker
 - [ ] 🔍 單元 10 報修網站發布到 Cloudflare、填入 Secrets，用手機報修一筆
 - [ ] 📣 單元 08～10 的手機收發，包含 Webhook 的 Verify、綁定與取消
 - [ ] 單元 09 的 AI 回答，確認查無資料時沒有編造
-- [ ] 核對單元 11 的授權範圍與 Gmail 工具設定
+- [ ] 🔍 核對單元 01A 的 Antigravity App 外掛程式安裝與登入，以及 OpenCode Desktop 2.x 的授權範圍與 Gmail 工具設定（OpenCode 尚未實測）
 - [ ] 🔍 單元 12 的授權畫面有 `Read only`，選擇後 AI 不能建立 D1
 
 ---
@@ -442,9 +442,10 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 
 ---
 
-## 單元 11：Workspace MCP（選修）
+## 單元 01A：連接 Google Workspace MCP
 
-- [ ] 在兩套工具分別開啟 `sheets-mcp`，核對四條連線。
+- [ ] Antigravity App：開啟 `workspace-mcp`，從市集安裝 `Google Sheets`、`Google Drive`、`Gmail`、`Google Calendar` 四個官方外掛程式並登入練習帳號。
+- [ ] 🔍 OpenCode Desktop 2.x：尚未實測，開課前需實測 Google Cloud OAuth 用戶端、`opencode.jsonc` 與 `/mcps` 四條連線。
 - [ ] 比對 B2、檔案識別碼、Gmail 標籤與測試日曆名稱。
 - [ ] 確認未寄信，也未將憑證加入版本控制。
 
@@ -474,8 +475,8 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 - [ ] Gmail：刪除測試草稿
 - [ ] 單元 04、08、10：移除測試用觸發器
 - [ ] 單元 08～10：確認 LINE 推播額度還夠上課使用
-- [ ] 單元 11：清理練習試算表、標籤與測試日曆
-- [ ] 單元 11：保留開放授權（OAuth）用戶端上課示範，或到「Google Auth Platform → 用戶端」刪除；到 Google 帳戶「第三方存取權」移除授權
+- [ ] 單元 01A：清理練習試算表、標籤與測試日曆
+- [ ] 單元 01A：若使用 OpenCode Desktop，保留開放授權（OAuth）用戶端上課示範，或到「Google Auth Platform → 用戶端」刪除；到 Google 帳戶「第三方存取權」移除授權
 - [ ] 單元 12：刪除 D1 `unit12-practice` 與練習用的 Worker，並撤銷 AI 工具的授權
 
 ## 問題記錄

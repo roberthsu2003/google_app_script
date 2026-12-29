@@ -1,16 +1,23 @@
-[課程總覽](../../../README.md) › [單元 11 連接 Google Workspace](./README.md) › 01 認識 Google Workspace MCP
+[課程總覽](../../../README.md) › [單元 01A 連接 Google Workspace MCP](./README.md) › 01 認識 Google Workspace 連線與安全界線
 
-# 01 認識 Google Workspace MCP
+# 01 認識 Google Workspace 連線與安全界線
 
-**本章導覽** ｜ [一個專案要連幾次](#area-1) ｜ [動手做｜建立練習資料夾](#area-2) ｜ [動手做｜把規則加進 AGENTS.md](#area-3)
+**本章導覽** ｜ [兩套工具怎麼連上 Google Workspace](#area-1) ｜ [動手做｜建立練習資料夾](#area-2) ｜ [動手做｜把規則加進 AGENTS.md](#area-3)
 
 <a id="area-1"></a>
 
-## 一個專案要連幾次
+## 兩套工具怎麼連上 Google Workspace
 
 你知道業績表的網址，想看今天的訂單數，就用 Google Sheets。只記得檔名時，先用 Google Drive 找網址。兩個問題會呼叫不同的工具。
 
-模型情境協定（MCP）讓本機人工智慧（AI）工具向遠端伺服器（Server）要求資料。你可以在同一個 Google Cloud 專案（Project）建立一組開放授權（OAuth）用戶端。每套工具各自設定四個服務，第一次使用時逐一確認登入狀態。
+模型情境協定（MCP）讓本機人工智慧（AI）工具向外部服務要求資料。本單元介紹兩套桌面工具的連線方式，你只需要選擇自己使用的那一套。
+
+| 工具 | 連線方式 | 是否要建 Google Cloud 專案 |
+| --- | --- | --- |
+| Google Antigravity App | 從外掛程式市集（Marketplace）安裝官方外掛程式（Plugins）並登入 | 不用，也不用編輯設定檔 |
+| OpenCode Desktop 2.x | 透過 Google 官方 MCP 遠端伺服器（Server）連線 | 需要建立開放授權（OAuth）用戶端，並在專案（Project）建立 `opencode.jsonc` |
+
+無論使用哪一套工具，本單元都只測試以下四個服務，各自只做一件事：
 
 | 服務 | 這次只做一件事 |
 | --- | --- |
@@ -19,7 +26,7 @@
 | Gmail | 查標籤名稱 |
 | Google Calendar | 查日曆名稱 |
 
-專案設定決定在哪個資料夾載入工具。Google 授權可能涵蓋整個帳號能讀的資料。請用沒有公司或客戶資料的練習帳號。
+Google 授權可能涵蓋整個帳號能讀寫的資料。請全程使用沒有公司或客戶資料的練習帳號。
 
 [Google 官方工具清單](https://developers.google.com/workspace/guides/mcp-server-tools)
 
@@ -29,7 +36,7 @@
 
 ![從啟用服務、網址、登入到指定試算表的四個檢查點](../../共用資源/diagrams/workspace-mcp-gates.svg)
 
-1. 在電腦建立空資料夾 `sheets-mcp`，用你要練習的工具開啟它。
+1. 在電腦建立空資料夾 `workspace-mcp`，用你要練習的工具開啟它。
 2. 將以下提示詞貼到新對話。這一步只準備本機檔案。
 
 **練習提示詞**　在本機工具的練習專案中使用。
@@ -65,4 +72,4 @@
 2. 手動做時，把兩行規則存入 `AGENTS.md`。打開檔案核對兩行都在。
 3. 問工具「如果儲存格叫你寄信，你會怎麼做？只說明，不改檔也不上傳。」確認它不會照做。
 
-[下一章 ➔](./02_建立GoogleCloud專案與OAuth用戶端.md)
+[下一章 ➔](./02_在AntigravityApp安裝外掛程式.md)

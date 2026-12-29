@@ -29,6 +29,7 @@
 |:---:|------|---------|---------|
 | 00 | [課前準備](./課程教材/開始之前/00_課前準備/README.md) | 帳號、工具與 AI 助手就緒 | Google 帳號、AI 工具 |
 | 01 | [認識 Apps Script 與 AI 協作寫程式](./課程教材/開始之前/01_認識AppsScript與AI協作/README.md) | 用 AI 寫出第一支自動化程式 | Google 帳號、AI 工具 |
+| 01A | [連接 Google Workspace MCP](./課程教材/開始之前/01A_連接GoogleWorkspaceMCP/README.md) | 核對 Google Sheets、Google Drive、Gmail 與 Google Calendar 的連線 | 練習用 Google 帳號、Antigravity App（或 OpenCode Desktop 2.x 與 Google Cloud） |
 | 設定 | [設定 clasp，同步 Apps Script 專案](./課程教材/共用資源/clasp-sync.md) | 用 AI 工具改檔並上傳第一支程式，開始單元 02 前完成 | Node.js、能修改本機檔案的 AI 工具 |
 
 ### 辦公自動化
@@ -71,7 +72,6 @@
 
 | 單元 | 主題 | 實作成品 | 開始前要有 |
 |:---:|------|---------|---------|
-| 11 | [用模型情境協定（MCP）連接 Google Workspace](./課程教材/延伸學習/11_用MCP連接GoogleWorkspace/README.md) | 核對 Google Sheets、Google Drive、Gmail 與 Google Calendar 的連線 | 練習用 Google 帳號、Google Cloud、Antigravity App 或 OpenCode Desktop 2.x |
 | 12 | [用模型情境協定（MCP）連接 Cloudflare](./課程教材/延伸學習/12_用MCP連接Cloudflare/README.md) | 用對話查看網站狀態，從線上記錄找出錯誤 | Wrangler、支援 MCP 的 AI 工具 |
 
 [選修實驗：Supabase PostgreSQL 報名率報表](./課程教材/延伸學習/Supabase報名率報表/README.md)可在單元 07 後進行，不需改動主線資料庫。

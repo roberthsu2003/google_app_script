@@ -4,13 +4,13 @@
 
 ## 課程原則
 - 全部使用繁體中文
-- 由淺至深：單元 00 → 10 為主線，後面單元會重複使用前面單元的共用函式（`gemini.gs`、`line.gs`）；單元 05A（用 HtmlService 做內部小工具）、單元 07A（用 Skill 設計型錄網站）、單元 11 與單元 12 為選修延伸，Supabase PostgreSQL 為單元 07 後的選修實驗
+- 由淺至深：單元 00 → 10 為主線，後面單元會重複使用前面單元的共用函式（`gemini.gs`、`line.gs`）；單元 01A（連接 Google Workspace MCP）放在「開始之前」，單元 05A（用 HtmlService 做內部小工具）、單元 07A（用 Skill 設計型錄網站）與單元 12 為選修延伸，Supabase PostgreSQL 為單元 07 後的選修實驗
 - 學生不需要會 JavaScript，但要懂基本觀念；範例程式以「AI 產生 → 學生讀懂、修改」的方式教學，每個實作都附 AI 提示詞
 - 每個單元都要有實作成品，步驟完整，讀者可自行完成並核對（附自我檢核）
 - 教材同時是**上課講義**，學員多為上班族：範例與練習優先使用職場情境（報表、催款、請假、會議、客服…）
 - 每個單元都有「課堂練習（三選一）」：3 題職場情境，學生上課選 1 題做；每題含情境、要做出、AI 提示詞、完成標準；原有 `exercises/` 為課後練習
-- 單元 00～01 用複製貼上；**單元 02 起一律用 AI 工具 + clasp**，見 `課程教材/共用資源/clasp-sync.md`（入口）與 `clasp/` 各章。課程資料夾 `gas-course` 最外層只放 `AGENTS.md`、`.gitignore` 與 `clasp-creds.json`，**不放 `package.json`**。每個專案資料夾自帶 `package.json`，Apps Script 專案只裝 `@google/clasp` 3.4.1，Cloudflare 專案只裝 Wrangler。`.clasp.json` 固定寫 `scriptId`、`rootDir`（空白）與 `scriptExtensions`（`.gs` 在前），再執行 `npx clasp pull`，本機副檔名就是 `.gs`。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`、`unit11`；單元 05 用 `event-system`；單元 08、09 共用獨立專案 `lunch`，Apps Script 放 `lunch/gas`（clasp），LINE 入口放 `lunch/worker`（Wrangler）；單元 07 是獨立專案 `catalog`，Apps Script 放 `catalog/gas`（clasp），網站放 `catalog/web`（Wrangler）；單元 10 是獨立專案 `repair`，Apps Script 放 `repair/gas`（clasp），網站與 LINE 入口放 `repair/web`（Wrangler）；單元 12 用 `unit12`（Wrangler，獨立的練習 Worker）；單元 05 課堂練習用 `unit05-practice`；單元 05A 用 `unit05A`，課堂練習用 `unit05A-practice`。建立專案的步驟寫成「建立試算表 → 複製指令碼 ID → 用提示詞建立資料夾並安裝 clasp → `clasp pull` → 請 AI 寫程式 → `clasp push`」，各單元使用相同的提示詞；沿用專案時先 `clasp pull` 再請 AI 修改。clasp 一律用學生自己建立的用戶端登入（在專案資料夾執行 `npx clasp login --creds ../clasp-creds.json`，兩層的資料夾用 `../../`；單元 07 例外，把識別證放進 `catalog/gas`，由該資料夾的 `.gitignore` 排除，執行 `npx clasp login --creds clasp-creds.json`），不教內建用戶端的 `npx clasp login`，它在 2027 年 3 月 1 日停用。AI 不可自行 `clasp push`；push 不等於部署
-- AI 工具**不指定品牌**：老師上課會使用多種工具（例如 Antigravity、opencode）。教材一律寫「AI 工具」，操作步驟寫成通用做法，工具專屬的設定請學生查該工具的官方文件。單元 00～01 用對話產生程式；單元 02 起用能直接修改本機檔案的工具；單元 11、12 的工具另需支援遠端 MCP 與 OAuth 登入。只有 `共用資源/clasp/02_安裝clasp.md` 可以舉例工具名稱。單元 06 起程式呼叫的 Gemini API 是成品功能，不在此限
+- 單元 00～01 用複製貼上；**單元 02 起一律用 AI 工具 + clasp**，見 `課程教材/共用資源/clasp-sync.md`（入口）與 `clasp/` 各章。課程資料夾 `gas-course` 最外層只放 `AGENTS.md`、`.gitignore` 與 `clasp-creds.json`，**不放 `package.json`**。每個專案資料夾自帶 `package.json`，Apps Script 專案只裝 `@google/clasp` 3.4.1，Cloudflare 專案只裝 Wrangler。`.clasp.json` 固定寫 `scriptId`、`rootDir`（空白）與 `scriptExtensions`（`.gs` 在前），再執行 `npx clasp pull`，本機副檔名就是 `.gs`。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`；單元 05 用 `event-system`；單元 08、09 共用獨立專案 `lunch`，Apps Script 放 `lunch/gas`（clasp），LINE 入口放 `lunch/worker`（Wrangler）；單元 07 是獨立專案 `catalog`，Apps Script 放 `catalog/gas`（clasp），網站放 `catalog/web`（Wrangler）；單元 10 是獨立專案 `repair`，Apps Script 放 `repair/gas`（clasp），網站與 LINE 入口放 `repair/web`（Wrangler）；單元 12 用 `unit12`（Wrangler，獨立的練習 Worker）；單元 05 課堂練習用 `unit05-practice`；單元 05A 用 `unit05A`，課堂練習用 `unit05A-practice`。建立專案的步驟寫成「建立試算表 → 複製指令碼 ID → 用提示詞建立資料夾並安裝 clasp → `clasp pull` → 請 AI 寫程式 → `clasp push`」，各單元使用相同的提示詞；沿用專案時先 `clasp pull` 再請 AI 修改。clasp 一律用學生自己建立的用戶端登入（在專案資料夾執行 `npx clasp login --creds ../clasp-creds.json`，兩層的資料夾用 `../../`；單元 07 例外，把識別證放進 `catalog/gas`，由該資料夾的 `.gitignore` 排除，執行 `npx clasp login --creds clasp-creds.json`），不教內建用戶端的 `npx clasp login`，它在 2027 年 3 月 1 日停用。AI 不可自行 `clasp push`；push 不等於部署
+- AI 工具**不指定品牌**：老師上課會使用多種工具（例如 Antigravity、opencode）。教材一律寫「AI 工具」，操作步驟寫成通用做法，工具專屬的設定請學生查該工具的官方文件。單元 00～01 用對話產生程式；單元 02 起用能直接修改本機檔案的工具；單元 01A 使用 Antigravity App（內建外掛程式）或 OpenCode Desktop 2.x（遠端 MCP 與 OAuth 登入）；單元 12 的工具需支援遠端 MCP 與 OAuth 登入。只有 `共用資源/clasp/02_安裝clasp.md` 可以舉例工具名稱。單元 06 起程式呼叫的 Gemini API 是成品功能，不在此限
 - 必須整合 Cloudflare（`catalog/web`、`lunch/worker` 與 `repair/web` 各自安裝 Wrangler，Static Assets 搭配 Worker 轉送 GAS；型錄的 D1 儲存詢價單，報修系統的 D1 儲存每日統計）與 LINE（Messaging API，LINE Notify 已停止服務）
 
 - 教材以「你」為對象，寫成讀者自己照著做的步驟。內文不用「老師示範」「學生跟做」「全班驗收」等分工標籤，也不用「自學」一詞。給老師看的授課安排只放在 `課程教材/共用資源/teaching-guide.md` 與 `teacher-test-checklist.md`
@@ -217,15 +217,13 @@ GitHub 的程式碼區塊不會自動換行，過長的行只能左右捲動。�
 - AI 只填「AI類別」「AI急迫性」「AI建議」，不改狀態、不通知；送給 AI 的資料不含姓名、Email 與 LINE userId
 - 完成版網站在 `10_設備報修系統/code/web`。`check-examples.mjs` 會模擬報修規則、通知與課堂練習，修改後要一起更新
 
-## Workspace MCP 慣例（單元 11，選修）
-- 使用 Google 官方 Workspace MCP 伺服器（`https://<產品>mcp.googleapis.com/mcp/v1`），以官方設定指南為準：https://developers.google.com/workspace/guides/configure-mcp-servers
-- 本單元**不修改**其他單元的 Apps Script 專案；改寫成程式的練習放在新專案，函式名稱加 `11` 結尾（如 `draftReminders11`）
-- OAuth 用戶端必須勾選「Use this client for an AI-powered agent」；用戶端金鑰只由學生自己貼進 AI 工具的 MCP 設定，不可出現在對話、程式碼或教材範例
-- Gmail 使用 `https://gmailmcp.googleapis.com/mcp/v1self`，這個端點沒有寄信、回覆與轉寄工具。`gmail.compose` 權限包含寄信，不可寫成「只給草稿權限就寄不出去」
-- 第 02、04、05、06 章依「先懂原理 → 先猜再弄壞、修好」教。連線分成四關：伺服器啟用、網址、登入授權、試算表網址。`v1self` 仍有 `trash_message` 與 `create_filter`，要在工具設定關閉
-- 登入前就看得到工具清單，連線成功以能讀出練習試算表的工作表名稱為準
-- 練習一律用第 03 章自己建立的試算表與測試資料，不需要先完成單元 10；權限最小化，對外動作只建立草稿，並教提示詞注入的防範
-- 設定畫面與配額變動快，教材不寫死畫面細節與價格，提醒以官方文件為準
+## Workspace MCP 慣例（單元 01A）
+- 單元 01A 放在 `課程教材/開始之前/01A_連接GoogleWorkspaceMCP/`，練習資料夾為 `workspace-mcp`
+- Antigravity App 直接安裝官方 Google Workspace 外掛程式（`Google Sheets`、`Google Drive`、`Gmail`、`Google Calendar`）並登入練習帳號，不需自建 Google Cloud 專案
+- OpenCode Desktop 2.x 使用 Google 官方 Workspace MCP 伺服器（`https://<產品>mcp.googleapis.com/mcp/v1`），以官方設定指南為準：https://developers.google.com/workspace/guides/configure-mcp-servers；用戶端金鑰只由學生自己貼進本機設定檔，不可出現在對話、程式碼或教材範例
+- Gmail 使用 `https://gmailmcp.googleapis.com/mcp/v1self`，`v1self` 仍有 `trash_message` 與 `create_filter`，要在工具設定關閉；`gmail.compose` 權限包含寄信，不可寫成「只給草稿權限就寄不出去」
+- 練習一律用沒有公司或客戶資料的練習帳號與第 05～08 章自己建立的測試資料；Antigravity 外掛具備讀寫與寄信權限，務必搭配 `AGENTS.md` 規則並在工具確認時只允許查詢，防範提示詞注入
+- 本單元**不修改**其他單元的 Apps Script 專案；設定畫面與配額變動快，教材不寫死畫面細節與價格，提醒以官方文件為準
 
 ## Cloudflare MCP 慣例（單元 12，選修）
 - 只使用官方的 `https://mcp.cloudflare.com/mcp`，工具為 `docs`、`search`、`execute`、`whoami`。`observability`、`bindings` 等專用伺服器已被官方標示為停用，`/sse` 網址也不能使用。以官方說明為準：https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/

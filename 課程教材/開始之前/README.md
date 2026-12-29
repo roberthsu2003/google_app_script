@@ -6,3 +6,4 @@
 
 - [單元 00：課前準備](./00_課前準備/README.md)
 - [單元 01：認識 Apps Script 與人工智慧（AI）協作寫程式](./01_認識AppsScript與AI協作/README.md)
+- [單元 01A：連接 Google Workspace MCP](./01A_連接GoogleWorkspaceMCP/README.md)
