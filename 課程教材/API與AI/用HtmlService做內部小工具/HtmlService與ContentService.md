@@ -68,6 +68,8 @@ HtmlService 和 ContentService，常常分不清楚。
 
 **自己核對**　第 1、3 項是人直接操作，適合 HtmlService。第 2 項是網站讀取資料，適合 ContentService。
 
+> **為什麼這樣寫 Prompt**　拿三種常見職場需求請 AI 比較並說明原因，就能牢牢記住「給人直接操作選 HtmlService、給程式讀資料選 ContentService」。
+
 1. 先自己寫下三個答案。
 2. 複製上方的提示詞，貼到 AI 工具並送出，再比較答案和原因。
 3. 追問：「第 1 項用了 HtmlService，外面的人就打不開嗎？」答案是不一定，要看部署時的「誰可以存取」。
