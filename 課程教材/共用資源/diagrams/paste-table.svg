@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">單擊儲存格再貼上，資料才會分欄</title>
-  <desc id="desc">左側單擊 A1 後貼上，品名、數量、單價各在一欄，可以計算小計。右側點兩下 A1 進入編輯後貼上，全部文字擠在同一格，無法計算。</desc>
+  <desc id="desc">左側單擊 A1 後貼上，品名、數量、單價各在一欄，D 欄還是空的，下一步才計算小計。右側點兩下 A1 進入編輯後貼上，全部文字擠在同一格，無法計算。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs></defs>
   <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">同樣的資料，為什麼貼上後不一樣？</text>
@@ -22,13 +22,10 @@
   <text x="151" y="279.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">品名</text>
   <text x="271" y="279.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">數量</text>
   <text x="381" y="279.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">單價</text>
-  <text x="491" y="279.48" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">小計</text>
   <text x="67" y="320" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">2</text>
   <text x="151" y="321.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">鉛筆</text>
   <text x="271" y="321.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">3</text>
   <text x="381" y="321.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">12</text>
-  <rect x="436" y="294" width="110" height="42" rx="0" fill="#E6F4EB"/>
-  <text x="491" y="321.48" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">36</text>
   <text x="67" y="362" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">3</text>
   <text x="151" y="363.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">資料夾</text>
   <text x="271" y="363.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">10</text>
@@ -39,7 +36,7 @@
   <text x="381" y="405.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">30</text>
   <path d="M48 252h498M48 294h498M48 336h498M48 378h498M86 224v196M216 224v196M326 224v196M436 224v196" stroke="#C6D3CB" stroke-width="1" fill="none"/>
   <g transform="translate(49 455) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
-  <text x="82" y="474" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">資料分成三欄，D2 可以用 =B2*C2 算出 36</text>
+  <text x="82" y="474" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">資料分成三欄，下一步就能在 D 欄算小計</text>
   <rect x="660" y="126" width="228.179" height="33" rx="16.5" fill="#B3261E"/>
   <text x="774.089" y="148.98" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">錯誤：點兩下 A1 再貼上</text>
   <rect x="660" y="186" width="128.04" height="34" rx="8" fill="#1B7A43"/>
