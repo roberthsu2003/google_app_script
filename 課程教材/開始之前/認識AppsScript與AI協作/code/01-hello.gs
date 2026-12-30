@@ -1,28 +1,45 @@
 /**
  * 「Apps Script 入門」 ｜ 範例 1：第一支程式
- * 用途：確認 Apps Script 環境可以正常執行，並認識「執行記錄」與「授權」。
+ * 用途：先讀取「訂單」並印出筆數，再把文字和時間寫進「工作表1」。
  *
  * 使用方式：
- *   1. 在上方函式選單選擇 hello，按「執行」→ 下方「執行記錄」會出現文字
- *   2. 選擇 helloSheet，按「執行」→ 第一次會要求授權，完成後 A1 會出現文字
+ *   1. 先在試算表建立「訂單」工作表
+ *   2. 在上方函式選單選擇 countOrders，按「執行」
+ *      → 第一次會要求授權，完成後「執行記錄」會印出筆數
+ *   3. 改選 writeCheckTime，按「執行」
+ *      → 「工作表1」的 A1、A2 會出現文字和時間
  */
 
-// 範例 1-1：在「執行記錄」印出文字（不需要授權）
-function hello() {
-  console.log('Hello, Apps Script!');
-  console.log('今天是：' + new Date());
+// 範例 1-1：數一數訂單有幾筆（只讀取，不會改動資料）
+function countOrders() {
+  // 依名稱找到「訂單」工作表
+  const sheet = SpreadsheetApp.getActiveSpreadsheet()
+    .getSheetByName('訂單');
+
+  // 一次讀出整張表，第一列是標題，其他列是訂單
+  const values = sheet.getDataRange().getValues();
+  const header = values[0];
+  const orders = values.slice(1);
+
+  // 用標題的文字找到「付款狀態」在哪一欄
+  const statusColumn = header.indexOf('付款狀態');
+
+  // 只留下「未付款」的訂單
+  const unpaidOrders = orders.filter(row => row[statusColumn] === '未付款');
+
+  const total = orders.length;
+  const unpaid = unpaidOrders.length;
+  console.log('訂單總筆數：' + total + '，未付款：' + unpaid);
 }
 
-// 範例 1-2：把文字寫進目前的試算表（第一次執行需要授權）
-function helloSheet() {
-  // 取得「目前開啟的工作表」
-  const sheet = SpreadsheetApp.getActiveSheet();
+// 範例 1-2：把文字和時間寫進「工作表1」
+function writeCheckTime() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet()
+    .getSheetByName('工作表1');
 
-  // 在 A1 儲存格寫入文字
-  sheet.getRange('A1').setValue('Hello, 這是程式寫入的文字！');
-
-  // 在 A2 寫入目前時間
-  sheet.getRange('A2').setValue(new Date());
-
-  console.log('已寫入工作表：' + sheet.getName());
+  // 一次寫入兩格：A1 是文字，A2 是現在的日期時間
+  sheet.getRange('A1:A2').setValues([
+    ['訂單檢查完成'],
+    [new Date()]
+  ]);
 }

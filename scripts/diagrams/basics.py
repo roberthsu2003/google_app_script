@@ -30,22 +30,22 @@ def ai_coding_loop():
 
 @fig
 def gas_editor():
-    d = D('gas-editor', 1200, 640, 'Apps Script 編輯器與執行結果', '在編輯器選擇函式並執行。執行記錄顯示文字，helloSheet 函式另外把文字寫進試算表的 A1。', '在編輯器執行第一支程式', '畫面為示意，按鈕位置可能隨 Google 改版調整')
+    d = D('gas-editor', 1200, 640, 'Apps Script 編輯器與執行結果', '在編輯器選擇函式並執行。圖中執行 writeCheckTime，它把「訂單檢查完成」和目前時間寫進「工作表1」的 A1 與 A2。', '在編輯器執行第一支程式', '畫面為示意，按鈕位置可能隨 Google 改版調整')
     d.r(48, 122, 690, 470, 14, '#FFFFFF', C['gas'][2], 1.8)
     d.r(48, 122, 690, 52, 14, C['gas'][1], None); d.r(48, 150, 690, 24, 0, C['gas'][1], None)
-    d.t(70, 156, '程式入門', 19, 700, C['gas'][0])
+    d.t(70, 156, '程式入門練習', 19, 700, C['gas'][0])
     d.r(300, 130, 100, 36, 8, C['web'][0], None); d.icon('play', 324, 148, 17, '#FFFFFF', 2); d.t(342, 155, '執行', 18, 700, '#FFFFFF')
-    d.r(412, 130, 190, 36, 8, '#FFFFFF', C['mail'][0], 2.4); d.t(428, 155, 'helloSheet', 18, 600, mono=True); d.t(580, 154, '▾', 18, fill=MUTE)
+    d.r(412, 130, 190, 36, 8, '#FFFFFF', C['mail'][0], 2.4); d.t(426, 155, 'writeCheckTime', 17, 600, mono=True); d.t(582, 154, '▾', 18, fill=MUTE)
     d.t(66, 208, '檔案', 16, 700, MUTE); d.r(58, 220, 134, 36, 8, C['gas'][1], None); d.t(70, 244, '程式碼.gs', 17, 600)
     d.raw(f'<path d="M202 174V592M202 456H738" stroke="{LINE}" stroke-width="1.5"/>')
-    d.code(214, 186, 512, ['function helloSheet() {', '  const sheet =', '    SpreadsheetApp.getActiveSheet();', "  sheet.getRange('A1')", "    .setValue('Hello, …');", "  console.log('已寫入工作表');", '}'], h=258)
+    d.code(214, 186, 512, ['function writeCheckTime() {', '  const sheet = SpreadsheetApp', '    .getActiveSpreadsheet()', "    .getSheetByName('工作表1');", "  sheet.getRange('A1:A2').setValues([", "    ['訂單檢查完成'], [new Date()]", '  ]);', '}'], h=258)
     d.t(220, 486, '執行記錄', 17, 700)
-    d.t(220, 520, '開始執行', 17, fill=MUTE); d.t(220, 548, '已寫入工作表：工作表1', 17); d.t(220, 576, '執行完畢', 17, fill=MUTE)
+    d.t(220, 520, '開始執行', 17, fill=MUTE); d.t(220, 548, '執行完畢', 17, fill=MUTE)
     d.badge(1, 507, 118, 'mail'); d.badge(2, 350, 118, 'web'); d.badge(3, 724, 482, 'gas')
-    for i, (n, a, b, c) in enumerate([(1, '選擇函式', '確認名稱是要測試的函式', 'mail'), (2, '按「執行」', '第一次可能要求授權', 'web'), (3, '查看執行記錄', '錯誤訊息也會出現在這裡', 'gas')]):
+    for i, (n, a, b, c) in enumerate([(1, '選擇函式', '這裡選的是 writeCheckTime', 'mail'), (2, '按「執行」', '第一次可能要求授權', 'web'), (3, '查看執行記錄', '錯誤訊息也會出現在這裡', 'gas')]):
         y = 146 + i * 72; d.badge(n, 796, y, c); d.t(824, y + 2, a, 21, 700); d.t(824, y + 30, b, 18, fill=MUTE)
-    s = d.sheet(780, 404, [300], [['Hello, 這是程式寫入的文字！'], ['目前時間']], '試算表', hl={(0, 0)}, hc='sheet', head=False, size=19)
-    d.badge(4, 912, 421, 'sheet'); d.t(780, 578, '最後回到試算表，核對 A1 與 A2', 19, 700, C['sheet'][0])
+    s = d.sheet(780, 404, [300], [['訂單檢查完成'], ['目前的日期時間']], '工作表1', hl={(0, 0), (1, 0)}, hc='sheet', head=False, size=19)
+    d.badge(4, 924, 421, 'sheet'); d.t(780, 578, '回到「工作表1」，核對 A1 與 A2', 19, 700, C['sheet'][0])
     d.arrow([(742, 330), (760, 330), (760, 484), (774, 484)], c='sheet')
     return d
 
@@ -105,7 +105,7 @@ def project_types():
     d = D('project-types', 1200, 640, '綁定專案與獨立專案', '從試算表選單開啟的綁定專案屬於那一份試算表，用 getActiveSpreadsheet 取得它。獨立專案在 script.google.com 建立，不屬於任何試算表，用 openById 指定要開啟哪一份。兩種專案分成左右兩區，彼此沒有關聯。', '程式放在哪裡？兩種 Apps Script 專案', '綁定專案跟著一份試算表，獨立專案自己存在雲端硬碟')
     d.panel(48, 122, 500, 440, '綁定專案（Container-bound）', 'sheet', 'sheet')
     s = d.sheet(76, 178, [120, 90, 90], [['品名', '數量', '單價'], ['鉛筆', '3', '12']], '程式入門練習')
-    d.code(76, 404, 444, [('getActiveSpreadsheet()', '#F7D774'), '// 取得綁定的這份試算表'], '專案「程式入門」')
+    d.code(76, 404, 444, [('getActiveSpreadsheet()', '#F7D774'), '// 取得綁定的這份試算表'], '專案「程式入門練習」')
     d.arrow([(170, s['end'] + 6), (170, 398)], '擴充功能 → Apps Script', 'gas', both=True, at=(290, 360))
     d.t(76, 548, '程式跟著這一份試算表', 18, 600, C['sheet'][0])
     d.panel(652, 122, 500, 440, '獨立專案（Standalone）', 'gas', 'code')
@@ -316,7 +316,7 @@ def oauth_warning():
     d = D(
         'oauth-warning', 1200, 640,
         'Google 授權時的未驗證應用程式警告畫面',
-        '第一次執行讀寫試算表的程式時，Google 會顯示未驗證應用程式警告。先確認開發人員是自己的帳號，不要按返回安全頁面，而是點選進階後按前往「程式入門」(不安全)繼續授權。',
+        '第一次執行讀寫試算表的程式時，Google 會顯示未驗證應用程式警告。先確認開發人員是自己的帳號，不要按返回安全頁面，而是點選進階後按前往「程式入門練習」(不安全)繼續授權。',
         '遇到「未經 Google 驗證」怎麼點？',
         '自己寫的程式未送 Google 審核，第一次授權時會看到這個畫面',
     )
@@ -350,7 +350,7 @@ def oauth_warning():
     d.t(138, 401, '(you@gmail.com)，否則請勿繼續操作。', 17, 600, C['bad'][0], box=(134, 634))
     # 綠色虛線高亮框標出連結
     d.r(130, 417, 292, 42, 8, '#FFFFFF', C['sheet'][0], 2.2, dash=True)
-    d.t(144, 445, '前往「程式入門」(不安全)', 19, 700, C['bad'][0])
+    d.t(144, 445, '前往「程式入門練習」(不安全)', 19, 700, C['bad'][0])
     d.raw(f'<path d="M144 450H406" stroke="{C["bad"][0]}" stroke-width="1.6"/>')
     d.badge(2, 440, 438, 'sheet', 15)
 
@@ -361,7 +361,7 @@ def oauth_warning():
 
     # 右側三張說明卡片
     d.card(736, 196, 416, 108, '1 確認開發人員是自己', ['信箱應是你的 Google 帳號，', '專案名稱也與你命名的一致'], 'mail')
-    d.card(736, 336, 416, 108, '2 點這裡繼續授權', ['先點「進階」展開紅框區塊，', '再點「前往『程式入門』(不安全)」'], 'sheet')
+    d.card(736, 336, 416, 108, '2 點這裡繼續授權', ['先點「進階」展開紅框區塊，', '再點「前往『程式入門練習』(不安全)」'], 'sheet')
     d.card(736, 476, 416, 102, '3 不要按「返回安全頁面」', ['按這個藍色按鈕會取消授權，', '程式就無法執行'], 'bad')
 
     # 箭頭連接左側與右側卡片
@@ -379,7 +379,7 @@ def select_function():
     d = D(
         'select-function', 1200, 540,
         '在工具列選對函式再按執行',
-        '同一個檔案裡有多個函式時，按執行前要先展開上方工具列的函式下拉選單，勾選要執行的函式名稱（例如 helloSheet），再按執行。選成 hello 只會印出記錄，不會寫入試算表。',
+        '同一個檔案裡有多個函式時，按執行前要先展開上方工具列的函式下拉選單，勾選要執行的函式名稱（例如 writeCheckTime），再按執行。選成 countOrders 只會印出記錄，不會寫入試算表。',
         '按「執行」前，先確認選對函式',
         '同一個檔案有多個函式時，工具列下拉選單決定會執行哪一個',
     )
@@ -406,7 +406,7 @@ def select_function():
 
     # 工具列：函式下拉選單（高亮 + 徽章 1）
     d.r(344, 135, 198, 36, 8, C['mail'][1], C['mail'][0], 2.4)
-    d.t(362, 159, 'helloSheet', 17, 700, INK, mono=True)
+    d.t(360, 159, 'writeCheckTime', 17, 700, INK, mono=True)
     d.t(520, 159, '▴', 16, 700, C['mail'][0], 'middle')
     d.badge(1, 443, 126, 'mail', 15)
 
@@ -416,35 +416,35 @@ def select_function():
 
     # 背景程式碼示意
     d.code(66, 196, 644, [
-        'function hello() {',
-        "  Logger.log('Hello!');",
+        'function countOrders() {',
+        '  // 只印出筆數',
         '}',
         '',
-        'function helloSheet() {',
+        'function writeCheckTime() {',
         "  sheet.getRange('A1:A2').setValues(...);",
         '}',
-    ], h=190, size=16, lh=26)
+    ], h=198, size=16, lh=26)
 
     # 展開的下拉選單（疊在程式碼上方）
     d.r(344, 176, 198, 104, 10, '#FFFFFF', C['mail'][0], 2)
-    d.t(443, 212, 'hello', 18, 400, MUTE, 'middle', mono=True)
+    d.t(443, 212, 'countOrders', 17, 400, MUTE, 'middle', mono=True)
     d.raw(f'<path d="M358 228H528" stroke="{LINE}" stroke-width="1"/>')
     d.r(352, 234, 182, 38, 7, C['sheet'][1], C['sheet'][2], 1.4)
     d.icon('check', 372, 253, 18, C['sheet'][0], 2.4)
-    d.t(390, 259, 'helloSheet', 17, 700, C['sheet'][0], mono=True)
+    d.t(388, 259, 'writeCheckTime', 16, 700, C['sheet'][0], mono=True)
 
     # 底部執行記錄列
     d.raw(f'<path d="M48 400H728" stroke="{LINE}" stroke-width="1.4"/>')
     d.r(49, 401, 678, 68, 12, '#F4F7FA', None)
     d.t(68, 428, '執行記錄', 16, 700, INK)
-    d.t(68, 454, '開始執行  →  執行完畢（若選成 hello，試算表不會改變）', 15, fill=MUTE)
+    d.t(68, 454, '開始執行  →  執行完畢（若選成 countOrders，試算表不會改變）', 15, fill=MUTE)
 
     # 右側三張重點卡片
-    d.card(766, 126, 386, 104, '1 展開函式下拉選單', ['從 hello 改選 helloSheet，', '上方顯示哪個就執行哪個'], 'mail')
+    d.card(766, 126, 386, 104, '1 展開函式下拉選單', ['從 countOrders 改選 writeCheckTime，', '上方顯示哪個就執行哪個'], 'mail')
     d.card(766, 246, 386, 104, '2 再按「執行」', ['只會執行目前選中的函式，', '其他函式不會跟著跑'], 'web')
-    d.card(766, 366, 386, 104, '試算表沒出現內容？', ['先檢查是不是還停在 hello，', '或貼上程式後忘了先儲存'], 'bad')
+    d.card(766, 366, 386, 104, '試算表沒出現內容？', ['先檢查是不是還停在 countOrders，', '或貼上程式後忘了先儲存'], 'bad')
 
-    # 箭頭從選單中的 helloSheet 連到卡片 1
+    # 箭頭從選單中的 writeCheckTime 連到卡片 1
     d.arrow([(546, 253), (742, 253), (742, 178), (760, 178)], c='mail')
 
     # 底部提示列
@@ -456,9 +456,9 @@ def select_function():
 def execution_log():
     d = D(
         'execution-log', 1200, 540,
-        '執行 helloPractice 後的執行記錄畫面',
-        '選擇 helloPractice 並執行後，編輯器下方的執行記錄會依序顯示通知開始執行、資訊報表已完成與通知執行完畢。console.log 只印在執行記錄，不會修改試算表。',
-        '執行 helloPractice 後會看到的結果',
+        '執行 countOrders 後的執行記錄畫面',
+        '選擇 countOrders 並執行後，編輯器下方的執行記錄會依序顯示開始執行、訂單總筆數與未付款筆數、執行完畢。console.log 只印在執行記錄，不會修改試算表。',
+        '執行 countOrders 後會看到的結果',
         'console.log() 印出的文字會出現在編輯器下方的「執行記錄」，工作表不會變動',
     )
     # 左側編輯器外框
@@ -477,9 +477,9 @@ def execution_log():
     d.r(256, 136, 66, 34, 8, '#FFFFFF', LINE, 1.4)
     d.t(289, 159, '偵錯', 16, 600, MUTE, 'middle')
 
-    # 工具列：helloPractice 下拉選單（高亮 + 徽章 1）
+    # 工具列：countOrders 下拉選單（高亮 + 徽章 1）
     d.r(338, 135, 224, 36, 8, C['mail'][1], C['mail'][0], 2.2)
-    d.t(356, 159, 'helloPractice', 16, 700, INK, mono=True)
+    d.t(356, 159, 'countOrders', 16, 700, INK, mono=True)
     d.t(542, 159, '▾', 16, 700, C['mail'][0], 'middle')
     d.badge(1, 450, 126, 'mail', 15)
 
@@ -489,10 +489,11 @@ def execution_log():
 
     # 程式碼區
     d.code(68, 194, 660, [
-        'function helloPractice() {',
-        ("  console.log('報表已完成');", '#F7D774'),
+        'function countOrders() {',
+        '  // 讀取「訂單」，算出 total 和 unpaid',
+        ("  console.log('訂單總筆數：' + total + '，未付款：' + unpaid);", '#F7D774'),
         '}',
-    ], h=106, size=17, lh=28)
+    ], h=108, size=16, lh=23)
 
     # 下方執行記錄面板
     d.raw(f'<path d="M48 312H748" stroke="{LINE}" stroke-width="1.4"/>')
@@ -502,7 +503,7 @@ def execution_log():
     # 三列執行記錄
     rows = [
         ('20:24:35', '通知', '開始執行', C['web'][1], None, MUTE, False),
-        ('20:24:35', '資訊', '報表已完成', C['sheet'][1], C['sheet'][0], C['sheet'][0], True),
+        ('20:24:35', '資訊', '訂單總筆數：20，未付款：7', C['sheet'][1], C['sheet'][0], C['sheet'][0], True),
         ('20:24:36', '通知', '執行完畢', C['web'][1], None, MUTE, False),
     ]
     for i, (ts, kind, msg, bg, stroke, fg, hl) in enumerate(rows):
@@ -515,15 +516,15 @@ def execution_log():
             d.badge(2, 718, y + 16, 'sheet', 14)
 
     # 右側三張說明卡片
-    d.card(786, 126, 366, 104, '1 確認函式與輸出文字', ['選單選 helloPractice，', '括號裡的文字決定印出內容'], 'mail')
-    d.card(786, 246, 366, 104, '2 看「資訊」這一列', ['console.log() 會印在這裡，', '改完文字重跑就會跟著變'], 'sheet')
-    d.card(786, 366, 366, 104, '試算表維持不變', ['沒有呼叫 SpreadsheetApp，', '所以工作表不會被修改'], 'gas')
+    d.card(786, 126, 366, 104, '1 選擇 countOrders', ['確認選單顯示這個名稱，', '再按「執行」'], 'mail')
+    d.card(786, 246, 366, 104, '2 看「資訊」這一列', ['console.log() 會印在這裡，', '未付款筆數依你的資料而定'], 'sheet')
+    d.card(786, 366, 366, 104, '試算表維持不變', ['這支程式只讀取「訂單」，', '沒有寫入任何儲存格'], 'gas')
 
-    # 箭頭從「資訊 報表已完成」列連到卡片 2
+    # 箭頭從「資訊」列連到卡片 2
     d.arrow([(736, 406), (766, 406), (766, 298), (780, 298)], c='sheet')
 
     # 底部提示列
-    d.note(48, 514, '把「報表已完成」改成「週報已完成」並儲存重跑，執行記錄就會變成「週報已完成」', 'sheet', 'check')
+    d.note(48, 514, '在最後加上 console.log(new Date()); 並儲存重跑，會多一列今天的日期與時間', 'sheet', 'check')
     return d
 
 

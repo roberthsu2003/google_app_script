@@ -32,7 +32,7 @@
   <circle cx="96" cy="421" r="5" fill="#F2766B"/>
   <circle cx="114" cy="421" r="5" fill="#F2C14E"/>
   <circle cx="132" cy="421" r="5" fill="#5FC27E"/>
-  <text x="158" y="427" font-size="15" font-weight="600" fill="#C9D6E4" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">專案「程式入門」</text>
+  <text x="158" y="427" font-size="15" font-weight="600" fill="#C9D6E4" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">專案「程式入門練習」</text>
   <text x="96" y="461.84" font-size="17" fill="#F7D774" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">getActiveSpreadsheet()</text>
   <text x="96" y="489.84" font-size="17" fill="#93A9BF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">// 取得綁定的這份試算表</text>
   <path d="M170 322 L170 398" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-start="url(#m-gas)" marker-end="url(#m-gas)"/>
