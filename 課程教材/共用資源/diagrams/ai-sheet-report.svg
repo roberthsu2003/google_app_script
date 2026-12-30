@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">用 Workspace AI 把訂單整理成報表</title>
-  <desc id="desc">左邊的訂單只有數量、單價和付款狀態。右邊加上小計，未付款整列標成紅色，付款狀態變成下拉式選單，並算出總金額 226,700、未付款 52,200 和各業務的業績。</desc>
+  <desc id="desc">以備用的六筆訂單為例。左邊的訂單只有數量、單價和付款狀態。右邊加上小計，未付款整列標成紅色，付款狀態變成下拉式選單，並在同一張表的 K1 到 L3 算出總金額 226,700、未付款金額 52,200 和平均每筆金額 37,783。業務彙總列出每位業務的已付款、未付款和總計。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs><marker id="m-ai" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#6B3FB5"/></marker></defs>
   <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">同一份訂單，整理後主管一眼就看懂</text>
@@ -9,122 +9,137 @@
   <rect x="48" y="158" width="93.02" height="34" rx="8" fill="#1B7A43"/>
   <g transform="translate(59.5 165.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
   <text x="86" y="181" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">訂單</text>
-  <rect x="48" y="196" width="310" height="252" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
-  <rect x="48" y="196" width="310" height="36" rx="0" fill="#DCEFE3"/>
-  <text x="90" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">業務</text>
-  <text x="161" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">數量</text>
-  <text x="232" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">單價</text>
-  <text x="316" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">狀態</text>
-  <text x="90" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
-  <text x="161" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">3</text>
-  <text x="232" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">32000</text>
-  <text x="316" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
-  <text x="90" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳雅婷</text>
-  <text x="161" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">5</text>
-  <text x="232" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">7500</text>
-  <text x="316" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
-  <text x="90" y="327.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">張家豪</text>
-  <text x="161" y="327.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">4</text>
-  <text x="232" y="327.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">6800</text>
-  <text x="316" y="327.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">未付款</text>
-  <text x="90" y="363.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王美玲</text>
-  <text x="161" y="363.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">20</text>
-  <text x="232" y="363.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">850</text>
-  <text x="316" y="363.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
-  <text x="90" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
-  <text x="161" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">10</text>
-  <text x="232" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">2400</text>
-  <text x="316" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
-  <text x="90" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳雅婷</text>
-  <text x="161" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">2</text>
-  <text x="232" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">12500</text>
-  <text x="316" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">未付款</text>
-  <path d="M48 232h310M48 268h310M48 304h310M48 340h310M48 376h310M48 412h310M132 196v252M190 196v252M274 196v252" stroke="#C6D3CB" stroke-width="1" fill="none"/>
-  <path d="M372 322 L472 322" fill="none" stroke="#6B3FB5" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-ai)"/>
-  <g transform="translate(406 274) scale(1.333)" fill="none" stroke="#6B3FB5" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.1 6.9L20 12l-6.9 2.1L11 21l-2.1-6.9L2 12l6.9-2.1zM19.5 2.5v4M17.5 4.5h4"/></g>
-  <text x="492" y="142" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">整理後</text>
-  <rect x="492" y="158" width="172.953" height="34" rx="8" fill="#1B7A43"/>
-  <g transform="translate(503.5 165.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
-  <text x="530" y="181" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">訂單_報表練習</text>
-  <rect x="492" y="196" width="392" height="252" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
-  <rect x="492" y="196" width="392" height="36" rx="0" fill="#DCEFE3"/>
-  <text x="532" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">業務</text>
-  <text x="599" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">數量</text>
-  <text x="665" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">單價</text>
-  <text x="753" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">狀態</text>
-  <text x="843" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">小計</text>
-  <text x="532" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
-  <text x="599" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">3</text>
-  <text x="665" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">32,000</text>
-  <text x="753" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款 ▾</text>
-  <text x="843" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">96,000</text>
-  <text x="532" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳雅婷</text>
-  <text x="599" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">5</text>
-  <text x="665" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">7,500</text>
-  <text x="753" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款 ▾</text>
-  <text x="843" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">37,500</text>
-  <rect x="492" y="304" width="80" height="36" rx="0" fill="#FCEBE9"/>
-  <text x="532" y="327.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">張家豪</text>
-  <rect x="572" y="304" width="54" height="36" rx="0" fill="#FCEBE9"/>
-  <text x="599" y="327.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">4</text>
-  <rect x="626" y="304" width="78" height="36" rx="0" fill="#FCEBE9"/>
-  <text x="665" y="327.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">6,800</text>
-  <rect x="704" y="304" width="98" height="36" rx="0" fill="#FCEBE9"/>
-  <text x="753" y="327.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">未付款 ▾</text>
-  <rect x="802" y="304" width="82" height="36" rx="0" fill="#FCEBE9"/>
-  <text x="843" y="327.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">27,200</text>
-  <rect x="492" y="340" width="80" height="36" rx="0" fill="#FCEBE9"/>
-  <text x="532" y="363.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">陳雅婷</text>
-  <rect x="572" y="340" width="54" height="36" rx="0" fill="#FCEBE9"/>
-  <text x="599" y="363.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">2</text>
-  <rect x="626" y="340" width="78" height="36" rx="0" fill="#FCEBE9"/>
-  <text x="665" y="363.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">12,500</text>
-  <rect x="704" y="340" width="98" height="36" rx="0" fill="#FCEBE9"/>
-  <text x="753" y="363.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">未付款 ▾</text>
-  <rect x="802" y="340" width="82" height="36" rx="0" fill="#FCEBE9"/>
-  <text x="843" y="363.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">25,000</text>
-  <text x="532" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
-  <text x="599" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">10</text>
-  <text x="665" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">2,400</text>
-  <text x="753" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款 ▾</text>
-  <text x="843" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">24,000</text>
-  <text x="532" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王美玲</text>
-  <text x="599" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">20</text>
-  <text x="665" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">850</text>
-  <text x="753" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款 ▾</text>
-  <text x="843" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">17,000</text>
-  <path d="M492 232h392M492 268h392M492 304h392M492 340h392M492 376h392M492 412h392M572 196v252M626 196v252M704 196v252M802 196v252" stroke="#C6D3CB" stroke-width="1" fill="none"/>
-  <rect x="916" y="158" width="128.04" height="34" rx="8" fill="#1B7A43"/>
-  <g transform="translate(927.5 165.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
-  <text x="954" y="181" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">重點數字</text>
-  <rect x="916" y="196" width="236" height="108" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
-  <text x="981" y="219.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">總金額</text>
-  <text x="1099" y="219.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">226,700</text>
-  <text x="981" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">未付款金額</text>
-  <text x="1099" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">52,200</text>
-  <text x="981" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">平均每筆</text>
-  <text x="1099" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">37,783</text>
-  <path d="M916 232h236M916 268h236M1046 196v108" stroke="#C6D3CB" stroke-width="1" fill="none"/>
-  <rect x="916" y="330" width="128.04" height="34" rx="8" fill="#1B7A43"/>
-  <g transform="translate(927.5 337.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
-  <text x="954" y="353" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">業務彙總</text>
-  <rect x="916" y="368" width="236" height="216" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
-  <rect x="916" y="368" width="236" height="36" rx="0" fill="#DCEFE3"/>
-  <text x="981" y="391.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">業務</text>
-  <text x="1099" y="391.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">業績</text>
-  <text x="981" y="427.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
-  <text x="1099" y="427.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">120,000</text>
-  <text x="981" y="463.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳雅婷</text>
-  <text x="1099" y="463.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">62,500</text>
-  <text x="981" y="499.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">張家豪</text>
-  <text x="1099" y="499.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">27,200</text>
-  <text x="981" y="535.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王美玲</text>
-  <text x="1099" y="535.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">17,000</text>
-  <text x="981" y="571.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">總計</text>
-  <text x="1099" y="571.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">226,700</text>
-  <path d="M916 404h236M916 440h236M916 476h236M916 512h236M916 548h236M1046 368v216" stroke="#C6D3CB" stroke-width="1" fill="none"/>
-  <text x="492" y="494" font-size="17" fill="#506274" xml:space="preserve">小計用公式，金額加千分位</text>
-  <text x="492" y="522" font-size="17" fill="#506274" xml:space="preserve">未付款自動變紅，狀態用選的</text>
+  <rect x="48" y="196" width="264" height="252" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="48" y="196" width="264" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="88" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">業務姓名</text>
+  <text x="151" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">數量</text>
+  <text x="204" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">單價</text>
+  <text x="273" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">付款狀態</text>
+  <text x="88" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
+  <text x="151" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="204" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">32000</text>
+  <text x="273" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
+  <text x="88" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳雅婷</text>
+  <text x="151" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">5</text>
+  <text x="204" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">7500</text>
+  <text x="273" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
+  <text x="88" y="327.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">張家豪</text>
+  <text x="151" y="327.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">4</text>
+  <text x="204" y="327.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">6800</text>
+  <text x="273" y="327.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">未付款</text>
+  <text x="88" y="363.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王美玲</text>
+  <text x="151" y="363.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">20</text>
+  <text x="204" y="363.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">850</text>
+  <text x="273" y="363.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
+  <text x="88" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
+  <text x="151" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">10</text>
+  <text x="204" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">2400</text>
+  <text x="273" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
+  <text x="88" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳雅婷</text>
+  <text x="151" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="204" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">12500</text>
+  <text x="273" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">未付款</text>
+  <path d="M48 232h264M48 268h264M48 304h264M48 340h264M48 376h264M48 412h264M128 196v252M174 196v252M234 196v252" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <path d="M320 322 L370 322" fill="none" stroke="#6B3FB5" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-ai)"/>
+  <g transform="translate(329 274) scale(1.333)" fill="none" stroke="#6B3FB5" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.1 6.9L20 12l-6.9 2.1L11 21l-2.1-6.9L2 12l6.9-2.1zM19.5 2.5v4M17.5 4.5h4"/></g>
+  <text x="380" y="142" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">整理後</text>
+  <rect x="380" y="158" width="172.953" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(391.5 165.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="418" y="181" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">訂單_報表練習</text>
+  <rect x="380" y="196" width="360" height="252" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="380" y="196" width="360" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="420" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">業務姓名</text>
+  <text x="483" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">數量</text>
+  <text x="539" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">單價</text>
+  <text x="618" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">付款狀態</text>
+  <text x="702" y="219.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">小計</text>
+  <text x="420" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
+  <text x="483" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="539" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">32,000</text>
+  <text x="618" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款 ▾</text>
+  <text x="702" y="255.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">96,000</text>
+  <text x="420" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳雅婷</text>
+  <text x="483" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">5</text>
+  <text x="539" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">7,500</text>
+  <text x="618" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款 ▾</text>
+  <text x="702" y="291.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">37,500</text>
+  <rect x="380" y="304" width="80" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="420" y="327.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">張家豪</text>
+  <rect x="460" y="304" width="46" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="483" y="327.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">4</text>
+  <rect x="506" y="304" width="66" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="539" y="327.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">6,800</text>
+  <rect x="572" y="304" width="92" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="618" y="327.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">未付款 ▾</text>
+  <rect x="664" y="304" width="76" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="702" y="327.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">27,200</text>
+  <rect x="380" y="340" width="80" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="420" y="363.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">陳雅婷</text>
+  <rect x="460" y="340" width="46" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="483" y="363.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">2</text>
+  <rect x="506" y="340" width="66" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="539" y="363.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">12,500</text>
+  <rect x="572" y="340" width="92" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="618" y="363.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">未付款 ▾</text>
+  <rect x="664" y="340" width="76" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="702" y="363.76" font-size="16" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">25,000</text>
+  <text x="420" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
+  <text x="483" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">10</text>
+  <text x="539" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">2,400</text>
+  <text x="618" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款 ▾</text>
+  <text x="702" y="399.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">24,000</text>
+  <text x="420" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王美玲</text>
+  <text x="483" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">20</text>
+  <text x="539" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">850</text>
+  <text x="618" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款 ▾</text>
+  <text x="702" y="435.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">17,000</text>
+  <path d="M380 232h360M380 268h360M380 304h360M380 340h360M380 376h360M380 412h360M460 196v252M506 196v252M572 196v252M664 196v252" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <text x="772" y="180" font-size="17" font-weight="700" fill="#1B7A43" xml:space="preserve">同一張表的 K1 到 L3</text>
+  <rect x="772" y="194" width="380" height="136" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="772" y="194" width="380" height="28" rx="4" fill="#EEF2F0"/>
+  <text x="885" y="214" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">K</text>
+  <text x="1056" y="214" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">L</text>
+  <rect x="772" y="222" width="38" height="108" rx="0" fill="#EEF2F0"/>
+  <text x="791" y="245" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="885" y="245.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">總金額</text>
+  <text x="1056" y="245.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">226,700</text>
+  <text x="791" y="281" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="885" y="281.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">未付款金額</text>
+  <text x="1056" y="281.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">52,200</text>
+  <text x="791" y="317" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="885" y="317.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">平均每筆金額</text>
+  <text x="1056" y="317.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">37,783</text>
+  <path d="M772 222h380M772 258h380M772 294h380M810 194v136M960 194v136" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="772" y="350" width="128.04" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(783.5 357.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="810" y="373" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">業務彙總</text>
+  <rect x="772" y="388" width="380" height="216" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="772" y="388" width="380" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="818" y="411.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">業務姓名</text>
+  <text x="912" y="411.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
+  <text x="1008" y="411.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">未付款</text>
+  <text x="1104" y="411.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">總計</text>
+  <text x="818" y="447.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
+  <text x="912" y="447.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">120,000</text>
+  <text x="1104" y="447.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">120,000</text>
+  <text x="818" y="483.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳雅婷</text>
+  <text x="912" y="483.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">37,500</text>
+  <text x="1008" y="483.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">25,000</text>
+  <text x="1104" y="483.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">62,500</text>
+  <text x="818" y="519.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">張家豪</text>
+  <text x="1008" y="519.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">27,200</text>
+  <text x="1104" y="519.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">27,200</text>
+  <text x="818" y="555.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王美玲</text>
+  <text x="912" y="555.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">17,000</text>
+  <text x="1104" y="555.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">17,000</text>
+  <text x="818" y="591.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">總計</text>
+  <text x="912" y="591.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">174,500</text>
+  <text x="1008" y="591.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">52,200</text>
+  <text x="1104" y="591.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">226,700</text>
+  <path d="M772 424h380M772 460h380M772 496h380M772 532h380M772 568h380M864 388v216M960 388v216M1056 388v216" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <text x="380" y="494" font-size="17" fill="#506274" xml:space="preserve">小計用公式，金額加千分位</text>
+  <text x="380" y="522" font-size="17" fill="#506274" xml:space="preserve">未付款自動變紅，狀態用選的</text>
+  <text x="48" y="566" font-size="17" fill="#506274" xml:space="preserve">本圖以備用的 6 筆資料為例，你的金額可能不同</text>
   <g transform="translate(49 593) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
   <text x="82" y="612" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">核對：業務彙總的總計，要和總金額相同</text>
 </svg>

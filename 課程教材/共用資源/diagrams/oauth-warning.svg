@@ -53,5 +53,5 @@
   <path d="M458 438 L690 438 Q702 438 702 426 L702 402 Q702 390 714 390 L730 390" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
   <path d="M646 528 L730 528" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
   <g transform="translate(49 595) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
-  <text x="82" y="614" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">下一步會列出權限清單，按「繼續」或「允許」即完成。同專案授權一次後不會再跳出</text>
+  <text x="82" y="614" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">下一步會列出權限清單，按「繼續」或「允許」即完成。同一專案除非新增權限，否則不會再跳出</text>
 </svg>
