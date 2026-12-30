@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">公式與寫死的數字</title>
+  <desc id="desc">I2 的公式是 F2 乘以 G2。數量從 3 改成 4 時，用公式的小計會從 96000 變成 128000，寫死的數字仍然是 96000。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">點一下儲存格，看公式列就知道是不是公式</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">把第一筆的數量從 3 改成 4，比較兩種結果</text>
+  <rect x="48" y="120" width="536" height="400" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <g transform="translate(69 136) scale(1.083)" fill="none" stroke="#1B7A43" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="106" y="156" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">用公式</text>
+  <rect x="68" y="176" width="496" height="44" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="84" y="204" font-size="18" font-weight="700" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">I2</text>
+  <text x="140" y="204" font-size="18" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">fx</text>
+  <text x="180" y="204" font-size="20" font-weight="700" fill="#1B7A43" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">=F2*G2</text>
+  <rect x="68" y="240" width="496" height="172" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="68" y="240" width="496" height="28" rx="4" fill="#EEF2F0"/>
+  <text x="156" y="260" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">F</text>
+  <text x="261" y="260" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">G</text>
+  <text x="375" y="260" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">H</text>
+  <text x="499" y="260" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">I</text>
+  <rect x="68" y="268" width="38" height="144" rx="0" fill="#EEF2F0"/>
+  <rect x="106" y="268" width="458" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="87" y="291" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="156" y="292.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">數量</text>
+  <text x="261" y="292.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">單價</text>
+  <text x="375" y="292.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">付款狀態</text>
+  <text x="499" y="292.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">小計</text>
+  <text x="87" y="327" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="156" y="328.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">4</text>
+  <text x="261" y="328.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">32000</text>
+  <text x="375" y="328.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
+  <rect x="434" y="304" width="130" height="36" rx="0" fill="#E6F4EB"/>
+  <text x="499" y="328.12" font-size="17" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">128000</text>
+  <text x="87" y="363" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="156" y="364.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">5</text>
+  <text x="261" y="364.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">7500</text>
+  <text x="375" y="364.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
+  <text x="499" y="364.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">37500</text>
+  <text x="87" y="399" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">4</text>
+  <text x="156" y="400.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">4</text>
+  <text x="261" y="400.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">6800</text>
+  <text x="375" y="400.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">未付款</text>
+  <text x="499" y="400.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">27200</text>
+  <path d="M68 268h496M68 304h496M68 340h496M68 376h496M106 240v172M206 240v172M316 240v172M434 240v172" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <text x="68" y="442" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">小計自動變成 128000</text>
+  <text x="68" y="476" font-size="18" fill="#506274" xml:space="preserve">總金額和平均也會一起更新</text>
+  <rect x="616" y="120" width="536" height="400" rx="16" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <g transform="translate(637 136) scale(1.083)" fill="none" stroke="#B3261E" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <text x="674" y="156" font-size="20" font-weight="700" fill="#B3261E" xml:space="preserve">寫死的數字</text>
+  <rect x="636" y="176" width="496" height="44" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="652" y="204" font-size="18" font-weight="700" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">I2</text>
+  <text x="708" y="204" font-size="18" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">fx</text>
+  <text x="748" y="204" font-size="20" font-weight="700" fill="#B3261E" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">96000</text>
+  <rect x="636" y="240" width="496" height="172" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="636" y="240" width="496" height="28" rx="4" fill="#EEF2F0"/>
+  <text x="724" y="260" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">F</text>
+  <text x="829" y="260" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">G</text>
+  <text x="943" y="260" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">H</text>
+  <text x="1067" y="260" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">I</text>
+  <rect x="636" y="268" width="38" height="144" rx="0" fill="#EEF2F0"/>
+  <rect x="674" y="268" width="458" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="655" y="291" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="724" y="292.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">數量</text>
+  <text x="829" y="292.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">單價</text>
+  <text x="943" y="292.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">付款狀態</text>
+  <text x="1067" y="292.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">小計</text>
+  <text x="655" y="327" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="724" y="328.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">4</text>
+  <text x="829" y="328.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">32000</text>
+  <text x="943" y="328.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
+  <rect x="1002" y="304" width="130" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="1067" y="328.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">96000</text>
+  <text x="655" y="363" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="724" y="364.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">5</text>
+  <text x="829" y="364.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">7500</text>
+  <text x="943" y="364.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
+  <text x="1067" y="364.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">37500</text>
+  <text x="655" y="399" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">4</text>
+  <text x="724" y="400.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">4</text>
+  <text x="829" y="400.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">6800</text>
+  <text x="943" y="400.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">未付款</text>
+  <text x="1067" y="400.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">27200</text>
+  <path d="M636 268h496M636 304h496M636 340h496M636 376h496M674 240v172M774 240v172M884 240v172M1002 240v172" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <text x="636" y="442" font-size="20" font-weight="700" fill="#B3261E" xml:space="preserve">小計還是 96000，結果錯了</text>
+  <text x="636" y="476" font-size="18" fill="#506274" xml:space="preserve">請 AI 改用公式，再核對一次</text>
+  <g transform="translate(49 551) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="570" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">公式列以 = 開頭，才會跟著資料更新</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">建立訂單並複製成練習用副本</title>
+  <desc id="desc">先在右側的 Gemini 側邊欄送出提示詞，建立訂單工作表。再對底部的訂單標籤按右鍵選複製，把新工作表改名為訂單_報表練習。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-mail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#9A6700"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">先建立「訂單」，再複製一張來練習</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">畫面為示意，之後只修改副本，原本的「訂單」保持乾淨</text>
+  <rect x="48" y="124" width="700" height="400" rx="14" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.8"/>
+  <text x="68" y="156" font-size="19" font-weight="700" fill="#1B7A43" xml:space="preserve">程式入門練習</text>
+  <rect x="68" y="176" width="600" height="144" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="68" y="176" width="600" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="128" y="199.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">訂單編號</text>
+  <text x="243" y="199.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">客戶名稱</text>
+  <text x="353" y="199.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">業務姓名</text>
+  <text x="453" y="199.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">數量</text>
+  <text x="538" y="199.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">單價</text>
+  <text x="623" y="199.76" font-size="16" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">付款狀態</text>
+  <text x="128" y="235.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">ORD2026001</text>
+  <text x="243" y="235.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">晨曦科技</text>
+  <text x="353" y="235.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
+  <text x="453" y="235.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="538" y="235.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">32000</text>
+  <text x="623" y="235.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
+  <text x="128" y="271.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">ORD2026002</text>
+  <text x="243" y="271.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">藍海貿易</text>
+  <text x="353" y="271.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳雅婷</text>
+  <text x="453" y="271.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">5</text>
+  <text x="538" y="271.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">7500</text>
+  <text x="623" y="271.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
+  <text x="128" y="307.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">ORD2026003</text>
+  <text x="243" y="307.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">綠洲文創</text>
+  <text x="353" y="307.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">張家豪</text>
+  <text x="453" y="307.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">4</text>
+  <text x="538" y="307.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">6800</text>
+  <text x="623" y="307.76" font-size="16" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">未付款</text>
+  <path d="M68 212h600M68 248h600M68 284h600M188 176v144M298 176v144M408 176v144M498 176v144M578 176v144" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="68" y="466" width="110" height="40" rx="8" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="123" y="492" font-size="18" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">訂單</text>
+  <rect x="420" y="466" width="200" height="40" rx="8" fill="#FFF6DB" stroke="#9A6700" stroke-width="2.2"/>
+  <text x="520" y="492" font-size="18" font-weight="700" fill="#9A6700" text-anchor="middle" xml:space="preserve">訂單_報表練習</text>
+  <rect x="68" y="352" width="150" height="98" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="86" y="380" font-size="17" fill="#506274" xml:space="preserve">刪除</text>
+  <rect x="74" y="389" width="138" height="30" rx="6" fill="#E8F0FC"/>
+  <text x="86" y="410" font-size="17" font-weight="700" fill="#1D5FBF" xml:space="preserve">複製</text>
+  <text x="86" y="440" font-size="17" fill="#506274" xml:space="preserve">重新命名</text>
+  <circle cx="240" cy="404" r="17" fill="#1D5FBF"/>
+  <text x="240" y="410.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">2</text>
+  <path d="M186 486 L408 486" fill="none" stroke="#9A6700" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-mail)"/>
+  <circle cx="640" cy="486" r="17" fill="#9A6700"/>
+  <text x="640" y="492.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">3</text>
+  <rect x="780" y="124" width="372" height="400" rx="16" fill="#F1EBFB" stroke="#C1A9E8" stroke-width="1.5"/>
+  <g transform="translate(801 140) scale(1.083)" fill="none" stroke="#6B3FB5" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.1 6.9L20 12l-6.9 2.1L11 21l-2.1-6.9L2 12l6.9-2.1zM19.5 2.5v4M17.5 4.5h4"/></g>
+  <text x="838" y="160" font-size="20" font-weight="700" fill="#6B3FB5" xml:space="preserve">Gemini 側邊欄</text>
+  <circle cx="1122" cy="152" r="17" fill="#6B3FB5"/>
+  <text x="1122" y="158.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">1</text>
+  <rect x="800" y="186" width="332" height="112" rx="12" fill="#FFFFFF" stroke="#C1A9E8" stroke-width="1.5"/>
+  <text x="818" y="218" font-size="18" fill="#1B2B3A" xml:space="preserve">請幫我建立「訂單」工作表，</text>
+  <text x="818" y="247" font-size="18" fill="#1B2B3A" xml:space="preserve">填入 20 筆模擬訂單資料，</text>
+  <text x="818" y="276" font-size="18" fill="#1B2B3A" xml:space="preserve">不要用真實公司。</text>
+  <circle cx="818" cy="346" r="17" fill="#6B3FB5"/>
+  <text x="818" y="352.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="846" y="344" font-size="18" font-weight="700" fill="#1B2B3A" xml:space="preserve">送出提示詞</text>
+  <text x="846" y="368" font-size="17" fill="#506274" xml:space="preserve">建立「訂單」</text>
+  <circle cx="818" cy="404" r="17" fill="#1D5FBF"/>
+  <text x="818" y="410.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="846" y="402" font-size="18" font-weight="700" fill="#1B2B3A" xml:space="preserve">在標籤按右鍵</text>
+  <text x="846" y="426" font-size="17" fill="#506274" xml:space="preserve">選「複製」</text>
+  <circle cx="818" cy="462" r="17" fill="#9A6700"/>
+  <text x="818" y="468.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="846" y="460" font-size="18" font-weight="700" fill="#1B2B3A" xml:space="preserve">改名</text>
+  <text x="846" y="484" font-size="17" fill="#506274" xml:space="preserve">訂單_報表練習</text>
+  <g transform="translate(49 551) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="570" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">底部要同時有兩張工作表，而且內容相同</text>
+</svg>

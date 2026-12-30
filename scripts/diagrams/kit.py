@@ -168,7 +168,8 @@ class D:
         self.t(tx, y + 36, label, size, 700, C[c][0], box=(x, x + w - 8))
 
     def sheet(self, x, y, cols, rows, name=None, hl=(), hc='mail', rh=36, size=18, letters=True, head=True, r0=1):
-        """試算表。cols 為欄寬，rows 為文字，hl 為要標示的 (列, 欄)。"""
+        """試算表。cols 為欄寬，rows 為文字，hl 為要標示的 (列, 欄)。
+        letters 可傳入欄名字串，例如 'FGHI'，用來只畫出部分欄位。"""
         g = 38 if letters else 0
         W = g + sum(cols); top = y
         if name:
@@ -182,7 +183,7 @@ class D:
             self.r(x, y, W, 28, 4, '#EEF2F0', None)
             cx = x + g
             for i, cw in enumerate(cols):
-                self.t(cx + cw / 2, y + 20, chr(65 + i), 15, fill=MUTE, a='middle'); cx += cw
+                self.t(cx + cw / 2, y + 20, letters[i] if isinstance(letters, str) else chr(65 + i), 15, fill=MUTE, a='middle'); cx += cw
             self.r(x, y + 28, g, H - 28, 0, '#EEF2F0', None); yy += 28
         cells = {}
         for ri, row in enumerate(rows):

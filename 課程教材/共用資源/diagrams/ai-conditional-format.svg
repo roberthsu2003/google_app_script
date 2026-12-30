@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">條件式格式設定與直接塗色</title>
+  <desc id="desc">同一筆未付款訂單改成已付款後，使用條件式格式設定的紅色會消失，直接塗上的紅色仍然留著。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">付款後，紅色會不會自己消失？</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">把張家豪的訂單從「未付款」改成「已付款」</text>
+  <text x="452" y="146" font-size="19" font-weight="700" fill="#506274" text-anchor="middle" xml:space="preserve">修改前</text>
+  <text x="960" y="146" font-size="19" font-weight="700" fill="#506274" text-anchor="middle" xml:space="preserve">改成「已付款」後</text>
+  <rect x="48" y="166" width="1104" height="176" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="68" y="248" font-size="21" font-weight="700" fill="#1B7A43" xml:space="preserve">條件式格式</text>
+  <text x="68" y="278" font-size="17" fill="#506274" xml:space="preserve">規則：未付款就變紅</text>
+  <rect x="292" y="228" width="320" height="46" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="292" y="228" width="104" height="46" rx="0" fill="#FCEBE9"/>
+  <text x="344" y="257.48" font-size="18" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">張家豪</text>
+  <rect x="396" y="228" width="104" height="46" rx="0" fill="#FCEBE9"/>
+  <text x="448" y="257.48" font-size="18" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">27,200</text>
+  <rect x="500" y="228" width="112" height="46" rx="0" fill="#FCEBE9"/>
+  <text x="556" y="257.48" font-size="18" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">未付款</text>
+  <path d="M396 228v46M500 228v46" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <path d="M630 251 L780 251" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <rect x="800" y="228" width="320" height="46" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <text x="852" y="257.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">張家豪</text>
+  <text x="956" y="257.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">27,200</text>
+  <text x="1064" y="257.48" font-size="18" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已付款</text>
+  <path d="M904 228v46M1008 228v46" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <text x="960" y="312" font-size="19" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">紅色自動消失</text>
+  <rect x="48" y="366" width="1104" height="176" rx="16" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="68" y="448" font-size="21" font-weight="700" fill="#B3261E" xml:space="preserve">直接塗色</text>
+  <text x="68" y="478" font-size="17" fill="#506274" xml:space="preserve">只塗上當下的顏色</text>
+  <rect x="292" y="428" width="320" height="46" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="292" y="428" width="104" height="46" rx="0" fill="#FCEBE9"/>
+  <text x="344" y="457.48" font-size="18" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">張家豪</text>
+  <rect x="396" y="428" width="104" height="46" rx="0" fill="#FCEBE9"/>
+  <text x="448" y="457.48" font-size="18" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">27,200</text>
+  <rect x="500" y="428" width="112" height="46" rx="0" fill="#FCEBE9"/>
+  <text x="556" y="457.48" font-size="18" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">未付款</text>
+  <path d="M396 428v46M500 428v46" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <path d="M630 451 L780 451" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <rect x="800" y="428" width="320" height="46" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="800" y="428" width="104" height="46" rx="0" fill="#FCEBE9"/>
+  <text x="852" y="457.48" font-size="18" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">張家豪</text>
+  <rect x="904" y="428" width="104" height="46" rx="0" fill="#FCEBE9"/>
+  <text x="956" y="457.48" font-size="18" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">27,200</text>
+  <rect x="1008" y="428" width="112" height="46" rx="0" fill="#FCEBE9"/>
+  <text x="1064" y="457.48" font-size="18" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">已付款</text>
+  <path d="M904 428v46M1008 428v46" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <text x="960" y="512" font-size="19" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">紅色還在，會誤以為沒付</text>
+  <g transform="translate(49 569) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="588" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">請 AI 用「條件式格式設定」，不要直接填底色</text>
+</svg>
