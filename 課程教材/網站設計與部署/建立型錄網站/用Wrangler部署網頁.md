@@ -75,6 +75,8 @@ Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫�
 1. 用 AI 工具開啟 `gas-course`，貼上下方提示詞並送出。
 2. AI 詢問是否執行指令時，核對是 `node -v`、`npm install` 或 `npx wrangler --version`，再按同意。
 
+🎯 **目的**　把做好的網頁整理到網站資料夾，並安裝部署工具 Wrangler。這一步還不會公開網站。
+
 **練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具準備資料夾並安裝 Wrangler。像跟同事說話一樣，先講想做什麼，再講需要的東西和不要做的事。
 
 ```text
@@ -232,6 +234,8 @@ Wrangler 不會猜你想做什麼，它只看 `wrangler.jsonc`。這個檔案像
 
 `wrangler.jsonc` 可以直接用 `//` 寫註解。原理懂了，接著請 AI 幫你寫。
 
+🎯 **目的**　告訴 Wrangler 網站叫什麼、要公開哪個資料夾。只有放在那裡的檔案會被看到。
+
 **練習提示詞**　像跟同事說話一樣，把需要的設定告訴 AI。
 
 ```text
@@ -302,6 +306,8 @@ npx wrangler deploy --dry-run
 部署後，所有人都會看到新網頁。之後還會建立存放密碼的 `.dev.vars`。這兩件事都要由你自己處理，所以把規則寫進 `AGENTS.md`。
 
 1. 貼上下列提示詞並送出。想自己加入時，把 `##` 開始的文字貼到 `AGENTS.md` 最後，再存檔。
+
+   🎯 **目的**　避免 AI 在網站資料夾用錯工具、打開密碼檔，或自己把網站部署出去。
 
    ```text
    請把下列規則加到 gas-course/AGENTS.md 的最後。

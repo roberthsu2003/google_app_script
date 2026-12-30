@@ -54,6 +54,8 @@
 
 1. 把下列提示詞（Prompt）貼到 AI 工具並送出。
 
+   🎯 **目的**　在電腦上準備第一個專案資料夾並安裝 clasp。有了它，才能把程式從電腦上傳到 Google。
+
    ```text
    我要開始學 Apps Script，
    想用 clasp 把電腦上的程式上傳到 Google。

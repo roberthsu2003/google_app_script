@@ -30,6 +30,8 @@
 1. 先把 `web/public/index.html` 複製一份到 `catalog` 備份，命名為 `index-static.html`。
 2. 請人工智慧（AI）寫 Worker。瀏覽器只會問 `/api/products`，由 Worker 去找 Apps Script，所以 Apps Script 的網址不會出現在網頁裡。貼上下列提示詞（Prompt）：
 
+   🎯 **目的**　在網頁和試算表之間加上中間人。網頁只向它要商品，看不到 Apps Script 的網址。
+
    ```text
    我的型錄網站放在 catalog/web，
    商品放在 Google 試算表，由 Apps Script 提供。
@@ -77,6 +79,8 @@
 
    把下列提示詞貼到 AI 工具：
 
+   🎯 **目的**　告訴 Wrangler 程式放在哪裡，以及哪些網址要交給程式處理，而不是當成一般網頁。
+
    ```text
    catalog/web/src 裡有剛寫好的 Worker 程式 index.js，
    請幫我更新 wrangler.jsonc，讓 Wrangler 知道它。
@@ -121,6 +125,8 @@
    最後在 `catalog/web` 執行 `npx wrangler deploy --dry-run` 試跑，不會真的部署。看到 `--dry-run: exiting now.` 就是設定正確。黃色的 `WARNING` 可以略過。
 
 4. 請 AI 把寫在網頁裡的商品，換成向 Worker 讀取。
+
+🎯 **目的**　讓網頁改讀試算表的最新商品。同事改了價格，客戶重新整理就看得到，不用再改程式。
 
 **練習提示詞**　把這段提示詞貼到 AI 工具，告訴它現在的狀況、想要的結果，以及不想被改到的地方。
 
@@ -175,6 +181,8 @@ Worker 需要知道 Apps Script 的網址，才能去拿商品。
 在電腦測試時，真正的網址放在 `web` 的 `.dev.vars`，只在你的電腦使用。檔案請 AI 建立，網址由你自己填入，因為下一次修改這個檔案時會加入密碼，要養成不讓 AI 讀取它的習慣。
 
 1. 請 AI 建立設定檔。把下列提示詞貼到 AI 工具：
+
+   🎯 **目的**　把商品網址放在只留在這台電腦的設定檔，不寫進程式，避免跟著網站公開。
 
    ```text
    我的 Worker 要用 env.GAS_URL 讀取商品 API 的網址，

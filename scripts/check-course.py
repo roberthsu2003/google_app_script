@@ -11,7 +11,7 @@ root = Path(__file__).resolve().parents[1]
 errors = []
 links = 0
 chapters = 0
-examples = diagnostics = exercises = 0
+examples = diagnostics = exercises = prompts = 0
 
 
 def check(condition, path, message):
@@ -55,6 +55,17 @@ for path, text in docs.items():
                 check(fragment in anchors(docs.get(dest, '')), path,
                       f'第 {number} 行找不到錨點 {target}')
     check(not code, path, '程式碼區塊未關閉')
+    # 要貼給 AI 的文字方框，上方都要說明目的。執行結果、網址與範例資料不算提示詞。
+    if 'exercises' not in path.parts:
+        above = 0
+        for block in re.finditer(r'^([ >]*)```(\w*)\n(.*?)^[ >]*```[ ]*$', text, re.M | re.S):
+            body = block[3]
+            if block[2] in ('', 'text') and re.search(r'^[ >]*(?:請(?!於)|我|你好，|你是|/[\w-]+ *\n)', body, re.M) \
+                    and not re.search(r'應看到|填好後', text[above:block.start()].rstrip().rsplit('\n', 1)[-1]):
+                prompts += 1
+                check('🎯 **目的**' in text[above:block.start()], path,
+                      f'第 {text.count(chr(10), 0, block.start()) + 1} 行的提示詞上方缺少「🎯 **目的**」')
+            above = block.end()
     check(text.count('<details>') == text.count('</details>'), path, '折疊區塊不成對')
 
 for unit in sorted(p for p in (root / '課程教材').glob('*/*') if p.parent.name != '共用資源' and (p / 'README.md').is_file()):
@@ -82,7 +93,7 @@ for unit in sorted(p for p in (root / '課程教材').glob('*/*') if p.parent.na
             exercises += 1
             check(all(word in task for word in ('情境', '要做出', '完成標準')),
                   page, f'練習 {letter} 缺少情境、成品或完成標準')
-            check(re.search(r'<summary>[^<]*提示詞[^<]*</summary>\s*```(?:text)?\n\S.+?\n```',
+            check(re.search(r'<summary>[^<]*提示詞[^<]*</summary>\s*(?:🎯[^\n]+\s*)?```(?:text)?\n\S.+?\n```',
                             task, re.S), page, f'練習 {letter} 缺少可複製的提示詞')
     for index, page in enumerate(pages):
         chapters += 1
@@ -160,6 +171,6 @@ for path, message in runpy.run_path(str(root / 'scripts/build-downloads.py'))['p
     check(False, path, message)
 
 print(f'{len(docs)} 份文件、{chapters} 章、{links} 個本機連結、{len(images)} 張圖')
-print(f'練習提示詞 {examples} 章、除錯提示詞 {diagnostics} 章、課堂練習 {exercises} 題')
+print(f'練習提示詞 {examples} 章、除錯提示詞 {diagnostics} 章、課堂練習 {exercises} 題、已檢查目的的提示詞 {prompts} 段')
 if errors:
     sys.exit('\n'.join(errors))

@@ -19,6 +19,8 @@ Cloudflare 的模型情境協定（MCP）比 Google Workspace 更簡單：官方
 1. 用 OpenCode Desktop 開啟你的專案資料夾（例如 `gas-course` 或 `workspace-mcp`）。
 2. 在新對話貼上下方提示詞：
 
+🎯 **目的**　請 AI 寫好連線設定。登入授權後，就能用對話查詢官方文件和你的帳號狀態。
+
 **練習提示詞**　在 OpenCode Desktop 工具的新對話中使用。
 
 ```text

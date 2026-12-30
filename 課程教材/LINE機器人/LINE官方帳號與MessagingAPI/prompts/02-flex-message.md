@@ -7,6 +7,8 @@
 3. 右上角「View as JSON」複製 JavaScript 物件表示法（JSON）
 4. 請人工智慧（AI）改成函式：
 
+🎯 **目的**　把設計好的卡片變成函式。給它不同的便當，就會產生不同內容的卡片。
+
 ```text
 我在 LINE 的 Flex Message Simulator
 設計好一張便當卡片，JSON 貼在最下面。
@@ -23,6 +25,8 @@ menuBubble(m)，m 是一個便當，
 ```
 
 ## 方法 2：直接描述
+
+🎯 **目的**　不會用設計工具時，直接描述想要的樣子，請 AI 產生 LINE 可以使用的卡片。
 
 ```text
 我想做一張 LINE 卡片（Flex Message），

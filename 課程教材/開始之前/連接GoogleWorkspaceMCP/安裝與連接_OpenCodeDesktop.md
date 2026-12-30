@@ -64,6 +64,8 @@
 1. 用 OpenCode Desktop 開啟你的練習資料夾（例如 `workspace-mcp`）。若你之後會繼續做「辦公自動化」並使用 clasp，建議直接把 `.secret/` 與 `opencode.json` 建立在課程共用資料夾 `gas-course`（或日後整組複製過去），就能在同一個工作區同時用 MCP 讀表與改程式。
 2. 在新對話貼上下方提示詞：
 
+🎯 **目的**　請 AI 寫好 Google 試算表的連線設定。登入後，AI 就能直接讀取你指定的試算表。
+
 **練習提示詞**　在 OpenCode Desktop 工具的新對話中使用。
 
 ```text
@@ -156,6 +158,8 @@ OpenCode 支援遠端 MCP 的 User OAuth 自動授權，
 4. **逐一開啟授權（一次開一個）**：在 **「擴充功能」→「MCP」→「管理 MCP 伺服器」** 中，等一個服務完成登入、亮起 **綠燈** 後，再開下一個，避免共用連接埠 `19876` 互相衝突。Gmail 使用 `v1self`（不含寄信、回覆與轉寄），但仍有 `trash_message` 與 `create_filter`，請在工具設定停用。
 
 準備好後，直接貼上下方提示詞，請 OpenCode Desktop 幫你補齊另外 3 組設定：
+
+🎯 **目的**　沿用已經成功的設定，再連上雲端硬碟、Gmail 和日曆，之後能用對話核對更多結果。
 
 ```text
 我已經成功設定好 sheets 的專案等級 MCP 了。
