@@ -4,6 +4,8 @@
 
 **本章導覽** ｜ [用 AI 工具開啟 gas-course](#area-1) ｜ [認識 package.json](#area-2) ｜ [建立專案並安裝](#area-3) ｜ [請 AI 整理設定](#area-4)
 
+**工作資料夾**　`gas-course/unit01`　在步驟 3 建立，clasp 只裝在這裡。
+
 這一章替「Apps Script 入門」建立第一個課程專案 `unit01`，由你自己安裝 clasp，再請人工智慧（AI）工具整理設定。
 
 <a id="area-1"></a>
