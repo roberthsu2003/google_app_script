@@ -12,4 +12,4 @@
 | 章節 | 完成後可以核對的結果 |
 | --- | --- |
 | [安裝與連接：Antigravity 外掛程式](./安裝與連接_Antigravity外掛程式.md) | 裝好官方 Cloudflare 外掛程式，完成登入並測試連線 |
-| [安裝與連接：OpenCode Desktop](./安裝與連接_OpenCodeDesktop.md) | 用提示詞設定專案等級 `opencode.json`，完成開放授權（OAuth）登入並測試 |
+| [安裝與連接：OpenCode Desktop](./安裝與連接_OpenCodeDesktop.md) | 用提示詞設定專案等級 `opencode.jsonc`，完成開放授權（OAuth）登入並測試 |

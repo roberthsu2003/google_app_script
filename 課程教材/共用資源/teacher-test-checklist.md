@@ -63,7 +63,7 @@ node --test 課程教材/綜合專案/設備報修系統/code/web/test/worker.te
 - [ ] 🔍 「設備報修系統」報修網站發布到 Cloudflare、填入 Secrets，用手機報修一筆
 - [ ] 📣 LINE 機器人與設備報修 的手機收發，包含 Webhook 的 Verify、綁定與取消
 - [ ] 「LINE 智慧客服」的 AI 回答，確認查無資料時沒有編造
-- [ ] 🔍 核對「Google Workspace MCP」的 Antigravity App 外掛程式安裝與登入，以及 OpenCode Desktop 2.x 專案等級 `opencode.json` 與 Google Cloud OAuth 連線
+- [ ] 🔍 核對「Google Workspace MCP」的 Antigravity App 外掛程式安裝與登入，以及 OpenCode Desktop 2.x 專案等級 `opencode.jsonc` 與 Google Cloud OAuth 連線
 - [ ] 🔍 「連接 Cloudflare MCP」的授權畫面有 `Read only`，選擇後 `whoami` 與 `docs` 查詢成功
 
 ---
@@ -448,14 +448,14 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 ## 連接 Google Workspace MCP
 
 - [ ] Antigravity App：開啟 `workspace-mcp`，從市集安裝 `Google Sheets`、`Google Drive`、`Gmail`、`Google Calendar` 四個官方外掛程式並登入練習帳號。
-- [ ] OpenCode Desktop 2.x：已實測 `.secret/` 憑證檔、專案等級 `opencode.json`（`{file:...}` 與 `callback_port: 19876`）及「擴充功能 → MCP → 管理 MCP 伺服器」亮綠燈（開課前可視版本再複測）。
+- [ ] OpenCode Desktop 2.x：已實測 `.secret/` 憑證檔、專案等級 `.opencode/opencode.jsonc`（`{file:../.secret/...}`、`scope` 與 `callback_port: 19876`，沒有 `scope` 無法授權）及「擴充功能 → MCP → 管理 MCP 伺服器」亮綠燈（開課前可視版本再複測）。
 - [ ] 比對 B2、檔案識別碼、Gmail 標籤與測試日曆名稱。
 - [ ] 確認未寄信，也未將憑證加入版本控制。
 
 ## 連接 Cloudflare MCP🔍
 
 - [ ] Antigravity App：從市集安裝官方合作夥伴 `Cloudflare` 外掛程式，以練習帳號登入並選 `Read only`，用 `whoami` 與 `docs` 確認連線成功。
-- [ ] OpenCode Desktop 2.x：用提示詞在 `opencode.json` 加入 `https://mcp.cloudflare.com/mcp`，執行 `opencode mcp auth cloudflare` 完成 OAuth 登入並確認亮綠燈，再用 `whoami` 與 `docs` 確認連線成功。
+- [ ] OpenCode Desktop 2.x：用提示詞在 `opencode.jsonc` 加入 `https://mcp.cloudflare.com/mcp`，執行 `opencode mcp auth cloudflare` 完成 OAuth 登入並確認亮綠燈，再用 `whoami` 與 `docs` 確認連線成功。
 
 ---
 

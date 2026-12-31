@@ -28,7 +28,7 @@
 
   <!-- 標註線與說明 -->
   <line x1="405" y1="224" x2="405" y2="252" stroke="#D97706" stroke-width="2" />
-  <text x="405" y="274" font-size="15" font-weight="700" fill="#B45309" text-anchor="middle">必須和 opencode.json</text>
+  <text x="405" y="274" font-size="15" font-weight="700" fill="#B45309" text-anchor="middle">必須和 opencode.jsonc</text>
   <text x="405" y="294" font-size="15" font-weight="700" fill="#B45309" text-anchor="middle">的 callback_port 相同</text>
 
   <line x1="522" y1="224" x2="522" y2="252" stroke="#2563EB" stroke-width="2" />

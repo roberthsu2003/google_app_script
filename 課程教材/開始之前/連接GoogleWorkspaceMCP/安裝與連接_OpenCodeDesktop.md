@@ -2,7 +2,7 @@
 
 # 安裝與連接：OpenCode Desktop
 
-**本章導覽** ｜ [為什麼要先註冊用戶端](#client-registration) ｜ [用提示詞建立 opencode.json](#area-2) ｜ [到 Google Cloud 註冊用戶端](#area-1) ｜ [登入並測試](#login) ｜ [授權後如何讀取資料](#oauth-flow) ｜ [延伸建立另外 3 組 MCP](#area-3)
+**本章導覽** ｜ [為什麼要先註冊用戶端](#client-registration) ｜ [用提示詞建立連線設定](#area-2) ｜ [到 Google Cloud 註冊用戶端](#area-1) ｜ [登入並測試](#login) ｜ [授權後如何讀取資料](#oauth-flow) ｜ [延伸建立另外 3 組 MCP](#area-3)
 
 > 本章為 **OpenCode Desktop 2.x** 專用。使用 Antigravity App 只要完成上一章即可，不需要閱讀本章。
 
@@ -27,28 +27,28 @@
 
 <a id="area-2"></a>
 
-## 用提示詞建立 opencode.json
+## 用提示詞建立連線設定
 
-不用自己手打設定檔，也不用背設定的寫法。只要告訴 AI 五件事，它就會建立設定檔 `opencode.json`：
+不用自己手打設定檔，也不用背設定的寫法。只要告訴 AI 五件事，它就會建立設定檔 `opencode.jsonc`：
 
 1. **你用什麼工具**　OpenCode Desktop 2.x。每個工具的設定寫法不同，要先說清楚。
 2. **要連什麼**　Google 官方的 Google Sheets 模型情境協定（MCP）伺服器（Server）。
 3. **用戶端資料放在哪裡**　`.secret/` 裡的兩個檔案。金鑰（Key）由你自己貼進檔案，不要貼進對話。
-4. **可以做什麼**　要能讀取，也要能修改試算表。
+4. **可以做什麼**　要能讀取，也要能修改試算表。這要寫進權限範圍（Scope），沒寫就無法完成授權。
 5. **請它告訴你重新導向網址**　網址要固定，等一下要填到 Google Cloud。
 
 以後在家裡連線，記得這五件事就能自己寫提示詞。
 
 **什麼是專案等級？**　MCP 設定放在哪裡，決定哪些資料夾可以使用。本章把設定放在練習資料夾，所以只有開啟這個資料夾時才會連上 Google 試算表。
 
-| 設定範圍 | `opencode.json` 放在哪裡 | 哪裡可以使用 |
+| 設定範圍 | 設定檔放在哪裡 | 哪裡可以使用 |
 | --- | --- | --- |
-| **專案等級（Project）**，本章使用 | 練習資料夾 `workspace-mcp/` | 只有這個資料夾 |
+| **專案等級（Project）**，本章使用 | 練習資料夾裡的 `.opencode/` | 只有這個資料夾 |
 | 全域等級（Global） | 使用者設定資料夾 `~/.config/opencode/` | 這台電腦的所有專案 |
 
 練習時選專案等級，處理其他工作的資料夾就不會連到你的試算表。
 
-1. 用 OpenCode Desktop 開啟你的練習資料夾（例如 `workspace-mcp`）。若你之後會繼續做「辦公自動化」並使用 clasp，建議直接把 `.secret/` 與 `opencode.json` 建立在課程共用資料夾 `gas-course`（或日後整組複製過去），就能在同一個工作區同時用 MCP 讀表與改程式。
+1. 用 OpenCode Desktop 開啟你的練習資料夾（例如 `workspace-mcp`）。若你之後會繼續做「辦公自動化」並使用 clasp，建議直接把 `.secret/` 與 `.opencode/` 建立在課程共用資料夾 `gas-course`（或日後整組複製過去），就能在同一個工作區同時用 MCP 讀表與改程式。
 2. 在新對話貼上下方提示詞：
 
 🎯 **目的**　請 AI 寫好 Google 試算表的連線設定，並告訴你重新導向網址。下一段會用這個網址註冊用戶端。
@@ -61,7 +61,12 @@
 名稱叫 google-sheets，
 只在這個專案使用，登入一次就好，不要每小時重登。
 
-我要用對話讀取和修改試算表。
+我要用對話讀取和修改試算表，
+請把這四個權限範圍（scope）寫進設定檔：
+- spreadsheets（可以修改，不要用 readonly）
+- drive.readonly
+- drive.file
+- offline_access
 
 我的用戶端資料會放在這兩個檔案，
 請先建立空白檔，我自己貼上，也不要上傳到 Git：
@@ -75,10 +80,11 @@
 **自己核對**　對照下方「完成後的設定應該長什麼樣子」。
 
 - [ ] 名稱是 `google-sheets`，`url` 是 `https://sheetsmcp.googleapis.com/mcp/v1`。
-- [ ] `client_id` 和 `client_secret` 指向 `.secret/` 裡的檔案，沒有直接寫出金鑰。
+- [ ] `client_id` 和 `client_secret` 指向 `../.secret/` 裡的檔案，沒有直接寫出金鑰。
+- [ ] 有 `scope`，裡面的 `spreadsheets` 後面沒有接 `.readonly`，最後有 `offline_access`。
 - [ ] 有 `callback_port` 和 `redirect_uri`，兩個的數字相同。`redirect_uri` 就是要填到 Google Cloud 的網址。
 
-欄位順序不同沒有關係。上面三項有不一樣的，就把下方的參考內容貼給 AI，請它照著修正。
+欄位順序不同沒有關係。上面四項有不一樣的，就把下方的參考內容貼給 AI，請它照著修正。
 
 > **為什麼這樣寫提示詞（Prompt）**　只說你要連什麼、檔案放在哪裡，設定檔的寫法交給 AI。網址要請它固定，因為 OpenCode 沒有指定連接埠（Port）時，每次登入可能使用不同的號碼，就會和 Google Cloud 登記的網址對不上。
 
@@ -89,9 +95,9 @@
 - `.secret/google-mcp-client-id`
 - `.secret/google-mcp-client-secret`
 - `.gitignore`（裡面有 `.secret/`）
-- `opencode.json`
+- `.opencode/opencode.jsonc`
 
-`opencode.json` 的參考內容如下：
+`.opencode/opencode.jsonc` 的參考內容如下：
 
 ```json
 {
@@ -102,8 +108,9 @@
         "type": "remote",
         "url": "https://sheetsmcp.googleapis.com/mcp/v1",
         "oauth": {
-          "client_id": "{file:.secret/google-mcp-client-id}",
-          "client_secret": "{file:.secret/google-mcp-client-secret}",
+          "client_id": "{file:../.secret/google-mcp-client-id}",
+          "client_secret": "{file:../.secret/google-mcp-client-secret}",
+          "scope": "https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets offline_access",
           "callback_port": 19876,
           "redirect_uri": "http://127.0.0.1:19876/callback"
         }
@@ -113,7 +120,16 @@
 }
 ```
 
-> 這裡不用寫權限範圍（Scope）。登入時，Google 的授權畫面會列出要求的權限，由你確認後再按「同意」。
+`scope` 是你決定要給 AI 的權限，多個項目用空格隔開。
+
+| `scope` 項目 | AI 可以做什麼 |
+| --- | --- |
+| `spreadsheets` | **讀取和修改**試算表 |
+| `drive.readonly` | 讀取雲端硬碟的檔案，用來尋找試算表 |
+| `drive.file` | 存取由這個工具建立或開啟的檔案 |
+| `offline_access` | 維持登入狀態，不用每小時重登 |
+
+> **路徑為什麼是 `../.secret/`？**　`../` 的意思是「回到上一層」。設定檔在 `.opencode/` 裡面，要先回到上一層，才找得到 `.secret/`。如果 AI 把設定檔直接放在專案最外層，路徑就是 `.secret/`，不用加 `../`。
 
 <a id="area-1"></a>
 
@@ -164,11 +180,11 @@
 
 > **出現 `command not found`**　代表終端機找不到 `opencode` 指令。可以改在第 4 步的畫面開啟 `google-sheets` 開關，同樣會打開瀏覽器登入。
 
-> 不同版本的介面或欄位若有調整，以 [OpenCode 官方設定說明](https://opencode.ai/docs/mcp-servers/) 為準。若登入遇到 `redirect_uri_mismatch`，代表 Google Cloud 填的網址和 `opencode.json` 的不同，請改成 AI 告訴你的網址。
+> 不同版本的介面或欄位若有調整，以 [OpenCode 官方設定說明](https://opencode.ai/docs/mcp-servers/) 為準。若登入遇到 `redirect_uri_mismatch`，代表 Google Cloud 填的網址和設定檔裡的不同，請改成 AI 告訴你的網址。
 
 **換你試試**　建一份空白練習試算表，請 OpenCode Desktop 幫你在 `A1` 寫入「連線測試成功」，再到瀏覽器確認文字有沒有出現。寫入成功，才代表真的有修改權限；只看綠燈還不夠。
 
-> **能讀取，卻不能修改**　先登出再重新登入，並在授權畫面確認有修改試算表的權限：
+> **無法授權，或能讀取卻不能修改**　先確認設定檔有 `scope`，而且用的是 `spreadsheets`。修改後先登出，再重新登入：
 
 ```sh
 opencode mcp logout google-sheets
@@ -187,7 +203,7 @@ opencode mcp auth google-sheets
 
 | 位置 | 存放內容 | 你要怎麼做 |
 | --- | --- | --- |
-| `workspace-mcp/opencode.json` | 服務網址、權限範圍與檔案路徑 | 確認它引用下列檔案，避免直接填入金鑰 |
+| `workspace-mcp/.opencode/opencode.jsonc` | 服務網址、權限範圍與檔案路徑 | 確認它引用下列檔案，避免直接填入金鑰 |
 | `workspace-mcp/.secret/` | 你在 Google Cloud 建立的用戶端識別碼（Client ID）與用戶端金鑰（Client Secret） | 自己填寫，整個資料夾排除在 Git 之外 |
 | OpenCode 的本機憑證庫 | 瀏覽器授權後取得的權杖 | 用 `/mcps` 管理連線，無須自行複製權杖 |
 
@@ -214,7 +230,7 @@ opencode mcp auth google-sheets
 | Gmail | `Gmail MCP API` + `Gmail API` | `https://gmailmcp.googleapis.com/mcp/v1self` |
 | Google Calendar | `Calendar MCP API` + `Google Calendar API` | `https://calendarmcp.googleapis.com/mcp/v1` |
 
-3. **每一組都要獨立設一個 MCP 伺服器**：因為 Google 官方把四項產品做成四個不同的遠端網址，所以 `opencode.json` 裡會有 `google-sheets`、`google-drive`、`gmail`、`google-calendar` 共 4 個伺服器，這三個新服務只要讀取，所以會用 `scope` 限制權限，並加上 `offline_access` 維持登入狀態。
+3. **每一組都要獨立設一個 MCP 伺服器**：因為 Google 官方把四項產品做成四個不同的遠端網址，所以設定檔裡會有 `google-sheets`、`google-drive`、`gmail`、`google-calendar` 共 4 個伺服器，各自用 `scope` 設定需要的權限。三個新服務先只給讀取權限。
 4. **逐一登入（一次登入一個）**：四個服務共用同一個連接埠，等一個登入完成，再執行下一個。Gmail 使用 `v1self`（不含寄信、回覆與轉寄），但仍有 `trash_message` 與 `create_filter`，請在工具設定停用。
 
 準備好後，直接貼上下方提示詞，請 OpenCode Desktop 幫你補齊另外 3 組設定：
@@ -230,7 +246,8 @@ Google Sheets 的 MCP 已經連上了，原本的設定不要動。
 - Gmail，名稱叫 gmail（用網址結尾是 v1self 的版本）
 - Google Calendar，名稱叫 google-calendar
 
-一樣登入一次就好，不要每小時重登。
+每一個都要寫 scope，並加上 offline_access，
+登入一次就好，不要每小時重登。
 ```
 
 > **為什麼這樣寫提示詞**　先說「原本的設定不要動」，AI 就不會改掉已經連上的 Google Sheets。三個新服務先只給讀取權限，比較安全。
@@ -252,8 +269,8 @@ opencode mcp auth google-calendar
     "type": "remote",
     "url": "https://drivemcp.googleapis.com/mcp/v1",
     "oauth": {
-      "client_id": "{file:.secret/google-mcp-client-id}",
-      "client_secret": "{file:.secret/google-mcp-client-secret}",
+      "client_id": "{file:../.secret/google-mcp-client-id}",
+      "client_secret": "{file:../.secret/google-mcp-client-secret}",
       "scope": "https://www.googleapis.com/auth/drive.readonly offline_access",
       "callback_port": 19876,
       "redirect_uri": "http://127.0.0.1:19876/callback"
@@ -263,8 +280,8 @@ opencode mcp auth google-calendar
     "type": "remote",
     "url": "https://gmailmcp.googleapis.com/mcp/v1self",
     "oauth": {
-      "client_id": "{file:.secret/google-mcp-client-id}",
-      "client_secret": "{file:.secret/google-mcp-client-secret}",
+      "client_id": "{file:../.secret/google-mcp-client-id}",
+      "client_secret": "{file:../.secret/google-mcp-client-secret}",
       "scope": "https://www.googleapis.com/auth/gmail.readonly offline_access",
       "callback_port": 19876,
       "redirect_uri": "http://127.0.0.1:19876/callback"
@@ -274,8 +291,8 @@ opencode mcp auth google-calendar
     "type": "remote",
     "url": "https://calendarmcp.googleapis.com/mcp/v1",
     "oauth": {
-      "client_id": "{file:.secret/google-mcp-client-id}",
-      "client_secret": "{file:.secret/google-mcp-client-secret}",
+      "client_id": "{file:../.secret/google-mcp-client-id}",
+      "client_secret": "{file:../.secret/google-mcp-client-secret}",
       "scope": "https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events.readonly offline_access",
       "callback_port": 19876,
       "redirect_uri": "http://127.0.0.1:19876/callback"

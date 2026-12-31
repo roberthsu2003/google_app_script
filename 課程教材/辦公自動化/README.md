@@ -13,7 +13,7 @@
 3. **自己上傳執行**：你檢查後執行 `npx clasp push`，再到 Apps Script 執行或按選單測試。
 4. **用 MCP 驗收**：請 AI 直接查試算表、Gmail 草稿、日曆或雲端硬碟，確認結果沒有漏掉。
 
-> Antigravity App 的外掛程式全域可用；OpenCode Desktop 只要把 `opencode.json` 放在 `gas-course`，就能在同一個工作區直接讀表又改程式，不用來回切換資料夾。
+> Antigravity App 的外掛程式全域可用；OpenCode Desktop 只要把 `.opencode/` 與 `.secret/` 放在 `gas-course`，就能在同一個工作區直接讀表又改程式，不用來回切換資料夾。
 
 - [自動整理業績報表（Google 試算表自動化）](./Google試算表自動化/README.md)
 - [自動寄信、排行程與產生 PDF（Gmail、日曆與雲端硬碟）](./Gmail日曆與雲端硬碟/README.md)

@@ -2,7 +2,7 @@
 
 # 安裝與連接：OpenCode Desktop
 
-**本章導覽** ｜ [用提示詞建立 opencode.json](#area-1) ｜ [在 OpenCode Desktop 登入並測試](#area-2)
+**本章導覽** ｜ [用提示詞建立連線設定](#area-1) ｜ [在 OpenCode Desktop 登入並測試](#area-2)
 
 > 本章為 **OpenCode Desktop 2.x** 專用。使用 Antigravity App 只要完成上一章即可，不需要閱讀本章。
 
@@ -12,9 +12,9 @@ Cloudflare 的模型情境協定（MCP）比 Google Workspace 更簡單：官方
 
 <a id="area-1"></a>
 
-## 用提示詞建立 opencode.json
+## 用提示詞建立連線設定
 
-不用自己手打設定檔，也不用背設定的寫法。只要告訴 AI 三件事，它就會把設定寫進 `opencode.json`：
+不用自己手打設定檔，也不用背設定的寫法。只要告訴 AI 三件事，它就會把設定寫進專案的 `.opencode/opencode.jsonc`：
 
 1. **你用什麼工具**　OpenCode Desktop 2.x。每個工具的設定寫法不同，要先說清楚。
 2. **要連什麼**　Cloudflare 官方的 MCP，只在這個專案使用。
@@ -50,7 +50,7 @@ Cloudflare 的模型情境協定（MCP）比 Google Workspace 更簡單：官方
 
 ### 完成後的設定應該長什麼樣子
 
-若 `opencode.json` 原本沒有其他設定，參考內容如下（原本已有 `google-sheets` 等設定時會保留在 `"servers"` 內）：
+若 `opencode.jsonc` 原本沒有其他設定，參考內容如下（原本已有 `google-sheets` 等設定時會保留在 `"servers"` 內）：
 
 ```json
 {
