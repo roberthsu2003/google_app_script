@@ -2,7 +2,7 @@
 
 # 安裝與連接：OpenCode Desktop
 
-**本章導覽** ｜ [為什麼要先註冊用戶端](#client-registration) ｜ [授權後如何讀取資料](#oauth-flow) ｜ [建立 Google Cloud 與 OAuth 用戶端](#area-1) ｜ [用提示詞建立 opencode.json 並登入](#area-2) ｜ [延伸建立另外 3 組 MCP](#area-3)
+**本章導覽** ｜ [為什麼要先註冊用戶端](#client-registration) ｜ [到 Google Cloud 註冊用戶端](#area-1) ｜ [用提示詞建立 opencode.json 並登入](#area-2) ｜ [授權後如何讀取資料](#oauth-flow) ｜ [延伸建立另外 3 組 MCP](#area-3)
 
 > 本章為 **OpenCode Desktop 2.x** 專用。使用 Antigravity App 只要完成上一章即可，不需要閱讀本章。
 
@@ -17,35 +17,11 @@
 - **Antigravity App**　這是 Google 自己的工具，官方外掛程式（Plugin）已經註冊好用戶端。安裝後登入並按「同意」，就會取得授權憑證。
 - **OpenCode Desktop**　連接 Google 時無法自動註冊用戶端，所以要先到 Google Cloud 自己註冊。完成後，同樣登入並按「同意」，就會取得授權憑證。
 
-所以本章只比上一章多一件事：**先到 Google Cloud 註冊用戶端，取得用戶端識別碼（Client ID）與用戶端金鑰（Client Secret）**。
-
-<a id="oauth-flow"></a>
-
-## 授權後如何讀取資料
-
-你在瀏覽器完成一次開放授權（OAuth）後，下次請 OpenCode Desktop 讀取試算表的 A1，為什麼通常不用再輸入 Google 密碼？
-
-![OpenCode Desktop 管理登入憑證，透過模型情境協定（MCP）附上存取權杖查詢 Google Sheets，Google 核對權限後回傳 A1 的內容](./images/07-opencode-oauth.svg)
-
-**哪些資料存在電腦裡？**　依本章設定，專案（Project）裡的檔案和登入後的憑證分開存放。
-
-| 位置 | 存放內容 | 你要怎麼做 |
-| --- | --- | --- |
-| `workspace-mcp/opencode.json` | 服務網址、權限範圍與檔案路徑 | 確認它引用下列檔案，避免直接填入金鑰 |
-| `workspace-mcp/.secret/` | 你在 Google Cloud 建立的用戶端識別碼（Client ID）與用戶端金鑰（Client Secret） | 自己填寫，整個資料夾排除在 Git 之外 |
-| OpenCode 的本機憑證庫 | 瀏覽器授權後取得的權杖 | 用 `/mcps` 管理連線，無須自行複製權杖 |
-
-[OpenCode 官方說明](https://opencode.ai/docs/mcp-servers/)指出登入憑證存放在專案設定之外。以本機 macOS 環境為例，`~/.local/share/opencode/opencode.db` 有憑證資料表（`credential`），實際位置可能因版本與安裝方式而異。請勿分享整份資料庫（Database），也不要靠刪除專案來撤銷授權。
-
-**查詢時送出什麼？**　工具用一次性授權碼（Authorization Code）換取存取權杖（Access Token）。當你透過模型情境協定（MCP）查詢 A1，工具會隨請求附上存取權杖。Google 檢查授權範圍與帳號對這份檔案的權限，通過後才傳回儲存格內容。圖中的「連線測試成功」是 A1 的文字。
-
-如果 Google 同時核發更新權杖（Refresh Token），工具就能在存取權杖到期後換取新的權杖。這也是為什麼關閉對話後，連線仍可能有效。
-
-> **憑證外洩時**　別人取得有效權杖，可能在已授權的範圍內存取資料。請勿貼到對話、截圖或上傳 GitHub。若懷疑外洩，先到 [Google 帳戶的第三方連線](https://myaccount.google.com/connections) 選擇對應的應用程式並撤銷存取權，再回工具重新登入。 如果外洩的是用戶端金鑰，也要到 Google Cloud 更換金鑰並更新本機設定。
+所以本章只比上一章多一件事：**先到 Google Cloud 註冊用戶端，取得用戶端識別碼（Client ID）與用戶端金鑰（Client Secret）**。下一段就來註冊。
 
 <a id="area-1"></a>
 
-## 建立 Google Cloud 與 OAuth 用戶端
+## 到 Google Cloud 註冊用戶端
 
 1. 在 Google Cloud 專案（Project）啟用要使用的服務。以 Google Sheets 為例，需啟用 `Sheets MCP API` 與 `Google Drive API`（畫面顯示「API 已啟用」即可），或透過 [Google 官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers) 的個人模式一併啟用。
 
@@ -56,7 +32,7 @@
    ![建立開放授權用戶端時選擇網路應用程式類型並填入名稱](./images/02-create-oauth-client.svg)
 
 3. 在「已授權的重新導向 URI」填入：`http://127.0.0.1:19876/callback`。
-   - OpenCode Desktop 2.x 官方支援遠端 MCP 的使用者開放授權（User OAuth）自動授權，搭配這個回呼網址（Redirect URI）與下方 `opencode.json` 的 `oauth` 區塊就是 OpenCode 官方標準寫法，不需要另外寫登入程式或使用第三方代理。
+   - OpenCode Desktop 2.x 官方支援遠端模型情境協定（MCP）的使用者開放授權（User OAuth）自動授權，搭配這個回呼網址（Redirect URI）與下方 `opencode.json` 的 `oauth` 區塊就是 OpenCode 官方標準寫法，不需要另外寫登入程式或使用第三方代理。
 
    ![在已授權的重新導向 URI 欄位填入 http://127.0.0.1:19876/callback](./images/03-redirect-uri.svg)
 
@@ -151,6 +127,30 @@ OpenCode 支援遠端 MCP 的 User OAuth 自動授權，
 > 不同版本的介面或欄位若有調整，以 [OpenCode 官方設定說明](https://opencode.ai/docs/mcp-servers/) 為準。若登入遇到 `redirect_uri_mismatch`，請檢查 Google Cloud 的重新導向 URI 是否為 `http://127.0.0.1:19876/callback`。
 
 **換你試試**　建一份空白練習試算表，請 OpenCode Desktop 幫你在 `A1` 寫入「連線測試成功」，再到瀏覽器確認文字有沒有出現。
+
+<a id="oauth-flow"></a>
+
+## 授權後如何讀取資料
+
+你已經登入成功，也在 `A1` 寫入了文字。下次請 OpenCode Desktop 讀取試算表的 A1，為什麼通常不用再輸入 Google 密碼？
+
+![OpenCode Desktop 管理登入憑證，透過模型情境協定（MCP）附上存取權杖查詢 Google Sheets，Google 核對權限後回傳 A1 的內容](./images/07-opencode-oauth.svg)
+
+**哪些資料存在電腦裡？**　依本章設定，專案（Project）裡的檔案和登入後的憑證分開存放。
+
+| 位置 | 存放內容 | 你要怎麼做 |
+| --- | --- | --- |
+| `workspace-mcp/opencode.json` | 服務網址、權限範圍與檔案路徑 | 確認它引用下列檔案，避免直接填入金鑰 |
+| `workspace-mcp/.secret/` | 你在 Google Cloud 建立的用戶端識別碼（Client ID）與用戶端金鑰（Client Secret） | 自己填寫，整個資料夾排除在 Git 之外 |
+| OpenCode 的本機憑證庫 | 瀏覽器授權後取得的權杖 | 用 `/mcps` 管理連線，無須自行複製權杖 |
+
+[OpenCode 官方說明](https://opencode.ai/docs/mcp-servers/)指出登入憑證存放在專案設定之外。以本機 macOS 環境為例，`~/.local/share/opencode/opencode.db` 有憑證資料表（`credential`），實際位置可能因版本與安裝方式而異。請勿分享整份資料庫（Database），也不要靠刪除專案來撤銷授權。
+
+**查詢時送出什麼？**　工具用一次性授權碼（Authorization Code）換取存取權杖（Access Token）。當你透過 MCP 查詢 A1，工具會隨請求附上存取權杖。Google 檢查授權範圍與帳號對這份檔案的權限，通過後才傳回儲存格內容。圖中的「連線測試成功」是 A1 的文字。
+
+如果 Google 同時核發更新權杖（Refresh Token），工具就能在存取權杖到期後換取新的權杖。這也是為什麼關閉對話後，連線仍可能有效。
+
+> **憑證外洩時**　別人取得有效權杖，可能在已授權的範圍內存取資料。請勿貼到對話、截圖或上傳 GitHub。若懷疑外洩，先到 [Google 帳戶的第三方連線](https://myaccount.google.com/connections) 選擇對應的應用程式並撤銷存取權，再回工具重新登入。 如果外洩的是用戶端金鑰，也要到 Google Cloud 更換金鑰並更新本機設定。
 
 <a id="area-3"></a>
 
