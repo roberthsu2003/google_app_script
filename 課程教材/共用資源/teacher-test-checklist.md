@@ -37,7 +37,7 @@ node --test 課程教材/綜合專案/設備報修系統/code/web/test/worker.te
 | 單元 | Apps Script 專案 | 本機資料夾（`gas-course`） |
 |------|-----------------|------------------------|
 | Apps Script 入門 | 新試算表，複製貼上 | 設定完成後下載成 `unit01` |
-| Google Workspace MCP | 練習帳號與四項查詢 | `workspace-mcp` |
+| Google Workspace MCP | 練習帳號與四項查詢 | `gas-course` 最外層 |
 | 試算表自動化、Gmail、日曆與雲端硬碟、觸發器與表單、Gemini 回饋分析 | 各自一份新試算表 | `unit02`、`unit03`、`unit04`、`unit06` |
 | HtmlService 內部工具 | 「用品領用」，練習另用一份 | `unit05A`、`unit05A-practice` |
 | 建立型錄網站 | 新試算表「商品型錄」 | `catalog/gas`、`catalog/web` |
@@ -45,7 +45,7 @@ node --test 課程教材/綜合專案/設備報修系統/code/web/test/worker.te
 | Web App 與 API 基礎 | 新試算表「活動API」 | `event-system` |
 | 設備報修系統 | 新試算表「設備報修」 | `repair/gas`、`repair/web` |
 
-「試算表自動化」起依 clasp 教學的[每個單元的操作](./clasp/每個單元的操作.md)建立專案：用提示詞建立資料夾並安裝 clasp → `npx clasp pull` → 用章節的提示詞請 AI 寫程式 → `npx clasp push`。只想快速測試參考程式時，改放入該章 zip 的完成檔。
+「試算表自動化」起依 clasp 教學的[每個單元的操作](./clasp/每個單元的操作.md)建立專案：自己建立 Node.js 專案並安裝 clasp → 修改 `AGENTS.md` 的工作資料夾 → 用提示詞連到線上專案 → `npx clasp pull` → 用章節的提示詞請 AI 寫程式 → `npx clasp push`。只想快速測試參考程式時，改放入該章 zip 的完成檔。
 
 > 每次開課前，至少用課堂的 AI 工具照「試算表自動化」、「Web App 與 API 基礎」、「LINE 訂便當」、「設備報修系統」的提示詞各做一次，確認產生的程式能得到章節寫的結果。
 
@@ -76,10 +76,12 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 |---|------|---------|
 | ☐ | 🆕 用未登入 GitHub 的瀏覽器下載 `unit02-01.zip` 和 `unit10-03.zip`，在 Windows 和 Mac 各解壓縮一次 | 按連結直接下載；解壓縮後得到同名資料夾；`unit10-03` 裡有 `src`、`public`、`migrations`、`test` |
 | ☐ | 🆕🔍 依 clasp 教學〈認識 Node.js 專案〉做三個範例和弄壞練習 | 報價為 2070 元，`qr.png` 用手機掃得開。在 Windows 核對中文顯示，以及刪除 `node_modules` 後的錯誤訊息 |
-| ☐ | 依 clasp 教學〈準備電腦與資料夾〉準備 `gas-course` | 「文件」裡有空的 `gas-course` |
-| ☐ | 🆕🔍 依 clasp 教學〈用人工智慧（AI）工具安裝 clasp〉，用課堂的每一種 AI 工具開啟 `gas-course`，依提示詞在 `unit01` 建立 `package.json` 並安裝 | 內容和教材相同；`npm ls --depth=0` 只有 `@google/clasp@3.4.1`；最外層沒有 `package.json`；執行指令前會詢問。Windows 另外確認內建終端機能執行 `npx` |
+| ☐ | 依 clasp 教學〈準備電腦與資料夾〉準備 `gas-course` | 「文件」裡有 `gas-course` |
+| ☐ | 🆕🔍 依 clasp 教學〈建立第一個專案並安裝 clasp〉，用課堂的每一種 AI 工具開啟 `gas-course`，在 `unit01` 執行 `npm init -y` 並安裝，再依提示詞整理 `package.json` | 內容和教材相同；`npm ls --depth=0` 只有 `@google/clasp@3.4.1`；最外層沒有 `package.json`；執行指令前會詢問。Windows 另外確認內建終端機能執行 `npx` |
 | ☐ | 🔍 在課堂使用的 AI 工具設定「終端機指令需要確認」 | 記下各工具實際的設定名稱，上課時說明 |
-| ☐ | 🔍 依 clasp 教學〈建立 AGENTS.md，告訴人工智慧（AI）要遵守的規則〉建立 `AGENTS.md`，開新對話問人工智慧（AI）要遵守哪些規則 | 回答包含 `AGENTS.md` 的規則（不能自行 push 等） |
+| ☐ | 🔍 依 clasp 教學〈建立 AGENTS.md，告訴人工智慧（AI）要遵守的規則〉建立 `AGENTS.md`，開新對話問人工智慧（AI）要遵守哪些規則 | 回答包含目前的工作資料夾，以及 `AGENTS.md` 的規則（不能自行 push 等） |
+| ☐ | 🆕🔍 把 `AGENTS.md` 的工作資料夾從 `unit01` 改成 `unit02`，開新對話請 AI 新增檔案 | 檔案放在 `unit02`，沒有改到其他資料夾 |
+| ☐ | 🆕 Windows 命令提示字元執行〈認識 Node.js 專案〉的四個步驟 | `node-practice-2` 有 `package.json`，最外層沒有 |
 | ☐ | 在 `gas-course` 最外層執行 `npx clasp --version` | 詢問是否安裝另一個套件，輸入 `n` 取消；和教材的說明一致 |
 | ☐ | 🆕🔍 依 clasp 教學〈建立用戶端並登入〉，用沒有專案的 Gmail 帳號建立專案、啟用兩個服務、填寫應用程式資訊、建立 Desktop app 用戶端，再於 `unit01` 執行 `npx clasp login --creds ../clasp-creds.json` | `npx clasp show-authorized-user` 顯示測試信箱，沒有 `google-provided`；能 pull 與 push。記下畫面文字與教材不同之處 |
 | ☐ | 🔍 超過 7 天後執行 `npx clasp pull`，再重新登入 | 記下過期時的錯誤訊息；執行 `npx clasp login --creds ../clasp-creds.json` 後恢復正常；其他專案也能使用 |
@@ -316,10 +318,10 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
 | ☐ | 🆕 開啟 `unit07-01.zip` 的 `index.html` | 6 張卡片；「電腦周邊」2 張；只顯示有庫存 5 張 |
-| ☐ | 🆕🔍 〈用 Wrangler 部署網頁〉用提示詞安裝 Wrangler，不使用 zip | `npm ls --depth=0` 只列出 `wrangler@4.176.0`；`package.json` 每一項都有 `"//"` 開頭的註解，說明為什麼這樣設定 |
+| ☐ | 🆕🔍 〈用 Wrangler 部署網頁〉自己輸入指令安裝 Wrangler，再用提示詞整理，不使用 zip | `npm ls --depth=0` 只列出 `wrangler@4.176.0`；`package.json` 每一項都有 `"//"` 開頭的註解，說明為什麼這樣設定 |
 | ☐ | 🆕🔍 〈用 Wrangler 部署網頁〉不用 AI，寫出 `hello` 並部署，再刪除 | `main` 改錯時顯示 `was not found`；`hello-worker` 和 `catalog-web` 是兩個網址；刪除後型錄仍正常 |
 | ☐ | 🆕🔍 〈用 Wrangler 部署網頁〉只部署靜態網頁 | 手機能開啟，`/wrangler.jsonc` 看不到設定檔 |
-| ☐ | 🆕🔍 `gas-course` 最外層沒有 `package.json` 時，〈用 clasp 建立商品 API〉用提示詞在 `catalog/gas` 安裝 clasp | `npm ls --depth=0` 只列出 `@google/clasp@3.4.1`；最外層仍沒有 `package.json` |
+| ☐ | 🆕🔍 `gas-course` 最外層沒有 `package.json` 時，〈用 clasp 建立商品 API〉在 `catalog/gas` 自己安裝 clasp，再用提示詞整理 | `npm ls --depth=0` 只列出 `@google/clasp@3.4.1`；最外層仍沒有 `package.json` |
 | ☐ | 🆕🔍 建立 `.clasp.json`，執行 `npx clasp pull`，請 AI 寫程式後 `npx clasp push` | 下載的程式是 `.gs`；檔案上傳到新專案 |
 | ☐ | 🆕 `setup07` 執行兩次 | 第一次建立 6 筆；第二次停止，不覆蓋 |
 | ☐ | 🆕 無痕視窗開 `/exec?action=list` | 6 筆商品，沒有「成本」 |
@@ -447,7 +449,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 
 ## 連接 Google Workspace MCP
 
-- [ ] Antigravity App：開啟 `workspace-mcp`，從市集安裝 `Google Sheets`、`Google Drive`、`Gmail`、`Google Calendar` 四個官方外掛程式並登入練習帳號。
+- [ ] Antigravity App：開啟 `gas-course`，從市集安裝 `Google Sheets`、`Google Drive`、`Gmail`、`Google Calendar` 四個官方外掛程式並登入練習帳號。
 - [ ] OpenCode Desktop 2.x：已實測 `.secret/` 憑證檔、專案等級 `.opencode/opencode.jsonc`（`{file:../.secret/...}`、`scope` 與 `callback_port: 19876`，沒有 `scope` 無法授權）及「擴充功能 → MCP → 管理 MCP 伺服器」亮綠燈（開課前可視版本再複測）。
 - [ ] 比對 B2、檔案識別碼、Gmail 標籤與測試日曆名稱。
 - [ ] 確認未寄信，也未將憑證加入版本控制。

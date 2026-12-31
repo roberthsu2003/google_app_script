@@ -2,7 +2,9 @@
 
 # 用 Wrangler 部署 LINE 入口
 
-**本章導覽** ｜ [為什麼要多一個 Worker](#area-1) ｜ [請 AI 安裝 Wrangler](#area-2) ｜ [建立設定檔](#area-config) ｜ [動手做｜自己寫最小的入口](#area-mini) ｜ [在電腦測試 Worker](#area-3) ｜ [部署 Apps Script](#area-4) ｜ [部署 Worker 並設定機密](#area-5) ｜ [接上 LINE](#area-6) ｜ [動手做｜弄錯機密，再修好](#area-break) ｜ [用手機訂便當](#area-7) ｜ [動手做｜提醒還沒訂的人](#area-8)
+**本章導覽** ｜ [為什麼要多一個 Worker](#area-1) ｜ [建立專案並安裝 Wrangler](#area-2) ｜ [建立設定檔](#area-config) ｜ [動手做｜自己寫最小的入口](#area-mini) ｜ [在電腦測試 Worker](#area-3) ｜ [部署 Apps Script](#area-4) ｜ [部署 Worker 並設定機密](#area-5) ｜ [接上 LINE](#area-6) ｜ [動手做｜弄錯機密，再修好](#area-break) ｜ [用手機訂便當](#area-7) ｜ [動手做｜提醒還沒訂的人](#area-8)
+
+**工作資料夾**　`lunch/worker`　本章會建立它，再把它寫進 `gas-course/AGENTS.md`。
 
 **本章檔案** ｜ [下載本章檔案（ZIP）](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit08-04.zip)　`src` 和 `test` 的完成檔，只用來對照。這兩個檔案由你請 AI 寫。
 
@@ -24,26 +26,47 @@ LINE 送出訊息時，會附上用 Channel secret 計算的簽章。Apps Script
 
 <a id="area-2"></a>
 
-## 請 AI 安裝 Wrangler
+## 動手做｜建立專案並安裝 Wrangler
 
 Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫好、可以安裝來用的工具。這裡用它把 LINE 入口部署到 Cloudflare。
 
-安裝前要先有 `package.json`，它是這個專案的工具清單。AI 會幫你寫，你負責核對每一項設定，並知道為什麼要這樣設定。沒有取名字的指令才用 `npx` 執行。
+安裝前要先有 `package.json`，它是這個專案的工具清單。由你自己建立並安裝工具，再請 AI 補上指令的名字和註解。沒有取名字的指令才用 `npx` 執行。
 
-1. 用 AI 工具開啟 `gas-course`，貼上下方提示詞並送出。
-2. AI 詢問是否執行指令時，核對是 `node -v`、`npm install` 或 `npx wrangler --version`，再按同意。
+1. **自己建立 Node.js 專案**　開啟終端機（Terminal）並切到 `gas-course`，一次輸入一行：
 
-🎯 **目的**　準備 LINE 入口的資料夾，並安裝部署工具 Wrangler。這一步還不會放到網路上。
+   ```sh
+   cd lunch
+   mkdir worker
+   cd worker
+   npm init -y
+   npm install -D -E wrangler@4.176.0
+   npm ls --depth=0
+   ```
 
-**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具準備資料夾並安裝 Wrangler。像跟同事說話一樣，先講想做什麼，再講需要的東西和不要做的事。
+   每個新專案都是同樣的順序：建立資料夾、進入資料夾、建立工具清單、安裝 Wrangler、核對。
+
+   ✅ 游標前面是 `worker`，清單只有 `wrangler@4.176.0`。`npm warn` 開頭的訊息可以略過。`mkdir` 說資料夾已經存在時，先看裡面有什麼，不要繼續。
+
+   **告訴 AI 現在的工作資料夾**　打開 `gas-course/AGENTS.md`，改成下面這一行。存檔後開新對話，AI 才會讀到新的內容。
+
+   ```md
+   目前的工作資料夾：lunch/worker
+   ```
+2. 用 AI 工具開啟 `gas-course`，貼上下方提示詞並送出。
+
+🎯 **目的**　替剛才建立的專案加上指令的名字、註解和不可上傳的清單。這一步還不會放到網路上。
+
+**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具整理剛才建立的專案。像跟同事說話一樣，先講想做什麼，再講需要的東西和不要做的事。
 
 ```text
 我要做 LINE 機器人的入口，放在 Cloudflare 上。
-請幫我準備 lunch/worker 資料夾，並安裝 Wrangler。
+我已經在 lunch/worker 建立 Node.js 專案，
+也裝好 Wrangler 4.176.0 版，請不要重新安裝。
+請幫我整理這個專案。
 
-- 專案名稱叫 lunch-bot
-- Wrangler 用 4.176.0 版，只裝在 lunch/worker 裡，
-  不要多裝其他東西
+- 專案名稱改成 lunch-bot
+- 整理 package.json，用不到的項目請移除，
+  並設定成不會公開到網路上
 - 之後我會用 npm run deploy 部署，
   用 npm test 測試程式
 - 程式會分成好幾個檔案，要能互相讀取（用 import）
@@ -54,14 +77,12 @@ Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫�
 
 這些情況請先停下來告訴我：
 - 找不到 lunch/gas 資料夾
-- lunch/worker 裡已經有檔案，不要蓋掉
-- Node.js 比 22 版還舊
+- lunch/worker 裡已經有程式檔，不要蓋掉
 
-這次只要裝好工具，不要登入 Cloudflare 或部署。
+這次只要整理專案，不要登入 Cloudflare 或部署。
 程式和 Wrangler 的設定檔，後面再請你寫。
 
-完成後請檢查一次有沒有裝好，
-再把 package.json 和 .gitignore 的內容
+完成後請把 package.json 和 .gitignore 的內容
 完整列出來給我核對。
 ```
 
@@ -117,10 +138,9 @@ node_modules/
 
 > **為什麼這樣寫 Prompt**　動手前先要求檢查 `lunch/gas` 存在，確認 `lunch/gas`（clasp）和 `lunch/worker`（Wrangler）放在同一個專案底下、各管各的工具不混淆。
 
-再檢查套件。開啟終端機（Terminal）並切到 `gas-course`，執行：
+再檢查套件。回到終端機，在 `lunch/worker` 執行：
 
 ```sh
-cd lunch/worker
 npm ls --depth=0
 npx wrangler --version
 ```

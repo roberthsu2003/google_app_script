@@ -39,16 +39,16 @@
 
 以後在家裡連線，記得這五件事就能自己寫提示詞。
 
-**什麼是專案等級？**　MCP 設定放在哪裡，決定哪些資料夾可以使用。本章把設定放在練習資料夾，所以只有開啟這個資料夾時才會連上 Google 試算表。
+**什麼是專案等級？**　MCP 設定放在哪裡，決定哪些資料夾可以使用。本章把設定放在課程的入口 `gas-course`，所以只有開啟這個資料夾時才會連上 Google 試算表。
 
 | 設定範圍 | 設定檔放在哪裡 | 哪裡可以使用 |
 | --- | --- | --- |
-| **專案等級（Project）**，本章使用 | 練習資料夾裡的 `.opencode/` | 只有這個資料夾 |
+| **專案等級（Project）**，本章使用 | `gas-course` 裡的 `.opencode/` | 只有這個資料夾，包含裡面的次專案 |
 | 全域等級（Global） | 使用者設定資料夾 `~/.config/opencode/` | 這台電腦的所有專案 |
 
 練習時選專案等級，處理其他工作的資料夾就不會連到你的試算表。
 
-1. 用 OpenCode Desktop 開啟你的練習資料夾（例如 `workspace-mcp`）。若你之後會繼續做「辦公自動化」並使用 clasp，建議直接把 `.secret/` 與 `.opencode/` 建立在課程共用資料夾 `gas-course`（或日後整組複製過去），就能在同一個工作區同時用 MCP 讀表與改程式。
+1. 在「文件」建立資料夾 `gas-course`，已經有了就沿用，再用 OpenCode Desktop 開啟它。它是整個課程的**入口**，之後每個單元都在裡面建立自己的次專案。每次都開啟 `gas-course`，就能一邊用 MCP 讀試算表，一邊修改各單元的程式。
 2. 在新對話貼上下方提示詞：
 
 🎯 **目的**　請 AI 寫好 Google 試算表的連線設定，並告訴你重新導向網址。下一段會用這個網址註冊用戶端。
@@ -90,9 +90,9 @@
 
 ### 完成後的設定應該長什麼樣子
 
-練習資料夾裡應該出現這些檔案：
+`gas-course` 裡應該出現這些檔案：
 
-![練習資料夾 workspace-mcp 裡有 .opencode/opencode.jsonc、.secret 的 google-mcp-client-id 與 google-mcp-client-secret，以及 .gitignore，其中兩個用戶端檔案由你自己貼上內容](./images/09-project-files.svg)
+![課程資料夾 gas-course 裡有 .opencode/opencode.jsonc、.secret 的 google-mcp-client-id 與 google-mcp-client-secret，以及 .gitignore，其中兩個用戶端檔案由你自己貼上內容](./images/09-project-files.svg)
 
 `.opencode/opencode.jsonc` 的參考內容如下：
 
@@ -160,7 +160,7 @@
 
 ## 登入並測試
 
-1. 在專案資料夾打開終端機（Terminal），執行登入指令：
+1. 在 `gas-course` 打開終端機（Terminal），執行登入指令：
 
    ```sh
    opencode mcp auth google-sheets
@@ -200,8 +200,8 @@ opencode mcp auth google-sheets
 
 | 位置 | 存放內容 | 你要怎麼做 |
 | --- | --- | --- |
-| `workspace-mcp/.opencode/opencode.jsonc` | 服務網址、權限範圍與檔案路徑 | 確認它引用下列檔案，避免直接填入金鑰 |
-| `workspace-mcp/.secret/` | 你在 Google Cloud 建立的用戶端識別碼（Client ID）與用戶端金鑰（Client Secret） | 自己填寫，整個資料夾排除在 Git 之外 |
+| `gas-course/.opencode/opencode.jsonc` | 服務網址、權限範圍與檔案路徑 | 確認它引用下列檔案，避免直接填入金鑰 |
+| `gas-course/.secret/` | 你在 Google Cloud 建立的用戶端識別碼（Client ID）與用戶端金鑰（Client Secret） | 自己填寫，整個資料夾排除在 Git 之外 |
 | OpenCode 的本機憑證庫 | 瀏覽器授權後取得的權杖 | 用 `/mcps` 管理連線，無須自行複製權杖 |
 
 [OpenCode 官方說明](https://opencode.ai/docs/mcp-servers/)指出登入憑證存放在專案設定之外。以本機 macOS 環境為例，`~/.local/share/opencode/opencode.db` 有憑證資料表（`credential`），實際位置可能因版本與安裝方式而異。請勿分享整份資料庫（Database），也不要靠刪除專案來撤銷授權。

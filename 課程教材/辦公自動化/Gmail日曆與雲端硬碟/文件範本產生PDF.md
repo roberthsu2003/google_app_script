@@ -4,6 +4,8 @@
 
 **本章導覽** ｜ [步驟](#area-1) ｜ [指令碼屬性](#area-2) ｜ [核對 PDF 與原始資料](#area-3)
 
+**工作資料夾**　`unit03`　開始前，先確認 `gas-course/AGENTS.md` 寫的是這個資料夾。
+
 **本章檔案** ｜ [下載本章檔案（ZIP）](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit03-07.zip)　2 個 `.gs` 完成檔，只用來對照。程式由你請 AI 寫。
 
 **目標：** 為每個人產生一份個人化的「繳費通知單」PDF，並附加在信中寄出。

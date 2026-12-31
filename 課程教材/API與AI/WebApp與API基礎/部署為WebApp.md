@@ -4,6 +4,8 @@
 
 **本章導覽** ｜ [先懂原理](#area-0) ｜ [第一次部署](#area-1) ｜ [測試 GET](#area-2) ｜ [網址也可以回傳網頁](#area-6) ｜ [測試 POST](#area-3) ｜ [修改程式後要更新版本](#area-4) ｜ [確認部署版本可被查詢](#area-5) ｜ [先猜，再弄壞](#area-7)
 
+**工作資料夾**　`event-system`　開始前，先確認 `gas-course/AGENTS.md` 寫的是這個資料夾。
+
 **本章檔案** ｜ [下載本章檔案（ZIP）](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit05-05.zip)　測試網頁 `api-tester.html` 的完成檔，只用來對照。
 
 到目前為止，只有你能在編輯器裡執行程式。這一章把活動查詢服務放到網路上，取得一個網址，讓網頁和 LINE 都能使用。

@@ -18,27 +18,27 @@
 
 完成「Apps Script 入門」後，依序做這六章，只要做一次。每個步驟都有「檢查」，看到相同的結果再往下做。
 
-> **為什麼〈建立用戶端並登入〉要「建立用戶端」？** 網路上的舊教學常只寫 `npx clasp login`，那是使用 clasp 內建、大家共用的識別證，但官方公告這個舊方式會在 2027 年 3 月 1 日停用。本課程直接改教你建立自己的專屬識別證再登入——第一次用照著〈認識 Node.js 專案〉至〈第一次下載與上傳〉做即可；以前用過 `npx clasp login` 的人，也請重做〈建立用戶端並登入〉。
+> **為什麼〈建立用戶端並登入〉要「建立用戶端」？** 網路上的舊教學常只寫 `npx clasp login`，那是使用 clasp 內建、大家共用的識別證，但官方公告這個舊方式會在 2027 年 3 月 1 日停用。本課程直接改教你建立自己的專屬識別證再登入——第一次用照著〈準備電腦與資料夾〉至〈第一次下載與上傳〉做即可；以前用過 `npx clasp login` 的人，也請重做〈建立用戶端並登入〉。
 
 | 章節 | 完成後 |
 | --- | --- |
-| [認識 Node.js 專案](./clasp/認識Nodejs專案.md) | 說得出 `npm install`、`npx` 和 `npm run` 的差別 |
-| [準備電腦與資料夾](./clasp/準備電腦與資料夾.md) | 「文件」裡有 `gas-course` |
-| [用 AI 工具安裝 clasp](./clasp/安裝clasp.md) | `gas-course/unit01` 裡裝好 clasp，看得到版本號 |
-| [建立 AGENTS.md](./clasp/建立AGENTS_md.md) | AI 說得出要遵守的規則，而且不會自己上傳 |
+| [準備電腦與資料夾](./clasp/準備電腦與資料夾.md) | 「文件」裡有課程的入口 `gas-course` |
+| [認識 Node.js 專案](./clasp/認識Nodejs專案.md) | 能自己建立 Node.js 專案，並說得出 `npm install`、`npx` 和 `npm run` 的差別 |
+| [建立第一個專案並安裝 clasp](./clasp/安裝clasp.md) | `gas-course/unit01` 裡裝好 clasp，看得到版本號 |
+| [建立 AGENTS.md](./clasp/建立AGENTS_md.md) | AI 說得出目前的工作資料夾和規則，而且不會自己上傳 |
 | [建立用戶端並登入](./clasp/建立用戶端並登入.md) | 終端機（Terminal）顯示你的課程信箱 |
 | [第一次下載與上傳](./clasp/第一次下載與上傳.md) | 線上的專案多了 `sayHello.gs`，而且說得出 `pull` 和 `push` 各會蓋掉什麼 |
 
 ### 為什麼每個專案各裝一次 clasp
 
-`gas-course` 只是放課程專案的資料夾，最外層不安裝任何工具。每個專案資料夾有自己的工具清單 `package.json`：
+`gas-course` 是課程的入口，AI 工具每次都開啟它，共用的規則 `AGENTS.md` 和專案等級的模型情境協定（MCP）設定也放在這裡。最外層不安裝任何工具，每個單元再建立自己的次專案，各有一份 `package.json`：
 
 | 資料夾 | 安裝的工具 |
 | --- | --- |
 | `unit01`、`unit02`、`catalog/gas` 等 Apps Script 專案 | clasp |
 | `catalog/web`、`lunch/worker`、`repair/web` 等 Cloudflare 專案 | Wrangler |
 
-這樣在哪個資料夾，就用哪個工具，不會弄錯。登入只要做一次，所有專案都能使用。
+這樣在哪個資料夾，就用哪個工具，不會弄錯。每個新專案都由你自己建立並安裝，重複幾次就會記住。登入只要做一次，所有專案都能使用。
 
 ## 需要時再看
 

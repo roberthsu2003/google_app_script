@@ -4,6 +4,8 @@
 
 **本章導覽** ｜ [Worker 負責什麼](#area-1) ｜ [加入 Worker 與網頁](#area-2) ｜ [設定商品網址](#area-3) ｜ [看懂資料怎麼走](#area-4) ｜ [動手做｜改價格，看網頁更新](#area-5) ｜ [動手做｜弄壞設定，再修好](#area-break) ｜ [部署到 Cloudflare](#area-6)
 
+**工作資料夾**　`catalog/web`　開始前，先確認 `gas-course/AGENTS.md` 寫的是這個資料夾。
+
 **本章檔案** ｜ [下載本章檔案（ZIP）](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07-04.zip)　`src/index.js` 和 `public/index.html` 的完成檔，只用來對照。這兩個檔案由你請 AI 寫。
 
 網頁和商品 API 都做好了，這一章把兩邊接起來，先在電腦測試，最後部署到 Cloudflare。中間由 **Worker** 負責傳遞，它是在 Cloudflare 上執行的程式。

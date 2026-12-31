@@ -4,6 +4,8 @@
 
 **本章導覽** ｜ [分清楚三份文件](#area-1) ｜ [安裝課程的 Skill](#area-2) ｜ [把規則加進 AGENTS.md](#area-rule) ｜ [動手做｜確認 AI 真的讀到規則](#area-3) ｜ [使用其他 Skill 前先檢查](#area-4)
 
+**工作資料夾**　`catalog/web`　開始前，先確認 `gas-course/AGENTS.md` 寫的是這個資料夾。
+
 **本章檔案** ｜ [下載本章檔案（ZIP）](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07A-03.zip)　內有 `catalog-web-design` 和 `design_md` 兩個 Skill。
 
 每次請人工智慧（AI）改網頁，都要重複說明「不要動 Worker」「不要部署」。這一章把固定的規則寫成 Skill，讓 AI 每次開始前自己讀取。

@@ -2,9 +2,9 @@
 
 # 認識 Node.js 專案
 
-**本章導覽** ｜ [Node.js 是什麼](#area-1) ｜ [安裝 Node.js](#area-2) ｜ [範例一：報價計算](#area-3) ｜ [範例二：幫指令取名字](#area-4) ｜ [範例三：安裝 QR code 工具](#area-5) ｜ [三個指令怎麼分](#area-6) ｜ [先猜，再弄壞](#area-7)
+**本章導覽** ｜ [Node.js 是什麼](#area-1) ｜ [入口與次專案](#area-entrance) ｜ [安裝 Node.js](#area-2) ｜ [範例一：報價計算](#area-3) ｜ [範例二：幫指令取名字](#area-4) ｜ [範例三：安裝 QR code 工具](#area-5) ｜ [每個新專案的四個步驟](#area-steps) ｜ [三種指令怎麼分](#area-6) ｜ [先猜，再弄壞](#area-7)
 
-後面的課程有時用 `npm install`，有時用 `npx`，有時又用 `npm run`。這一章用三個小範例親手試一次，之後看到指令就知道它在做什麼。
+後面的課程有時用 `npm install`，有時用 `npx`，有時又用 `npm run`。這一章用三個小範例親手試一次，並學會建立自己的 Node.js 專案。之後每個新單元都會再建立一次，做熟了就不容易忘記。
 
 這一章的程式都很短，由你自己輸入，不用請人工智慧（AI）工具寫。
 
@@ -22,6 +22,21 @@ JavaScript 程式原本只能在瀏覽器裡執行。**Node.js** 讓電腦不用
 ![package.json 的 devDependencies 對應 npm install，scripts 對應 npm run，npx 直接使用裝好的工具](../diagrams/node-commands.svg)
 
 先看過這張圖就好，做完三個範例再回來看，會更清楚。
+
+<a id="area-entrance"></a>
+
+## 入口與次專案
+
+上一章建立的 `gas-course` 是課程的**入口**，像一間辦公室。每個單元在裡面建立一個自己的資料夾，像一張辦公桌，桌上放著自己的工具清單。這些資料夾就是**次專案**。
+
+![AI 工具開啟 gas-course，讀取 AGENTS.md 得知目前的工作資料夾是 unit02，每個次專案各有自己的 package.json](../diagrams/course-entrance.svg)
+
+| 位置 | 放什麼 | 你要記得 |
+| --- | --- | --- |
+| `gas-course` 最外層 | 整個課程共用的東西，例如給 AI 看的規則 `AGENTS.md`、專案等級的模型情境協定（MCP）設定 | AI 工具**每次都開啟這裡**，不在這裡安裝工具 |
+| 次專案，例如 `unit02` | 這個單元的 `package.json`、工具和程式 | 終端機的指令**在這裡執行** |
+
+為什麼不全部放在一起？每個單元用的工具不同，分開後，改壞一個也不會影響其他單元。AI 工具固定開啟 `gas-course`，才能一直使用同一份規則和 MCP 連線。
 
 <a id="area-2"></a>
 
@@ -70,8 +85,15 @@ JavaScript 程式原本只能在瀏覽器裡執行。**Node.js** 讓電腦不用
 
 客戶要買 3 個無線滑鼠，每個 690 元。寫一支小程式算出總價。
 
-1. 在「文件」建立資料夾 `node-practice`。這是練習用的，做完可以刪除。
-2. 用 AI 工具或程式碼編輯器開啟這個資料夾，新增檔案 `quote.js`，輸入下列內容並存檔。
+1. 開啟終端機，輸入 `cd` 和一個空白，把 `gas-course` 資料夾拖進視窗，再按 Enter。Windows 要輸入 `cd /d` 和一個空白。
+2. 建立次專案的資料夾，再進入它。`mkdir` 是建立資料夾，`cd` 是切換位置。
+
+   ```bash
+   mkdir node-practice
+   cd node-practice
+   ```
+
+3. 用文字編輯器或 AI 工具的檔案清單，在 `node-practice` 新增檔案 `quote.js`，輸入下列內容並存檔。
 
    ```js
    const price = 690;
@@ -79,7 +101,6 @@ JavaScript 程式原本只能在瀏覽器裡執行。**Node.js** 讓電腦不用
    console.log('無線滑鼠 ' + quantity + ' 個，共 ' + price * quantity + ' 元');
    ```
 
-3. 在終端機輸入 `cd` 和一個空白，把 `node-practice` 資料夾拖進視窗，再按 Enter。Windows 要輸入 `cd /d` 和一個空白。
 4. 執行程式。
 
    ```bash
@@ -98,7 +119,15 @@ JavaScript 程式原本只能在瀏覽器裡執行。**Node.js** 讓電腦不用
 
 **先懂原理**　指令越長越難記，也容易打錯。把它寫進 `package.json` 的 `scripts`，取一個簡短的名字，以後說名字就好。像手機通訊錄，你按「媽媽」，手機撥的還是那串號碼。
 
-1. 在 `node-practice` 新增檔案 `package.json`，輸入下列內容並存檔。
+1. 在 `node-practice` 執行下列指令，建立工具清單。`-y` 表示全部使用預設值，不用逐項回答。
+
+   ```bash
+   npm init -y
+   ```
+
+   ✅ 資料夾多了 `package.json`。有了它，這個資料夾就是一個 Node.js 專案。
+
+2. 打開 `package.json`。自動產生的內容有很多用不到，整份換成下列內容並存檔。
 
    ```json
    {
@@ -115,7 +144,7 @@ JavaScript 程式原本只能在瀏覽器裡執行。**Node.js** 讓電腦不用
 
    `"//"` 開頭的是註解，說明下一行為什麼這樣設定，npm 不會執行。這種檔案不能寫一般的註解，所以寫成欄位。
 
-2. 用名字執行。
+3. 用名字執行。
 
    ```bash
    npm run quote
@@ -140,32 +169,26 @@ JavaScript 程式原本只能在瀏覽器裡執行。**Node.js** 讓電腦不用
 
 活動海報要放報名網址的 QR code。自己寫很難，但有人已經做好 `qrcode` 這個工具。別人寫好、裝了就能用的程式，叫做**套件（Package）**。
 
-**步驟 1：寫進清單，再安裝**
+**步驟 1：安裝，並寫進清單**
 
-1. 把 `package.json` 改成下列內容，多了 `devDependencies`，記得 `scripts` 的 `}` 後面有逗號。
+```bash
+npm install -D -E qrcode@1.5.4
+```
 
-   ```json
-   {
-     "//name": "專案的名稱，才知道這份清單屬於哪個專案",
-     "name": "node-practice",
-     "//private": "設成 true，避免不小心公開到網路上",
-     "private": true,
-     "//scripts": "替指令取簡短的名字，用 npm run 加名字執行",
-     "scripts": {
-       "quote": "node quote.js"
-     },
-     "//devDependencies": "qrcode 負責做出 QR code；版本固定，結果才會一樣",
-     "devDependencies": {
-       "qrcode": "1.5.4"
-     }
-   }
-   ```
+| 文字 | 意思 |
+| --- | --- |
+| `npm install` | 安裝工具 |
+| `-D` | 寫進 `package.json` 的 `devDependencies`，也就是工具清單 |
+| `-E` | 固定版本，結果才會一樣。大小寫要相同 |
+| `qrcode@1.5.4` | 工具的名稱和版本 |
 
-2. 照清單安裝。
+✅ **檢查**　打開 `package.json`，最後多了這一段，不用自己輸入：
 
-   ```bash
-   npm install
-   ```
+```json
+"devDependencies": {
+  "qrcode": "1.5.4"
+}
+```
 
 ✅ **檢查**　資料夾多了兩樣東西：
 
@@ -214,13 +237,53 @@ npx qrcode -o qr.png https://www.google.com
 
 > **為什麼 `scripts` 裡沒有寫 `npx`？** `npm run` 會自己到 `node_modules` 找工具，所以可以省略。
 
+<a id="area-steps"></a>
+
+## 每個新專案的四個步驟
+
+剛才做的事，整理起來只有四步。後面每個新單元都從這四步開始，只有**資料夾名稱**和**要安裝的工具**不同。
+
+| 步驟 | 指令 | 用途 |
+| --- | --- | --- |
+| 1. 建立資料夾並進入 | `mkdir 資料夾`，再 `cd 資料夾` | 準備這個單元的位置 |
+| 2. 建立工具清單 | `npm init -y` | 產生 `package.json` |
+| 3. 安裝工具 | `npm install -D -E 工具@版本` | 裝好，並寫進清單 |
+| 4. 核對 | `npm ls --depth=0` | 列出這個專案裝了什麼 |
+
+**動手做｜不看答案，再建立一次**
+
+1. 執行 `cd ..` 回到 `gas-course`。
+2. 只看上面的表，建立第二個次專案 `node-practice-2`，並安裝 `qrcode` 的 `1.5.4` 版。
+3. 執行第 4 步核對。
+
+✅ **檢查**　`npm ls` 顯示 `qrcode@1.5.4`。`node-practice` 和 `node-practice-2` 各有一份 `package.json`，`gas-course` 最外層沒有。
+
+<details>
+<summary>查看完整指令</summary>
+
+```bash
+cd ..
+mkdir node-practice-2
+cd node-practice-2
+npm init -y
+npm install -D -E qrcode@1.5.4
+npm ls --depth=0
+```
+
+</details>
+
+> **`gas-course` 最外層多了 `package.json`？** 你在第 1 步少做了 `cd`。刪除最外層的 `package.json`、`package-lock.json` 和 `node_modules`，再從 `cd` 重做。
+
+做完後執行 `cd ..`，再執行 `cd node-practice`，回到第一個專案繼續。
+
 <a id="area-6"></a>
 
-## 三個指令怎麼分
+## 三種指令怎麼分
 
 | 指令 | 白話意思 | 什麼時候用 |
 | --- | --- | --- |
-| `npm install` | 照清單把工具裝好 | 新專案第一次使用，或清單改過 |
+| `npm install -D -E 工具@版本` | 裝一個新工具，並寫進清單 | 建立新專案時 |
+| `npm install` | 照清單把工具全部裝好 | 清單已經有了，但工具還沒裝，例如換電腦 |
 | `npx 工具名稱` | 直接使用某個工具 | `scripts` 沒有取名字的指令 |
 | `npm run 名字` | 執行取好名字的指令 | `scripts` 有這個名字 |
 
@@ -284,9 +347,11 @@ npx qrcode -o qr.png https://www.google.com
 - [ ] 我說得出 `npm install`、`npx`、`npm run` 各做什麼。
 - [ ] 看到 `npm run deploy`，我知道去哪裡查它真正執行的指令。
 - [ ] `node_modules` 不見了，我知道怎麼裝回來。
+- [ ] 不看講義，我能建立一個新的 Node.js 專案並安裝工具。
+- [ ] 我知道 AI 工具要開啟 `gas-course`，指令要在次專案裡執行。
 
-練習完可以刪除整個 `node-practice`，後面的章節不會用到。
+練習完可以刪除 `node-practice` 和 `node-practice-2`，後面的章節不會用到。
 
 ---
 
-[下一章 ➔](./準備電腦與資料夾.md)
+[⬅️ 上一章](./準備電腦與資料夾.md) ｜ [下一章 ➔](./安裝clasp.md)

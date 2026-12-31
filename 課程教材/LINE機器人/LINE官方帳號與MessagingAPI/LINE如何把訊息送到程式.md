@@ -2,6 +2,8 @@
 
 # LINE 如何把訊息送到程式
 
+**工作資料夾**　`lunch/gas`　開始前，先確認 `gas-course/AGENTS.md` 寫的是這個資料夾。
+
 總務每天早上在群組問「今天誰要訂便當？」，再把訊息一則一則抄成表格。如果同事能在 LINE 傳「訂 A 2」，程式自動記到試算表，就不用再抄了。這一章先看懂訊息怎麼從 LINE 送到你的程式，再送回手機。
 
 ![同事傳訊息後，LINE 送出 Webhook，Worker 驗證來源，Apps Script 寫入訂單，再透過 Reply API 回覆](../../共用資源/diagrams/lunch-flow.svg)

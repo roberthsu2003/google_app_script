@@ -40,7 +40,7 @@
 | --- | --- |
 | 課前準備與 Apps Script 入門 | 在 AI 工具產生資料或程式。資料貼到空白工作表，程式只貼程式碼本身，儲存後選取指定函式執行。 |
 | Google Workspace MCP | 用 AI 工具和練習帳號。先核對查詢範圍，確認只查詢指定測試資料，不修改也不寄送。 |
-| 辦公自動化與 API 與 AI | 用 AI 工具開啟 `gas-course`。依[同步指南](./clasp/每個單元的操作.md)準備子資料夾，沿用專案時先保留未同步修改，再自行執行 `npx clasp pull`。 |
+| 辦公自動化與 API 與 AI | 用 AI 工具開啟 `gas-course`，並確認 `AGENTS.md` 的工作資料夾。依[同步指南](./clasp/每個單元的操作.md)準備子資料夾，沿用專案時先保留未同步修改，再自行執行 `npx clasp pull`。 |
 | 建立型錄網站 | Apps Script 放在 `catalog/gas` 用 clasp 上傳，網站放在 `catalog/web` 用 Wrangler 測試。 |
 | LINE 機器人 | Apps Script 使用 `lunch/gas`，LINE 入口在 `lunch/worker` 用 Wrangler 部署。兩者分開操作。 |
 | 設備報修系統 | Apps Script 放在 `repair/gas` 用 clasp 上傳，網站和 LINE 入口放在 `repair/web` 用 Wrangler 部署。兩者分開操作。 |

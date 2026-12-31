@@ -2,7 +2,9 @@
 
 # 用 Wrangler 部署網頁
 
-**本章導覽** ｜ [clasp 和 Wrangler 各做什麼](#area-1) ｜ [請 AI 安裝 Wrangler](#area-2) ｜ [動手做｜自己寫一個最小的 Worker](#area-mini) ｜ [建立網站的設定檔](#area-config) ｜ [動手做｜把規則加進 AGENTS.md](#area-3) ｜ [在自己的電腦開啟](#area-4) ｜ [部署到 Cloudflare](#area-5) ｜ [動手做｜改標題，再部署一次](#area-6) ｜ [動手做｜部署 hello，看懂名稱](#area-hello) ｜ [動手做｜刪除 Worker，再建立一次](#area-7)
+**本章導覽** ｜ [clasp 和 Wrangler 各做什麼](#area-1) ｜ [建立專案並安裝 Wrangler](#area-2) ｜ [動手做｜自己寫一個最小的 Worker](#area-mini) ｜ [建立網站的設定檔](#area-config) ｜ [動手做｜把規則加進 AGENTS.md](#area-3) ｜ [在自己的電腦開啟](#area-4) ｜ [部署到 Cloudflare](#area-5) ｜ [動手做｜改標題，再部署一次](#area-6) ｜ [動手做｜部署 hello，看懂名稱](#area-hello) ｜ [動手做｜刪除 Worker，再建立一次](#area-7)
+
+**工作資料夾**　`catalog/web`　本章會建立它，再把它寫進 `gas-course/AGENTS.md`。
 
 網頁現在只有你的電腦打得開。這一章把它放到 Cloudflare，讓客戶用手機也能看。
 
@@ -40,28 +42,50 @@ Worker 是一種 **無伺服器（Serverless）** 程式：有人開啟網址時
 
 <a id="area-2"></a>
 
-## 請 AI 安裝 Wrangler
+## 動手做｜建立專案並安裝 Wrangler
 
 Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫好、可以安裝來用的工具。它負責兩件事：在自己的電腦測試網站，以及把網站部署到 Cloudflare。
 
-安裝前要先有 `package.json`，它是這個專案的工具清單，和安裝 clasp 時用的檔案相同。AI 會幫你寫，你負責核對每一項設定，並知道為什麼要這樣設定。沒有取名字的指令才用 `npx` 執行。
+安裝前要先有 `package.json`，它是這個專案的工具清單，和安裝 clasp 時用的檔案相同。由你自己建立並安裝工具，再請 AI 補上指令的名字和註解。沒有取名字的指令才用 `npx` 執行。
 
-1. 用 AI 工具開啟 `gas-course`，貼上下方提示詞並送出。
-2. AI 詢問是否執行指令時，核對是 `node -v`、`npm install` 或 `npx wrangler --version`，再按同意。
+1. **自己建立 Node.js 專案**　開啟終端機（Terminal）並切到 `gas-course`，一次輸入一行：
 
-🎯 **目的**　把做好的網頁整理到網站資料夾，並安裝部署工具 Wrangler。這一步還不會公開網站。
+   ```sh
+   cd catalog
+   mkdir web
+   cd web
+   npm init -y
+   npm install -D -E wrangler@4.176.0
+   npm ls --depth=0
+   ```
 
-**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具準備資料夾並安裝 Wrangler。像跟同事說話一樣，先講想做什麼，再講需要的東西和不要做的事。
+   每個新專案都是同樣的順序：建立資料夾、進入資料夾、建立工具清單、安裝 Wrangler、核對。
+
+   ✅ 游標前面是 `web`，清單只有 `wrangler@4.176.0`。`npm warn` 開頭的訊息可以略過。`mkdir` 說資料夾已經存在時，先看裡面有什麼，不要繼續。
+
+   **告訴 AI 現在的工作資料夾**　打開 `gas-course/AGENTS.md`，改成下面這一行。存檔後開新對話，AI 才會讀到新的內容。
+
+   ```md
+   目前的工作資料夾：catalog/web
+   ```
+2. 用 AI 工具開啟 `gas-course`，貼上下方提示詞並送出。
+
+🎯 **目的**　把做好的網頁搬進剛才建立的專案，並替常用的指令取名字。這一步還不會公開網站。
+
+**練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具整理剛才建立的專案。像跟同事說話一樣，先講想做什麼，再講需要的東西和不要做的事。
 
 ```text
 我做好了一個網頁 catalog/index.html，
-想用 Wrangler 把它放到 Cloudflare，請幫我準備並安裝。
+想用 Wrangler 把它放到 Cloudflare。
+我已經在 catalog/web 建立 Node.js 專案，
+也裝好 Wrangler 4.176.0 版，請不要重新安裝。
+請幫我整理這個專案。
 
-- 網站放在 catalog/web，專案名稱叫 catalog-web
+- 專案名稱改成 catalog-web
 - 要公開的檔案放在 catalog/web/public，
   請把 index.html 和它用到的圖片、CSS 檔搬進去
-- Wrangler 用 4.176.0 版，只裝在 catalog/web 裡，
-  不要多裝其他東西
+- 整理 package.json，用不到的項目請移除，
+  並設定成不會公開到網路上
 - 之後我會用 npm run dev 在電腦看網站，
   用 npm run deploy 部署
 - 套件和存放密碼的檔案，不可以上傳到 GitHub
@@ -71,14 +95,12 @@ Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫�
 
 這些情況請先停下來告訴我：
 - 找不到 catalog/index.html
-- catalog/web 裡已經有檔案，不要蓋掉
-- Node.js 比 22 版還舊
+- catalog/web/public 裡已經有檔案，不要蓋掉
 
-這次只要裝好工具，不要登入 Cloudflare 或部署。
+這次只要整理專案，不要登入 Cloudflare 或部署。
 Wrangler 的設定檔，下一步再請你寫。
 
-完成後請檢查一次有沒有裝好，
-再把 package.json 和 .gitignore 的內容
+完成後請把 package.json 和 .gitignore 的內容
 完整列出來給我核對。
 ```
 
@@ -130,7 +152,7 @@ node_modules/
 
 **自己核對**　再看 `catalog/web` 裡的檔案：
 
-> **為什麼這樣寫 Prompt**　在動手安裝前先要求 AI「檢查 `catalog/index.html` 在不在、已有 `package.json` 就停下來」，能防止 AI 覆蓋你原本的設定或把專案建錯地方。
+> **為什麼這樣寫 Prompt**　先說「已經裝好，不要重新安裝」，AI 就不會更換版本。再請它檢查 `catalog/index.html` 在不在、`public` 裡有沒有檔案，能防止它蓋掉你的網頁。
 
 | 檔案或資料夾 | 應該看到 |
 | --- | --- |
@@ -138,10 +160,9 @@ node_modules/
 | `package-lock.json` | npm 自動產生的版本記錄，不用修改 |
 | `public/index.html` | 上一章的網頁 |
 
-再檢查套件。開啟終端機並切到 `gas-course`，執行：
+再檢查套件。回到終端機，在 `catalog/web` 執行：
 
 ```sh
-cd catalog/web
 npm ls --depth=0
 npx wrangler --version
 ```

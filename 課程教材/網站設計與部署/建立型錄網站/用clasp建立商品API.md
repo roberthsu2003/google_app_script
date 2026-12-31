@@ -2,7 +2,9 @@
 
 # 用 clasp 建立商品 API
 
-**本章導覽** ｜ [請 AI 安裝 clasp](#area-6) ｜ [建立試算表與專案](#area-1) ｜ [請 AI 寫程式建立商品](#area-2) ｜ [請 AI 寫商品 API](#area-3) ｜ [部署並取得網址](#area-4) ｜ [動手做｜確認成本不會外流](#area-5)
+**本章導覽** ｜ [建立專案並安裝 clasp](#area-6) ｜ [建立試算表與專案](#area-1) ｜ [請 AI 寫程式建立商品](#area-2) ｜ [請 AI 寫商品 API](#area-3) ｜ [部署並取得網址](#area-4) ｜ [動手做｜確認成本不會外流](#area-5)
+
+**工作資料夾**　`catalog/gas`　本章會建立它，再把它寫進 `gas-course/AGENTS.md`。
 
 **本章檔案** ｜ [下載本章檔案（ZIP）](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07-03.zip)　內有 2 個 `.gs` 完成檔，只用來對照。這一章的程式由你請 AI 寫。
 
@@ -14,7 +16,7 @@
 
 <a id="area-6"></a>
 
-## 請 AI 安裝 clasp
+## 動手做｜建立專案並安裝 clasp
 
 clasp 是 Google 提供的套件（Package），負責把電腦裡的 `.gs` 程式上傳到 Apps Script。它和 Wrangler 各管一個資料夾，所以各有一份工具清單 `package.json`：
 
@@ -24,35 +26,57 @@ clasp 是 Google 提供的套件（Package），負責把電腦裡的 `.gs` 程�
 | `catalog/web` | 〈用 Wrangler 部署網頁〉已建立 | `wrangler` |
 | `catalog/gas` | 本章建立 | `@google/clasp` |
 
-這樣分開，在哪個資料夾就用哪個工具，不會弄錯。AI 會幫你寫，你負責核對每一項設定，並知道為什麼要這樣設定。
+這樣分開，在哪個資料夾就用哪個工具，不會弄錯。由你自己建立並安裝工具，再請 AI 整理和加上註解。
 
 > 之前的單元已經在 `gas-course` 最外層裝過 clasp？那一份保留就好，不會互相影響。
 
-🎯 **目的**　準備放 Apps Script 的資料夾並安裝 clasp。它負責上傳試算表的程式，和網站的工具分開。
+**自己建立 Node.js 專案**　開啟終端機（Terminal）並切到 `gas-course`，一次輸入一行：
+
+```sh
+cd catalog
+mkdir gas
+cd gas
+npm init -y
+npm install -D -E @google/clasp@3.4.1
+npm ls --depth=0
+```
+
+每個新專案都是同樣的順序：建立資料夾、進入資料夾、建立工具清單、安裝 clasp、核對。
+
+✅ 游標前面是 `gas`，清單只有 `@google/clasp@3.4.1`。`mkdir` 說資料夾已經存在時，先看裡面有什麼，不要繼續。
+
+**告訴 AI 現在的工作資料夾**　打開 `gas-course/AGENTS.md`，改成下面這一行。存檔後開新對話，AI 才會讀到新的內容。
+
+```md
+目前的工作資料夾：catalog/gas
+```
+
+🎯 **目的**　整理剛才建立的專案，並擋下不可以上傳到 GitHub 的登入檔案。
 
 **練習提示詞**　用人工智慧（AI）工具開啟 `gas-course`，貼上這段提示詞（Prompt）並送出。
 
 ```text
 我的型錄網站放在 catalog/web，已經裝好 Wrangler。
 接下來要用 clasp 把 Apps Script 程式上傳到 Google，
-請幫我在另一個資料夾 catalog/gas 安裝它。
+我已經在 catalog/gas 建立 Node.js 專案，
+也裝好 clasp 3.4.1 版，請不要重新安裝。
+請幫我整理這個專案。
 
-- 專案名稱叫 catalog-gas
-- clasp 用 3.4.1 版，只裝在 catalog/gas 裡，
-  不要多裝其他東西
+- 專案名稱改成 catalog-gas
+- 整理 package.json，只留專案名稱和 clasp，
+  並設定成不會公開到網路上
 - 套件不可以上傳到 GitHub，登入用的檔案也不行：
   .clasprc.json、clasp-creds.json
   和 client_secret 開頭的 .json 檔
 - package.json 的每一項都要用繁體中文註解，
   說明它的用途，以及為什麼要這樣設定。
   註解寫成 "//" 開頭的欄位，檔案才讀得到
-- catalog/gas 裡已經有檔案時，
+- catalog/gas 裡已經有程式檔時，
   先停下來告訴我，不要蓋掉
 
-只要裝好就好，不要改 catalog/web，也不要登入。
+只要整理好就好，不要改 catalog/web，也不要登入。
 
-完成後請檢查一次有沒有裝好，
-再把 package.json 和 .gitignore 的內容
+完成後請把 package.json 和 .gitignore 的內容
 完整列出來給我核對。
 ```
 
@@ -91,12 +115,11 @@ client_secret*.json
 
 > AI 建議執行 `npm audit fix` 時不要同意，它會改掉課程使用的版本。Windows 的 PowerShell 擋下指令時，請 AI 改用 cmd 執行。
 
-**自己核對**　開啟新的終端機（Terminal）並切到 `gas-course`，執行：
+**自己核對**　回到終端機，在 `catalog/gas` 執行：
 
-> **為什麼這樣寫 Prompt**　特別交代「`catalog/web` 已經裝好 Wrangler，這次要在另一個資料夾 `catalog/gas` 裝 clasp」，讓兩個工具各管各的資料夾、不會互相污染。
+> **為什麼這樣寫 Prompt**　特別交代「`catalog/web` 已經裝好 Wrangler，clasp 裝在另一個資料夾 `catalog/gas`」，讓兩個工具各管各的資料夾、不會互相污染。
 
 ```sh
-cd catalog/gas
 npm ls --depth=0
 npx clasp --version
 ```

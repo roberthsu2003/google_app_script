@@ -10,7 +10,7 @@
   <text x="106" y="162" font-size="20" font-weight="700" fill="#1D5FBF" xml:space="preserve">gas-course 最外層與一般單元</text>
   <g transform="translate(70.5 186.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
   <text x="102" y="204" font-size="18" fill="#1B2B3A" xml:space="preserve">AGENTS.md</text>
-  <text x="560" y="204" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">人工智慧（AI）要遵守的規則</text>
+  <text x="560" y="204" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">人工智慧（AI）的規則與工作資料夾</text>
   <g transform="translate(70.5 232.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
   <text x="102" y="250" font-size="18" fill="#1B2B3A" xml:space="preserve">.gitignore</text>
   <text x="560" y="250" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">不要上傳的檔案</text>

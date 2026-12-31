@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
-<title>完成後練習資料夾裡的檔案</title>
-<desc>workspace-mcp 裡有 .opencode/opencode.jsonc、.secret 的兩個用戶端檔案與 .gitignore。設定檔與 .gitignore 由 AI 寫好，用戶端識別碼與金鑰由你自己貼上，設定檔用 ../.secret/ 找到金鑰。</desc>
+<title>完成後課程資料夾裡的檔案</title>
+<desc>gas-course 裡有 .opencode/opencode.jsonc、.secret 的兩個用戶端檔案與 .gitignore。設定檔與 .gitignore 由 AI 寫好，用戶端識別碼與金鑰由你自己貼上，設定檔用 ../.secret/ 找到金鑰。</desc>
 <rect width="100%" height="100%" fill="#FFFFFF"/>
-<text x="34" y="50" font-size="32" font-weight="700" fill="#192E48" text-anchor="start">完成後，練習資料夾裡會有這些檔案</text>
+<text x="34" y="50" font-size="32" font-weight="700" fill="#192E48" text-anchor="start">完成後，課程資料夾裡會有這些檔案</text>
 <text x="35" y="88" font-size="22" font-weight="500" fill="#415875" text-anchor="start">檔案都由 AI 建立，只有兩個用戶端檔案的內容要你自己貼上。</text>
 <rect x="32" y="116" width="1136" height="450" rx="15" fill="#F8FAFD" stroke="#C9D5E3" stroke-width="2"/>
 <path d="M58 144 a4 4 0 0 1 4 -4 h10 l5 6 h15 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-30 a4 4 0 0 1 -4 -4 z" fill="#F2B63C"/>
-<text x="108" y="164" font-size="24" font-weight="700" fill="#192E48" text-anchor="start">workspace-mcp</text>
-<text x="300" y="164" font-size="20" font-weight="500" fill="#415875" text-anchor="start">練習資料夾（專案最外層）</text>
+<text x="108" y="164" font-size="24" font-weight="700" fill="#192E48" text-anchor="start">gas-course</text>
+<text x="260" y="164" font-size="20" font-weight="500" fill="#415875" text-anchor="start">課程入口（最外層）</text>
 <path d="M76 180 V521 M76 222 H104 M76 336 H104 M76 521 H104 M124 242 V280 H152 M124 356 V450 H152 M124 394 H152" fill="none" stroke="#A9B8CB" stroke-width="2.5"/>
 <path d="M108 210 a4 4 0 0 1 4 -4 h10 l5 6 h15 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-30 a4 4 0 0 1 -4 -4 z" fill="#F2B63C"/>
 <text x="158" y="230" font-size="23" font-weight="700" fill="#192E48" text-anchor="start">.opencode</text>
@@ -40,5 +40,5 @@
 <rect x="32" y="590" width="1136" height="104" rx="15" fill="#EEF6FF" stroke="none" stroke-width="2"/>
 <text x="56" y="632" font-size="22" font-weight="700" fill="#1556A4" text-anchor="start">設定檔怎麼找到金鑰？</text>
 <text x="290" y="632" font-size="22" font-weight="700" fill="#192E48" text-anchor="start">../.secret/google-mcp-client-id</text>
-<text x="56" y="670" font-size="21" font-weight="500" fill="#415875" text-anchor="start">../ 是「回到上一層」：先離開 .opencode，回到 workspace-mcp，再進入 .secret。</text>
+<text x="56" y="670" font-size="21" font-weight="500" fill="#415875" text-anchor="start">../ 是「回到上一層」：先離開 .opencode，回到 gas-course，再進入 .secret。</text>
 </svg>

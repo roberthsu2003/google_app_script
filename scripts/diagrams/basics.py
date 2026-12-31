@@ -208,10 +208,26 @@ def course_folders():
             d.icon(ic, x + dep * 32 + 10, yy - 6, 23, C[c][0], 1.9); d.t(x + dep * 32 + 30, yy, s, 18, 600 if ic == 'folder' else 400)
             if m: d.t(x + w, yy, m, 17, fill=MUTE, a='end')
     d.panel(48, 126, 536, 420, 'gas-course 最外層與一般單元', 'web', 'folder')
-    tree(72, 204, 488, [(0, 'doc', 'AGENTS.md', 'none', '人工智慧（AI）要遵守的規則'), (0, 'doc', '.gitignore', 'none', '不要上傳的檔案'), (0, 'key', 'clasp-creds.json', 'mail', 'clasp 的識別證'), (0, 'folder', 'unit02', 'web', '一個專案'), (1, 'doc', 'package.json', 'none', '安裝 clasp'), (1, 'doc', '.clasp.json', 'none', '對應線上專案'), (1, 'code', '00-sample-data.gs', 'gas', '請 AI 寫的程式')])
+    tree(72, 204, 488, [(0, 'doc', 'AGENTS.md', 'none', '人工智慧（AI）的規則與工作資料夾'), (0, 'doc', '.gitignore', 'none', '不要上傳的檔案'), (0, 'key', 'clasp-creds.json', 'mail', 'clasp 的識別證'), (0, 'folder', 'unit02', 'web', '一個專案'), (1, 'doc', 'package.json', 'none', '安裝 clasp'), (1, 'doc', '.clasp.json', 'none', '對應線上專案'), (1, 'code', '00-sample-data.gs', 'gas', '請 AI 寫的程式')])
     d.panel(616, 126, 536, 420, 'gas-course 裡的網站專案', 'cf', 'folder')
     tree(640, 204, 488, [(0, 'folder', 'catalog', 'web', '型錄網站'), (1, 'folder', 'gas', 'gas', 'Apps Script 專案'), (2, 'doc', 'package.json', 'none', '安裝 clasp'), (2, 'doc', '.clasp.json', 'none', '對應線上專案'), (1, 'folder', 'web', 'cf', 'Cloudflare 專案'), (2, 'doc', 'package.json', 'none', '安裝 Wrangler'), (2, 'doc', 'wrangler.jsonc', 'none', '部署的設定')])
     d.note(48, 594, '一個 Apps Script 專案對應一個資料夾，不要混放', 'mail', 'bell')
+    return d
+
+
+@fig
+def course_entrance():
+    d = D('course-entrance', 1200, 640, '課程的入口與次專案', 'AI 工具每次都開啟 gas-course。最外層的 AGENTS.md 寫著目前的工作資料夾是 unit02，所以 AI 只在 unit02 修改檔案。unit01、unit02、event-system 和 catalog/web 各有自己的 package.json 和工具。', 'gas-course 是入口，每個單元有自己的次專案', '人工智慧（AI）工具先讀 AGENTS.md，才知道這一次要在哪裡工作')
+    d.panel(48, 126, 470, 400, 'gas-course 最外層（入口）', 'ai', 'folder')
+    d.code(72, 192, 422, ['## 目前的工作資料夾', '', ('目前的工作資料夾：unit02', '#81C995')], 'AGENTS.md', 18, 38)
+    d.t(72, 412, '最外層只放共用的規則和連線設定', 18, 600)
+    d.t(72, 444, '不在這裡安裝工具', 18, fill=MUTE)
+    d.t(72, 476, '換單元時，修改這一行，再開新對話', 18, fill=MUTE)
+    d.panel(640, 126, 512, 400, '次專案，各有自己的 package.json', 'web', 'folder')
+    for i, (n, m, c) in enumerate([('unit01', '安裝 clasp', 'none'), ('unit02', '安裝 clasp，這次在這裡工作', 'sheet'), ('event-system', '安裝 clasp', 'none'), ('catalog/web', '安裝 Wrangler', 'none')]):
+        d.card(664, 184 + i * 84, 464, 72, n, [m], c, 'folder')
+    d.arrow([(524, 304), (658, 304)], '只改這裡', 'sheet', at=(584, 280))
+    d.note(48, 580, '換到新單元時，用同樣的四個步驟，再建立一個次專案', 'web', 'check')
     return d
 
 

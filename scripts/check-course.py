@@ -155,6 +155,19 @@ for page, name in (('LINE機器人/LINE官方帳號與MessagingAPI/用Wrangler�
     check(settings[0] == settings[1], page, 'wrangler.jsonc 和參考程式不同')
 
 
+# 每一章都要告訴讀者工作資料夾，建立專案的章節也要讓學生自己輸入指令。
+for path, text in docs.items():
+    unit = path.parent
+    if (unit.parent.name in {'辦公自動化', 'API與AI', '網站設計與部署', 'LINE機器人', '綜合專案'}
+            and unit.name not in {'用MCP連接Cloudflare', '認識Wrangler'}
+            and path.name not in {'README.md', 'planning-template.md', 'presentation-guide.md'}):
+        check('\n**工作資料夾**　' in text, path, '缺少「**工作資料夾**」')
+    if re.search(r'已經在 \S+ 建立 Node\.js 專案', text):
+        folder = re.search(r'已經在 (\S+) 建立 Node\.js 專案', text)[1]
+        check('npm init -y' in text and 'npm install -D -E ' in text, path, '建立專案的步驟缺少 npm init 或安裝指令')
+        check(f'目前的工作資料夾：{folder}\n' in text, path, f'沒有把 AGENTS.md 的工作資料夾改成 {folder}')
+
+
 def rules(text):
     return {re.sub(r'\s', '', r) for r in re.findall(r'^ *- (.+(?:\n +[^-\s`#].*)*)', text, re.M)}
 

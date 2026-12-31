@@ -2,6 +2,8 @@
 
 # 從「AI 幫我寫程式」到「程式使用 AI」
 
+**工作資料夾**　`unit06`　開始前，先確認 `gas-course/AGENTS.md` 寫的是這個資料夾。
+
 在「Google Workspace MCP」，你能透過模型情境協定（MCP）請人工智慧（AI）工具查詢試算表。本單元要讓試算表選單直接啟動分析，即使沒有開啟對話也能執行。程式會另外使用 Gemini 的應用程式介面（API）與金鑰（Key）。
 
 ![學習 Gemini 前 是 AI 幫你寫程式；「Gemini 回饋分析」起是程式呼叫 Gemini，再把結果寫回、寄信或回覆 LINE](../../共用資源/diagrams/program-calls-ai.svg)

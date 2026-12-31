@@ -9,7 +9,7 @@
 - 每個單元都要有實作成品，步驟完整，讀者可自行完成並核對（附自我檢核）
 - 教材同時是**上課講義**，學員多為上班族：範例與練習優先使用職場情境（報表、催款、請假、會議、客服…）
 - 每個單元都有「課堂練習（三選一）」：3 題職場情境，學生上課選 1 題做；每題含情境、要做出、AI 提示詞、完成標準；原有 `exercises/` 為課後練習
-- 「課前準備」和「Apps Script 入門」用複製貼上；**「試算表自動化」起一律用 AI 工具 + clasp**，見 `課程教材/共用資源/clasp-sync.md`（入口）與 `clasp/` 各章。課程資料夾 `gas-course` 最外層只放 `AGENTS.md`、`.gitignore` 與 `clasp-creds.json`，**不放 `package.json`**。每個專案資料夾自帶 `package.json`，Apps Script 專案只裝 `@google/clasp` 3.4.1，Cloudflare 專案只裝 Wrangler。`.clasp.json` 固定寫 `scriptId`、`rootDir`（空白）與 `scriptExtensions`（`.gs` 在前），再執行 `npx clasp pull`，本機副檔名就是 `.gs`。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`；「Web App 與 API 基礎」用 `event-system`；「LINE 訂便當」、「LINE 智慧客服」共用獨立專案 `lunch`，Apps Script 放 `lunch/gas`（clasp），LINE 入口放 `lunch/worker`（Wrangler）；「建立型錄網站」是獨立專案 `catalog`，Apps Script 放 `catalog/gas`（clasp），網站放 `catalog/web`（Wrangler）；「設備報修系統」是獨立專案 `repair`，Apps Script 放 `repair/gas`（clasp），網站與 LINE 入口放 `repair/web`（Wrangler）；「Web App 與 API 基礎」課堂練習用 `unit05-practice`；「HtmlService 內部工具」用 `unit05A`，課堂練習用 `unit05A-practice`。建立專案的步驟寫成「建立試算表 → 複製指令碼 ID → 用提示詞建立資料夾並安裝 clasp → `clasp pull` → 請 AI 寫程式 → `clasp push`」，各單元使用相同的提示詞與驗收表，提示詞只說要準備的資料夾、指令碼 ID、clasp 版本和 `.gs` 副檔名，不列出設定檔內容；沿用專案時先 `clasp pull` 再請 AI 修改。clasp 一律用學生自己建立的用戶端登入（在專案資料夾執行 `npx clasp login --creds ../clasp-creds.json`，兩層的資料夾用 `../../`；「建立型錄網站」例外，把識別證放進 `catalog/gas`，由該資料夾的 `.gitignore` 排除，執行 `npx clasp login --creds clasp-creds.json`），不教內建用戶端的 `npx clasp login`，它在 2027 年 3 月 1 日停用。AI 不可自行 `clasp push`；push 不等於部署
+- 「課前準備」和「Apps Script 入門」用複製貼上；**「試算表自動化」起一律用 AI 工具 + clasp**，見 `課程教材/共用資源/clasp-sync.md`（入口）與 `clasp/` 各章。課程資料夾 `gas-course` 是整個課程的**入口**，AI 工具每次都開啟它，專案等級的 MCP 設定（`.opencode/`、`.secret/`）也放在這裡。最外層另外只放 `AGENTS.md`、`.gitignore` 與 `clasp-creds.json`，**不放 `package.json`**。每個單元在裡面建立自己的次專案，讓學生重複練習建立 Node.js 專案。每個專案資料夾自帶 `package.json`，Apps Script 專案只裝 `@google/clasp` 3.4.1，Cloudflare 專案只裝 Wrangler。`.clasp.json` 固定寫 `scriptId`、`rootDir`（空白）與 `scriptExtensions`（`.gs` 在前），再執行 `npx clasp pull`，本機副檔名就是 `.gs`。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`；「Web App 與 API 基礎」用 `event-system`；「LINE 訂便當」、「LINE 智慧客服」共用獨立專案 `lunch`，Apps Script 放 `lunch/gas`（clasp），LINE 入口放 `lunch/worker`（Wrangler）；「建立型錄網站」是獨立專案 `catalog`，Apps Script 放 `catalog/gas`（clasp），網站放 `catalog/web`（Wrangler）；「設備報修系統」是獨立專案 `repair`，Apps Script 放 `repair/gas`（clasp），網站與 LINE 入口放 `repair/web`（Wrangler）；「Web App 與 API 基礎」課堂練習用 `unit05-practice`；「HtmlService 內部工具」用 `unit05A`，課堂練習用 `unit05A-practice`。建立專案的步驟寫成「建立試算表 → 複製指令碼 ID → 學生自己輸入 `mkdir`、`cd`、`npm init -y`、`npm install -D -E 工具@版本`、`npm ls --depth=0` → 修改 `gas-course/AGENTS.md` 的工作資料夾 → 用提示詞整理 `package.json` 並連到線上專案 → `clasp pull` → 請 AI 寫程式 → `clasp push`」，各單元使用相同的指令、提示詞與驗收表，提示詞只說資料夾、指令碼 ID 和 `.gs` 副檔名，不列出設定檔內容；沿用專案時先 `clasp pull` 再請 AI 修改。`gas-course/AGENTS.md` 第一段固定寫「目前的工作資料夾：unit02」，換專案時由學生修改這一行，再開新對話；同一章要改兩個資料夾時兩個都寫。「試算表自動化」起，每一章的「本章導覽」下方都放一行「**工作資料夾**」。clasp 一律用學生自己建立的用戶端登入（在專案資料夾執行 `npx clasp login --creds ../clasp-creds.json`，兩層的資料夾用 `../../`；「建立型錄網站」例外，把識別證放進 `catalog/gas`，由該資料夾的 `.gitignore` 排除，執行 `npx clasp login --creds clasp-creds.json`），不教內建用戶端的 `npx clasp login`，它在 2027 年 3 月 1 日停用。AI 不可自行 `clasp push`；push 不等於部署
 - AI 工具**不指定品牌**：老師上課會使用多種工具（例如 Antigravity、opencode）。教材一律寫「AI 工具」，操作步驟寫成通用做法，工具專屬的設定請學生查該工具的官方文件。「課前準備」和「Apps Script 入門」用對話產生程式；「試算表自動化」起用能直接修改本機檔案的工具；「Google Workspace MCP」與「連接 Cloudflare MCP」使用 Antigravity App（內建外掛程式）或 OpenCode Desktop 2.x（遠端 MCP 與 OAuth 登入）。只有 `共用資源/clasp/安裝clasp.md` 可以舉例工具名稱。「Gemini 回饋分析」起程式呼叫的 Gemini API 是成品功能，不在此限
 - 必須整合 Cloudflare（`catalog/web`、`lunch/worker` 與 `repair/web` 各自安裝 Wrangler，Static Assets 搭配 Worker 轉送 GAS；型錄的 D1 儲存詢價單，報修系統的 D1 儲存每日統計）與 LINE（Messaging API，LINE Notify 已停止服務）
 
@@ -23,7 +23,7 @@
 - 單元資料夾下的 `prompts/`、`code/`、`exercises/` 分別存放提示詞、參考程式碼（`.gs`）與課後練習。
 - `課程教材/共用資源/` 存放共用圖解、提示詞指南、JavaScript 觀念速查、除錯指南、名詞解釋與 `clasp-starter` 範本。
 - 學生不下載整個 repo。需要檔案的章節，在「本章導覽」下方放一行「**本章檔案**」連結，下載 `downloads/<單元>-<章>.zip`，課後練習用「**練習檔案**」。每個 zip 只放該章要用的檔案，清單在 `scripts/build-downloads.py`。修改 `.gs`、`.html`、範本或 Skill 後執行它重新打包，不要直接編輯 zip。「Apps Script 入門」用複製貼上，不提供 zip。
-- `gas-course` 由學生自己建立，不提供 zip。`package.json`、`.gitignore` 與 `AGENTS.md` 也由學生自己建立，說明每一項的用途，並同時提供「請 AI 建立」的提示詞與手動做法。各實作單元 學到新觀念時，在該章用「動手做｜把規則加進 AGENTS.md」補上規則，先說明原因，再給提示詞、手動做法與核對問題；「設備報修系統」整理一次。`clasp-starter/` 的 `package.json` 與 `AGENTS.md` 是對照用的完成版，修改章節中的規則時要同步更新，`check-course.py` 會比對。
+- `gas-course` 由學生自己建立，不提供 zip。`package.json` 由學生用 `npm init -y` 建立，再請 AI 整理。`.gitignore` 與 `AGENTS.md` 說明每一項的用途，並同時提供「請 AI 建立」的提示詞與手動做法。各實作單元 學到新觀念時，在該章用「動手做｜把規則加進 AGENTS.md」補上規則，先說明原因，再給提示詞、手動做法與核對問題；「設備報修系統」整理一次。`clasp-starter/` 的 `package.json` 與 `AGENTS.md` 是對照用的完成版，修改章節中的規則時要同步更新，`check-course.py` 會比對。
 - `skills/` 存放可複製到 `gas-course/.agents/skills/` 的 Skill。`catalog-web-design` 規範型錄網站的修改範圍，`design_md` 協助產生設計規範。
 
 ## 教學文件撰寫與設計規範
@@ -163,8 +163,8 @@ GitHub 的程式碼區塊不會自動換行，過長的行只能左右捲動。�
 - 每段提示詞上方都要有一行 `🎯 **目的**　`，用一到兩句白話告訴學生「為什麼要問」和「送出後會得到什麼、怎麼用」，不要只重述提示詞的內容。有「**練習提示詞**」或「**除錯提示詞**」時，放在那一行的上方；課堂練習放在 `<summary>` 下方。`check-course.py` 會檢查。執行結果、範例資料與課後練習不用加
 - 章節的程式由學生用提示詞請 AI 寫出來，順序是：說明為什麼需要 → 提示詞 → 上傳前看懂重點 → 上傳並驗證。zip 裡的程式是完成檔，只用來對照或補救，不可當成必要步驟。提示詞要寫明後面章節會用到的檔名、函式名稱、欄位與回應格式，不寫參數與實作方法。「試算表自動化」起都照這個方式；「Apps Script 入門」用對話產生程式並複製貼上。「型錄網站設計」的 `DESIGN.md` 與 Skill 是要直接使用的範本，可以從 zip 放入
 - 共用模組的提示詞只放一份，各單元以【專案資料夾】代換：Gemini 在「Gemini 回饋分析」 `prompts/01-gemini-module.md`，LINE 在「LINE 訂便當」 `prompts/01-line-webhook.md`，對話記憶與紀錄在「LINE 智慧客服」 `prompts/03-memory-and-log.md`。修改共用程式時要同步更新提示詞
-- 安裝套件一律用 AI 提示詞建立 `package.json` 並安裝，不可要求學生下載 zip 才能安裝；zip 只放教材的程式碼。提示詞前說明套件的功能，安裝後用 `npm ls --depth=0` 檢查。`package.json` 用 `"//名稱"` 欄位，在每一項上方寫繁體中文註解
-- 安裝套件與建立 `wrangler.jsonc` 都用口語化的提示詞，像跟同事說明需求，版本號、指令的簡短名稱和專案名稱仍要寫清楚，不寫設定檔的欄位名稱，並請 AI 每項加上繁體中文註解，完成後列出完整內容。提示詞後列出完整內容與逐項檢查，再用 `npx wrangler deploy --dry-run` 試跑
+- 建立 Node.js 專案與安裝套件一律由學生自己輸入指令，每個新專案都重做一次，不請 AI 代做，也不可要求學生下載 zip 才能安裝；zip 只放教材的程式碼。安裝前說明套件的功能，安裝後用 `npm ls --depth=0` 檢查，再用提示詞請 AI 整理 `package.json`、加上 `scripts` 與註解。`package.json` 用 `"//名稱"` 欄位，在每一項上方寫繁體中文註解
+- 整理 `package.json` 與建立 `wrangler.jsonc` 都用口語化的提示詞，像跟同事說明需求，寫明已安裝的版本、指令的簡短名稱和專案名稱仍要寫清楚，不寫設定檔的欄位名稱，並請 AI 每項加上繁體中文註解，完成後列出完整內容。提示詞後列出完整內容與逐項檢查，再用 `npx wrangler deploy --dry-run` 試跑
 - Worker 機密使用 Secrets，本機 .dev.vars 不入版控。Apps Script 金鑰一律存在指令碼屬性（`PropertiesService`），不可寫在程式碼或前端
 - 程式碼附繁體中文註解；試算表採批次讀寫
 - 範例資料中「會過期」的日期（活動日期、觸發時間）一律依執行當天推算，不寫死特定日期
@@ -184,7 +184,7 @@ GitHub 的程式碼區塊不會自動換行，過長的行只能左右捲動。�
 
 ## 型錄網站慣例（「建立型錄網站」）
 - 各部可以使用自己的範例。「建立型錄網站」使用新的試算表，不依賴「Web App 與 API 基礎」、「Gemini 回饋分析」的檔案
-- `npm install`、`npx` 與 `npm run` 的差別在 clasp 教學〈認識 Node.js 專案〉用 `node-practice` 示範，練習後可刪除。判斷方法一致寫成「`scripts` 有名字用 `npm run`，沒有就用 `npx`」
+- `npm install`、`npx` 與 `npm run` 的差別在 clasp 教學〈認識 Node.js 專案〉用 `gas-course/node-practice` 示範，也在這一章教「入口與次專案」和建立專案的四個步驟，練習後可刪除。判斷方法一致寫成「`scripts` 有名字用 `npm run`，沒有就用 `npx`」
 - 「Web App 與 API 基礎」也依同樣的方式教：API 是服務櫃台，部署是出版一本書，改資料不用部署、改程式才要。`readEvents()` 要先記列號再略過空白列
 - 「Gemini 回饋分析」也依同樣的方式教：Gemini 是外部顧問，每次呼叫都是新的一封信，不會記得上一次；金鑰是儲值卡；Schema 是固定的表格；「AI 摘要」欄是判斷要不要重做的登記表
 - 「LINE 智慧客服」也依同樣的方式教：每次提問都是一封新的信，裡面有規則、資料、之前的對話和問題；指令是櫃台，Gemini 是顧問；知識庫是開書考試；記憶是附上之前的信；「對話紀錄」是簽核單，先送出成功才改狀態。〈知識庫：讓人工智慧（AI）依據你的資料回答〉的 `showLetter09` 印出信的內容，後面各章用它找原因
@@ -221,7 +221,7 @@ GitHub 的程式碼區塊不會自動換行，過長的行只能左右捲動。�
 - 完成版網站在 `設備報修系統/code/web`。`check-examples.mjs` 會模擬報修規則、通知與課堂練習，修改後要一起更新
 
 ## Workspace MCP 慣例（「Google Workspace MCP」）
-- 「Google Workspace MCP」放在 `課程教材/開始之前/連接GoogleWorkspaceMCP/`，練習資料夾為 `workspace-mcp`
+- 「Google Workspace MCP」放在 `課程教材/開始之前/連接GoogleWorkspaceMCP/`，設定放在課程的入口 `gas-course`，不另外建立練習資料夾
 - Antigravity App 直接安裝官方 Google Workspace 外掛程式（`Google Sheets`、`Google Drive`、`Gmail`、`Google Calendar`）並登入練習帳號，不需自建 Google Cloud 專案
 - OpenCode Desktop 2.x 使用 Google 官方 Workspace MCP 伺服器（`https://<產品>mcp.googleapis.com/mcp/v1`），以官方設定指南為準：https://developers.google.com/workspace/guides/configure-mcp-servers；用戶端金鑰只由學生自己貼進本機設定檔，不可出現在對話、程式碼或教材範例
 - Gmail 使用 `https://gmailmcp.googleapis.com/mcp/v1self`，`v1self` 仍有 `trash_message` 與 `create_filter`，要在工具設定關閉；`gmail.compose` 權限包含寄信，不可寫成「只給草稿權限就寄不出去」

@@ -17,7 +17,7 @@
 <rect x="32" y="281" width="478" height="390" rx="15" fill="#F6F1FF" stroke="#D9C7F6" stroke-width="2"/>
 <text x="54" y="322" font-size="25" font-weight="700" fill="#6635AA" text-anchor="start">2   OpenCode Desktop 2.x</text>
 <rect x="52" y="344" width="438" height="134" rx="10" fill="white" stroke="#DDCFF2" stroke-width="2"/>
-<text x="70" y="376" font-size="21" font-weight="700" fill="#6635AA" text-anchor="start">練習專案  workspace-mcp</text>
+<text x="70" y="376" font-size="21" font-weight="700" fill="#6635AA" text-anchor="start">課程入口  gas-course</text>
 <text x="70" y="415" font-size="20" font-weight="700" fill="#192E48" text-anchor="start">opencode.jsonc</text>
 <text x="255" y="415" font-size="20" font-weight="500" fill="#415875" text-anchor="start">連線設定</text>
 <text x="70" y="451" font-size="20" font-weight="700" fill="#192E48" text-anchor="start">.secret/</text>

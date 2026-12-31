@@ -4,6 +4,8 @@
 
 **本章導覽** ｜ [設計規範記錄哪些事](#area-1) ｜ [選一種適合的風格](#area-2) ｜ [動手做｜建立自己的設計規範](#area-3)
 
+**工作資料夾**　`catalog/web`　開始前，先確認 `gas-course/AGENTS.md` 寫的是這個資料夾。
+
 **本章檔案** ｜ [下載本章檔案（ZIP）](https://github.com/roberthsu2003/google_app_script/raw/main/downloads/unit07A-02.zip)　內有設計規範範例 `DESIGN.md`。
 
 請人改網頁時，說「專業一點」，每個人想的都不一樣。這一章把顏色、字級和排列寫成一份設計規範，之後每次修改都照同一份做。

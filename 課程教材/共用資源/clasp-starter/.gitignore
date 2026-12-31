@@ -6,3 +6,6 @@ node_modules/
 clasp-creds.json
 .clasp-creds.json
 client_secret*.json
+
+# 模型情境協定（MCP）的用戶端金鑰，等同密碼，絕對不可以公開
+.secret/

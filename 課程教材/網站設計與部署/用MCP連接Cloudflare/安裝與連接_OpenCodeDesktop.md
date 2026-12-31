@@ -22,7 +22,7 @@ Cloudflare 的模型情境協定（MCP）比 Google Workspace 更簡單：官方
 
 以後在家裡連線，記得這三件事就能自己寫提示詞。
 
-1. 用 OpenCode Desktop 開啟你的專案資料夾（例如 `gas-course` 或 `workspace-mcp`）。
+1. 用 OpenCode Desktop 開啟課程的入口 `gas-course`。還沒有時，先在「文件」建立。
 2. 在新對話貼上下方提示詞：
 
 🎯 **目的**　請 AI 寫好連線設定。登入授權後，就能用對話查詢官方文件和你的帳號狀態。
@@ -86,7 +86,7 @@ Cloudflare 的模型情境協定（MCP）比 Google Workspace 更簡單：官方
 
 ## 在 OpenCode Desktop 登入並測試
 
-1. 在專案資料夾打開終端機（Terminal），執行以下指令開啟授權流程：
+1. 在 `gas-course` 打開終端機（Terminal），執行以下指令開啟授權流程：
 
 ```sh
 opencode mcp auth cloudflare
