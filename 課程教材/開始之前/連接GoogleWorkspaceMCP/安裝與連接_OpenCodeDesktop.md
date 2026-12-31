@@ -34,7 +34,7 @@
 1. **你用什麼工具**　OpenCode Desktop 2.x。每個工具的設定寫法不同，要先說清楚。
 2. **要連什麼**　Google 官方的 Google Sheets 模型情境協定（MCP）伺服器（Server）。
 3. **用戶端資料放在哪裡**　`.secret/` 裡的兩個檔案。金鑰（Key）由你自己貼進檔案，不要貼進對話。
-4. **可以做什麼**　要能修改試算表，所以權限範圍（Scope）用 `spreadsheets`。
+4. **可以做什麼**　要能讀取，也要能修改試算表。
 5. **請它告訴你重新導向網址**　網址要固定，等一下要填到 Google Cloud。
 
 以後在家裡連線，記得這五件事就能自己寫提示詞。
@@ -61,9 +61,7 @@
 名稱叫 google-sheets，
 只在這個專案使用，登入一次就好，不要每小時重登。
 
-我要能讀取，也要能修改試算表，
-權限範圍（scope）請用 spreadsheets，
-不要用唯讀的 spreadsheets.readonly。
+我要用對話讀取和修改試算表。
 
 我的用戶端資料會放在這兩個檔案，
 請先建立空白檔，我自己貼上，也不要上傳到 Git：
@@ -78,11 +76,9 @@
 
 - [ ] 名稱是 `google-sheets`，`url` 是 `https://sheetsmcp.googleapis.com/mcp/v1`。
 - [ ] `client_id` 和 `client_secret` 指向 `.secret/` 裡的檔案，沒有直接寫出金鑰。
-- [ ] `scope` 裡有 `https://www.googleapis.com/auth/spreadsheets`，後面沒有接 `.readonly`。這一項決定能不能修改試算表。
-- [ ] `scope` 裡有 `offline_access`，才不用每小時重登。
 - [ ] 有 `callback_port` 和 `redirect_uri`，兩個的數字相同。`redirect_uri` 就是要填到 Google Cloud 的網址。
 
-欄位順序不同沒有關係。上面五項有不一樣的，就把下方的參考內容貼給 AI，請它照著修正。最容易漏掉的是整行 `scope`，漏掉時不能確定登入後有修改權限。
+欄位順序不同沒有關係。上面三項有不一樣的，就把下方的參考內容貼給 AI，請它照著修正。
 
 > **為什麼這樣寫提示詞（Prompt）**　只說你要連什麼、檔案放在哪裡，設定檔的寫法交給 AI。網址要請它固定，因為 OpenCode 沒有指定連接埠（Port）時，每次登入可能使用不同的號碼，就會和 Google Cloud 登記的網址對不上。
 
@@ -108,7 +104,6 @@
         "oauth": {
           "client_id": "{file:.secret/google-mcp-client-id}",
           "client_secret": "{file:.secret/google-mcp-client-secret}",
-          "scope": "https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets offline_access",
           "callback_port": 19876,
           "redirect_uri": "http://127.0.0.1:19876/callback"
         }
@@ -118,17 +113,7 @@
 }
 ```
 
-`scope` 是你自己決定要給 AI 的權限，多個項目用空格隔開。
-
-| `scope` 項目 | AI 可以做什麼 |
-| --- | --- |
-| `spreadsheets` | **讀取和修改**試算表，本章使用 |
-| `spreadsheets.readonly` | 只能讀取試算表，不能修改 |
-| `drive.readonly` | 讀取雲端硬碟的檔案，用來尋找試算表 |
-| `drive.file` | 存取由這個工具建立或開啟的檔案 |
-| `offline_access` | 維持登入狀態，不用每小時重登 |
-
-> `spreadsheets` 可以修改這個帳號能編輯的所有試算表，請使用練習帳號。
+> 這裡不用寫權限範圍（Scope）。登入時，Google 的授權畫面會列出要求的權限，由你確認後再按「同意」。
 
 <a id="area-1"></a>
 
@@ -156,7 +141,7 @@
 
    ![複製用戶端識別碼與用戶端金鑰，貼進 .secret 的兩個檔案，不要貼進 AI 對話](./images/05-save-client-secrets.svg)
 
-> **沒有使用個人模式設定時**　Google Cloud 也要加入相同的權限範圍。到 `Google Auth Platform` → `Data Access`（資料存取權）→ `Add or Remove Scopes`，加入 `opencode.json` 裡以 `https://` 開頭的三個 `scope`，再按 `Save`。使用個人模式可以略過。
+> **沒有使用個人模式設定時**　Google Cloud 也要加入權限範圍。到 `Google Auth Platform` → `Data Access`（資料存取權）→ `Add or Remove Scopes`，加入 `https://www.googleapis.com/auth/spreadsheets`、`https://www.googleapis.com/auth/drive.readonly` 與 `https://www.googleapis.com/auth/drive.file`，再按 `Save`。使用個人模式可以略過。
 
 <a id="login"></a>
 
@@ -183,7 +168,7 @@
 
 **換你試試**　建一份空白練習試算表，請 OpenCode Desktop 幫你在 `A1` 寫入「連線測試成功」，再到瀏覽器確認文字有沒有出現。寫入成功，才代表真的有修改權限；只看綠燈還不夠。
 
-> **能讀取，卻不能修改**　先確認 `scope` 用的是 `spreadsheets`，不是 `spreadsheets.readonly`。修改 `scope` 後要先登出，再重新登入並按「同意」，新的權限才會生效：
+> **能讀取，卻不能修改**　先登出再重新登入，並在授權畫面確認有修改試算表的權限：
 
 ```sh
 opencode mcp logout google-sheets
@@ -229,7 +214,7 @@ opencode mcp auth google-sheets
 | Gmail | `Gmail MCP API` + `Gmail API` | `https://gmailmcp.googleapis.com/mcp/v1self` |
 | Google Calendar | `Calendar MCP API` + `Google Calendar API` | `https://calendarmcp.googleapis.com/mcp/v1` |
 
-3. **每一組都要獨立設一個 MCP 伺服器**：因為 Google 官方把四項產品做成四個不同的遠端網址，所以 `opencode.json` 裡會有 `google-sheets`、`google-drive`、`gmail`、`google-calendar` 共 4 個伺服器，各自設定需要的權限並加上 `offline_access`。
+3. **每一組都要獨立設一個 MCP 伺服器**：因為 Google 官方把四項產品做成四個不同的遠端網址，所以 `opencode.json` 裡會有 `google-sheets`、`google-drive`、`gmail`、`google-calendar` 共 4 個伺服器，這三個新服務只要讀取，所以會用 `scope` 限制權限，並加上 `offline_access` 維持登入狀態。
 4. **逐一登入（一次登入一個）**：四個服務共用同一個連接埠，等一個登入完成，再執行下一個。Gmail 使用 `v1self`（不含寄信、回覆與轉寄），但仍有 `trash_message` 與 `create_filter`，請在工具設定停用。
 
 準備好後，直接貼上下方提示詞，請 OpenCode Desktop 幫你補齊另外 3 組設定：
