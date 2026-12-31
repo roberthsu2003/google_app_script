@@ -14,12 +14,13 @@ Cloudflare 的模型情境協定（MCP）比 Google Workspace 更簡單：官方
 
 ## 用提示詞建立 opencode.json
 
-不用自己手打設定檔，也不用背設定的寫法。只要告訴 AI 兩件事，它就會把設定寫進 `opencode.json`：
+不用自己手打設定檔，也不用背設定的寫法。只要告訴 AI 三件事，它就會把設定寫進 `opencode.json`：
 
-1. **要連什麼**　Cloudflare 官方的 MCP，只在這個專案使用。
-2. **可以做什麼**　只能讀取，不能修改或刪除。
+1. **你用什麼工具**　OpenCode Desktop 2.x。每個工具的設定寫法不同，要先說清楚。
+2. **要連什麼**　Cloudflare 官方的 MCP，只在這個專案使用。
+3. **可以做什麼**　只能讀取，不能修改或刪除。
 
-以後在家裡連線，記得這兩件事就能自己寫提示詞。
+以後在家裡連線，記得這三件事就能自己寫提示詞。
 
 1. 用 OpenCode Desktop 開啟你的專案資料夾（例如 `gas-course` 或 `workspace-mcp`）。
 2. 在新對話貼上下方提示詞：
@@ -29,6 +30,7 @@ Cloudflare 的模型情境協定（MCP）比 Google Workspace 更簡單：官方
 **練習提示詞**　在 OpenCode Desktop 工具的新對話中使用。
 
 ```text
+我用的是 OpenCode Desktop 2.x。
 幫我連上 Cloudflare 官方的 MCP，名稱叫 cloudflare，
 只在這個專案使用，原本的設定不要動。
 
@@ -40,15 +42,15 @@ Cloudflare 的模型情境協定（MCP）比 Google Workspace 更簡單：官方
 
 - [ ] 名稱是 `cloudflare`，`url` 是 `https://mcp.cloudflare.com/mcp`。
 - [ ] `scope` 裡只有讀取（`read`）權限，沒有 `write`。
-- [ ] 原本的設定（例如 `sheets`）還在。
+- [ ] 原本的設定（例如 `google-sheets`）還在。
 
 `scope` 的項目多幾個或少幾個沒有關係，登入時還能調整。上面三項有不一樣的，就把下方的參考內容貼給 AI，請它照著修正。
 
-> **為什麼這樣寫提示詞（Prompt）**　先說「原本的設定不要動」，AI 就不會改掉先前設好的 `sheets`。寫明只要讀取，可以避免一開始就開放修改權限。名稱固定用 `cloudflare`，因為下一段的登入指令會用到。
+> **為什麼這樣寫提示詞（Prompt）**　先說「原本的設定不要動」，AI 就不會改掉先前設好的 `google-sheets`。寫明只要讀取，可以避免一開始就開放修改權限。名稱固定用 `cloudflare`，因為下一段的登入指令會用到。
 
 ### 完成後的設定應該長什麼樣子
 
-若 `opencode.json` 原本沒有其他設定，參考內容如下（原本已有 `sheets` 等設定時會保留在 `"servers"` 內）：
+若 `opencode.json` 原本沒有其他設定，參考內容如下（原本已有 `google-sheets` 等設定時會保留在 `"servers"` 內）：
 
 ```json
 {
