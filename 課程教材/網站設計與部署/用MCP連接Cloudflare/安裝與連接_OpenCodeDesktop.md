@@ -50,6 +50,8 @@ Cloudflare 的模型情境協定（MCP）比 Google Workspace 更簡單：官方
 
 ### 完成後的設定應該長什麼樣子
 
+![專案資料夾的 .opencode/opencode.jsonc 新增 cloudflare 一段，原本的 google-sheets 維持不變，不需要 .secret 資料夾](./images/01-project-files.svg)
+
 若 `opencode.jsonc` 原本沒有其他設定，參考內容如下（原本已有 `google-sheets` 等設定時會保留在 `"servers"` 內）：
 
 ```json
