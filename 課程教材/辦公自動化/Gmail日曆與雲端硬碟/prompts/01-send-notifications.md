@@ -16,36 +16,32 @@
 姓名 | Email | 金額 | 截止日 | 寄送狀態
 王小明	me+test1@gmail.com	1200	{今天加 7 天，格式 yyyy-MM-dd}
 
-請在 unit03/03-send-notifications.gs 寫兩個函式。
+請寫在 unit03/03-send-notifications.gs，分成兩個功能。
 
-第一個是 sendNotifications()，寄信給所有還沒寄的人：
-- 「寄送狀態」是空白的才寄
-- 用 MailApp 寄 HTML 格式的信，
-  寄件者名稱是「總務處」
-- 設定放在最上面的常數 NOTIFY_CONFIG，方便我修改，
-  裡面有 sheetName、senderName、
-  subject、htmlTemplate。主旨和信件範本
-  用 {{姓名}}、{{金額}}、{{截止日}} 標出要填的地方
-- 寄之前用 MailApp.getRemainingDailyQuota()
-  看今天還可以寄幾封，不夠就不要寄
-- 每寄出一封，就馬上在「寄送狀態」寫上
-  「已寄送」和時間，才不會重複寄
-- 其中一封寄失敗時，寫上「失敗：錯誤訊息」，
-  再繼續寄下一封（用 try...catch）
-- 在執行記錄印出要寄給幾個人
+1. sendNotifications：寄信給所有還沒寄的人
+   - 「寄送狀態」是空白的才寄。
+     重複執行，也不可以讓同一個人收到兩次
+   - 每寄出一封，就馬上在「寄送狀態」寫上
+     「已寄送」和時間，中途停下來也知道寄到哪裡
+   - 有一封寄失敗時，寫上「失敗：」和原因，
+     其他人照常寄
+   - 寄之前先看今天還可以寄幾封，不夠就不要寄
+   - 印出這次要寄給幾個人
+2. testSend：讓我先看看信的樣子
+   - 用第一個人的資料，但是只寄給我自己
+   - 不要改到寄送狀態
 
-第二個是 testSend()，讓我先看看信的樣子：
-- 只用第一個人的資料，寄給我自己
-  （Session.getEffectiveUser().getEmail()）
+信要有排版，寄件者名稱是「總務處」。
+主旨和內容用 {{姓名}}、{{金額}}、{{截止日}}
+標出要填的地方，集中放在程式最上面，方便我修改。
 
-請先看 unit03/02-template.gs，
-直接使用裡面的 fillTemplate，不要重複寫。
-讀名單的部分請寫成 getNotifyRecords()，
-每一筆回傳 { row: 第幾列, data: 這一列的資料 }，
-寄一封信的部分寫成 sendOne(to, data)。
-這些之後做 PDF 和練習時還會用到。
-不要上傳，我會自己來。
-請加上繁體中文註解。
+請先看 unit03 現有的程式，填範本的功能已經有了，
+直接使用 fillTemplate，不要重複寫。
+做 PDF 時還會再讀名單和寄信，
+請把它們寫成共用函式 getNotifyRecords 和 sendOne。
+
+不要上傳，我會自己來。請加上繁體中文註解。
+完成後告訴我，正式寄出前要檢查哪些地方。
 ```
 
 ## 第 2 步：重置功能
@@ -59,6 +55,7 @@
 請在同一個檔案新增一個函式 resetStatus()，
 把「寄送狀態」這一欄清空，標題要留著。
 其他欄位和函式都不要動。
+請加上繁體中文註解。
 ```
 
 📄 參考答案：[`code/02-template.gs`](../code/02-template.gs)、[`code/03-send-notifications.gs`](../code/03-send-notifications.gs)

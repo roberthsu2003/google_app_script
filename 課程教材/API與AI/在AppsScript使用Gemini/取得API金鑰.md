@@ -88,33 +88,63 @@
    🎯 **目的**　準備這個專案的資料夾，並對應到你剛才建立的試算表。完成後，才能下載和上傳程式。
 
    ```text
-   我要開始「Gemini 回饋分析」，請幫我準備專案資料夾 unit06，
-   讓我能用 clasp 下載和上傳 Apps Script 程式。
+   我要開始做「Gemini 回饋分析」的練習。
+   程式會先寫在電腦上，再用 clasp 上傳到 Google。
 
-   如果 unit06 已經有檔案，請先停下來告訴我，
-   不要蓋掉。
+   請幫我在 gas-course 裡準備一個新資料夾 unit06，
+   並連到我的 Apps Script 專案。
+   我的指令碼 ID 是：【貼上指令碼ID】
 
-   請在 gas-course 裡建立 unit06，放入兩個檔案：
-   1. package.json：
-      - 名稱 unit06，private 設為 true
-      - devDependencies 只放 "@google/clasp": "3.4.1"
-      - 加一個 "//" 欄位，用繁體中文說明 clasp 的用途
-   2. .clasp.json，內容照這樣寫：
-      {
-        "scriptId": "【貼上指令碼ID】",
-        "rootDir": "",
-        "scriptExtensions": [".gs", ".js"]
-      }
+   - clasp 請用 3.4.1 版，只裝在 unit06 裡
+   - 下載回來的程式檔，副檔名要是 .gs
+   - unit06 已經有檔案時，先停下來問我，不要蓋掉
+   - 設定檔的每一項都要用繁體中文註解，
+     說明它的用途，以及為什麼要這樣設定。
+     註解寫成 "//" 開頭的欄位，設定檔才讀得到
+   - 只要準備好就好，不要下載或上傳程式，我會自己來
 
-   接著在 unit06 裡執行 npm install，
-   再用 npx clasp --version 確認裝好了。
-
-   gas-course 最外層不要建立 package.json，
-   也不要全域安裝。
-   不要執行 clasp pull 或 clasp push，我會自己來。
-   如果 Windows 的 PowerShell 擋下指令，
-   請改用 cmd /c 執行。
+   完成後請檢查一次，
+   再把兩個設定檔的內容完整列出來給我核對。
    ```
+
+   **核對設定**　AI 說完成後，打開 `unit06` 裡的兩個檔案，和下面逐項比對。`"//"` 開頭的是註解，文字可以和下面不同，但每一項都要說明原因。
+
+   `package.json` 記錄這個專案要用什麼工具：
+
+   ```json
+   {
+     "//name": "用資料夾的名稱，才知道是哪個單元；英文要小寫",
+     "name": "unit06",
+     "//private": "設成 true，避免不小心公開到網路上",
+     "private": true,
+     "//devDependencies": "clasp 負責上傳程式；版本固定，操作才會和教材一樣",
+     "devDependencies": {
+       "@google/clasp": "3.4.1"
+     }
+   }
+   ```
+
+   `.clasp.json` 記錄要連到哪一個線上專案：
+
+   ```json
+   {
+     "//scriptId": "線上專案的編號；填錯會把程式傳到別的專案",
+     "scriptId": "你的指令碼ID",
+     "//rootDir": "空白表示程式就放在這個資料夾，不用再分一層",
+     "rootDir": "",
+     "//scriptExtensions": ".gs 放前面，下載的檔名才會和線上編輯器一樣",
+     "scriptExtensions": [".gs", ".js"]
+   }
+   ```
+
+   | 核對 | 不對時，把這句話貼給 AI |
+   | --- | --- |
+   | `scriptId` 和你複製的指令碼 ID 相同 | 「指令碼 ID 不對，正確的是【貼上指令碼ID】。」 |
+   | clasp 的版本是 `3.4.1`，前面沒有 `^` | 「clasp 請固定用 3.4.1 版，再重新安裝。」 |
+   | `.gs` 排在 `.js` 前面，或只寫 `.gs` | 「下載回來的程式檔，副檔名要是 .gs，請修改設定。」 |
+   | 每一項都有註解，說明為什麼這樣設定 | 「請幫每一項設定補上繁體中文註解，說明為什麼要這樣設定。」 |
+   | `unit06` 裡有 `node_modules`，表示 clasp 裝好了 | 「clasp 沒有裝好，請找出原因再裝一次。Windows 擋下指令時，改用 cmd 執行。」 |
+   | `gas-course` 最外層沒有多出 `package.json` | 「clasp 只能裝在 unit06 裡，請移除最外層剛才多裝的檔案。」 |
 
 7. 開啟終端機（Terminal）並切到 `gas-course`，下載線上的專案：
 
@@ -138,10 +168,10 @@
    ```text
    我要在試算表使用 Gemini，
    想先做好選單，並把金鑰存在安全的地方。
+   請寫在 unit06 的新檔案 00-setup.gs。
 
-   請在 unit06 新增檔案 00-setup.gs：
-   1. onOpen()：建立「AI 工具」選單，
-      依序放這些選項和要執行的函式：
+   1. 打開試算表時，出現「AI 工具」選單，
+      選項和要執行的函式依序是：
       - ① 設定 Gemini 金鑰：saveGeminiKey
       - ② 建立範例回饋資料：createSampleFeedback
       - 測試 Gemini 連線：showGeminiTest
@@ -150,20 +180,23 @@
       - 為需要回覆的回饋建立 Gmail 草稿：
         createReplyDrafts（選項名稱寫成一行）
       - 清除分析結果：clearAnalysis
-      這次只寫下面三個函式，其他的之後才寫
-   2. saveGeminiKey()：跳出對話框讓我貼上金鑰，
-      去掉前後空白，存到指令碼屬性
-      GEMINI_API_KEY。空白就不要存。
-      成功時顯示「✅ 金鑰已儲存」。
-      金鑰不可以印出來，也不要寫在程式裡
-   3. showGeminiTest()：執行 testGemini()，
+      這次只寫 saveGeminiKey 和 showGeminiTest，
+      其他的之後才寫，先放在選單上就好
+   2. saveGeminiKey：跳出對話框讓我貼上金鑰
+      - 存到指令碼屬性 GEMINI_API_KEY，
+        前後多的空白要去掉，沒有填就不要存
+      - 成功時顯示「✅ 金鑰已儲存」
+      - 金鑰不可以印出來，也不要寫在程式裡
+   3. showGeminiTest：測試能不能連上 Gemini，
       用對話框顯示「Gemini 回答：」和回答。
-      testGemini 我下一步會寫在另一個檔案
-   4. showResult(message)：印在執行記錄，
-      也用 toast 顯示在試算表右下角
+      真正連線的 testGemini，
+      我下一步會請你寫在另一個檔案
 
-   其他檔案不要動，也不要執行 clasp push，
-   我檢查後會自己上傳。
+   另外寫一個共用函式 showResult，
+   把訊息印在執行記錄，也顯示在試算表右下角。
+   之後的章節都會用到。
+
+   其他檔案不要動，也不要上傳，我檢查後會自己來。
    請加上繁體中文註解。
    ```
 

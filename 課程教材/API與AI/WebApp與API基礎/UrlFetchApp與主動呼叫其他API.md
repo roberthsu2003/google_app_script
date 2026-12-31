@@ -40,28 +40,30 @@ JSON.parse(res.getContentText()); // 回應內容
    我們每天都要上網查匯率，再抄到試算表，
    我想讓程式自動更新。
 
-   請在 event-system 新增檔案 05-fetch-open-data.gs，
+   請寫在 event-system 的新檔案 05-fetch-open-data.gs，
    使用這個不用金鑰的網址：
    https://open.er-api.com/v6/latest/TWD
-   它回傳的 JSON 裡：
-   - result 是 "success" 才算成功
-   - rates 是「1 新台幣可以換多少外幣」
-   - time_last_update_utc 是更新時間
+   它的說明文件在這裡，請先看懂它會回傳什麼：
+   https://www.exchangerate-api.com/docs/free
 
-   1. fetchRates()
-      - 用 UrlFetchApp 取得資料，
-        狀態碼不是 200 就說明原因並停止
-      - 用 CacheService 把結果存 6 小時。
-        有存過就直接用，並印出「使用快取資料」
-   2. updateRateSheet()
-      - 換算成「1 外幣 = ? 新台幣」，取 4 位小數
-      - 寫到「匯率」工作表，欄位是：
-        幣別、名稱、1 外幣 = ? 新台幣、更新時間
-      - 幣別有 USD 美元、JPY 日圓、EUR 歐元、
-        KRW 韓元、CNY 人民幣、HKD 港幣
-      - 完成後印出「匯率已更新」
-   其他檔案不要動，也不要執行 clasp push，
-   我檢查後會自己上傳。
+   我執行 updateRateSheet 之後，要看到：
+   1. 「匯率」工作表有 6 種幣別：
+      USD 美元、JPY 日圓、EUR 歐元、
+      KRW 韓元、CNY 人民幣、HKD 港幣
+   2. 欄位是：
+      幣別、名稱、1 外幣 = ? 新台幣、更新時間
+   3. 印出「匯率已更新」
+
+   要注意這幾件事：
+   - 網站給的是「1 新台幣可以換多少外幣」，
+     方向和我要的相反，請換算過來，取 4 位小數
+   - 連線失敗，或網站說查詢失敗時，
+     都要停下來說明原因，不要寫入錯的數字
+   - 6 小時內再執行，直接用上次查到的結果，
+     並印出「使用快取資料」
+
+   向網站拿資料的部分，請寫成函式 fetchRates。
+   其他檔案不要動，也不要上傳，我檢查後會自己來。
    請加上繁體中文註解。
    ```
 
@@ -154,6 +156,7 @@ JSON.parse(res.getContentText()); // 回應內容
 
    不要連到外面的網站，也不要寫入試算表。
    updateRateSheet 不要改。
+   請加上繁體中文註解。
    ```
 
 3. 看懂重點：用 1 除以原匯率取得反向價格，除之前要檢查分母。

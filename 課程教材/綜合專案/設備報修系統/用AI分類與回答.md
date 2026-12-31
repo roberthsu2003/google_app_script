@@ -65,21 +65,25 @@ Gemini 像外部顧問。每次請教他，都是寄一封新的信，他只看�
    AI 可能說錯，所以要總務看過才能送給同事。
 
    請先看 repair/gas 現有的檔案，直接使用裡面的函式。
+   名稱要照著取，後面的章節會用到。
 
-   【修改 16-knowledge.gs】加上 getKnowledgeText()
-   - 每次都重新讀取，把「知識庫」寫成
-     「Q：…」換行「A：…」，標題是【常見問答】
-   - 再列出 listEquipment() 的設備，
-     標題是【設備清單】
+   【修改 16-knowledge.gs】
+   加上 getKnowledgeText，把要給 AI 看的資料
+   整理成一段文字。總務改完資料，要馬上能用
+   - 先放「知識庫」的問答，標題是【常見問答】，
+     寫成「Q：…」換行「A：…」
+   - 再放可以報修的設備，標題是【設備清單】
    - 不可以放入報修紀錄
 
    【新增 17-ai-chat.gs】
-   1. CHAT_SCHEMA：規定 AI 每次都回傳回答、意圖、
-      需要真人（true 或 false）。意圖只能是
-      報修方式、進度查詢、自行排除、耗材、閒聊、其他
-   2. buildChatSystem()：名字是「報修小幫手」，
-      填入今天的日期，最後接上 getKnowledgeText()。
-      規則是：
+   1. CHAT_SCHEMA：規定 AI 每次都回答這三項
+      - 回答
+      - 意圖：只能是報修方式、進度查詢、
+        自行排除、耗材、閒聊、其他
+      - 需要真人：是或不是（true 或 false）
+   2. buildChatSystem：給 AI 的規則。
+      名字是「報修小幫手」，告訴它今天的日期，
+      最後附上知識庫的內容。規則是：
       - 只能根據資料回答，不可以編造
         維修方法、費用或到場時間
       - 找不到答案、對方抱怨或要求找真人，
@@ -90,37 +94,39 @@ Gemini 像外部顧問。每次請教他，都是寄一封新的信，他只看�
         並撥分機 501，「需要真人」設為 true
       - 不要教人拆開設備或修理電路
       - 和報修無關的問題，禮貌拒絕
-   3. askChatbot(userId, question)：
-      用 askGeminiJson，history 用 getHistory。
-      只有 U_TEST_USER 可以馬上用 saveTurn 記住
-   4. handleAiMessage(event, text)
-      - replyToken 是 'TEST' 時，不顯示動畫、
-        不通知管理員，記錄後用 lineReply 印出草稿
-      - 真的同事傳來時，用 lineLoading 顯示動畫，
-        用 logChat 記成待處理，用 requestHuman 通知，
-        只回覆「已收到你的問題，總務確認後會再回覆。」
-        並加上「有冒煙、漏電或燒焦味時，
+   3. askChatbot：給它 userId 和問題，
+      連同之前的對話一起問 AI。
+      只有測試帳號 U_TEST_USER 可以馬上記住這一輪
+   4. handleAiMessage：處理同事傳來的問題
+      - 模擬測試時（replyToken 是 TEST）：
+        不顯示動畫、不通知管理員，
+        記錄後直接顯示草稿
+      - 真的同事傳來時：先顯示輸入中的動畫，
+        記成待處理，並通知管理員。只回覆
+        「已收到你的問題，總務確認後會再回覆。」
+        和「有冒煙、漏電或燒焦味時，
         請先遠離設備並撥分機 501。」
         不要傳出草稿
-      - AI 出錯時記錄原因，回覆暫時無法回答，
+      - AI 出錯時記下原因，回覆暫時無法回答，
         不要說出錯誤細節
-   5. replyOrPush(event, messages)：先用 lineReply，
-      replyToken 無效時才改用 linePush
-   6. simulateAndShow(question)：用 simulateText 傳出，
-      有新增對話紀錄時，顯示列號、需要真人和 AI回答，
-      沒有就顯示 lastTestReply
-   7. 把 15-bot-commands.gs 的 simulateCustom
-      移到這個檔案，改用 simulateAndShow
+   5. replyOrPush：平常用回覆的，
+      等太久不能回覆時，才改用推播
+   6. simulateAndShow：給它一個問題，
+      假裝同事傳來。有新增對話紀錄時，
+      顯示列號、需要真人和 AI回答，
+      沒有就顯示機器人的回覆
+   7. simulateCustom 從 15-bot-commands.gs
+      移到這個檔案，改成顯示上面的結果。
+      原本的那一個要刪掉，不可以有兩個
 
    【修改 15-bot-commands.gs】
    - 重新開始：清除這個人的對話記憶
-   - 真人客服：用 requestHuman 通知總務
-   - 其他文字：改成交給 handleAiMessage(event, text)
-   - helpMessage 加上這些說明
+   - 真人客服：通知總務
+   - 其他文字：改成交給 AI 客服
+   - 可以用的指令說明，也要加上這些
    原本的指令都要留著。
 
-   其他檔案不要動，也不要執行 clasp push，
-   我檢查後會自己上傳。
+   其他檔案不要動，也不要上傳，我檢查後會自己來。
    請加上繁體中文註解。
    ```
 

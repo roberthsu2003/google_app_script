@@ -1,18 +1,20 @@
 {
-  "//": [
-    "這個檔案是工具清單，npm 依照它安裝套件",
-    "套件 wrangler：把 LINE 入口部署到 Cloudflare",
-    "指令 npm run deploy：部署到 Cloudflare",
-    "指令 npm test：檢查 Worker 會不會擋下假訊息",
-    "type 是 module：讓程式可以用 import 讀取其他檔案"
-  ],
+  "//name": "專案的名稱，才知道這份清單屬於哪個專案",
   "name": "lunch-bot",
+  "//private": "設成 true，避免不小心公開到網路上",
   "private": true,
+  "//type": "設成 module，程式才能用 import 讀取其他檔案",
   "type": "module",
+  "//scripts": [
+    "替很長的指令取簡短的名字，用 npm run 加名字執行",
+    "deploy：把 LINE 入口部署到 Cloudflare",
+    "test：檢查入口會不會擋下假訊息，改完程式就執行"
+  ],
   "scripts": {
     "deploy": "wrangler deploy",
     "test": "node --test"
   },
+  "//devDependencies": "wrangler 負責測試和部署；版本固定，結果才會和教材一樣",
   "devDependencies": {
     "wrangler": "4.176.0"
   }

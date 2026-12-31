@@ -28,36 +28,7 @@ LINE 送出訊息時，會附上用 Channel secret 計算的簽章。Apps Script
 
 Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫好、可以安裝來用的工具。這裡用它把 LINE 入口部署到 Cloudflare。
 
-安裝前要先有 `package.json`，它是這個專案的工具清單。內容如下：
-
-```json
-{
-  "//": [
-    "這個檔案是工具清單，npm 依照它安裝套件",
-    "套件 wrangler：把 LINE 入口部署到 Cloudflare",
-    "指令 npm run deploy：部署到 Cloudflare",
-    "指令 npm test：檢查 Worker 會不會擋下假訊息",
-    "type 是 module：讓程式可以用 import 讀取其他檔案"
-  ],
-  "name": "lunch-bot",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "deploy": "wrangler deploy",
-    "test": "node --test"
-  },
-  "devDependencies": {
-    "wrangler": "4.176.0"
-  }
-}
-```
-
-| 內容 | 用途 |
-| --- | --- |
-| `"//"` | 寫給人看的註解，npm 不會執行。`.json` 檔不能用一般的 `//` 註解，所以寫成一個欄位 |
-| `type` | 讓程式可以用 `import` 讀取其他檔案 |
-| `scripts` | 幫長指令取簡短的名字，例如 `npm run deploy`，實際執行的是 `wrangler deploy`。沒有取名字的指令才用 `npx` |
-| `devDependencies` | 要安裝的套件和版本。這裡只有 `wrangler` |
+安裝前要先有 `package.json`，它是這個專案的工具清單。AI 會幫你寫，你負責核對每一項設定，並知道為什麼要這樣設定。沒有取名字的指令才用 `npx` 執行。
 
 1. 用 AI 工具開啟 `gas-course`，貼上下方提示詞並送出。
 2. AI 詢問是否執行指令時，核對是 `node -v`、`npm install` 或 `npx wrangler --version`，再按同意。
@@ -67,59 +38,82 @@ Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫�
 **練習提示詞**　這段提示詞（Prompt）請人工智慧（AI）工具準備資料夾並安裝 Wrangler。像跟同事說話一樣，先講想做什麼，再講需要的東西和不要做的事。
 
 ```text
-我要做 LINE 機器人的入口，放在 Cloudflare 上，
+我要做 LINE 機器人的入口，放在 Cloudflare 上。
 請幫我準備 lunch/worker 資料夾，並安裝 Wrangler。
 
-動手之前，請先看一下：
-- 找不到 lunch/gas 資料夾，就先停下來告訴我
-- 已經有 lunch/worker/package.json，也先停下來，
-  不要蓋掉它
+- 專案名稱叫 lunch-bot
+- Wrangler 用 4.176.0 版，只裝在 lunch/worker 裡，
+  不要多裝其他東西
+- 之後我會用 npm run deploy 部署，
+  用 npm test 測試程式
+- 程式會分成好幾個檔案，要能互相讀取（用 import）
+- 套件和存放密碼的檔案，不可以上傳到 GitHub
+- package.json 的每一項都要用繁體中文註解，
+  說明它的用途，以及為什麼要這樣設定。
+  註解寫成 "//" 開頭的欄位，檔案才讀得到
 
-請在 lunch/worker 建立 package.json：
-- 專案名稱叫 lunch-bot，private 設為 true
-- type 設為 module，程式才能用 import
-- 只需要一個套件 wrangler，放在 devDependencies，
-  版本固定用 4.176.0
-- 我想用 npm run deploy 部署，
-  它會執行 wrangler deploy
-- 我想用 npm test 測試程式，
-  它會執行 node --test
+這些情況請先停下來告訴我：
+- 找不到 lunch/gas 資料夾
+- lunch/worker 裡已經有檔案，不要蓋掉
+- Node.js 比 22 版還舊
 
-請在 package.json 最上面加一個叫 "//" 的欄位，
-裡面用繁體中文一句一句說明：
-這個檔案、wrangler 套件、兩個指令和 type
-各是做什麼的。
-JSON 檔不能用一般的 // 註解，所以要寫成欄位。
+這次只要裝好工具，不要登入 Cloudflare 或部署。
+程式和 Wrangler 的設定檔，後面再請你寫。
 
-另外在同一個資料夾建立 .gitignore，寫這四行，
-避免把套件和密碼檔上傳到 GitHub：
-node_modules/
-.wrangler/
-.dev.vars*
-.env*
-
-檔案準備好後，請幫我：
-1. 用 node -v 看 Node.js 是不是 22 以上，
-   太舊就先停下來，提醒我更新
-2. 執行 npm install 安裝
-3. 用 npx wrangler --version 確認裝好了
-
-我是初學者，每執行一個指令前，
-請先用一句話告訴我它在做什麼。
-裝好後，告訴我裝了什麼套件、它能做什麼、是哪一版。
-
-有幾件事請不要做：
-- 不要全域安裝，也不要多裝其他套件
-- 不要執行 npm audit fix
-- 不要登入 Cloudflare，也不要部署
-- 先不要寫 Worker 程式，後面再請你寫
-- 不要建立 Wrangler 的設定檔，下一步再做
-
-如果 Windows 的 PowerShell 擋下指令，
-請改用 cmd /c 執行。
+完成後請檢查一次有沒有裝好，
+再把 package.json 和 .gitignore 的內容
+完整列出來給我核對。
 ```
 
-**自己核對**　先打開 `lunch/worker`，應該有 `package.json`、`package-lock.json`、`.gitignore` 和 `node_modules`。`package.json` 的內容和上方相同，`"//"` 的說明文字可以不同。
+**核對設定**　打開 `lunch/worker/package.json`，和下面逐項比對。`"//"` 開頭的是註解，npm 不會執行，文字可以和下面不同，但每一項都要說明原因。
+
+```json
+{
+  "//name": "專案的名稱，才知道這份清單屬於哪個專案",
+  "name": "lunch-bot",
+  "//private": "設成 true，避免不小心公開到網路上",
+  "private": true,
+  "//type": "設成 module，程式才能用 import 讀取其他檔案",
+  "type": "module",
+  "//scripts": [
+    "替很長的指令取簡短的名字，用 npm run 加名字執行",
+    "deploy：把 LINE 入口部署到 Cloudflare",
+    "test：檢查入口會不會擋下假訊息，改完程式就執行"
+  ],
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "test": "node --test"
+  },
+  "//devDependencies": "wrangler 負責測試和部署；版本固定，結果才會和教材一樣",
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  }
+}
+```
+
+`.gitignore` 列出不能上傳到 GitHub 的檔案。`#` 開頭的是註解，文字可以不同：
+
+```gitignore
+# 套件，換電腦時重新安裝就有，不用上傳
+node_modules/
+# Wrangler 的暫存檔和本機資料庫，只在這台電腦使用
+.wrangler/
+# 存放密碼的檔案，絕對不可以公開
+.dev.vars*
+.env*
+```
+
+| 核對 | 不對時，把這句話貼給 AI |
+| --- | --- |
+| Wrangler 的版本是 `4.176.0`，前面沒有 `^` | 「Wrangler 請固定用 4.176.0 版，再重新安裝。」 |
+| `scripts` 的名字和教材相同 | 「請把指令的名字改成講義列出的那幾個。」 |
+| 每一項都有註解，說明為什麼這樣設定 | 「請幫每一項設定補上繁體中文註解，說明為什麼要這樣設定。」 |
+| `.gitignore` 擋下套件和密碼檔 | 「請在 .gitignore 補上講義列出的檔案，不要上傳到 GitHub。」 |
+| `gas-course` 最外層沒有多出 `package.json` | 「工具只能裝在 lunch/worker 裡，請移除最外層剛才多裝的檔案。」 |
+
+> AI 建議執行 `npm audit fix` 時不要同意，它會改掉課程使用的版本。Windows 的 PowerShell 擋下指令時，請 AI 改用 cmd 執行。
+
+**自己核對**　`lunch/worker` 裡還要有 `package-lock.json` 和 `node_modules`，表示套件裝好了。
 
 > **為什麼這樣寫 Prompt**　動手前先要求檢查 `lunch/gas` 存在，確認 `lunch/gas`（clasp）和 `lunch/worker`（Wrangler）放在同一個專案底下、各管各的工具不混淆。
 
@@ -161,37 +155,34 @@ npx wrangler --version
 **練習提示詞**　像跟同事說話一樣，把需要的設定告訴 AI。
 
 ```text
-我已經在 lunch/worker 裝好 Wrangler 了，
-請幫我建立它的設定檔 wrangler.jsonc。
+lunch/worker 已經裝好 Wrangler 了，
+請幫我寫它的設定檔 wrangler.jsonc。
 
-這個專案是 LINE 機器人的入口，只有 Worker 程式，
-沒有網頁，也沒有資料庫。
-
-我的需求是：
+這個專案是 LINE 機器人的入口，只有程式，
+沒有網頁，也沒有資料庫：
 - 名字叫 lunch-bot
-- 用 main 指定 Worker 程式在 src/index.js，
-  這個檔案我等一下會自己寫
+- 程式放在 src/index.js，我等一下會自己寫
 - Cloudflare 的規則日期用 2026-10-01
-- 讓編輯器能提示有哪些設定可以用，
-  設定說明在 node_modules/wrangler/config-schema.json
+- 用編輯器打開時，要能提示有哪些設定可以用
 
-請在每一項上面，用繁體中文寫一句註解，
-讓我看得懂它是做什麼的。
+每一項上面都要用繁體中文註解，
+說明它的用途，以及為什麼要這樣設定。
 先不要加其他設定，也不要把密碼或金鑰寫進去。
-建立檔案就好，不要部署。
+
+完成後把完整內容列出來給我核對，不要部署。
 ```
 
 **自己核對**　打開 `lunch/worker/wrangler.jsonc`，和下面比對。註解的文字和設定的順序可以不同，設定的名稱和值要相同。
 
 ```jsonc
 {
-  // 讓編輯器提示有哪些設定可以用
+  // 讓編輯器提示有哪些設定可以用，打錯字也會提醒
   "$schema": "./node_modules/wrangler/config-schema.json",
-  // LINE 入口的名字，會出現在網址裡
+  // 入口的名字，會出現在網址裡；改名後 LINE 填的網址也要改
   "name": "lunch-bot",
   // Cloudflare 依這個日期的規則執行，避免日後更新影響結果
   "compatibility_date": "2026-10-01",
-  // Worker 程式的位置
+  // Worker 程式的位置，寫錯就找不到程式
   "main": "src/index.js"
 }
 ```
@@ -250,33 +241,36 @@ npx wrangler --version
    ```text
    我要寫 LINE 機器人的入口，放在 Cloudflare Worker。
    它要確認訊息真的來自 LINE，才轉給 Apps Script。
+   確認的方法請先看 LINE 官方文件：
+   https://developers.line.biz/en/docs/messaging-api/verify-webhook-signature/
 
    lunch/worker/src/index.js 現在只有我練習的幾行，
    請整個換成正式的程式：
-   1. GET / 回傳文字「LINE 入口運作中」
-   2. /api/line 只接受 POST，其他方法回傳 405
-   3. 其他路徑回傳 404
+   - 打開首頁，顯示「LINE 入口運作中」
+   - LINE 會用 POST 把訊息送到 /api/line。
+     用瀏覽器直接打開這個網址，回答 405
+   - 其他網址都回答 404
 
-   POST /api/line 的處理順序：
-   1. env 少了 GAS_URL、LINE_CHANNEL_SECRET
-      或 LINE_RELAY_TOKEN，就回傳 503
-   2. 先讀取原始內容，不要先解析 JSON。
-      用 LINE_CHANNEL_SECRET 計算 HMAC-SHA256，
-      和標頭 x-line-signature 的 Base64 簽章比對。
-      請用 crypto.subtle.verify，
-      沒有簽章或不符合就回傳 401，不要轉送
-   3. 簽章正確才解析 JSON。
-      沒有 destination 或 events 不是陣列，回傳 400
-   4. 確認 GAS_URL 是 https://script.google.com
-      開頭、/exec 結尾，不是就回傳 502
-   5. 用 POST 轉送 destination、events，
-      再加上 relayToken，值是 env.LINE_RELAY_TOKEN。
-      Content-Type 用 text/plain;charset=utf-8
-   6. Apps Script 回傳的文字是 OK，才回傳 200。
-      其他情況和連線失敗都回傳 502
+   收到 LINE 的訊息時：
+   1. 先檢查簽章。沒有簽章，或內容被改過一個字，
+      都回答 401，不可以轉送
+   2. 簽章正確，但內容不是 LINE 的格式，回答 400
+   3. 都正確才轉給 Apps Script，
+      原本的 destination 和 events 照樣送過去，
+      再加上 relayToken，讓它知道是我的入口送的
+   4. Apps Script 回答 OK，才算成功，回答 200。
+      它回答別的內容，或連不上時，回答 502
 
-   機密的值我會自己設定，不要寫在程式裡，
-   也不要印出來。不要安裝套件，也不要部署。
+   這三個設定我會自己填，名稱請照著用：
+   - GAS_URL：Apps Script 的網址
+   - LINE_CHANNEL_SECRET：檢查簽章用
+   - LINE_RELAY_TOKEN：轉送時附上的憑證
+   少了任何一個，回答 503。
+   GAS_URL 不是 Apps Script 的 /exec 網址時，
+   回答 502，不可以把訊息送到別的地方。
+
+   這些值不要寫在程式裡，也不要印出來。
+   不要安裝套件，也不要部署。
    請加上繁體中文註解。
    ```
 
@@ -289,10 +283,10 @@ npx wrangler --version
    ```text
    我想用程式檢查 LINE 入口會不會擋下假訊息。
 
-   請新增 lunch/worker/test/worker.test.js，
-   只用 Node.js 內建的 node:test、node:assert
-   和 node:crypto，不要安裝套件。
-   機密用假的值，fetch 也用假的，不要連到外面。
+   請先看 lunch/worker/src/index.js，
+   再新增 lunch/worker/test/worker.test.js，
+   讓我執行 npm test 就能測試。
+   密碼用假的，也不可以真的連到 LINE 或 Google。
 
    請寫剛好三個測試：
    1. 只有簽章正確的事件會轉送，依序送三次：
@@ -304,12 +298,12 @@ npx wrangler --version
       - Apps Script 回傳 ignored：502
       - 沒有設定機密：503
       - GAS_URL 是別的網站：502
-   3. 首頁是 200，用 GET 開 /api/line 是 405，
-      其他路徑是 404
+   3. 首頁是 200，用瀏覽器打開 /api/line 是 405，
+      其他網址是 404
 
    沒有通過時，先告訴我是哪一條規則，
    不要直接改測試的答案。
-   只新增這個檔案，也不要部署。
+   只新增這個檔案，不要安裝套件，也不要部署。
    請加上繁體中文註解。
    ```
 

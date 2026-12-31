@@ -41,49 +41,49 @@ LINE 的指令〈建立試算表與報修規則〉已經寫好，還少了網路
    ```text
    我要讓報修網站也能接收 LINE 的訊息。
    請先看 repair/web 和 repair/gas 現有的檔案，
-   再做這三件事。
+   直接使用裡面的函式，再做這三件事。
+   確認訊息真的來自 LINE 的方法，請看官方文件：
+   https://developers.line.biz/en/docs/messaging-api/verify-webhook-signature/
 
    【修改 repair/web/src/index.js】
-   新增 POST /api/line，處理的順序是：
-   1. 沒有設定 LINE_CHANNEL_SECRET
-      或 LINE_RELAY_TOKEN，回傳 503
-   2. 先讀取原始內容，用 LINE_CHANNEL_SECRET
-      計算 HMAC-SHA256，和標頭 x-line-signature
-      的 Base64 簽章比對，用 crypto.subtle.verify。
-      沒有或不符合就回傳 401，不要轉送
-   3. 簽章正確才解析 JSON。
-      沒有 destination 或 events 不是陣列，回傳 400
-   4. 用現有的共用函式，把 destination、events
-      和 relayToken 送到 Apps Script，
-      relayToken 的值是 env.LINE_RELAY_TOKEN
-   5. Apps Script 回傳文字 OK，才回傳 200 和 OK。
-      其他情況回傳 502
+   LINE 會用 POST 把訊息送到 /api/line，收到時：
+   1. 先檢查簽章。沒有簽章，或內容被改過一個字，
+      都回答 401，不可以轉送
+   2. 簽章正確，但內容不是 LINE 的格式，回答 400
+   3. 都正確才轉給 Apps Script，
+      原本的 destination 和 events 照樣送過去，
+      再加上 relayToken，讓它知道是我的網站送的
+   4. Apps Script 回答 OK，才算成功，
+      回答 200 和 OK。其他情況回答 502
+   這兩個值我會自己設定，少了任何一個就回答 503：
+   - LINE_CHANNEL_SECRET：檢查簽章用
+   - LINE_RELAY_TOKEN：轉送時附上的憑證
    原本的功能不要改。
 
    【修改 repair/web/test/worker.test.js】
-   再加一個測試：
+   再加一個測試，一樣不可以真的連到外面：
    - 沒有簽章、內容被更動：401，沒有轉送
    - 簽章和內容相符：200，有正確的 relayToken
    - 沒有設定 LINE_RELAY_TOKEN：503
 
    【在 repair/gas/10-setup.gs 加上四個函式】
-   1. saveLineToken()：用對話框貼上 Token，
+   1. saveLineToken：跳出對話框讓我貼上 Token，
       存到指令碼屬性 LINE_TOKEN，
-      再用 lineGetBotInfo() 把機器人的 userId
-      存到 LINE_BOT_USER_ID，並顯示機器人的名稱
-   2. saveAdminId()：用對話框貼上管理員的 userId，
+      再把機器人自己的 userId 存到 LINE_BOT_USER_ID，
+      並顯示機器人的名稱
+   2. saveAdminId：跳出對話框讓我貼上管理員的 userId，
       存到 ADMIN_USER_ID
-   3. checkRepairSetup()：用 ✅ 和 ❌ 顯示三張工作表、
-      COURSE_SPREADSHEET_ID、API_KEY、LINE_TOKEN、
-      LINE_BOT_USER_ID、LINE_RELAY_TOKEN、
-      GEMINI_API_KEY、ADMIN_USER_ID 有沒有準備好，
-      以及 LINE_LAB_WEBHOOK_ENABLED 不是 true。
-      只顯示有沒有，不要顯示內容
-   4. showQuota()：顯示本月已用的推播則數和上限
+   3. checkRepairSetup：用 ✅ 和 ❌ 告訴我這些準備好了沒：
+      三張工作表、COURSE_SPREADSHEET_ID、API_KEY、
+      LINE_TOKEN、LINE_BOT_USER_ID、LINE_RELAY_TOKEN、
+      GEMINI_API_KEY、ADMIN_USER_ID。
+      LINE_LAB_WEBHOOK_ENABLED 不是 true 才算正常。
+      只告訴我有沒有，不要顯示內容
+   4. showQuota：顯示本月已用的推播則數和上限
 
-   機密我會自己設定，不要寫在程式裡或印出來，
+   這些值不要寫在程式裡或印出來，
    也不要打開 .dev.vars。
-   不要執行 clasp push，也不要部署。
+   不要上傳，也不要部署。
    請加上繁體中文註解。
    ```
 

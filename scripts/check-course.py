@@ -140,7 +140,7 @@ for path in images:
 # 學生分次建立的 package.json 與 AGENTS.md，要和 clasp-starter 的完成版一致。
 starter = root / '課程教材/共用資源/clasp-starter'
 page = root / '課程教材/共用資源/clasp/安裝clasp.md'
-check(json.loads(re.search(r'```json\n(.+?)\n```', docs[page], re.S)[1])
+check(json.loads(re.search(r'```json\n(.+?)\n *```', docs[page], re.S)[1])
       == json.loads((starter / 'package.json').read_text(encoding='utf-8')), page, 'package.json 和完成版不同')
 
 # 章節請 AI 建立的 package.json，要和參考程式一致。

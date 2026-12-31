@@ -44,33 +44,7 @@ Worker 是一種 **無伺服器（Serverless）** 程式：有人開啟網址時
 
 Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫好、可以安裝來用的工具。它負責兩件事：在自己的電腦測試網站，以及把網站部署到 Cloudflare。
 
-安裝前要先有 `package.json`，它是這個專案的工具清單，和安裝 clasp 時用的檔案相同。內容如下：
-
-```json
-{
-  "//": [
-    "這個檔案是工具清單，npm 依照它安裝套件",
-    "套件 wrangler：在電腦測試網站，並部署到 Cloudflare",
-    "指令 npm run dev：在自己的電腦開啟網站",
-    "指令 npm run deploy：把網站部署到 Cloudflare"
-  ],
-  "name": "catalog-web",
-  "private": true,
-  "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
-  },
-  "devDependencies": {
-    "wrangler": "4.176.0"
-  }
-}
-```
-
-| 內容 | 用途 |
-| --- | --- |
-| `"//"` | 寫給人看的註解，npm 不會執行。`.json` 檔不能用一般的 `//` 註解，所以寫成一個欄位 |
-| `scripts` | 幫長指令取簡短的名字，例如 `npm run dev`，實際執行的是 `wrangler dev`。沒有取名字的指令才用 `npx` |
-| `devDependencies` | 要安裝的套件和版本。這裡只有 `wrangler`，大家用同一個版本，結果才會相同 |
+安裝前要先有 `package.json`，它是這個專案的工具清單，和安裝 clasp 時用的檔案相同。AI 會幫你寫，你負責核對每一項設定，並知道為什麼要這樣設定。沒有取名字的指令才用 `npx` 執行。
 
 1. 用 AI 工具開啟 `gas-course`，貼上下方提示詞並送出。
 2. AI 詢問是否執行指令時，核對是 `node -v`、`npm install` 或 `npx wrangler --version`，再按同意。
@@ -83,66 +57,85 @@ Wrangler 是 Cloudflare 提供的 **套件（Package）** ，也就是別人寫�
 我做好了一個網頁 catalog/index.html，
 想用 Wrangler 把它放到 Cloudflare，請幫我準備並安裝。
 
-動手之前，請先看一下：
-- 找不到 catalog/index.html，就先停下來告訴我
-- 已經有 catalog/web/package.json，也先停下來，
-  不要蓋掉它
+- 網站放在 catalog/web，專案名稱叫 catalog-web
+- 要公開的檔案放在 catalog/web/public，
+  請把 index.html 和它用到的圖片、CSS 檔搬進去
+- Wrangler 用 4.176.0 版，只裝在 catalog/web 裡，
+  不要多裝其他東西
+- 之後我會用 npm run dev 在電腦看網站，
+  用 npm run deploy 部署
+- 套件和存放密碼的檔案，不可以上傳到 GitHub
+- package.json 的每一項都要用繁體中文註解，
+  說明它的用途，以及為什麼要這樣設定。
+  註解寫成 "//" 開頭的欄位，檔案才讀得到
 
-請先整理資料夾：
-- 建立 catalog/web，裡面再建一個 public
-- 把 index.html 和它用到的圖片、CSS 檔搬進 public
+這些情況請先停下來告訴我：
+- 找不到 catalog/index.html
+- catalog/web 裡已經有檔案，不要蓋掉
+- Node.js 比 22 版還舊
 
-再幫我在 catalog/web 建立 package.json：
-- 專案名稱叫 catalog-web，private 設為 true
-- 只需要一個套件 wrangler，放在 devDependencies，
-  版本固定用 4.176.0
-- 我想用 npm run dev 在電腦看網站，
-  它會執行 wrangler dev
-- 我想用 npm run deploy 部署網站，
-  它會執行 wrangler deploy
+這次只要裝好工具，不要登入 Cloudflare 或部署。
+Wrangler 的設定檔，下一步再請你寫。
 
-請在 package.json 最上面加一個叫 "//" 的欄位，
-裡面用繁體中文一句一句說明：
-這個檔案、wrangler 套件和兩個指令各是做什麼的。
-JSON 檔不能用一般的 // 註解，所以要寫成欄位。
-
-另外在同一個資料夾建立 .gitignore，寫這四行，
-避免把套件和密碼檔上傳到 GitHub：
-node_modules/
-.wrangler/
-.dev.vars*
-.env*
-
-檔案準備好後，請幫我：
-1. 用 node -v 看 Node.js 是不是 22 以上，
-   太舊就先停下來，提醒我更新
-2. 執行 npm install 安裝
-3. 用 npx wrangler --version 確認裝好了
-
-我是初學者，每執行一個指令前，
-請先用一句話告訴我它在做什麼。
-裝好後，告訴我裝了什麼套件、它能做什麼、是哪一版。
-
-有幾件事請不要做：
-- 不要全域安裝，也不要多裝其他套件
-- 不要執行 npm audit fix
-- 不要登入 Cloudflare，也不要部署
-- 不要建立 Wrangler 的設定檔，下一步再做
-
-如果 Windows 的 PowerShell 擋下指令，
-請改用 cmd /c 執行。
+完成後請檢查一次有沒有裝好，
+再把 package.json 和 .gitignore 的內容
+完整列出來給我核對。
 ```
 
-**自己核對**　先打開 `catalog/web`，檢查檔案：
+**核對設定**　打開 `catalog/web/package.json`，和下面逐項比對。`"//"` 開頭的是註解，npm 不會執行，文字可以和下面不同，但每一項都要說明原因。
+
+```json
+{
+  "//name": "專案的名稱，才知道這份清單屬於哪個專案",
+  "name": "catalog-web",
+  "//private": "設成 true，避免不小心公開到網路上",
+  "private": true,
+  "//scripts": [
+    "替很長的指令取簡短的名字，用 npm run 加名字執行",
+    "dev：在自己的電腦開啟網站，部署前先測試",
+    "deploy：把網站部署到 Cloudflare"
+  ],
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "//devDependencies": "wrangler 負責測試和部署；版本固定，結果才會和教材一樣",
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  }
+}
+```
+
+`.gitignore` 列出不能上傳到 GitHub 的檔案。`#` 開頭的是註解，文字可以不同：
+
+```gitignore
+# 套件，換電腦時重新安裝就有，不用上傳
+node_modules/
+# Wrangler 的暫存檔和本機資料庫，只在這台電腦使用
+.wrangler/
+# 存放密碼的檔案，絕對不可以公開
+.dev.vars*
+.env*
+```
+
+| 核對 | 不對時，把這句話貼給 AI |
+| --- | --- |
+| Wrangler 的版本是 `4.176.0`，前面沒有 `^` | 「Wrangler 請固定用 4.176.0 版，再重新安裝。」 |
+| `scripts` 的名字和教材相同 | 「請把指令的名字改成講義列出的那幾個。」 |
+| 每一項都有註解，說明為什麼這樣設定 | 「請幫每一項設定補上繁體中文註解，說明為什麼要這樣設定。」 |
+| `.gitignore` 擋下套件和密碼檔 | 「請在 .gitignore 補上講義列出的檔案，不要上傳到 GitHub。」 |
+| `gas-course` 最外層沒有多出 `package.json` | 「工具只能裝在 catalog/web 裡，請移除最外層剛才多裝的檔案。」 |
+
+> AI 建議執行 `npm audit fix` 時不要同意，它會改掉課程使用的版本。Windows 的 PowerShell 擋下指令時，請 AI 改用 cmd 執行。
+
+**自己核對**　再看 `catalog/web` 裡的檔案：
 
 > **為什麼這樣寫 Prompt**　在動手安裝前先要求 AI「檢查 `catalog/index.html` 在不在、已有 `package.json` 就停下來」，能防止 AI 覆蓋你原本的設定或把專案建錯地方。
 
 | 檔案或資料夾 | 應該看到 |
 | --- | --- |
-| `package.json` | 內容和上方相同，`"//"` 的說明文字可以不同 |
 | `node_modules` | 安裝好的套件，不用打開或修改 |
 | `package-lock.json` | npm 自動產生的版本記錄，不用修改 |
-| `.gitignore` | 四行，避免把密碼檔和套件上傳到 GitHub |
 | `public/index.html` | 上一章的網頁 |
 
 再檢查套件。開啟終端機並切到 `gas-course`，執行：
@@ -239,35 +232,32 @@ Wrangler 不會猜你想做什麼，它只看 `wrangler.jsonc`。這個檔案像
 **練習提示詞**　像跟同事說話一樣，把需要的設定告訴 AI。
 
 ```text
-我已經在 catalog/web 裝好 Wrangler 了，
-請幫我建立它的設定檔 wrangler.jsonc。
-
-我的需求是：
+catalog/web 已經裝好 Wrangler 了，
+請幫我寫它的設定檔 wrangler.jsonc：
 - 網站的名字叫 catalog-web
-- 要公開的網頁都放在 public 資料夾
+- 只公開 public 資料夾裡的檔案
 - Cloudflare 的規則日期用 2026-10-01
-- 讓編輯器能提示有哪些設定可以用，
-  設定說明在 node_modules/wrangler/config-schema.json
+- 用編輯器打開時，要能提示有哪些設定可以用
 
 這次只有網頁，還沒有 Worker 程式和資料庫，
-所以先不要加其他設定。
-請在每一項上面，用繁體中文寫一句註解，
-讓我看得懂它是做什麼的。
+先不要加其他設定。
+每一項上面都要用繁體中文註解，
+說明它的用途，以及為什麼要這樣設定。
 
-先幫我建立檔案就好，不要部署。
+完成後把完整內容列出來給我核對，不要部署。
 ```
 
 **自己核對**　打開 `catalog/web/wrangler.jsonc`，和下面比對。註解的文字和設定的順序可以不同，設定的名稱和值要相同。
 
 ```jsonc
 {
-  // 讓編輯器提示有哪些設定可以用
+  // 讓編輯器提示有哪些設定可以用，打錯字也會提醒
   "$schema": "./node_modules/wrangler/config-schema.json",
-  // 網站的名字，會出現在網址裡
+  // 網站的名字，會出現在網址裡；改名會部署成另一個網站
   "name": "catalog-web",
   // Cloudflare 依這個日期的規則執行，避免日後更新影響網站
   "compatibility_date": "2026-10-01",
-  // 要公開的資料夾
+  // 只公開這個資料夾，其他檔案別人看不到
   "assets": {
     "directory": "./public"
   }

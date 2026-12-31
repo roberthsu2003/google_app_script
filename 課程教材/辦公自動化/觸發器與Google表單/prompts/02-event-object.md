@@ -53,12 +53,12 @@
 我想測試 handleFormSubmit，
 但不想每次都真的去填一次表單。
 
-請幫我寫一個函式 testHandleFormSubmit()：
-- 拿「報名資料」工作表的最後一列當作測試資料
-- 做出一個和表單送出時一樣的 e，
-  裡面要有 range 和 namedValues
-- 再呼叫 handleFormSubmit(e)
+請幫我寫一個函式 testHandleFormSubmit：
+- 用「報名資料」工作表的最後一列當作測試資料
+- 假裝有人剛送出這份表單，再執行 handleFormSubmit，
+  它收到的內容要和真的送出時一樣
 
 這樣我在編輯器按「執行」就能測試。
 handleFormSubmit 本身不要改。
+請加上繁體中文註解。
 ```

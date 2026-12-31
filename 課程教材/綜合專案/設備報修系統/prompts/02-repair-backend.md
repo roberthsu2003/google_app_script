@@ -22,32 +22,31 @@
 
 請幫我寫這四個函式：
 
-1. 報修 createTicket({ equipmentId, problem,
-   name, email, userId })
+1. createTicket：報修
    - 「可報修」是「是」的設備才能報修
-   - 問題要 2 到 200 字，姓名 1 到 30 字，
-     開頭不能是 = + - @，免得被當成公式
+   - 問題要 2 到 200 字，姓名 1 到 30 字。
+     開頭是 =、+、-、@ 的要擋下，免得被當成公式
    - 同一台設備如果還有「待處理」或「處理中」的報修，
      就不能再報修
    - 編號從 F001 開始，一筆一筆往下編
-   - 可能有兩個人同時送出，請用 LockService 排隊，
-     放開鎖之前先呼叫 SpreadsheetApp.flush()
-   - 確認信等放開鎖之後再寄，
-     信寄不出去，報修還是算成功
-2. 查進度 queryTicket(編號, email)
+   - 報修後寄確認信。信寄不出去，報修還是算成功
+2. queryTicket：查進度，要給編號和 Email
    - 兩個都對才能看，
      錯的時候不要說是哪一個錯
-3. 取消 cancelTicket(編號, { email 或 userId })
-   - 要確認是本人，而且只有「待處理」可以取消
-4. 更新進度 updateTicket(編號, 狀態, 處理說明)
+3. cancelTicket：取消報修
+   - 要確認是本人（Email 或 LINE 帳號），
+     而且只有「待處理」可以取消
+4. updateTicket：更新狀態和處理說明
    - 改成「已完成」一定要寫處理說明
    - 結案後就不能再改
 
-還有兩件事請注意：
-- 回傳給報修人的資料，
-  不能有 Email 和 LINE userId
-- 時間都存成 yyyy-MM-dd HH:mm 的文字
+還有三件事不可以發生：
+- 兩個人同時送出，結果同一台設備有兩筆報修，
+  或兩筆報修的編號一樣
+- 因為寄信比較慢，讓後面的人等很久
+- 報修人看到別人的 Email 或 LINE userId
 
+時間請寫成 2026-12-05 09:00 這種文字。
 請加上繁體中文註解。
 ```
 
@@ -57,27 +56,28 @@
 
 ```text
 報修的規則寫好了，我想讓網頁和 LINE 也能使用。
-請幫我寫 doGet 和 doPost。
+請先看現有的檔案，直接使用裡面的函式，
+再幫我寫對外的窗口。
 
 誰都可以看的：
-- GET ?action=equipment 回傳設備的編號、名稱、地點，
+- 打開網址加上 ?action=equipment，
+  列出設備的編號、名稱、地點，
   不要讓外面的人看到保管人
 
-要有金鑰才能用的：
-- POST { key, action, ... }，
-  key 要和指令碼屬性 API_KEY 一樣
-- action 有 create、query、cancel、
-  list、update、stats
+要有金鑰才能用的，用 POST 送來：
+- 金鑰放在 key，要和指令碼屬性 API_KEY 一樣
+- 要做什麼放在 action，有這幾種：
+  create 報修、query 查進度、cancel 取消、
+  list 列出全部、update 更新、stats 統計
 
-LINE 傳來的：
-- POST 的內容有 destination 和 events，
-  就交給現成的 handleLineWebhook(body)
+LINE 傳來的（內容有 destination 和 events）：
+- 交給現成的 handleLineWebhook 處理
 
 請注意：
-- 成功回傳 { ok: true, data }，
-  失敗回傳 { ok: false, error }
-- create 只拿需要的欄位，
-  就算網頁傳了 userId 也不要收，免得有人冒充
+- 用固定格式的 JSON 回答，
+  成功 { ok: true, data }，失敗 { ok: false, error }
+- 報修時只收需要的欄位。
+  就算網頁多送了 userId 也不要收，免得有人冒充
 
 請加上繁體中文註解。
 ```
@@ -89,20 +89,21 @@ LINE 傳來的：
 ```text
 同事報修後常常來問「修好了沒」，
 總務也會忘記還沒處理的報修。
-我想讓系統自動通知，請幫我寫：
+我想讓系統自動通知。請先看現有的檔案，
+直接使用裡面的函式，再幫我寫：
 
-1. notifyReporter_(報修)：狀態改變時告訴報修人
-   - 有綁定 LINE 就用 linePush，沒有就寄 Email
-   - 回傳這次用的是哪一種方式
-   - 通知失敗就記錄錯誤，
+1. notifyReporter_：狀態改變時告訴報修人
+   - 有綁定 LINE 就傳 LINE，沒有就寄 Email，
+     並告訴我這次用的是哪一種
+   - 通知失敗時記下原因，
      不要影響已經更新好的狀態
-2. remindOverdue()：提醒總務
+2. remindOverdue：提醒總務
    - 找出滿 3 天還沒結案、也還沒提醒過的報修
    - 合成一封信寄出，再到「已提醒」填上日期
-3. dailySummary()：每天寄出還沒結案的清單和筆數
-4. setupTriggers10()：
-   - 每天 8 點寄彙整，9 點寄提醒
-   - 執行很多次，也不會重複安裝
+3. dailySummary：每天寄出還沒結案的清單和筆數
+4. setupTriggers10：設定自動執行，
+   每天 8 點寄彙整，9 點寄提醒。
+   執行很多次，也不會重複安裝
 
 請加上繁體中文註解。
 ```

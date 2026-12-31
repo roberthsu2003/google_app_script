@@ -34,10 +34,14 @@ JavaScript 程式原本只能在瀏覽器裡執行。**Node.js** 讓電腦不用
 🎯 **目的**　請 AI 先檢查電腦有沒有 Node.js，需要時再協助安裝。後面的工具都要靠它才能執行。
 
 ```text
-請先幫我檢查這台電腦是否已安裝 Node.js（執行 node -v）。
-如果還沒安裝，或版本低於 22，請依我的作業系統（Windows 或 Mac）
-幫我安裝最新的 Node.js LTS 版本；執行安裝前先告訴我要做什麼。
-安裝完成後，再執行 node -v 幫我確認版本號。
+我要用一些需要 Node.js 的工具，
+請幫我檢查這台電腦有沒有裝好，要 22 版以上。
+
+還沒安裝或版本太舊時，
+請幫我安裝官方的 LTS（長期支援）版本。
+安裝之前，先告訴我你要做什麼，等我同意。
+
+完成後再檢查一次，告訴我現在是哪一版。
 ```
 
 **手動安裝**（不使用 AI 工具時）：
@@ -98,13 +102,18 @@ JavaScript 程式原本只能在瀏覽器裡執行。**Node.js** 讓電腦不用
 
    ```json
    {
+     "//name": "專案的名稱，才知道這份清單屬於哪個專案",
      "name": "node-practice",
+     "//private": "設成 true，避免不小心公開到網路上",
      "private": true,
+     "//scripts": "替指令取簡短的名字，用 npm run 加名字執行",
      "scripts": {
        "quote": "node quote.js"
      }
    }
    ```
+
+   `"//"` 開頭的是註解，說明下一行為什麼這樣設定，npm 不會執行。這種檔案不能寫一般的註解，所以寫成欄位。
 
 2. 用名字執行。
 
@@ -137,11 +146,15 @@ JavaScript 程式原本只能在瀏覽器裡執行。**Node.js** 讓電腦不用
 
    ```json
    {
+     "//name": "專案的名稱，才知道這份清單屬於哪個專案",
      "name": "node-practice",
+     "//private": "設成 true，避免不小心公開到網路上",
      "private": true,
+     "//scripts": "替指令取簡短的名字，用 npm run 加名字執行",
      "scripts": {
        "quote": "node quote.js"
      },
+     "//devDependencies": "qrcode 負責做出 QR code；版本固定，結果才會一樣",
      "devDependencies": {
        "qrcode": "1.5.4"
      }

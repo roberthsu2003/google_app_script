@@ -57,44 +57,38 @@
 我每個月都要幫名單上的每個人
 做一份繳費通知單的 PDF，現在都是複製貼上。
 
-請先看 unit03 現有的程式：
-- 02-template.gs 的 fillTemplate 會填入資料
-- 03-send-notifications.gs 會讀名單和寄信
-- 05-drive.gs 的 getOrCreateFolder 會建立資料夾
+請先看 unit03 現有的程式。
+讀名單、填範本、寄信和建立資料夾的功能都有了，
+可以用的直接使用，不要重複寫。
 
-再新增檔案 06-pdf-from-template.gs。
-可以用的函式直接呼叫，不要重複寫。
-03 裡如果沒有 getNotifyRecords() 這個函式，
-請在新檔案裡寫一個，回傳名單的每一筆：
-{ row: 第幾列, data: { 姓名, Email, 金額… } }
+請寫在新檔案 06-pdf-from-template.gs，
+我要三個可以執行的功能：
 
-1. createSampleTemplate()
+1. createSampleTemplate：幫我做一份範本
    - 建立 Google 文件「繳費通知單範本」，
-     內容有標題「繳費通知單」，還有
+     標題是「繳費通知單」，下面有
      {{姓名}}、{{金額}}（前面加上 NT$）、
      {{截止日}}、{{開立日期}}
-   - 把文件 ID 存到指令碼屬性 TEMPLATE_ID，
-     並印出文件網址
-2. createPdf(data, folder)，做出一個人的 PDF
-   - 複製範本，只改複製出來的那一份
-   - 把佔位符換成資料，開立日期用今天。
-     replaceText 使用正規表示式，{ } 要先跳脫，
-     跳脫的部分寫成 escapeRegex(text)
-   - 先 saveAndClose，再轉成 PDF 存到 folder，
-     檔名是「繳費通知單_姓名.pdf」
-   - 把複製出來的文件移到垃圾桶，回傳 PDF
-   - 沒有 TEMPLATE_ID 時，提醒我
+   - 印出文件網址，並記住這份範本，
+     把它的 ID 存到指令碼屬性 TEMPLATE_ID
+2. generatePdfs：幫名單上每個人產生 PDF
+   - 開立日期用今天
+   - 檔名是「繳費通知單_姓名.pdf」，
+     存到「郵件日曆練習/繳費通知單」資料夾
+   - 名單右邊多一欄「PDF」，放每個人的檔案網址
+   - 每完成一份，印出「已產生：」和檔名
+   - 還沒有範本時停下來，提醒我
      「找不到 TEMPLATE_ID，
      請先執行 createSampleTemplate()」
-3. generatePdfs()，幫名單上每個人產生 PDF
-   - 存到「郵件日曆練習/繳費通知單」資料夾
-   - 網址寫到「PDF」欄，沒有這一欄就新增
-   - 每完成一份，印出「已產生：」和檔名
-4. testSendWithPdf()
-   - 把第一個人的通知信附上他的 PDF，
-     只寄給我自己
+3. testSendWithPdf：
+   把第一個人的通知信附上他的 PDF，只寄給我自己
 
-其他檔案不要動，也不要執行 clasp push。
+原本的範本不能改到，做完也不要留下暫存的文件。
+做一個人 PDF 的部分請寫成 createPdf。
+如果需要處理 {{ }} 這種特殊符號，請寫成 escapeRegex，
+之後的練習會再用到。
+
+其他檔案不要動，也不要上傳。
 請加上繁體中文註解。
 ```
 
@@ -104,7 +98,7 @@
 | --- | --- |
 | `makeCopy` | 只改複本，原本的範本才會留著 |
 | `saveAndClose` 在 `getAs` 之前 | 先存檔，PDF 才會是填好的內容 |
-| `testSendWithPdf` 的收件人是 `getEffectiveUser` | 測試信只寄給自己 |
+| `testSendWithPdf` 的收件人是 `getEffectiveUser` 或 `getActiveUser` | 測試信只寄給自己 |
 
 **產生 PDF 並寄給自己**
 

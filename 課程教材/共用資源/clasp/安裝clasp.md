@@ -26,25 +26,16 @@
 
 **clasp** 是 Google 提供的套件（Package），負責在電腦和 Apps Script 之間下載、上傳程式。套件是別人寫好、裝了就能用的工具。
 
-安裝前要先有 `package.json`，也就是〈認識 Node.js 專案〉用過的**工具清單**。「Apps Script 入門」的內容如下，這次沒有 `scripts`，因為 clasp 的指令很短，直接用 `npx` 執行：
-
-```json
-{
-  "//": "clasp 是 Google 的工具，負責下載和上傳 Apps Script 程式",
-  "name": "unit01",
-  "private": true,
-  "devDependencies": {
-    "@google/clasp": "3.4.1"
-  }
-}
-```
+安裝前要先有 `package.json`，也就是〈認識 Node.js 專案〉用過的**工具清單**。AI 會幫你寫，你負責核對每一項設定，並知道為什麼要這樣設定。內容有這幾項：
 
 | 內容 | 用途 |
 | --- | --- |
-| `//` | 給人看的說明。這種檔案不能寫一般的註解，所以用一個欄位代替 |
+| `//` 開頭的欄位 | 給人看的註解，說明下一行為什麼這樣設定。這種檔案不能寫一般的註解，所以用欄位代替 |
 | `name` | 專案的名稱 |
 | `private` | 避免不小心公開到網路上 |
 | `devDependencies` | 要安裝的工具和版本 |
+
+這次沒有 `scripts`，因為 clasp 的指令很短，直接用 `npx` 執行。
 
 它放在 `unit01` 裡，不放在 `gas-course` 最外層。每個專案都有自己的一份，換到新的電腦時，看檔案就知道要裝什麼。
 
@@ -59,47 +50,52 @@
    ```text
    我要開始學 Apps Script，
    想用 clasp 把電腦上的程式上傳到 Google。
-   請幫我在 gas-course 裡建立資料夾 unit01，
-   把 clasp 裝在裡面。
+   請幫我在 gas-course 裡準備一個新資料夾 unit01，
+   並把 clasp 裝在裡面。
 
-   開始之前，請先看兩件事：
-   - 目前開啟的資料夾是不是 gas-course，
-     不是的話就停下來告訴我
-   - 已經有 unit01/package.json 的話，
-     也先停下來，不要蓋掉
+   - clasp 請用 3.4.1 版，只裝在 unit01 裡，
+     不要多裝其他東西
+   - 設定檔的每一項都要用繁體中文註解，
+     說明它的用途，以及為什麼要這樣設定。
+     註解寫成 "//" 開頭的欄位，設定檔才讀得到
 
-   接著執行 node -v，看版本有沒有 22 以上。
-   太舊的話就停下來，請我先更新 Node.js。
+   這些情況請先停下來告訴我：
+   - 現在開啟的資料夾不是 gas-course
+   - unit01 裡已經有檔案，不要蓋掉
+   - Node.js 比 22 版還舊
+   - 安裝時出現錯誤，先說明原因，等我同意再處理
 
-   請在 unit01 建立 package.json：
-   - 名稱叫 unit01，
-     private 設成 true，避免不小心公開
-   - devDependencies 只放 @google/clasp，
-     版本固定寫 3.4.1
-   - 最上面加一個叫 "//" 的欄位，
-     用繁體中文說明 clasp 是做什麼的
+   只要裝好就好，先不要登入 clasp，
+   也不要改電腦的系統設定。
 
-   再到 unit01 裡執行 npm install，
-   裝好後執行 npm ls --depth=0，
-   告訴我裝了什麼。
-
-   每個指令執行前，先用一句話告訴我它要做什麼。
-   我用 Windows 時，如果被 PowerShell 擋下來，
-   請改用 cmd /c 執行，不要改系統的設定。
-
-   gas-course 最外層不要建立 package.json，
-   也不要裝到整台電腦。
-   不要執行 npm audit fix，也先不要登入 clasp。
-   遇到錯誤時，先告訴我原因，等我同意再處理。
+   完成後請檢查一次有沒有裝好，
+   再把 package.json 的內容完整列出來給我核對。
    ```
 
 2. AI 詢問是否執行指令時，核對是 `node -v`、`npm install` 或 `npm ls --depth=0`，再按同意。Windows 的指令前面可能多了 `cmd /c`，也可以同意。
-3. 打開 `unit01`，逐項核對：
+3. **核對設定**　打開 `unit01/package.json`，和下面逐項比對。`"//"` 開頭的是註解，文字可以不同，但每一項都要說明原因。
 
-   - [ ] `package.json` 的內容和上方相同，`"//"` 的說明文字可以不同
-   - [ ] 有 `node_modules` 資料夾，這是裝好的套件
-   - [ ] 有 `package-lock.json`，記錄實際安裝的版本，不用修改
-   - [ ] `gas-course` 最外層沒有 `package.json`
+   ```json
+   {
+     "//name": "用資料夾的名稱，才知道是哪個單元；英文要小寫",
+     "name": "unit01",
+     "//private": "設成 true，避免不小心公開到網路上",
+     "private": true,
+     "//devDependencies": "clasp 負責下載和上傳；版本固定，操作才會和教材一樣",
+     "devDependencies": {
+       "@google/clasp": "3.4.1"
+     }
+   }
+   ```
+
+   | 核對 | 不對時，把這句話貼給 AI |
+   | --- | --- |
+   | clasp 的版本是 `3.4.1`，前面沒有 `^` | 「clasp 請固定用 3.4.1 版，再重新安裝。」 |
+   | 每一項都有註解，說明為什麼這樣設定 | 「請幫每一項設定補上繁體中文註解，說明為什麼要這樣設定。」 |
+   | `unit01` 裡有 `node_modules`，表示 clasp 裝好了 | 「clasp 沒有裝好，請找出原因再裝一次。Windows 擋下指令時，改用 cmd 執行。」 |
+   | `gas-course` 最外層沒有多出 `package.json` | 「clasp 只能裝在 unit01 裡，請移除最外層剛才多裝的檔案。」 |
+
+   `unit01` 裡還會多出 `package-lock.json`，它記錄實際安裝的版本，不用修改。
 
 > 看到 `vulnerabilities` 或 `npm audit` 的提示可以略過。AI 建議執行 `npm audit fix --force` 時不要同意，它會改掉課程使用的版本。
 
@@ -148,7 +144,7 @@ npx clasp --version
 
 3. 把 `gas-course` 資料夾拖進終端機視窗，路徑會自動填上。
 4. 按 Enter，游標前面的文字應出現 `gas-course`。
-5. 還沒安裝 clasp 時，先在 `gas-course` 裡建立 `unit01` 資料夾，再用文字編輯器新增 `package.json`，貼上步驟 2 的內容，存在 `unit01` 裡。
+5. 還沒安裝 clasp 時，先在 `gas-course` 裡建立 `unit01` 資料夾，再用文字編輯器新增 `package.json`，貼上步驟 3「核對設定」列出的內容，存在 `unit01` 裡。
 
    > 用 Windows 記事本存檔時，「存檔類型」選「所有檔案」，否則會變成 `package.json.txt`。
 

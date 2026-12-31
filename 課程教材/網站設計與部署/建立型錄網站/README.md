@@ -18,7 +18,7 @@
 | 專有名詞（關鍵字） | 先懂這個觀念 | 自己下 Prompt 時怎麼說 |
 | --- | --- | --- |
 | Worker 與 Static Assets | 靜態網頁放 `public/`，負責轉送與檢查的程式放 `src/index.js` | 「用 Static Assets 放網頁，Worker 轉送 API 請求」 |
-| `PUBLIC_FIELDS`（公開欄位） | 只列出允許給客戶看到的欄位，避免外洩成本等內部資料 | 「請用 `PUBLIC_FIELDS` 限制只回傳公開欄位」 |
+| `PUBLIC_FIELDS`（公開欄位） | 只列出允許給客戶看到的欄位，避免外洩成本等內部資料 | 「成本不可以公開，只能回傳我列出的欄位」 |
 | D1 與 `migrations/` | Cloudflare 的資料庫；`migrations/` 記錄資料表建立的 SQL | 「建立 `migrations/` SQL 檔，本機與線上都套用」 |
 | `.dev.vars` 與 Worker Secrets | 本機測試用 `.dev.vars`，線上機密用 `wrangler secret put` | 「網址與密碼從環境變數讀取，不要寫死在程式裡」 |
 | `wrangler.jsonc` | Cloudflare 部署設定檔（名稱、入口檔、網頁資料夾與 D1 綁定） | 「在 `wrangler.jsonc` 設定好名稱與 D1 綁定」 |

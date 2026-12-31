@@ -1,7 +1,9 @@
 {
-  "//": "clasp 是 Google 的工具，負責下載和上傳 Apps Script 程式",
+  "//name": "用資料夾的名稱，才知道是哪個單元；英文要小寫",
   "name": "unit01",
+  "//private": "設成 true，避免不小心公開到網路上",
   "private": true,
+  "//devDependencies": "clasp 負責下載和上傳；版本固定，操作才會和教材一樣",
   "devDependencies": {
     "@google/clasp": "3.4.1"
   }

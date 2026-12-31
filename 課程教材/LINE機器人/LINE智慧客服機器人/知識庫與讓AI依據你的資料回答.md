@@ -116,10 +116,11 @@ E｜滷肉飯｜70 元｜今天沒有供應｜附燙青菜
    ```text
    我想看看程式到底寄了什麼內容給 Gemini。
 
-   請在 lunch/gas 新增檔案 39-show-letter.gs，
-   寫一個函式 showLetter09()，用 console.log 印出：
-   1. buildChatSystem() 的完整內容
-   2. getHistory('U_TEST_USER') 裡的每一則對話，
+   請先看 lunch/gas 的 03-ai-chat.gs 和 02-memory.gs，
+   再新增檔案 39-show-letter.gs，
+   寫一個函式 showLetter09，印出：
+   1. 給 AI 的規則和知識庫，完整印出來
+   2. 測試帳號 U_TEST_USER 之前的每一則對話，
       沒有就印出「沒有之前的對話」
 
    只要印出來就好，不要呼叫 Gemini，

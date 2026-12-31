@@ -316,7 +316,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 執行 | 預期結果 |
 |---|------|---------|
 | ☐ | 🆕 開啟 `unit07-01.zip` 的 `index.html` | 6 張卡片；「電腦周邊」2 張；只顯示有庫存 5 張 |
-| ☐ | 🆕🔍 〈用 Wrangler 部署網頁〉用提示詞安裝 Wrangler，不使用 zip | `npm ls --depth=0` 只列出 `wrangler@4.176.0`；`package.json` 有 `"//"` 說明 |
+| ☐ | 🆕🔍 〈用 Wrangler 部署網頁〉用提示詞安裝 Wrangler，不使用 zip | `npm ls --depth=0` 只列出 `wrangler@4.176.0`；`package.json` 每一項都有 `"//"` 開頭的註解，說明為什麼這樣設定 |
 | ☐ | 🆕🔍 〈用 Wrangler 部署網頁〉不用 AI，寫出 `hello` 並部署，再刪除 | `main` 改錯時顯示 `was not found`；`hello-worker` 和 `catalog-web` 是兩個網址；刪除後型錄仍正常 |
 | ☐ | 🆕🔍 〈用 Wrangler 部署網頁〉只部署靜態網頁 | 手機能開啟，`/wrangler.jsonc` 看不到設定檔 |
 | ☐ | 🆕🔍 `gas-course` 最外層沒有 `package.json` 時，〈用 clasp 建立商品 API〉用提示詞在 `catalog/gas` 安裝 clasp | `npm ls --depth=0` 只列出 `@google/clasp@3.4.1`；最外層仍沒有 `package.json` |

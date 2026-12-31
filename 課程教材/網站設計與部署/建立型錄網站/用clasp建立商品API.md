@@ -24,21 +24,7 @@ clasp 是 Google 提供的套件（Package），負責把電腦裡的 `.gs` 程�
 | `catalog/web` | 〈用 Wrangler 部署網頁〉已建立 | `wrangler` |
 | `catalog/gas` | 本章建立 | `@google/clasp` |
 
-這樣分開，在哪個資料夾就用哪個工具，不會弄錯。`catalog/gas/package.json` 的內容如下：
-
-```json
-{
-  "//": [
-    "這個檔案是工具清單，npm 依照它安裝套件",
-    "套件 @google/clasp：下載和上傳 Apps Script 程式"
-  ],
-  "name": "catalog-gas",
-  "private": true,
-  "devDependencies": {
-    "@google/clasp": "3.4.1"
-  }
-}
-```
+這樣分開，在哪個資料夾就用哪個工具，不會弄錯。AI 會幫你寫，你負責核對每一項設定，並知道為什麼要這樣設定。
 
 > 之前的單元已經在 `gas-course` 最外層裝過 clasp？那一份保留就好，不會互相影響。
 
@@ -51,39 +37,59 @@ clasp 是 Google 提供的套件（Package），負責把電腦裡的 `.gs` 程�
 接下來要用 clasp 把 Apps Script 程式上傳到 Google，
 請幫我在另一個資料夾 catalog/gas 安裝它。
 
-已經有 catalog/gas/package.json 的話，
-請先停下來告訴我，不要蓋掉它。
+- 專案名稱叫 catalog-gas
+- clasp 用 3.4.1 版，只裝在 catalog/gas 裡，
+  不要多裝其他東西
+- 套件不可以上傳到 GitHub，登入用的檔案也不行：
+  .clasprc.json、clasp-creds.json
+  和 client_secret 開頭的 .json 檔
+- package.json 的每一項都要用繁體中文註解，
+  說明它的用途，以及為什麼要這樣設定。
+  註解寫成 "//" 開頭的欄位，檔案才讀得到
+- catalog/gas 裡已經有檔案時，
+  先停下來告訴我，不要蓋掉
 
-請在 catalog/gas 建立 package.json：
-- 專案名稱叫 catalog-gas，private 設為 true
-- 只需要一個套件 @google/clasp，
-  放在 devDependencies，版本固定用 3.4.1
-- 最上面加一個叫 "//" 的欄位，用繁體中文說明
-  這個檔案和 clasp 套件各是做什麼的
+只要裝好就好，不要改 catalog/web，也不要登入。
 
-另外在同一個資料夾建立 .gitignore，寫這四行，
-避免把套件和登入資料上傳到 GitHub：
+完成後請檢查一次有沒有裝好，
+再把 package.json 和 .gitignore 的內容
+完整列出來給我核對。
+```
+
+**核對設定**　打開 `catalog/gas/package.json`，和下面逐項比對。`"//"` 開頭的是註解，npm 不會執行，文字可以和下面不同，但每一項都要說明原因。
+
+```json
+{
+  "//name": "專案的名稱，才知道這份清單屬於哪個專案",
+  "name": "catalog-gas",
+  "//private": "設成 true，避免不小心公開到網路上",
+  "private": true,
+  "//devDependencies": "clasp 負責下載和上傳程式；版本固定，操作才會和教材一樣",
+  "devDependencies": {
+    "@google/clasp": "3.4.1"
+  }
+}
+```
+
+`.gitignore` 列出不能上傳到 GitHub 的檔案。`#` 開頭的是註解，文字可以不同：
+
+```gitignore
+# 套件，換電腦時重新安裝就有，不用上傳
 node_modules/
+# 登入 Google 用的檔案，等同密碼，絕對不可以公開
 .clasprc.json
 clasp-creds.json
 client_secret*.json
-
-檔案準備好後，請在 catalog/gas 裡：
-1. 執行 npm install 安裝
-2. 用 npx clasp --version 確認裝好了
-
-我是初學者，每執行一個指令前，
-請先用一句話告訴我它在做什麼。
-
-有幾件事請不要做：
-- 不要在 gas-course 最外層建立 package.json
-- 不要全域安裝，也不要多裝其他套件
-- 不要執行 npm audit fix
-- 不要改 catalog/web，也不要登入 clasp
-
-如果 Windows 的 PowerShell 擋下指令，
-請改用 cmd /c 執行。
 ```
+
+| 核對 | 不對時，把這句話貼給 AI |
+| --- | --- |
+| clasp 的版本是 `3.4.1`，前面沒有 `^` | 「clasp 請固定用 3.4.1 版，再重新安裝。」 |
+| 每一項都有註解，說明為什麼這樣設定 | 「請幫每一項設定補上繁體中文註解，說明為什麼要這樣設定。」 |
+| `.gitignore` 擋下套件和登入用的檔案 | 「請在 .gitignore 補上講義列出的檔案，不要上傳到 GitHub。」 |
+| `gas-course` 最外層沒有多出 `package.json` | 「工具只能裝在 catalog/gas 裡，請移除最外層剛才多裝的檔案。」 |
+
+> AI 建議執行 `npm audit fix` 時不要同意，它會改掉課程使用的版本。Windows 的 PowerShell 擋下指令時，請 AI 改用 cmd 執行。
 
 **自己核對**　開啟新的終端機（Terminal）並切到 `gas-course`，執行：
 
@@ -97,7 +103,6 @@ npx clasp --version
 
 - [ ] `npm ls` 只列出 `@google/clasp@3.4.1`
 - [ ] 下一個指令顯示 `3.4.1`
-- [ ] `catalog/gas/package.json` 的內容和上方相同，`"//"` 的說明文字可以不同
 
 安裝時出現 `npm warn deprecated` 可以略過。看到 `(empty)` 或 `UNMET DEPENDENCY`，表示還沒裝好，在 `catalog/gas` 再執行一次 `npm install`。
 
@@ -135,8 +140,11 @@ npx clasp --version
 
    ```json
    {
+     "//scriptId": "線上專案的編號；填錯會把程式傳到別的專案",
      "scriptId": "貼上指令碼ID",
+     "//rootDir": "空白表示程式就放在這個資料夾，不用再分一層",
      "rootDir": "",
+     "//scriptExtensions": ".gs 放前面，下載的檔名才會和線上編輯器一樣",
      "scriptExtensions": [".gs", ".js"]
    }
    ```
@@ -186,19 +194,20 @@ npx clasp --version
 讓同事自己改價格和庫存。
 請先幫我寫一支程式，把範例商品放進試算表。
 
-請新增檔案 catalog/gas/00-setup.gs，
-寫一個函式 setup07()：
-1. 建立「商品」工作表，第一列是標題，
-   加上粗體和底色，往下捲動時固定不動
-2. 用 setValues 一次放入下面的 6 筆商品
-3. 把這份試算表的 ID 存到指令碼屬性
-   CATALOG_SPREADSHEET_ID，之後的網址會用到
-4. 完成後印出「已建立 6 筆商品」
+請寫在新檔案 catalog/gas/00-setup.gs。
+我執行 setup07 之後，要看到：
+1. 「商品」工作表有下面的 6 筆商品，
+   標題要明顯，往下捲動時也看得到
+2. 執行記錄印出「已建立 6 筆商品」
+
+也要記住這份試算表，把它的 ID 存到指令碼屬性
+CATALOG_SPREADSHEET_ID。之後有人打開網址時，
+程式要靠它找到資料。
 
 「商品」工作表裡已經有資料的話，
 請停下來告訴我，不要蓋掉同事改過的內容。
 
-工作表的名稱請放在常數 PRODUCT_SHEET，
+工作表的名稱請取名為 PRODUCT_SHEET，
 下一支程式也要使用。
 
 商品資料（價格、庫存和成本是數字）：
@@ -211,8 +220,7 @@ P005 | A4 影印紙 | 文具耗材 | 550 | 80 | 一箱 5 包，每包 500 張 | 
 P006 | 白板筆組 | 文具耗材 | 180 | 26 | 黑、藍、紅、綠各一支 | 95
 
 請加上繁體中文註解。
-其他檔案不要動，也不要執行 clasp push，
-我檢查後會自己上傳。
+其他檔案不要動，也不要上傳，我檢查後會自己來。
 ```
 
 ### 步驟 2：上傳前，先看懂程式
@@ -269,35 +277,30 @@ P006 | 白板筆組 | 文具耗材 | 180 | 26 | 黑、藍、紅、綠各一支 |
 請先看 catalog/gas/00-setup.gs，
 再新增檔案 catalog/gas/01-catalog-api.gs：
 
-1. 最上面用常數 PUBLIC_FIELDS 列出可以公開的欄位：
+1. 在最上面列出可以公開的欄位，取名 PUBLIC_FIELDS：
    編號、名稱、分類、價格、庫存、說明
-   只回傳清單裡的欄位，以後試算表多了新欄位，
-   也不會自動公開
-2. 寫 doGet(e)，網址加上 ?action=list 時，
-   回傳所有的商品
-3. 用指令碼屬性 CATALOG_SPREADSHEET_ID
-   和 SpreadsheetApp.openById 打開試算表。
-   工作表名稱用現有的 PRODUCT_SHEET，不要重複寫
-4. 一次讀完整張表，用標題找欄位，
-   編號是空白的列要跳過
-5. 用 ContentService 回傳 JSON：
+   不在清單裡的欄位都不可以回傳，
+   以後試算表多了新欄位，也不會自動公開
+2. 打開網址加上 ?action=list，就回傳所有的商品：
    成功 { "ok": true, "data": [ 商品 ] }
    失敗 { "ok": false, "error": "原因" }
+3. 沒有人開著試算表時，也要讀得到。
+   試算表的 ID 在 CATALOG_SPREADSHEET_ID
+4. 試算表中間有空白列時要略過，
+   欄位換了順序也不能讀錯
 
-這兩種情況請回傳看得懂的原因：
+這兩種情況請告訴對方原因：
 - 沒有加 ?action=list：
   「不支援的查詢，請使用 ?action=list」
 - 還沒執行 setup07：
   「找不到試算表 ID，請先執行 setup07」
 
-也請寫一個函式 testCatalogApi()，
-模擬有人打開 ?action=list，把結果印出來，
+也請寫一個函式 testCatalogApi，
+假裝有人打開 ?action=list，把結果印出來，
 讓我不用部署就能先測試。
 
-doGet、testCatalogApi 的名稱照寫，
-其他函式的名稱最後請加上底線。
 請加上繁體中文註解。
-其他檔案不要動，也不要執行 clasp push。
+其他檔案不要動，也不要上傳。
 ```
 
 ### 步驟 2：上傳前，先看懂程式
@@ -349,7 +352,7 @@ doGet、testCatalogApi 的名稱照寫，
 
 請先告訴我為什麼會這樣，再說明要改哪一行。
 只改 catalog/gas/01-catalog-api.gs，
-其他檔案不要動，也不要執行 clasp push。
+其他檔案不要動，也不要上傳。
 ```
 
 <details>

@@ -66,44 +66,43 @@ const ROUTES = {
 可以查活動，也可以新增、修改和刪除活動。
 
 請先看 event-system 現有的檔案，
-直接使用裡面的函式，再新增檔案 03-api.gs：
+查詢和修改活動的功能都有了，直接使用。
+這次寫在新檔案 03-api.gs，當成對外的窗口。
 
-1. 用一個物件 ROUTES，記下每個 action
-   要執行哪個函式，以後加功能只要加一行
-   GET（查詢，不用金鑰）：
-   - hello：回傳 message，內容是「你好，小明！」，
-     名字來自參數 name，沒有就用「訪客」
-   - list：列出活動，可以加 keyword
-   - get：用 id 查一場
-   POST（修改，要檢查金鑰）：
-   - add：用 data 新增
-   - update：用 id 和 data 修改
-   - delete：用 id 刪除
-2. doGet(e) 從 e.parameter 讀參數。
-   doPost(e) 用 JSON.parse 讀 e.postData.contents
-3. POST 要先檢查 key 和指令碼屬性 API_KEY 一樣，
-   才能修改資料。不一樣就回傳「API 金鑰錯誤」。
-   檢查的部分寫成 checkApiKey(key)。
-   doGet 和 doPost 都交給
-   handleRequest(method, params) 處理
-4. 都用 ContentService 回傳 JSON：
-   成功 { "ok": true, "data": … }
-   失敗 { "ok": false, "error": "原因" }
-5. 這兩種錯誤的訊息請照這樣寫：
-   - 沒有 action：
-     缺少 action 參數，例如 ?action=list
-   - 不認識的 action：
-     不支援的 GET action：「test」，
-     可用的有：hello, list, get（寫成一行）
-6. testDoGet()：用假的 e 呼叫兩次 doGet，
-   先用 list 搜尋「線上」，再用 get 查 E999，
-   印出回傳的文字
-7. testDoPost()：用正確的金鑰送出一筆
-   故意沒有日期的活動，印出回傳的文字。
-   金鑰從指令碼屬性讀取，不要印出來
+【查詢】用瀏覽器打開網址就能用，不用金鑰：
+- ?action=hello&name=小明：
+  回答「你好，小明！」，沒有名字就用「訪客」
+- ?action=list：列出全部活動，
+  加上 &keyword=線上 就只找線上的
+- ?action=get&id=E001：查一場活動
 
-doGet 和 doPost 各只能有一個。
-其他檔案不要動，也不要執行 clasp push 或部署。
+【修改】用 POST 送來 JSON 文字，要有正確的金鑰：
+- action 是 add：用 data 的內容新增活動
+- action 是 update：用 id 和 data 修改
+- action 是 delete：用 id 刪除
+金鑰放在 key，要和指令碼屬性 API_KEY 一樣。
+不一樣就回答「API 金鑰錯誤」，不可以改到資料。
+
+不管成功或失敗，都回傳固定格式的 JSON：
+- 成功 { "ok": true, "data": … }
+- 失敗 { "ok": false, "error": "原因" }
+沒有寫 action，或寫了沒有的 action，
+也要說清楚哪裡不對，例如（各寫成一行）：
+- 缺少 action 參數，例如 ?action=list
+- 不支援的 GET action：「test」，
+  可用的有：hello, list, get
+
+以後我會再加功能，請把 action 和要執行的函式
+集中放在一張對照表 ROUTES，加功能時只要加一行。
+
+部署之前我想先在編輯器測試，請再寫兩個函式：
+- testDoGet：假裝有人打開網址，
+  先搜尋「線上」，再查 E999，印出回傳的文字
+- testDoPost：假裝有人用正確的金鑰
+  新增一場故意沒寫日期的活動，印出回傳的文字。
+  不要把金鑰印出來
+
+其他檔案不要動，也不要上傳或部署。
 請加上繁體中文註解。
 ```
 
@@ -139,17 +138,18 @@ doGet 和 doPost 各只能有一個。
    🎯 **目的**　部署前先在編輯器試一次，看懂查得到和查不到時，回應各長什麼樣子。
 
    ```text
-   部署之前，我想先在編輯器裡測試 doGet 對不對。
+   部署之前，我想先在編輯器裡測試查詢對不對。
 
    請在 event-system 新增一個函式 routeCheck05，
-   假裝有人打開網址，呼叫 doGet 兩次：
+   假裝有人打開網址，執行 doGet 兩次：
    - action 是 get，查 E002
    - action 是 get，查 E999，這個編號不存在
 
-   用 getContent() 讀出回傳的 JSON 文字，
-   每次印出 ok。成功時再印編號，失敗時印錯誤訊息。
+   每次都印出回傳的 ok。
+   成功時再印編號，失敗時印錯誤訊息。
 
    doGet 本身不要改，也不要部署。
+   請加上繁體中文註解。
    ```
 
 3. 看懂重點：`action` 決定要呼叫的函式，`ok` 決定應讀取 `data` 還是 `error`。

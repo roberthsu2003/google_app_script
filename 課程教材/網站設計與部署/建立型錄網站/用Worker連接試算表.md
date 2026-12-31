@@ -37,25 +37,24 @@
    商品放在 Google 試算表，由 Apps Script 提供。
    我想寫一個 Worker，幫網頁去拿商品。
 
-   請新增 catalog/web/src/index.js：
-   1. 收到 GET /api/products 時，
-      用 fetch 讀取 env.GAS_URL 加上 ?action=list
-   2. Apps Script 會回傳：
-      成功 { "ok": true, "data": [ 商品 ] }
-      失敗 { "ok": false, "error": "原因" }
-      失敗時就用 throw 停下來
-   3. Worker 也用同樣的格式回傳 JSON：
-      - 成功：狀態碼 200
-      - 其他路徑：狀態碼 404，
-        error 是「找不到路徑」
-      - 讀不到商品：狀態碼 502，error 是
-        「請檢查 GAS_URL 與 Apps Script 部署」。
-        詳細原因用 console.error 記錄，
-        不要顯示給客人
+   請先看 catalog/gas/01-catalog-api.gs，
+   了解 Apps Script 會怎麼回答，
+   再新增 catalog/web/src/index.js：
+   - 網頁打開 /api/products，就能拿到最新的商品
+   - 成功時回答（狀態碼 200）
+     { "ok": true, "data": [ 商品 ] }
+   - 失敗時回答
+     { "ok": false, "error": "原因" }
+     - 沒有這個網址：狀態碼 404，
+       原因是「找不到路徑」
+     - 讀不到商品：狀態碼 502，原因是
+       「請檢查 GAS_URL 與 Apps Script 部署」。
+       詳細的原因只留在記錄裡，不要給客人看
 
-   把讀取商品寫成單獨的函式 getProducts(env)，
+   讀取商品的部分寫成函式 getProducts，
    後面的章節還會用到。
-   GAS_URL 我等一下會自己設定，
+
+   Apps Script 的網址我會自己設定，名稱是 GAS_URL。
    不要把網址寫在程式裡，也不要問我網址。
 
    只新增這個檔案，不要安裝套件，也不要部署。
@@ -83,36 +82,36 @@
 
    ```text
    catalog/web/src 裡有剛寫好的 Worker 程式 index.js，
-   請幫我更新 wrangler.jsonc，讓 Wrangler 知道它。
-
-   我的需求是：
-   - 用 main 指定 Worker 程式在 src/index.js
-   - 網址是 /api/ 開頭的，都先交給 Worker 處理，
-     請在 assets 裡用 run_worker_first 設定 "/api/*"
+   請幫我更新 wrangler.jsonc，讓 Wrangler 知道它：
+   - Worker 程式在 src/index.js
+   - 網址是 /api/ 開頭的，都先交給 Worker 處理
    - 其他網址照舊，直接顯示 public 裡的網頁
 
    原本的設定和註解都要留著，網站的名字也不要改。
-   新加的兩項，請各寫一句繁體中文註解。
+   新加的每一項都要用繁體中文註解，
+   說明它的用途，以及為什麼要這樣設定。
    還沒有資料庫，先不要加其他設定。
+
    只改這個檔案，不要部署。
+   完成後把完整內容列出來給我核對。
    ```
 
    打開 `wrangler.jsonc` 和下面比對。註解的文字和順序可以不同，〈用 Wrangler 部署網頁〉改過 `name` 的人保留自己的名稱：
 
    ```jsonc
    {
-     // 讓編輯器提示有哪些設定可以用
+     // 讓編輯器提示有哪些設定可以用，打錯字也會提醒
      "$schema": "./node_modules/wrangler/config-schema.json",
-     // 網站的名字，會出現在網址裡
+     // 網站的名字，會出現在網址裡；改名會部署成另一個網站
      "name": "catalog-web",
-     // Cloudflare 依這個日期的規則執行
+     // Cloudflare 依這個日期的規則執行，避免日後更新影響網站
      "compatibility_date": "2026-10-01",
-     // Worker 程式的位置（本章新增）
+     // Worker 程式的位置，寫錯就找不到程式（本章新增）
      "main": "src/index.js",
      "assets": {
-       // 要公開的資料夾
+       // 只公開這個資料夾，其他檔案別人看不到
        "directory": "./public",
-       // /api/ 開頭的網址先交給 Worker（本章新增）
+       // /api/ 開頭先交給 Worker，才不會被當成網頁去找檔案（本章新增）
        "run_worker_first": ["/api/*"]
      }
    }
@@ -136,21 +135,17 @@
 我想改成打開網頁時，自動去讀最新的商品。
 
 請幫我這樣改：
-- 把 products 裡寫好的商品清空，改成空陣列
-- 網頁一打開，就用 fetch 向 /api/products 要商品
+- 拿掉寫在 products 裡的商品
+- 網頁一打開，就向 /api/products 要商品。
+  它會怎麼回答，請看 catalog/web/src/index.js
 - 等資料的時候，顯示「讀取中…」
 - 讀不到的時候，顯示「讀取失敗：」和原因，
   不要讓畫面一片空白
 
-/api/products 會這樣回答：
-- 成功：{ "ok": true, "data": [ 商品 ] }
-- 失敗：{ "ok": false, "error": "原因" }
-每項商品有編號、名稱、分類、價格、庫存、說明。
-
 我很喜歡現在的外觀，搜尋和篩選也都好用，
 請不要改到它們。
 只改這個檔案就好，不要把 Apps Script 的網址寫進來，
-也不要部署。
+也不要部署。請加上繁體中文註解。
 改完後，用簡單的話告訴我改了哪些地方。
 ```
 
@@ -185,21 +180,20 @@ Worker 需要知道 Apps Script 的網址，才能去拿商品。
    🎯 **目的**　把商品網址放在只留在這台電腦的設定檔，不寫進程式，避免跟著網站公開。
 
    ```text
-   我的 Worker 要用 env.GAS_URL 讀取商品 API 的網址，
-   請幫我在 catalog/web 建立設定檔 .dev.vars。
+   我想在自己的電腦測試網站，
+   Worker 需要知道 Apps Script 的網址。
+   請幫我在 catalog/web 準備一個設定檔 .dev.vars，
+   裡面只放一項 GAS_URL，等號後面先空著，
+   網址我會自己填。
 
-   檔案裡只要這兩行，等號後面先空著，
-   網址我會自己填：
-   # 商品 API 的網址，只在這台電腦使用
-   GAS_URL=
+   請在上面用繁體中文註解，
+   說明它的用途，以及為什麼要放在這個檔案。
 
-   建立之前，先看檔案在不在就好。
-   如果已經有 .dev.vars，請停下來告訴我，
-   不要打開，也不要覆蓋。
-
-   另外檢查 catalog/web/.gitignore，
-   沒有 .dev.vars* 這一行就幫我加上，
-   其他內容不要動。
+   已經有 .dev.vars 的話，請停下來告訴我，
+   不要打開，也不要蓋掉。
+   這個檔案不可以上傳到 GitHub，
+   請檢查 catalog/web/.gitignore 有沒有擋下它，
+   沒有就幫我加上，其他內容不要動。
 
    建立後不要再讀取 .dev.vars，
    不要跟我要網址，也不要部署。
@@ -209,7 +203,8 @@ Worker 需要知道 Apps Script 的網址，才能去拿商品。
 2. 在 AI 工具的檔案清單打開 `catalog/web/.dev.vars`，在 `GAS_URL=` 後面貼上〈用 clasp 建立商品 API〉記下的 `/exec` 網址，然後存檔。完成後像這樣：
 
    ```dotenv
-   # 商品 API 的網址，只在這台電腦使用
+   # Worker 用它向 Apps Script 讀取商品。
+   # 放在這裡，不寫在程式裡，才不會跟著程式公開
    GAS_URL=https://script.google.com/macros/s/你的部署編號/exec
    ```
 

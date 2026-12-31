@@ -21,28 +21,23 @@
 編號 | 名稱 | 日期 | 地點 | 名額 | 已報名 | 說明
 E001	Apps Script 入門工作坊	{今天加 7 天}	台北教室A	30	12	從零開始認識 Google Apps Script
 
-請幫我寫這五個函式：
-1. listEvents(keyword)：列出活動
-   - 有給關鍵字時，從名稱、地點、說明裡找
-   - 日期轉成 yyyy-MM-dd 的文字
-   - 每一筆加上「剩餘名額」，就是名額減已報名
-   - 用物件陣列回傳
-2. getEvent(id)：查一場活動，
-   找不到就 throw new Error('找不到活動：...')
-3. addEvent(data)：新增活動
-   - 名稱、日期、名額一定要有
-   - 日期要是 yyyy-MM-dd，名額要是正整數
+請幫我寫這五個功能：
+1. listEvents：列出活動
+   - 可以給關鍵字，從名稱、地點、說明裡找
+   - 每一場加上「剩餘名額」，就是名額減已報名
+   - 日期用 2026-12-05 這種文字
+2. getEvent：用編號查一場活動，
+   找不到就說「找不到活動」和編號
+3. addEvent：新增活動
+   - 名稱、日期、名額一定要有，填錯要說明原因
    - 編號自動往下排，像 E001、E002。
-     用 LockService 避免兩筆拿到同一個編號
-4. updateEvent(id, data)：修改活動，
+     兩個人同時新增，也不能拿到同一個編號
+4. updateEvent：修改活動，
    只能改名稱、日期、地點、名額、說明
-5. deleteEvent(id)：刪除活動
+5. deleteEvent：刪除活動
 
-專案的 00-setup.gs 已經有這兩樣，
-請直接使用，不要重複寫：
-- getCourseSpreadsheet()：打開試算表。
-  部署成 Web App 以後，也要靠它找到資料
-- EVENT_SHEET：工作表的名稱
+請先看專案的 00-setup.gs，
+打開試算表的功能已經有了，直接使用。
 
 錯誤訊息請用看得懂的繁體中文。
 請加上繁體中文註解。
@@ -56,29 +51,28 @@ E001	Apps Script 入門工作坊	{今天加 7 天}	台北教室A	30	12	從零開
 資料的部分做好了，接下來是第二次。
 我想讓別人用網址就能查詢和修改活動。
 
-請接著剛才的程式，寫 Web App 的入口：
-1. doGet(e) 負責查詢，看 e.parameter.action：
+請接著剛才的程式，寫對外的入口。
+用網址裡的 action 決定要做什麼：
+1. 查詢，用瀏覽器打開就能用，不用金鑰：
    - hello：打招呼
    - list：列出活動，可以加上 keyword
    - get：用 id 查一場
-2. doPost(e) 負責修改，
-   先讀出 e.postData.contents 裡的 JSON，再看 action：
+2. 修改，用 POST 送來 JSON 文字：
    - add：新增
    - update：修改
    - delete：刪除
-3. 用一個 ROUTES 物件，
-   記下每個 action 要執行哪個函式，
-   以後要加功能比較方便
+   一定要帶 key，而且要和指令碼屬性 API_KEY 一樣，
+   不一樣就拒絕，不可以改到資料
 
-都用 ContentService 回傳 JSON：
+都用固定格式的 JSON 回答：
 成功 { ok: true, data }，失敗 { ok: false, error }
 
-查詢不用金鑰。
-修改一定要帶 key，而且要和指令碼屬性 API_KEY 一樣，
-不一樣就拒絕。
+以後會再加功能，請把 action 和要執行的函式
+放在一張對照表，方便我增加。
 
-也請寫 testDoGet() 和 testDoPost()，
-用假的 e 測試，讓我不用部署就能試。
+我也想不用部署就先測試，
+請寫 testDoGet 和 testDoPost，
+假裝有人來查詢和修改，印出回答。
 請加上繁體中文註解。
 ```
 
@@ -98,9 +92,10 @@ E001	Apps Script 入門工作坊	{今天加 7 天}	台北教室A	30	12	從零開
    網址才不會變？
 
 修改活動的功能，沒辦法直接用瀏覽器測試。
-請幫我寫一個函式，用 UrlFetchApp 送出 POST 來測試，
-contentType 用 text/plain。
+請幫我寫一個測試的函式，
+像外面的使用者一樣從網址送出修改。
 金鑰從指令碼屬性讀取，不要寫在程式裡。
+請加上繁體中文註解。
 ```
 
 📄 參考答案：[`code/02-events-service.gs`](../code/02-events-service.gs)、[`code/03-api.gs`](../code/03-api.gs)、[`code/04-test-client.gs`](../code/04-test-client.gs)
