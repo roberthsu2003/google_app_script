@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+<title>完成後練習資料夾裡的檔案</title>
+<desc>workspace-mcp 裡有 .opencode/opencode.jsonc、.secret 的兩個用戶端檔案與 .gitignore。設定檔與 .gitignore 由 AI 寫好，用戶端識別碼與金鑰由你自己貼上，設定檔用 ../.secret/ 找到金鑰。</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="34" y="50" font-size="32" font-weight="700" fill="#192E48" text-anchor="start">完成後，練習資料夾裡會有這些檔案</text>
+<text x="35" y="88" font-size="22" font-weight="500" fill="#415875" text-anchor="start">檔案都由 AI 建立，只有兩個用戶端檔案的內容要你自己貼上。</text>
+<rect x="32" y="116" width="1136" height="450" rx="15" fill="#F8FAFD" stroke="#C9D5E3" stroke-width="2"/>
+<path d="M58 144 a4 4 0 0 1 4 -4 h10 l5 6 h15 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-30 a4 4 0 0 1 -4 -4 z" fill="#F2B63C"/>
+<text x="108" y="164" font-size="24" font-weight="700" fill="#192E48" text-anchor="start">workspace-mcp</text>
+<text x="300" y="164" font-size="20" font-weight="500" fill="#415875" text-anchor="start">練習資料夾（專案最外層）</text>
+<path d="M76 180 V521 M76 222 H104 M76 336 H104 M76 521 H104 M124 242 V280 H152 M124 356 V450 H152 M124 394 H152" fill="none" stroke="#A9B8CB" stroke-width="2.5"/>
+<path d="M108 210 a4 4 0 0 1 4 -4 h10 l5 6 h15 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-30 a4 4 0 0 1 -4 -4 z" fill="#F2B63C"/>
+<text x="158" y="230" font-size="23" font-weight="700" fill="#192E48" text-anchor="start">.opencode</text>
+<rect x="148" y="258" width="1000" height="44" rx="8" fill="#EEF6FF" stroke="none" stroke-width="2"/>
+<path d="M158 265 h15 l9 9 v21 h-24 z M173 265 v9 h9" fill="white" stroke="#1556A4" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="196" y="288" font-size="22" font-weight="700" fill="#1556A4" text-anchor="start">opencode.jsonc</text>
+<text x="560" y="288" font-size="20" font-weight="500" fill="#415875" text-anchor="start">連線設定：網址、權限範圍（Scope）</text>
+<rect x="1000" y="261" width="136" height="38" rx="19" fill="#F0E8FC" stroke="none" stroke-width="2"/>
+<text x="1068.0" y="287" font-size="19" font-weight="700" fill="#6635AA" text-anchor="middle">AI 寫好</text>
+<path d="M108 324 a4 4 0 0 1 4 -4 h10 l5 6 h15 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-30 a4 4 0 0 1 -4 -4 z" fill="#F2B63C"/>
+<text x="158" y="344" font-size="23" font-weight="700" fill="#192E48" text-anchor="start">.secret</text>
+<text x="560" y="344" font-size="20" font-weight="700" fill="#AE2825" text-anchor="start">存放機密資料，不可上傳到 GitHub</text>
+<rect x="148" y="372" width="1000" height="44" rx="8" fill="#FFF0ED" stroke="none" stroke-width="2"/>
+<path d="M158 379 h15 l9 9 v21 h-24 z M173 379 v9 h9" fill="white" stroke="#AE2825" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="196" y="402" font-size="22" font-weight="700" fill="#AE2825" text-anchor="start">google-mcp-client-id</text>
+<text x="560" y="402" font-size="20" font-weight="500" fill="#415875" text-anchor="start">用戶端識別碼（Client ID）</text>
+<rect x="1000" y="375" width="136" height="38" rx="19" fill="#AE2825" stroke="none" stroke-width="2"/>
+<text x="1068.0" y="401" font-size="19" font-weight="700" fill="white" text-anchor="middle">你自己貼</text>
+<rect x="148" y="428" width="1000" height="44" rx="8" fill="#FFF0ED" stroke="none" stroke-width="2"/>
+<path d="M158 435 h15 l9 9 v21 h-24 z M173 435 v9 h9" fill="white" stroke="#AE2825" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="196" y="458" font-size="22" font-weight="700" fill="#AE2825" text-anchor="start">google-mcp-client-secret</text>
+<text x="560" y="458" font-size="20" font-weight="500" fill="#415875" text-anchor="start">用戶端金鑰（Client Secret）</text>
+<rect x="1000" y="431" width="136" height="38" rx="19" fill="#AE2825" stroke="none" stroke-width="2"/>
+<text x="1068.0" y="457" font-size="19" font-weight="700" fill="white" text-anchor="middle">你自己貼</text>
+<path d="M114 506 h15 l9 9 v21 h-24 z M129 506 v9 h9" fill="white" stroke="#096748" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="158" y="529" font-size="23" font-weight="700" fill="#192E48" text-anchor="start">.gitignore</text>
+<text x="560" y="529" font-size="20" font-weight="500" fill="#415875" text-anchor="start">裡面有 .secret/，Git 就不會上傳它</text>
+<rect x="1000" y="503" width="136" height="38" rx="19" fill="#F0E8FC" stroke="none" stroke-width="2"/>
+<text x="1068.0" y="529" font-size="19" font-weight="700" fill="#6635AA" text-anchor="middle">AI 寫好</text>
+<rect x="32" y="590" width="1136" height="104" rx="15" fill="#EEF6FF" stroke="none" stroke-width="2"/>
+<text x="56" y="632" font-size="22" font-weight="700" fill="#1556A4" text-anchor="start">設定檔怎麼找到金鑰？</text>
+<text x="290" y="632" font-size="22" font-weight="700" fill="#192E48" text-anchor="start">../.secret/google-mcp-client-id</text>
+<text x="56" y="670" font-size="21" font-weight="500" fill="#415875" text-anchor="start">../ 是「回到上一層」：先離開 .opencode，回到 workspace-mcp，再進入 .secret。</text>
+</svg>

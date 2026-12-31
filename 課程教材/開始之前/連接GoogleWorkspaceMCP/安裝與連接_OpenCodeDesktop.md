@@ -90,12 +90,9 @@
 
 ### 完成後的設定應該長什麼樣子
 
-專案根目錄應出現以下檔案與資料夾：
+練習資料夾裡應該出現這些檔案：
 
-- `.secret/google-mcp-client-id`
-- `.secret/google-mcp-client-secret`
-- `.gitignore`（裡面有 `.secret/`）
-- `.opencode/opencode.jsonc`
+![練習資料夾 workspace-mcp 裡有 .opencode/opencode.jsonc、.secret 的 google-mcp-client-id 與 google-mcp-client-secret，以及 .gitignore，其中兩個用戶端檔案由你自己貼上內容](./images/09-project-files.svg)
 
 `.opencode/opencode.jsonc` 的參考內容如下：
 
