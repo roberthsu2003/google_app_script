@@ -2,9 +2,22 @@
 
 # 安裝與連接：OpenCode Desktop
 
-**本章導覽** ｜ [授權後如何讀取資料](#oauth-flow) ｜ [建立 Google Cloud 與 OAuth 用戶端](#area-1) ｜ [用提示詞建立 opencode.json 並登入](#area-2) ｜ [延伸建立另外 3 組 MCP](#area-3)
+**本章導覽** ｜ [為什麼要先註冊用戶端](#client-registration) ｜ [授權後如何讀取資料](#oauth-flow) ｜ [建立 Google Cloud 與 OAuth 用戶端](#area-1) ｜ [用提示詞建立 opencode.json 並登入](#area-2) ｜ [延伸建立另外 3 組 MCP](#area-3)
 
 > 本章為 **OpenCode Desktop 2.x** 專用。使用 Antigravity App 只要完成上一章即可，不需要閱讀本章。
+
+<a id="client-registration"></a>
+
+## 為什麼要先註冊用戶端
+
+用戶端（Client）就是替你連線的工具，這裡指 OpenCode Desktop。Google 要先認得這個工具，才會讓它請你授權，這個手續叫 **用戶端註冊（Client Registration）**。
+
+![Antigravity App 的外掛程式已由 Google 註冊用戶端，OpenCode Desktop 要自己到 Google Cloud 註冊，之後兩者都由使用者授權並取得存取權杖](./images/08-client-registration.svg)
+
+- **Antigravity App**　這是 Google 自己的工具，官方外掛程式（Plugin）已經註冊好用戶端。安裝後登入並按「同意」，就會取得授權憑證。
+- **OpenCode Desktop**　連接 Google 時無法自動註冊用戶端，所以要先到 Google Cloud 自己註冊。完成後，同樣登入並按「同意」，就會取得授權憑證。
+
+所以本章只比上一章多一件事：**先到 Google Cloud 註冊用戶端，取得用戶端識別碼（Client ID）與用戶端金鑰（Client Secret）**。
 
 <a id="oauth-flow"></a>
 

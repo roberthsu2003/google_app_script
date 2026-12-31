@@ -3,7 +3,7 @@
 <desc>你在瀏覽器同意授權後，Antigravity App 管理登入權杖。查詢時工具帶上存取權杖，Google 檢查權限後傳回試算表 A1 的值。不可分享權杖。</desc>
 <rect width="100%" height="100%" fill="#FFFFFF"/>
 <text x="34" y="48" font-size="32" font-weight="700" fill="#192E48" text-anchor="start">Antigravity App  ｜  授權後，誰能讀取我的試算表？</text>
-<text x="35" y="87" font-size="22" font-weight="500" fill="#415875" text-anchor="start">以 Google Sheets 為例，透過模型情境協定（MCP）查詢一格資料。</text>
+<text x="35" y="87" font-size="22" font-weight="500" fill="#415875" text-anchor="start">以 Google Sheets 為例，透過外掛程式（Plugin）查詢一格資料。</text>
 <rect x="32" y="112" width="1136" height="146" rx="15" fill="#EEF6FF" stroke="none" stroke-width="2"/>
 <rect x="53" y="131" width="355" height="108" rx="10" fill="white" stroke="#B8D4F1" stroke-width="2"/>
 <rect x="68" y="145" width="325" height="28" rx="7" fill="#EAF2FD" stroke="none" stroke-width="2"/>

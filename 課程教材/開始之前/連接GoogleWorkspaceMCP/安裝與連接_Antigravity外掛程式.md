@@ -12,13 +12,13 @@
 
 你在瀏覽器完成一次開放授權（OAuth）後，下次請 Antigravity App 讀取試算表的 A1，為什麼通常不用再輸入 Google 密碼？
 
-![Antigravity App 管理登入憑證，透過模型情境協定（MCP）附上存取權杖查詢 Google Sheets，Google 核對權限後回傳 A1 的內容](./images/06-antigravity-oauth.svg)
+![Antigravity App 管理登入憑證，透過外掛程式附上存取權杖查詢 Google Sheets，Google 核對權限後回傳 A1 的內容](./images/06-antigravity-oauth.svg)
 
 **到哪裡管理？**　在 Antigravity App 打開「Plugins → Installed」，選 Google Sheets，查看外掛程式（Plugin）連結的帳號。這條路徑由工具管理登入憑證，不必把權杖填進練習資料夾。
 
-在這台 Mac 上可以看到 `~/.gemini/antigravity/mcp_oauth_tokens.json`。這是本機的檔案位置線索，[官方外掛程式說明](https://antigravity.google/docs/marketplace/)未保證每個外掛或版本都用這個檔案。請從外掛程式管理帳號，不用打開檔案確認。
+**為什麼這麼簡單？**　Antigravity 是 Google 自己的工具，官方外掛程式已經完成用戶端註冊（Client Registration）。你只要登入並按「同意」，工具就會取得授權憑證。
 
-**查詢時送出什麼？**　工具用一次性授權碼（Authorization Code）換取存取權杖（Access Token）。當你透過模型情境協定（MCP）查詢 A1，工具會隨請求附上存取權杖。Google 檢查授權範圍與帳號對這份檔案的權限，通過後才傳回儲存格內容。圖中的「連線測試成功」是 A1 的文字。
+**查詢時送出什麼？**　工具用一次性授權碼（Authorization Code）換取存取權杖（Access Token）。當你請外掛程式查詢 A1，工具會隨請求附上存取權杖。Google 檢查授權範圍與帳號對這份檔案的權限，通過後才傳回儲存格內容。圖中的「連線測試成功」是 A1 的文字。
 
 如果 Google 同時核發更新權杖（Refresh Token），工具就能在存取權杖到期後換取新的權杖。這也是為什麼關閉對話後，連線仍可能有效。
 

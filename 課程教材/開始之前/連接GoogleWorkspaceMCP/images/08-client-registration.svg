@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 730" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+<title>Antigravity App 與 OpenCode Desktop 連接 Google 的步驟比較</title>
+<desc>兩個工具都要經過用戶端註冊、使用者授權與取得授權憑證。Antigravity App 的外掛程式已由 Google 註冊用戶端，OpenCode Desktop 要自己到 Google Cloud 註冊。</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="34" y="50" font-size="32" font-weight="700" fill="#192E48" text-anchor="start">連接 Google 的三個步驟，差別只在第 1 步</text>
+<text x="35" y="88" font-size="22" font-weight="500" fill="#415875" text-anchor="start">用戶端（Client）是替你連線的工具，要先向 Google 註冊，才能請你授權。</text>
+<text x="262.0" y="136" font-size="24" font-weight="700" fill="#1556A4" text-anchor="middle">1   用戶端註冊</text>
+<text x="681.0" y="136" font-size="24" font-weight="700" fill="#1556A4" text-anchor="middle">2   使用者授權</text>
+<text x="1019.0" y="136" font-size="24" font-weight="700" fill="#1556A4" text-anchor="middle">3   取得授權憑證</text>
+<rect x="32" y="158" width="1136" height="262" rx="15" fill="#F6F1FF" stroke="#D9C7F6" stroke-width="2"/>
+<text x="54" y="194" font-size="24" font-weight="700" fill="#6635AA" text-anchor="start">Antigravity App</text>
+<text x="1146" y="194" font-size="20" font-weight="500" fill="#415875" text-anchor="end">安裝外掛程式後，直接登入</text>
+<rect x="52" y="214" width="420" height="184" rx="10" fill="white" stroke="#D9C7F6" stroke-width="2"/>
+<path d="M486 306 H532 m-10 -7 l10 7 l-10 7" fill="none" stroke="#1556A4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="546" y="214" width="270" height="184" rx="10" fill="white" stroke="#B8D4F1" stroke-width="2"/>
+<rect x="560" y="228" width="242" height="30" rx="7" fill="#EAF2FD" stroke="none" stroke-width="2"/>
+<text x="572" y="250" font-size="18" font-weight="700" fill="#1556A4" text-anchor="start">accounts.google.com</text>
+<text x="681" y="296" font-size="21" font-weight="700" fill="#192E48" text-anchor="middle">選擇練習帳號</text>
+<rect x="626" y="316" width="110" height="42" rx="21" fill="#1556A4" stroke="none" stroke-width="2"/>
+<text x="681" y="344" font-size="20" font-weight="700" fill="white" text-anchor="middle">同意</text>
+<text x="681" y="385" font-size="18" font-weight="500" fill="#415875" text-anchor="middle">開放授權（OAuth）</text>
+<path d="M830 306 H876 m-10 -7 l10 7 l-10 7" fill="none" stroke="#1556A4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="890" y="214" width="258" height="184" rx="10" fill="#EAF8F1" stroke="#B0DFCB" stroke-width="2"/>
+<text x="1019" y="264" font-size="24" font-weight="700" fill="#096748" text-anchor="middle">存取權杖</text>
+<text x="1019" y="296" font-size="20" font-weight="700" fill="#096748" text-anchor="middle">（Access Token）</text>
+<text x="1019" y="340" font-size="19" font-weight="500" fill="#415875" text-anchor="middle">工具自動保管，</text>
+<text x="1019" y="368" font-size="19" font-weight="500" fill="#415875" text-anchor="middle">每次連線一起送出</text>
+<text x="74" y="256" font-size="20" font-weight="700" fill="#6635AA" text-anchor="start">外掛程式（Plugin）</text>
+<text x="74" y="298" font-size="24" font-weight="700" fill="#192E48" text-anchor="start">Google Sheets</text>
+<rect x="334" y="271" width="118" height="40" rx="20" fill="#E1F5EA" stroke="none" stroke-width="2"/>
+<text x="393" y="298" font-size="20" font-weight="700" fill="#096748" text-anchor="middle">已註冊</text>
+<text x="74" y="342" font-size="20" font-weight="500" fill="#415875" text-anchor="start">Google 已經幫你註冊好，</text>
+<text x="74" y="371" font-size="20" font-weight="700" fill="#096748" text-anchor="start">你不用做這一步。</text>
+<rect x="32" y="440" width="1136" height="262" rx="15" fill="#FFF6E8" stroke="#F0D3A0" stroke-width="2"/>
+<text x="54" y="476" font-size="24" font-weight="700" fill="#6635AA" text-anchor="start">OpenCode Desktop</text>
+<text x="1146" y="476" font-size="20" font-weight="500" fill="#415875" text-anchor="end">多一個步驟：自己註冊用戶端</text>
+<rect x="52" y="496" width="420" height="184" rx="10" fill="white" stroke="#F0D3A0" stroke-width="2"/>
+<path d="M486 588 H532 m-10 -7 l10 7 l-10 7" fill="none" stroke="#1556A4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="546" y="496" width="270" height="184" rx="10" fill="white" stroke="#B8D4F1" stroke-width="2"/>
+<rect x="560" y="510" width="242" height="30" rx="7" fill="#EAF2FD" stroke="none" stroke-width="2"/>
+<text x="572" y="532" font-size="18" font-weight="700" fill="#1556A4" text-anchor="start">accounts.google.com</text>
+<text x="681" y="578" font-size="21" font-weight="700" fill="#192E48" text-anchor="middle">選擇練習帳號</text>
+<rect x="626" y="598" width="110" height="42" rx="21" fill="#1556A4" stroke="none" stroke-width="2"/>
+<text x="681" y="626" font-size="20" font-weight="700" fill="white" text-anchor="middle">同意</text>
+<text x="681" y="667" font-size="18" font-weight="500" fill="#415875" text-anchor="middle">開放授權（OAuth）</text>
+<path d="M830 588 H876 m-10 -7 l10 7 l-10 7" fill="none" stroke="#1556A4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="890" y="496" width="258" height="184" rx="10" fill="#EAF8F1" stroke="#B0DFCB" stroke-width="2"/>
+<text x="1019" y="546" font-size="24" font-weight="700" fill="#096748" text-anchor="middle">存取權杖</text>
+<text x="1019" y="578" font-size="20" font-weight="700" fill="#096748" text-anchor="middle">（Access Token）</text>
+<text x="1019" y="622" font-size="19" font-weight="500" fill="#415875" text-anchor="middle">工具自動保管，</text>
+<text x="1019" y="650" font-size="19" font-weight="500" fill="#415875" text-anchor="middle">每次連線一起送出</text>
+<text x="74" y="532" font-size="20" font-weight="700" fill="#1556A4" text-anchor="start">Google Cloud › 建立用戶端</text>
+<rect x="74" y="548" width="376" height="34" rx="6" fill="#F3F6FA" stroke="#C9D5E3" stroke-width="2"/>
+<text x="86" y="572" font-size="18" font-weight="700" fill="#192E48" text-anchor="start">用戶端識別碼（Client ID）</text>
+<rect x="74" y="590" width="376" height="34" rx="6" fill="#F3F6FA" stroke="#C9D5E3" stroke-width="2"/>
+<text x="86" y="614" font-size="18" font-weight="700" fill="#192E48" text-anchor="start">用戶端金鑰（Client Secret）</text>
+<text x="74" y="662" font-size="20" font-weight="700" fill="#AE2825" text-anchor="start">你要自己註冊，再填進 .secret/</text>
+</svg>
