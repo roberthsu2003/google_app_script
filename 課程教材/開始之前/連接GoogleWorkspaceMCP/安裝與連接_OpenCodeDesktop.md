@@ -2,7 +2,7 @@
 
 # 安裝與連接：OpenCode Desktop
 
-**本章導覽** ｜ [為什麼要先註冊用戶端](#client-registration) ｜ [到 Google Cloud 註冊用戶端](#area-1) ｜ [用提示詞建立 opencode.json 並登入](#area-2) ｜ [授權後如何讀取資料](#oauth-flow) ｜ [延伸建立另外 3 組 MCP](#area-3)
+**本章導覽** ｜ [為什麼要先註冊用戶端](#client-registration) ｜ [用提示詞建立 opencode.json](#area-2) ｜ [到 Google Cloud 註冊用戶端](#area-1) ｜ [登入並測試](#login) ｜ [授權後如何讀取資料](#oauth-flow) ｜ [延伸建立另外 3 組 MCP](#area-3)
 
 > 本章為 **OpenCode Desktop 2.x** 專用。使用 Antigravity App 只要完成上一章即可，不需要閱讀本章。
 
@@ -17,42 +17,23 @@
 - **Antigravity App**　這是 Google 自己的工具，官方外掛程式（Plugin）已經註冊好用戶端。安裝後登入並按「同意」，就會取得授權憑證。
 - **OpenCode Desktop**　連接 Google 時無法自動註冊用戶端，所以要先到 Google Cloud 自己註冊。完成後，同樣登入並按「同意」，就會取得授權憑證。
 
-所以本章只比上一章多一件事：**先到 Google Cloud 註冊用戶端，取得用戶端識別碼（Client ID）與用戶端金鑰（Client Secret）**。下一段就來註冊。
+所以本章只比上一章多一件事：**自己到 Google Cloud 註冊用戶端，取得用戶端識別碼（Client ID）與用戶端金鑰（Client Secret）**。
 
-<a id="area-1"></a>
+註冊時，Google 會問你一個 **重新導向網址（Redirect URI）**，也就是按下「同意」後要回到哪裡。這個網址由 OpenCode 決定，所以操作順序是：
 
-## 到 Google Cloud 註冊用戶端
-
-1. 在 Google Cloud 專案（Project）啟用要使用的服務。以 Google Sheets 為例，需啟用 `Sheets MCP API` 與 `Google Drive API`（畫面顯示「API 已啟用」即可），或透過 [Google 官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers) 的個人模式一併啟用。
-
-   ![在 Google Cloud 確認 Sheets MCP API 與 Google Drive API 皆顯示 API 已啟用](./images/01-enable-apis.svg)
-
-2. 建立類型為 `Web application` 的開放授權（OAuth）用戶端。
-
-   ![建立開放授權用戶端時選擇網路應用程式類型並填入名稱](./images/02-create-oauth-client.svg)
-
-3. 在「已授權的重新導向 URI」填入：`http://127.0.0.1:19876/callback`。
-   - OpenCode Desktop 2.x 官方支援遠端模型情境協定（MCP）的使用者開放授權（User OAuth）自動授權，搭配這個回呼網址（Redirect URI）與下方 `opencode.json` 的 `oauth` 區塊就是 OpenCode 官方標準寫法，不需要另外寫登入程式或使用第三方代理。
-
-   ![在已授權的重新導向 URI 欄位填入 http://127.0.0.1:19876/callback](./images/03-redirect-uri.svg)
-
-4. 勾選 **「讓 AI 代理使用這個用戶端」**（`Use this client for an AI-powered agent`），按下「儲存」。
-
-   ![勾選讓 AI 代理使用這個用戶端並按下儲存按鈕](./images/04-ai-agent-checkbox.svg)
-
-5. 先把畫面上的用戶端識別碼（`Client ID`）與用戶端金鑰（`Client Secret`）暫存在身旁（不要貼進 AI 對話或截圖）。
-
-   ![複製用戶端 ID 與用戶端密鑰並妥善暫存，不要貼進 AI 對話](./images/05-save-client-secrets.svg)
+1. 請 AI 建立設定檔，它會告訴你重新導向網址。
+2. 帶著這個網址到 Google Cloud 註冊用戶端，再把取得的兩項資料貼進檔案。
+3. 回到 OpenCode Desktop 登入。
 
 <a id="area-2"></a>
 
-## 用提示詞建立 opencode.json 並登入
+## 用提示詞建立 opencode.json
 
 不用自己手打設定檔，也不用背設定的寫法。只要告訴 AI 三件事，它就會建立設定檔 `opencode.json`：
 
-1. **要連什麼**　Google 官方的 Google Sheets MCP。
+1. **要連什麼**　Google 官方的 Google Sheets 模型情境協定（MCP）伺服器（Server）。
 2. **用戶端資料放在哪裡**　`.secret/` 裡的兩個檔案。金鑰（Key）由你自己貼進檔案，不要貼進對話。
-3. **重新導向網址是什麼**　要和你在 Google Cloud 填的一樣。
+3. **請它告訴你重新導向網址**　網址要固定，等一下要填到 Google Cloud。
 
 以後在家裡連線，記得這三件事就能自己寫提示詞。
 
@@ -68,7 +49,7 @@
 1. 用 OpenCode Desktop 開啟你的練習資料夾（例如 `workspace-mcp`）。若你之後會繼續做「辦公自動化」並使用 clasp，建議直接把 `.secret/` 與 `opencode.json` 建立在課程共用資料夾 `gas-course`（或日後整組複製過去），就能在同一個工作區同時用 MCP 讀表與改程式。
 2. 在新對話貼上下方提示詞：
 
-🎯 **目的**　請 AI 寫好 Google 試算表的連線設定。登入後，AI 就能直接讀取你指定的試算表。
+🎯 **目的**　請 AI 寫好 Google 試算表的連線設定，並告訴你重新導向網址。下一段會用這個網址註冊用戶端。
 
 **練習提示詞**　在 OpenCode Desktop 工具的新對話中使用。
 
@@ -82,19 +63,20 @@
 - .secret/google-mcp-client-id
 - .secret/google-mcp-client-secret
 
-我在 Google Cloud 填的重新導向網址是
-http://127.0.0.1:19876/callback
+登入用的重新導向網址請固定，不要每次改變。
+設定好後告訴我網址，我要填到 Google Cloud。
 ```
 
 **自己核對**　對照下方「完成後的設定應該長什麼樣子」。
 
 - [ ] `url` 是 `https://sheetsmcp.googleapis.com/mcp/v1`。
 - [ ] `client_id` 和 `client_secret` 指向 `.secret/` 裡的檔案，沒有直接寫出金鑰。
-- [ ] 連接埠是 `19876`，`scope` 裡有 `spreadsheets` 和 `offline_access`。
+- [ ] `scope` 裡有 `spreadsheets` 和 `offline_access`。
+- [ ] 有 `callback_port`，而且數字和 AI 告訴你的重新導向網址相同。例如 `19876` 對應 `http://127.0.0.1:19876/callback`。
 
-伺服器名稱或欄位順序不同沒有關係。上面三項有不一樣的，就把下方的參考內容貼給 AI，請它照著修正。
+伺服器名稱或欄位順序不同沒有關係。上面四項有不一樣的，就把下方的參考內容貼給 AI，請它照著修正。
 
-> **為什麼這樣寫提示詞（Prompt）**　只說 AI 不會知道的事：你要連什麼、檔案放在哪裡、你填了哪個網址。設定檔的寫法交給 AI，完成後再核對。
+> **為什麼這樣寫提示詞（Prompt）**　只說你要連什麼、檔案放在哪裡，設定檔的寫法交給 AI。網址要請它固定，因為 OpenCode 沒有指定連接埠（Port）時，每次登入可能使用不同的號碼，就會和 Google Cloud 登記的網址對不上。
 
 ### 完成後的設定應該長什麼樣子
 
@@ -129,15 +111,41 @@ http://127.0.0.1:19876/callback
 
 > 這組 `scope` 包含 `spreadsheets`（可讀寫試算表）與 `offline_access`（維持登入狀態，不用每小時重登），完成後就能透過 MCP 操作 Google Sheets 內容。
 
-### 填入憑證並登入
+<a id="area-1"></a>
 
-1. 自己打開 `.secret/google-mcp-client-id`，貼上 `Client ID` 並存檔（不要有多餘空白或換行）。
-2. 自己打開 `.secret/google-mcp-client-secret`，貼上 `Client Secret` 並存檔。
-3. 在 OpenCode Desktop 點右上角 **「擴充功能」** → **「MCP」** → **「管理 MCP 伺服器」**。
-4. 開啟 `sheets`（或 AI 取的名稱）開關，在瀏覽器用練習用 Google 帳號完成授權。
-5. 回到清單確認 `sheets` 左側亮起 **綠燈**。點右側 `...` 若看到 `Sign out`，就代表已登入成功。
+## 到 Google Cloud 註冊用戶端
 
-> 不同版本的介面或欄位若有調整，以 [OpenCode 官方設定說明](https://opencode.ai/docs/mcp-servers/) 為準。若登入遇到 `redirect_uri_mismatch`，請檢查 Google Cloud 的重新導向 URI 是否為 `http://127.0.0.1:19876/callback`。
+1. 在 Google Cloud 專案（Project）啟用要使用的服務。以 Google Sheets 為例，需啟用 `Sheets MCP API` 與 `Google Drive API`（畫面顯示「API 已啟用」即可），或透過 [Google 官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers) 的個人模式一併啟用。
+
+   ![在 Google Cloud 確認 Sheets MCP API 與 Google Drive API 皆顯示 API 已啟用](./images/01-enable-apis.svg)
+
+2. 建立類型為 `Web application` 的開放授權（OAuth）用戶端。
+
+   ![建立開放授權用戶端時選擇網路應用程式類型並填入名稱](./images/02-create-oauth-client.svg)
+
+3. 在「已授權的重新導向 URI」貼上 AI 告訴你的網址，例如 `http://127.0.0.1:19876/callback`。
+
+   ![在已授權的重新導向 URI 欄位填入 http://127.0.0.1:19876/callback](./images/03-redirect-uri.svg)
+
+4. 勾選 **「讓 AI 代理使用這個用戶端」**（`Use this client for an AI-powered agent`），按下「儲存」。
+
+   ![勾選讓 AI 代理使用這個用戶端並按下儲存按鈕](./images/04-ai-agent-checkbox.svg)
+
+5. 把畫面上的兩項資料，自己貼進 AI 建好的空白檔案並存檔。不要貼進 AI 對話或截圖，檔案裡也不要有多餘的空白或換行。
+   - `Client ID` 貼到 `.secret/google-mcp-client-id`
+   - `Client Secret` 貼到 `.secret/google-mcp-client-secret`
+
+   ![複製用戶端識別碼與用戶端金鑰，貼進 .secret 的兩個檔案，不要貼進 AI 對話](./images/05-save-client-secrets.svg)
+
+<a id="login"></a>
+
+## 登入並測試
+
+1. 在 OpenCode Desktop 點右上角 **「擴充功能」** → **「MCP」** → **「管理 MCP 伺服器」**。
+2. 開啟 `sheets`（或 AI 取的名稱）開關，在瀏覽器用練習用 Google 帳號完成授權。
+3. 回到清單確認 `sheets` 左側亮起 **綠燈**。點右側 `...` 若看到 `Sign out`，就代表已登入成功。
+
+> 不同版本的介面或欄位若有調整，以 [OpenCode 官方設定說明](https://opencode.ai/docs/mcp-servers/) 為準。若登入遇到 `redirect_uri_mismatch`，代表 Google Cloud 填的網址和 `opencode.json` 的不同，請改成 AI 告訴你的網址。
 
 **換你試試**　建一份空白練習試算表，請 OpenCode Desktop 幫你在 `A1` 寫入「連線測試成功」，再到瀏覽器確認文字有沒有出現。
 
@@ -171,7 +179,7 @@ http://127.0.0.1:19876/callback
 
 第一組 `sheets` 成功亮綠燈後，就可以繼續把 Google Drive、Gmail 與 Google Calendar 加進同一個專案。設定前先記住 **User OAuth 與 MCP 的四個重點**：
 
-1. **OAuth 用戶端不用重建**：4 個服務共用原本那 1 組 `.secret/google-mcp-client-id`、`.secret/google-mcp-client-secret` 與 `http://127.0.0.1:19876/callback`。
+1. **OAuth 用戶端不用重建**：4 個服務共用原本那 1 組 `.secret/google-mcp-client-id`、`.secret/google-mcp-client-secret` 與重新導向網址。
 2. **先在 Google Cloud 補開對應的 API 與 MCP API**：只開傳統 API 不夠，每一個服務都要把對應的 MCP API 一起啟用。
 
 | 服務 | 要啟用的 API | 遠端 MCP 網址 |
@@ -181,7 +189,7 @@ http://127.0.0.1:19876/callback
 | Google Calendar | `Calendar MCP API` + `Google Calendar API` | `https://calendarmcp.googleapis.com/mcp/v1` |
 
 3. **每一組都要獨立設一個 MCP 伺服器**：因為 Google 官方把四項產品做成四個不同的遠端網址，所以 `opencode.json` 裡會有 `sheets`、`drive`、`gmail`、`calendar` 共 4 個伺服器，各自設定需要的權限並加上 `offline_access`。
-4. **逐一開啟授權（一次開一個）**：在 **「擴充功能」→「MCP」→「管理 MCP 伺服器」** 中，等一個服務完成登入、亮起 **綠燈** 後，再開下一個，避免共用連接埠 `19876` 互相衝突。Gmail 使用 `v1self`（不含寄信、回覆與轉寄），但仍有 `trash_message` 與 `create_filter`，請在工具設定停用。
+4. **逐一開啟授權（一次開一個）**：在 **「擴充功能」→「MCP」→「管理 MCP 伺服器」** 中，等一個服務完成登入、亮起 **綠燈** 後，再開下一個，避免共用同一個連接埠互相衝突。Gmail 使用 `v1self`（不含寄信、回覆與轉寄），但仍有 `trash_message` 與 `create_filter`，請在工具設定停用。
 
 準備好後，直接貼上下方提示詞，請 OpenCode Desktop 幫你補齊另外 3 組設定：
 
