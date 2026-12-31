@@ -6,7 +6,7 @@
 
 > 本章為 **OpenCode Desktop 2.x** 專用。使用 Antigravity App 只要完成上一章即可，不需要閱讀本章。
 
-Cloudflare 的模型情境協定（MCP）比 Google Workspace 更簡單：官方只需要一個遠端網址 `https://mcp.cloudflare.com/mcp`，直接支援開放授權（OAuth）自動授權，**不需要自建用戶端，也不用放 `.secret` 金鑰檔**。
+Cloudflare 的模型情境協定（MCP）比 Google Workspace 更簡單：官方只需要一個遠端網址 `https://mcp.cloudflare.com/mcp`，而且會自動完成用戶端註冊（Client Registration）。你只要在瀏覽器完成開放授權（OAuth），**不用自己註冊用戶端，也不用放 `.secret` 金鑰檔**。
 
 > 網路上舊教學可能使用 `observability.mcp.cloudflare.com`、`bindings.mcp.cloudflare.com` 或以 `/sse` 結尾的網址，這些已停用或準備停用。請以 [Cloudflare 官方說明](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/) 為準。
 
@@ -14,7 +14,12 @@ Cloudflare 的模型情境協定（MCP）比 Google Workspace 更簡單：官方
 
 ## 用提示詞建立 opencode.json
 
-不用自己手打設定檔。直接貼上提示詞，請 OpenCode Desktop 把 `cloudflare` 加進專案等級的 `opencode.json`。
+不用自己手打設定檔，也不用背設定的寫法。只要告訴 AI 兩件事，它就會把設定寫進 `opencode.json`：
+
+1. **要連什麼**　Cloudflare 官方的 MCP，只在這個專案使用。
+2. **可以做什麼**　只能讀取，不能修改或刪除。
+
+以後在家裡連線，記得這兩件事就能自己寫提示詞。
 
 1. 用 OpenCode Desktop 開啟你的專案資料夾（例如 `gas-course` 或 `workspace-mcp`）。
 2. 在新對話貼上下方提示詞：
@@ -24,26 +29,26 @@ Cloudflare 的模型情境協定（MCP）比 Google Workspace 更簡單：官方
 **練習提示詞**　在 OpenCode Desktop 工具的新對話中使用。
 
 ```text
-我想在這個專案資料夾設定專案等級的 Cloudflare MCP，
-讓我可以用對話查詢官方文件、帳號與線上服務狀態。
-OpenCode 支援遠端 MCP 的 User OAuth 自動授權，
-請直接依 OpenCode 官方寫法設定 opencode.json。
+幫我連上 Cloudflare 官方的 MCP，名稱叫 cloudflare，
+只在這個專案使用，原本的設定不要動。
 
-請在專案根目錄的 opencode.json（保留原本既有設定，
-沒有檔案就新建）新增一個遠端 MCP 伺服器：
-- 名稱：cloudflare
-- 我要查詢的範圍（只給讀取權限）：D1、Worker、User、Account
-
-改完後告訴我怎麼用 opencode mcp auth cloudflare 登入。
+我要用對話查詢官方文件、帳號、Worker 和 D1，
+只要能讀取，不要給修改或刪除的權限。
 ```
 
-**自己核對**　對照下方「完成後的設定應該長什麼樣子」，確認網址為 `https://mcp.cloudflare.com/mcp`，且只開放讀取權限。
+**自己核對**　對照下方「完成後的設定應該長什麼樣子」。
 
-> **為什麼這樣寫 Prompt**　寫明「保留原本既有設定、依官方 User OAuth 自動授權、只給讀取權限」，能避免 AI 覆蓋掉先前設好的 `sheets`，也能防止一開始就開過大的寫入權限。
+- [ ] 名稱是 `cloudflare`，`url` 是 `https://mcp.cloudflare.com/mcp`。
+- [ ] `scope` 裡只有讀取（`read`）權限，沒有 `write`。
+- [ ] 原本的設定（例如 `sheets`）還在。
+
+`scope` 的項目多幾個或少幾個沒有關係，登入時還能調整。上面三項有不一樣的，就把下方的參考內容貼給 AI，請它照著修正。
+
+> **為什麼這樣寫提示詞（Prompt）**　先說「原本的設定不要動」，AI 就不會改掉先前設好的 `sheets`。寫明只要讀取，可以避免一開始就開放修改權限。名稱固定用 `cloudflare`，因為下一段的登入指令會用到。
 
 ### 完成後的設定應該長什麼樣子
 
-若 `opencode.json` 原本沒有其他設定，內容如下（原本已有 `sheets` 等設定時會保留在 `"servers"` 內）：
+若 `opencode.json` 原本沒有其他設定，參考內容如下（原本已有 `sheets` 等設定時會保留在 `"servers"` 內）：
 
 ```json
 {
