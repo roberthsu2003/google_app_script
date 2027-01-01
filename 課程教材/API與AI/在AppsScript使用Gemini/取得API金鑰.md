@@ -179,8 +179,6 @@
 
    ✅ `unit06` 裡有 `package.json`、`.clasp.json`、`appsscript.json` 和 `程式碼.gs`（英文介面是 `Code.gs`）。出現 `No credentials found.` 或 `invalid_grant` 時，執行 `npx clasp login --creds ../clasp-creds.json` 重新登入。
 
-   準備資料夾的細節，看[每個單元的操作](../../共用資源/clasp/每個單元的操作.md)。
-
 **請 AI 寫程式**
 
 先寫兩個檔案。一個負責保管金鑰和選單，讓金鑰不會出現在程式碼裡。另一個負責和 Gemini 連線，之後每一章都會使用。

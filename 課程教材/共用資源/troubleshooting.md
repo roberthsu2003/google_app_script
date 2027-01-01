@@ -76,10 +76,21 @@
 
 ## 電腦工具與網站問題
 
-這兩類問題有專門的說明，依出現錯誤的位置查找：
+執行 `npm`、`npx clasp` 時出錯，先確認終端機在專案資料夾，例如 `unit02`，再查下表：
 
-- 執行 `npm`、`npx clasp` 時出錯，看[clasp 常見問題](./clasp/常見問題.md)
-- 執行 `npx wrangler` 或網站沒有資料，看[依順序找出問題](../網站設計與部署/建立型錄網站/依順序找出問題.md)
+| 症狀 | 可能原因 | 處理方式 |
+|------|---------|---------|
+| 找不到 `node`、`npm` 或 `npx` | 安裝後還沒重新開啟終端機（Terminal） | 完全關閉終端機與 AI 工具再開啟，仍找不到就重新安裝 Node.js |
+| `User has not enabled the Apps Script API` | 上傳權限沒有開啟 | 到 `script.google.com` 首頁的「設定」開啟，等幾分鐘再試 |
+| `No credentials found.` 或 `invalid_grant` | 還沒登入，或登入超過 7 天 | 執行 `npx clasp login --creds ../clasp-creds.json`。`lunch/gas` 這類兩層的資料夾，`../` 改成 `../../` |
+| `Need to install the following packages` | 這個資料夾沒有安裝工具 | 輸入 `n` 取消，切到專案資料夾。裡面沒有 `node_modules` 時，執行 `npm install` |
+| `Project settings not found` | 資料夾裡沒有 `.clasp.json` | 確認終端機的位置，再檢查檔名最前面有一個點 |
+| `Invalid script ID` | 指令碼 ID 填錯 | 到「⚙️ 專案設定」重新複製 |
+| `EJSONPARSE` | 設定檔少了逗號，或引號變成全形 | 和章節列出的完整內容逐行比對 |
+| `Script is already up to date.`，線上卻沒有更新 | 檔案沒有存檔，或改到別的資料夾 | 存檔後再執行 `npx clasp push` |
+| 上傳時說檔名重複 | 有同名的 `.js` 和 `.gs` | 保留正確的 `.gs`，刪除 `.js` |
+
+執行 `npx wrangler` 或網站沒有資料，看[依順序找出問題](../網站設計與部署/建立型錄網站/依順序找出問題.md)
 
 <a id="area-6"></a>
 

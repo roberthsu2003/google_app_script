@@ -45,7 +45,7 @@ node --test 課程教材/綜合專案/設備報修系統/code/web/test/worker.te
 | Web App 與 API 基礎 | 新試算表「活動API」 | `event-system` |
 | 設備報修系統 | 新試算表「設備報修」 | `repair/gas`、`repair/web` |
 
-「試算表自動化」起依 clasp 教學的[每個單元的操作](./clasp/每個單元的操作.md)建立專案：自己建立 Node.js 專案並安裝 clasp → 修改 `AGENTS.md` 的工作資料夾 → 用提示詞連到線上專案 → `npx clasp pull` → 用章節的提示詞請 AI 寫程式 → `npx clasp push`。只想快速測試參考程式時，改放入該章 zip 的完成檔。
+「試算表自動化」起依各單元章節的步驟建立專案：自己建立 Node.js 專案並安裝 clasp → 修改 `AGENTS.md` 的工作資料夾 → 用提示詞連到線上專案 → `npx clasp pull` → 用章節的提示詞請 AI 寫程式 → `npx clasp push`。只想快速測試參考程式時，改放入該章 zip 的完成檔。
 
 > 每次開課前，至少用課堂的 AI 工具照「試算表自動化」、「Web App 與 API 基礎」、「LINE 訂便當」、「設備報修系統」的提示詞各做一次，確認產生的程式能得到章節寫的結果。
 
@@ -92,7 +92,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 🆕🔍 clasp 教學〈第一次下載與上傳〉：三個 `pull`、`push` 實驗 | 依序是電腦的修改被蓋掉、線上的修改被蓋掉、下次上傳時 `sayHello.gs` 才消失；復原後檔案都在 |
 | ☐ | 在線上編輯器改一行 → 本機 `npx clasp pull` | 改動下載成 `.gs`，沒有多出 `.js` |
 | ☐ | 🆕🔍 各實作單元 各章「把規則加進 AGENTS.md」的提示詞 | 只在最後新增規則，沒有改到其他內容；開新對話提問，回答符合教材 |
-| ☐ | 「試算表自動化」：依 clasp 教學〈每個單元的操作〉建立 `unit02`，用〈準備範例資料〉的提示詞請 AI 寫程式並 push | 線上看得到 AI 新增的檔案，加上原本的「程式碼」；沒有 `package.json` |
+| ☐ | 「試算表自動化」：依〈準備範例資料〉建立 `unit02`，用章節的提示詞請 AI 寫程式並 push | 線上看得到 AI 新增的檔案，加上原本的「程式碼」；沒有 `package.json` |
 | ☐ | 「Web App 與 API 基礎」：建立 `event-system`，push 〈準備資料與資料層〉至〈doGet、doPost 與路由〉的程式 | 線上沒有 `api-tester.html` |
 | ☐ | 「LINE 智慧客服」：`lunch/gas` 先 pull，再依〈準備專案〉請 AI 新增檔案並 push | 線上沒有重複的檔案；「LINE 訂便當」的檔案都還在 |
 
