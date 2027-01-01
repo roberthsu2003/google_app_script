@@ -23,7 +23,7 @@
 - 單元資料夾下的 `prompts/`、`code/`、`exercises/` 分別存放提示詞、參考程式碼（`.gs`）與課後練習。
 - `課程教材/共用資源/` 存放共用圖解、提示詞指南、JavaScript 觀念速查、除錯指南、名詞解釋與 `clasp-starter` 範本。
 - 學生不下載整個 repo。需要檔案的章節，在「本章導覽」下方放一行「**本章檔案**」連結，下載 `downloads/<單元>-<章>.zip`，課後練習用「**練習檔案**」。每個 zip 只放該章要用的檔案，清單在 `scripts/build-downloads.py`。修改 `.gs`、`.html`、範本或 Skill 後執行它重新打包，不要直接編輯 zip。「Apps Script 入門」用複製貼上，不提供 zip。
-- `gas-course` 由學生自己建立，不提供 zip。`package.json` 由學生用 `npm init -y` 建立，再請 AI 整理。`.gitignore` 與 `AGENTS.md` 說明每一項的用途，並同時提供「請 AI 建立」的提示詞與手動做法。各實作單元 學到新觀念時，在該章用「動手做｜把規則加進 AGENTS.md」補上規則，先說明原因，再給提示詞、手動做法與核對問題；「設備報修系統」整理一次。`clasp-starter/` 的 `package.json` 與 `AGENTS.md` 是對照用的完成版，修改章節中的規則時要同步更新，`check-course.py` 會比對。
+- `gas-course` 由學生自己建立，不提供 zip。`package.json` 由學生用 `npm init -y` 建立，再請 AI 整理。`.gitignore` 與 `AGENTS.md` 說明每一項的用途，並同時提供「請 AI 建立」的提示詞與手動做法。各實作單元 學到新觀念時，在該章用「動手做｜把規則加進 AGENTS.md」補上規則，每章只加一條、寫成一句話，不加標題分段，先說明原因，再給提示詞、手動做法與核對問題；「設備報修系統」整理一次。`clasp-starter/` 的 `package.json` 與 `AGENTS.md` 是對照用的完成版，修改章節中的規則時要同步更新，`check-course.py` 會比對。
 - `skills/` 存放可複製到 `gas-course/.agents/skills/` 的 Skill。`catalog-web-design` 規範型錄網站的修改範圍，`design_md` 協助產生設計規範。
 
 ## 教學文件撰寫與設計規範

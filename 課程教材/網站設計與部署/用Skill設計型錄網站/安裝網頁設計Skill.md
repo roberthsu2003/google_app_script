@@ -65,22 +65,19 @@
 
 ## 動手做｜把規則加進 AGENTS.md
 
-有些工具不會自動使用 Skill。在 `AGENTS.md` 寫明要先讀哪兩份文件，就不用每次提醒。把這條規則加進 `gas-course` 的 `AGENTS.md`，以後就不用每次提醒 AI。
+有些工具不會自動使用 Skill。在 `AGENTS.md` 寫明要先讀哪兩份文件，AI 就會照做。把這條規則加進 `gas-course` 的 `AGENTS.md`，以後就不用每次提醒 AI。
 
-1. 用 AI 工具開啟 `gas-course`，貼上下列提示詞並送出。想自己加入時，把 `##` 開始的文字貼到 `AGENTS.md` 最後，再存檔。
+1. 用 AI 工具開啟 `gas-course`，貼上下列提示詞並送出。想自己加入時，把 `-` 開始的規則貼到 `AGENTS.md` 最後，再存檔。
 
    🎯 **目的**　讓 AI 每次改外觀前，都先讀工作手冊和設計規範，不會憑感覺亂改。
 
    ```text
-   請把下列規則加到 gas-course/AGENTS.md 的最後。
-   不要修改其他規則，也不要修改其他檔案。
-   已經有相同的規則時，不要重複加入。
-
-   ## 網頁外觀
+   請把這條規則加到 gas-course/AGENTS.md 的最後，
+   其他內容不要動：
 
    - 修改 catalog/web 的外觀前，先讀
      .agents/skills/catalog-web-design/SKILL.md
-     和 catalog/web/DESIGN.md，並依照內容修改。
+     和 catalog/web/DESIGN.md。
    ```
 
 2. 打開 `AGENTS.md`，確認最後多了這條規則，原本的內容沒有改變。
