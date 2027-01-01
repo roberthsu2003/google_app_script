@@ -45,13 +45,22 @@ def finish(d, bottom, text, c='mail', icon='bell'):
 
 
 def tools(ch):
-    """用 clasp 準備專案時產生的檔案。"""
-    return [(0, 'code', '程式碼.gs', 'none', '下載時附的檔案', ch),
-            (0, 'doc', 'appsscript.json', 'gas', '專案設定', ch),
-            (0, 'doc', '.clasp.json', 'gas', '連到哪個專案', ch),
+    """用 clasp 準備專案時產生的檔案，放在 gs 外面。"""
+    return [(0, 'doc', '.clasp.json', 'gas', '連到哪個專案', ch),
             (0, 'doc', 'package.json', 'none', '工具清單', ch),
             (0, 'doc', 'package-lock.json', 'none', '自動產生', ch),
             (0, 'folder', 'node_modules', 'none', '安裝好的套件', ch)]
+
+
+def downloaded(ch):
+    """clasp pull 下載到 gs 的檔案。"""
+    return [(0, 'code', '程式碼.gs', 'none', '下載時附的檔案', ch),
+            (0, 'doc', 'appsscript.json', 'gas', '專案設定', ch)]
+
+
+def in_gs(rows, ch):
+    """把程式放進 gs 資料夾。"""
+    return [(0, 'folder', 'gs', 'gas', '程式都放在這裡', ch)] + [(1, *row[1:]) for row in rows]
 
 
 PRACTICE = '課堂練習和「換你試試」新增的檔案，沒有畫在圖裡'
@@ -60,8 +69,8 @@ PRACTICE = '課堂練習和「換你試試」新增的檔案，沒有畫在圖�
 def gas_unit(name, unit, ch, desc, rows, items):
     """只有一個 Apps Script 資料夾的單元：左邊是程式，右邊是準備專案時產生的檔案。"""
     d = new(name, unit, ch, desc)
-    a = folder(d, 48, 122, 612, unit, '請 AI 寫的程式', 'gas', [(0, 'browser' if s.endswith('.html') else 'code', s, 'web' if s.endswith('.html') else 'gas', m, c) for s, m, c in rows], ch)
-    b = folder(d, 684, 122, 468, unit, '準備專案時產生', 'none', tools(ch), ch, 'gas')
+    a = folder(d, 48, 122, 612, unit + '/gs', '請 AI 寫的程式', 'gas', [(0, 'browser' if s.endswith('.html') else 'code', s, 'web' if s.endswith('.html') else 'gas', m, c) for s, m, c in rows] + downloaded(ch), ch)
+    b = folder(d, 684, 122, 468, unit, '準備專案時產生', 'none', [(0, 'folder', 'gs', 'gas', '左邊的程式', ch)] + tools(ch), ch, 'gas')
     b = outside(d, 684, b + 18, 468, items)
     return finish(d, max(a, b), PRACTICE)
 
@@ -141,8 +150,8 @@ def catalog_folders():
         (0, 'doc', '.gitignore', 'none', '不要上傳到 GitHub 的檔案', '部署'),
         (0, 'lock', '.dev.vars', 'bad', '網址與密碼，只留在電腦', '串接')], '部署')
     b = folder(d, 684, 122, 468, 'catalog/gas', '用 clasp 上傳到 Google', 'gas', [
-        (0, 'code', '00-setup.gs', 'gas', '放入範例商品', '商品'),
-        (0, 'code', '01-catalog-api.gs', 'gas', '用網址回傳商品', '商品'),
+        *in_gs([(0, 'code', '00-setup.gs', 'gas', '放入範例商品', '商品'),
+                (0, 'code', '01-catalog-api.gs', 'gas', '回傳商品', '商品'), *downloaded('商品')], '商品'),
         *tools('商品'), (0, 'doc', '.gitignore', 'none', '不要上傳的檔案', '商品'),
         (0, 'key', 'clasp-creds.json', 'bad', '還沒登入時才需要', '商品')], '部署')
     b = outside(d, 684, b + 18, 468, [('sheet', 'sheet', '商品', '放在 Google 試算表，商品建立'), ('db', 'cf', '詢價單', '放在 Cloudflare 的 D1，詢價加入')])
@@ -159,10 +168,9 @@ def catalog_gas_folders():
         (0, 'folder', 'node_modules', 'none', '安裝好的套件', '安裝 clasp'),
         (0, 'key', 'clasp-creds.json', 'bad', '還沒登入時才需要', '登入 Google'),
         (0, 'doc', '.clasp.json', 'gas', '連到哪個專案', '建立專案'),
-        (0, 'doc', 'appsscript.json', 'gas', '專案設定', '建立專案'),
-        (0, 'code', '程式碼.gs', 'none', '下載時附的檔案', '建立專案'),
-        (0, 'code', '00-setup.gs', 'gas', '在試算表放入 6 筆商品', '寫程式'),
-        (0, 'code', '01-catalog-api.gs', 'gas', '用網址回傳商品', '寫程式')], '寫程式')
+        *in_gs([*downloaded('建立專案'),
+                (0, 'code', '00-setup.gs', 'gas', '在試算表放入 6 筆商品', '寫程式'),
+                (0, 'code', '01-catalog-api.gs', 'gas', '用網址回傳商品', '寫程式')], '建立專案')], '寫程式')
     b = folder(d, 684, 122, 468, 'catalog/web', '這一章不修改', 'cf', [
         (0, 'folder', 'public', 'web', '型錄網頁', '部署'),
         (0, 'doc', 'wrangler.jsonc', 'cf', '部署設定', '部署'),
@@ -304,7 +312,7 @@ def design_folders():
 def lunch_folders():
     d = new('lunch-folders', 'lunch', '訂餐', 'lunch 分成 gas 和 worker。gas 用 clasp 上傳到 Google，有菜單、訂單與回覆訊息的程式。worker 用 Wrangler 部署到 Cloudflare，負責接收 LINE 訊息。')
     a = folder(d, 48, 122, 560, 'lunch/gas', '用 clasp 上傳到 Google', 'gas', [
-        (0, 'code', '00-line-setup.gs', 'gas', '選單與設定', '訂餐'),
+        *in_gs([(0, 'code', '00-line-setup.gs', 'gas', '選單與設定', '訂餐'),
         (0, 'code', '01-line.gs', 'line', '傳送 LINE 訊息', '訂餐'),
         (0, 'code', '02-webhook.gs', 'line', '接收 LINE 訊息', '訂餐'),
         (0, 'code', '03-web-app.gs', 'gas', '網址的入口', '訂餐'),
@@ -312,7 +320,7 @@ def lunch_folders():
         (0, 'code', '05-flex.gs', 'line', '便當卡片', '訂餐'),
         (0, 'code', '06-users.gs', 'line', '記錄使用者', '訂餐'),
         (0, 'code', '07-lunch-remind.gs', 'gas', '提醒還沒訂的人', '推播'),
-        (0, 'code', '08-lunch-service.gs', 'gas', '訂餐的規則', '訂餐'),
+        (0, 'code', '08-lunch-service.gs', 'gas', '訂餐的規則', '訂餐'), *downloaded('訂餐')], '訂餐'),
         *tools('訂餐')], '訂餐')
     b = folder(d, 632, 122, 520, 'lunch/worker', '用 Wrangler 部署', 'cf', [
         (0, 'folder', 'src', 'cf', '在 Cloudflare 執行', '入口'),
@@ -343,8 +351,8 @@ def lunch_gas(tags):
 @fig
 def lunch_remind_folders():
     title, now = '設定推播後的 lunch 資料夾', ('新增', '修改')
-    d = D('lunch-remind-folders', 1200, 2000, title, '這一章在 lunch/gas 新增 07-lunch-remind.gs，並在 00-line-setup.gs 加上三個設定用的函式。其他程式沿用訂餐，lunch/worker 入口才建立。', title, '有底色的是這一章新增或修改的檔案，其他檔案不用動')
-    a = folder(d, 48, 122, 612, 'lunch/gas', '用 clasp 上傳到 Google', 'gas', lunch_gas({
+    d = D('lunch-remind-folders', 1200, 2000, title, '這一章在 lunch/gas/gs 新增 07-lunch-remind.gs，並在 00-line-setup.gs 加上三個設定用的函式。其他程式沿用訂餐，lunch/worker 入口才建立。', title, '有底色的是這一章新增或修改的檔案，其他檔案不用動')
+    a = folder(d, 48, 122, 612, 'lunch/gas/gs', '用 clasp 上傳到 Google', 'gas', lunch_gas({
         '00': ('加上 LINE 的設定與檢查', '修改'), '07': ('提醒還沒訂的人', '新增')}), now)
     b = folder(d, 684, 122, 468, 'lunch/gas', '準備專案時產生', 'none', tools('訂餐'), now)
     b = outside(d, 684, b + 18, 468, [('sheet', 'sheet', '使用者', '放在「訂便當」，記錄誰有訂閱')])
@@ -365,7 +373,7 @@ def lunch_worker_folders():
         (0, 'doc', 'package-lock.json', 'none', '自動產生，不用修改', '新增'),
         (0, 'folder', 'node_modules', 'none', '安裝好的套件', '新增'),
         (0, 'doc', '.gitignore', 'none', '不要上傳到 GitHub 的檔案', '新增')], now)
-    b = folder(d, 632, 122, 520, 'lunch/gas', '這一章只部署，不修改', 'gas', [
+    b = folder(d, 632, 122, 520, 'lunch/gas/gs', '這一章只部署，不修改', 'gas', [
         (0, 'code', '9 個 .gs 檔', 'gas', '訂便當的程式', '訂餐與推播')], now)
     b = outside(d, 632, b + 18, 520, [
         ('key', 'cf', '存在 Cloudflare 的三個機密', '用 wrangler secret put 設定'),
@@ -377,8 +385,8 @@ def lunch_worker_folders():
 @fig
 def lunch_practice_folders():
     title, now = '課堂練習會用到的檔案', ('A', 'B', 'C')
-    d = D('lunch-practice-folders', 1200, 2000, title, '三題選一題，每題在 lunch/gas 新增一個檔案。練習 A 另外修改 00-line-setup.gs 的選單，練習 B 另外修改 04-bot-commands.gs 的指令。資料放在試算表的公告、通訊錄或待辦工作表。', title, '三題選一題，只會用到標示那一題的檔案，其他檔案不用動')
-    a = folder(d, 48, 122, 612, 'lunch/gas', '用 clasp 上傳到 Google', 'gas', lunch_gas({
+    d = D('lunch-practice-folders', 1200, 2000, title, '三題選一題，每題在 lunch/gas/gs 新增一個檔案。練習 A 另外修改 00-line-setup.gs 的選單，練習 B 另外修改 04-bot-commands.gs 的指令。資料放在試算表的公告、通訊錄或待辦工作表。', title, '三題選一題，只會用到標示那一題的檔案，其他檔案不用動')
+    a = folder(d, 48, 122, 612, 'lunch/gas/gs', '用 clasp 上傳到 Google', 'gas', lunch_gas({
         '00': ('選單加上推播公告', 'A 修改'), '04': ('加上查分機的指令', 'B 修改')}) + [
         (0, 'code', '21-announcement.gs', 'line', '推播部門公告', 'A 新增'),
         (0, 'code', '22-extension.gs', 'line', '查詢分機', 'B 新增'),
@@ -395,8 +403,8 @@ def lunch_practice_folders():
 @fig
 def lunch_ai_folders():
     old = '訂便當'
-    d = D('lunch-ai-folders', 1200, 2000, '加入 AI 客服後的 lunch 資料夾', 'LINE 智慧客服 在 lunch/gas 新增五個程式並修改兩個，準備的檔案加上底色。其他程式與 lunch/worker 沿用訂便當。', '加入 AI 客服後的 lunch 資料夾', '有底色的是準備會新增或修改的檔案，其他沿用訂便當')
-    a = folder(d, 48, 122, 612, 'lunch/gas', '用 clasp 上傳到 Google', 'gas', [
+    d = D('lunch-ai-folders', 1200, 2000, '加入 AI 客服後的 lunch 資料夾', 'LINE 智慧客服 在 lunch/gas/gs 新增五個程式並修改兩個，準備的檔案加上底色。其他程式與 lunch/worker 沿用訂便當。', '加入 AI 客服後的 lunch 資料夾', '有底色的是準備會新增或修改的檔案，其他沿用訂便當')
+    a = folder(d, 48, 122, 612, 'lunch/gas/gs', '用 clasp 上傳到 Google', 'gas', [
         (0, 'code', '00-line-setup.gs', 'gas', '選單加上客服的選項', '準備 修改'),
         (0, 'code', '01-gemini.gs', 'ai', '和 Gemini 連線', '準備 新增'),
         (0, 'code', '01-knowledge.gs', 'ai', '準備知識庫', '準備 新增'),
@@ -439,8 +447,8 @@ def lunch_ai_worker(d, y, now):
 @fig
 def lunch_memory_folders():
     title, now = '加入對話記憶後的 lunch 資料夾', '新增'
-    d = D('lunch-memory-folders', 1200, 2000, title, '這一章在 lunch/gas 新增測試用的 40-memory-check.gs，其他程式不修改。對話記憶由 02-memory.gs 存在 Google 的快取，對話紀錄存在試算表。', title, '這一章只新增一個測試用的檔案，其他檔案不用動')
-    a = folder(d, 48, 122, 612, 'lunch/gas', '用 clasp 上傳到 Google', 'gas', lunch_ai_gas({}, '新增'), now)
+    d = D('lunch-memory-folders', 1200, 2000, title, '這一章在 lunch/gas/gs 新增測試用的 40-memory-check.gs，其他程式不修改。對話記憶由 02-memory.gs 存在 Google 的快取，對話紀錄存在試算表。', title, '這一章只新增一個測試用的檔案，其他檔案不用動')
+    a = folder(d, 48, 122, 612, 'lunch/gas/gs', '用 clasp 上傳到 Google', 'gas', lunch_ai_gas({}, '新增'), now)
     b = outside(d, 684, 122, 468, [
         ('chat', 'ai', '對話記憶', '存在快取，每人最近 5 輪、30 分鐘'),
         ('sheet', 'sheet', '對話紀錄', '放在「訂便當」試算表')])
@@ -451,8 +459,8 @@ def lunch_memory_folders():
 @fig
 def lunch_review_folders():
     title, now = '加入人工審核後的 lunch 資料夾', '修改'
-    d = D('lunch-review-folders', 1200, 2000, title, '這一章修改 lunch/gas 的 05-chat-log.gs，加上送出真人回覆與產生知識庫建議的功能，其他程式不修改。總務在試算表的對話紀錄審核，建議寫到知識庫建議，確認後再複製到知識庫。', title, '這一章只修改一個檔案，審核的工作在試算表進行')
-    a = folder(d, 48, 122, 612, 'lunch/gas', '用 clasp 上傳到 Google', 'gas', lunch_ai_gas({'05-chat-log.gs': ('送出真人回覆、整理建議', '修改')}, '記憶'), now)
+    d = D('lunch-review-folders', 1200, 2000, title, '這一章修改 lunch/gas/gs 的 05-chat-log.gs，加上送出真人回覆與產生知識庫建議的功能，其他程式不修改。總務在試算表的對話紀錄審核，建議寫到知識庫建議，確認後再複製到知識庫。', title, '這一章只修改一個檔案，審核的工作在試算表進行')
+    a = folder(d, 48, 122, 612, 'lunch/gas/gs', '用 clasp 上傳到 Google', 'gas', lunch_ai_gas({'05-chat-log.gs': ('送出真人回覆、整理建議', '修改')}, '記憶'), now)
     b = outside(d, 684, 122, 468, [
         ('sheet', 'sheet', '對話紀錄', '核對草稿，填寫「真人回覆」'),
         ('sheet', 'mail', '知識庫建議', '這一章新增，每次產生都會清空'),
@@ -464,8 +472,8 @@ def lunch_review_folders():
 @fig
 def lunch_ai_practice_folders():
     title, now = '課堂練習會用到的檔案', ('A', 'B', 'C', '三題')
-    d = D('lunch-ai-practice-folders', 1200, 2000, title, '三題選一題，每題在 lunch/gas 新增一個檔案。使用參考程式時，三題都要加入共用的 30-practice-common.gs。練習 C 想在 LINE 使用指令時，再修改 04-bot-commands.gs。每題使用自己的工作表，不改原本的知識庫。', title, '三題選一題，只看標示那一題的檔案')
-    a = folder(d, 48, 122, 612, 'lunch/gas', '用 clasp 上傳到 Google', 'gas', [
+    d = D('lunch-ai-practice-folders', 1200, 2000, title, '三題選一題，每題在 lunch/gas/gs 新增一個檔案。使用參考程式時，三題都要加入共用的 30-practice-common.gs。練習 C 想在 LINE 使用指令時，再修改 04-bot-commands.gs。每題使用自己的工作表，不改原本的知識庫。', title, '三題選一題，只看標示那一題的檔案')
+    a = folder(d, 48, 122, 612, 'lunch/gas/gs', '用 clasp 上傳到 Google', 'gas', [
         (0, 'code', '30-practice-common.gs', 'gas', '參考程式的工具', '三題共用'),
         (0, 'code', '31-policy.gs', 'ai', '回答公司規章', 'A 新增'),
         (0, 'code', '32-after-sales.gs', 'ai', '回答售後問題', 'B 新增'),
@@ -483,7 +491,7 @@ def lunch_ai_practice_folders():
 def repair_folders():
     d = new('repair-folders', 'repair', '報修', 'repair 分成 gas 和 web。gas 用 clasp 上傳到 Google，有報修規則、通知、LINE 指令與 AI 客服。web 用 Wrangler 部署到 Cloudflare，有報修網頁、管理頁、Worker 程式與每日統計的資料表。')
     a = folder(d, 48, 122, 560, 'repair/gas', '用 clasp 上傳到 Google', 'gas', [
-        (0, 'code', '01-gemini.gs', 'ai', '和 Gemini 連線', '分類'),
+        *in_gs([(0, 'code', '01-gemini.gs', 'ai', '和 Gemini 連線', '分類'),
         (0, 'code', '01-line.gs', 'line', '傳送 LINE 訊息', '報修'),
         (0, 'code', '02-memory.gs', 'ai', '記住前面的對話', '分類'),
         (0, 'code', '02-webhook.gs', 'line', '接收 LINE 訊息', '報修'),
@@ -496,7 +504,7 @@ def repair_folders():
         (0, 'code', '14-ai-classify.gs', 'ai', '用 AI 分類報修', '分類'),
         (0, 'code', '15-bot-commands.gs', 'gas', '看懂同事的指令', '報修'),
         (0, 'code', '16-knowledge.gs', 'gas', '客服的知識庫', '報修'),
-        (0, 'code', '17-ai-chat.gs', 'ai', '請 AI 擬稿', '分類'),
+        (0, 'code', '17-ai-chat.gs', 'ai', '請 AI 擬稿', '分類'), *downloaded('報修')], '報修'),
         *tools('報修')], '報修', rh=39)
     b = folder(d, 632, 122, 520, 'repair/web', '用 Wrangler 部署', 'cf', [
         (0, 'folder', 'public', 'web', '任何人都看得到', '網頁'),
@@ -549,20 +557,20 @@ TOOLS_HIDDEN = '用 clasp 準備專案時產生的檔案和報修相同，沒有
 @fig
 def repair_web_folders():
     title, now = '網頁完成後的 repair 資料夾', '新增'
-    d = D('repair-web-folders', 1200, 2000, title, '這一章在 repair/gas 新增 12-api.gs，並新增整個 repair/web 資料夾，有報修網頁、Worker 程式、測試與設定檔。網址與密碼放在 .dev.vars，只留在自己的電腦。', title, '有底色的是這一章新增的檔案，其他檔案不用動')
+    d = D('repair-web-folders', 1200, 2000, title, '這一章在 repair/gas/gs 新增 12-api.gs，並新增整個 repair/web 資料夾，有報修網頁、Worker 程式、測試與設定檔。網址與密碼放在 .dev.vars，只留在自己的電腦。', title, '有底色的是這一章新增的檔案，其他檔案不用動')
     a = folder(d, 48, 122, 560, 'repair/web', '用 Wrangler 執行', 'cf', repair_web(3), now)
     a = outside(d, 48, a + 18, 560, [('browser', 'web', '先在自己的電腦測試', '管理才部署到 Cloudflare')], '還沒放到網路上')
-    b = folder(d, 632, 122, 520, 'repair/gas', '用 clasp 上傳到 Google', 'gas', repair_gas(3), now)
+    b = folder(d, 632, 122, 520, 'repair/gas/gs', '用 clasp 上傳到 Google', 'gas', repair_gas(3), now)
     return finish(d, max(a, b), '.dev.vars 裡是密碼，不要貼給 AI，也不要上傳到 GitHub', 'bad', 'lock')
 
 
 @fig
 def repair_admin_folders():
     title, now = '完成管理頁後的 repair 資料夾', ('新增', '修改')
-    d = D('repair-admin-folders', 1200, 2000, title, '這一章在 repair/web 新增管理頁與每日統計的資料表設計，修改 Worker、測試與 wrangler.jsonc。repair/gas 只修改 13-notify.gs。最後把網站部署到 Cloudflare。', title, '有底色的是這一章新增或修改的檔案，其他檔案不用動')
+    d = D('repair-admin-folders', 1200, 2000, title, '這一章在 repair/web 新增管理頁與每日統計的資料表設計，修改 Worker、測試與 wrangler.jsonc。repair/gas/gs 只修改 13-notify.gs。最後把網站部署到 Cloudflare。', title, '有底色的是這一章新增或修改的檔案，其他檔案不用動')
     a = folder(d, 48, 122, 560, 'repair/web', '用 Wrangler 部署', 'cf', repair_web(4, {
         'index.js': ('加上密碼與統計', '修改'), 'worker.test.js': ('多檢查密碼與統計', '修改'), 'wrangler.jsonc': ('填入資料庫編號', '修改')}), now)
-    b = folder(d, 632, 122, 520, 'repair/gas', '用 clasp 上傳到 Google', 'gas', repair_gas(4, {'13-notify.gs': ('從選單更新狀態', '修改')}), now)
+    b = folder(d, 632, 122, 520, 'repair/gas/gs', '用 clasp 上傳到 Google', 'gas', repair_gas(4, {'13-notify.gs': ('從選單更新狀態', '修改')}), now)
     b = outside(d, 632, b + 18, 520, [('db', 'cf', '每日統計', '放在 D1，本機和線上各有一份'), ('key', 'cf', '線上的三個機密', '用 wrangler secret put 設定')], '線上的 Cloudflare')
     return finish(d, max(a, b), '.dev.vars 不會上傳，線上的機密要另外設定', 'bad', 'lock')
 
@@ -570,10 +578,10 @@ def repair_admin_folders():
 @fig
 def repair_line_folders():
     title, now = '接通 LINE 後的 repair 資料夾', '修改'
-    d = D('repair-line-folders', 1200, 2000, title, '這一章不新增檔案。repair/web 修改 Worker 與測試，核對 LINE 的簽章再轉送。repair/gas 修改 10-setup.gs，加上 LINE 的設定與檢查。機密存在 Cloudflare 和指令碼屬性。', title, '這一章不新增檔案，只修改有底色的三個檔案')
+    d = D('repair-line-folders', 1200, 2000, title, '這一章不新增檔案。repair/web 修改 Worker 與測試，核對 LINE 的簽章再轉送。repair/gas/gs 修改 10-setup.gs，加上 LINE 的設定與檢查。機密存在 Cloudflare 和指令碼屬性。', title, '這一章不新增檔案，只修改有底色的三個檔案')
     a = folder(d, 48, 122, 560, 'repair/web', '用 Wrangler 部署', 'cf', repair_web(5, {
         'index.js': ('加上 LINE 的入口', '修改'), 'worker.test.js': ('多檢查 LINE 的簽章', '修改')}), now)
-    b = folder(d, 632, 122, 520, 'repair/gas', '用 clasp 上傳到 Google', 'gas', repair_gas(5, {'10-setup.gs': ('加上 LINE 的設定', '修改')}), now)
+    b = folder(d, 632, 122, 520, 'repair/gas/gs', '用 clasp 上傳到 Google', 'gas', repair_gas(5, {'10-setup.gs': ('加上 LINE 的設定', '修改')}), now)
     b = outside(d, 632, b + 18, 520, [('key', 'cf', '存在 Cloudflare 的兩個機密', 'LINE_CHANNEL_SECRET、LINE_RELAY_TOKEN'), ('key', 'gas', '存在指令碼屬性', 'LINE_TOKEN、LINE_RELAY_TOKEN')])
     return finish(d, max(a, b), '機密等同密碼，不要寫進程式，也不要貼給 AI', 'bad', 'lock')
 
@@ -581,8 +589,8 @@ def repair_line_folders():
 @fig
 def repair_ai_folders():
     title, now = '分類完成後的 repair 資料夾', ('新增', '修改')
-    d = D('repair-ai-folders', 1200, 2000, title, '這一章在 repair/gas 新增五個和 AI 有關的程式，並修改 15-bot-commands.gs 與 16-knowledge.gs。repair/web 不修改。分類結果寫在報修工作表，AI 的草稿寫在對話紀錄。', title, '這一章只改 repair/gas，有底色的是新增或修改的檔案')
-    a = folder(d, 48, 122, 612, 'repair/gas', '用 clasp 上傳到 Google', 'gas', repair_gas(6, {
+    d = D('repair-ai-folders', 1200, 2000, title, '這一章在 repair/gas/gs 新增五個和 AI 有關的程式，並修改 15-bot-commands.gs 與 16-knowledge.gs。repair/web 不修改。分類結果寫在報修工作表，AI 的草稿寫在對話紀錄。', title, '這一章只改 repair/gas，有底色的是新增或修改的檔案')
+    a = folder(d, 48, 122, 612, 'repair/gas/gs', '用 clasp 上傳到 Google', 'gas', repair_gas(6, {
         '15-bot-commands.gs': ('把問題交給 AI', '修改'), '16-knowledge.gs': ('讀取知識庫的內容', '修改')}), now)
     b = outside(d, 684, 122, 468, [
         ('sheet', 'sheet', '報修', 'AI 填寫最右邊的三欄'), ('sheet', 'sheet', '知識庫', 'AI 只能根據這裡的內容回答'),
@@ -595,8 +603,8 @@ def repair_ai_folders():
 @fig
 def repair_remind_folders():
     title, now = '設定提醒後的 repair 資料夾', ('新增', '修改')
-    d = D('repair-remind-folders', 1200, 2000, title, '這一章修改 repair/gas 的 13-notify.gs，加上逾期提醒與每日彙整，再新增練習用的 44-preview.gs。每天早上由兩個觸發器執行，repair/web 不修改。', title, '有底色的是這一章新增或修改的檔案，其他檔案不用動')
-    a = folder(d, 48, 122, 612, 'repair/gas', '用 clasp 上傳到 Google', 'gas', repair_gas(7, {'13-notify.gs': ('加上逾期提醒與彙整', '修改')}) + [
+    d = D('repair-remind-folders', 1200, 2000, title, '這一章修改 repair/gas/gs 的 13-notify.gs，加上逾期提醒與每日彙整，再新增練習用的 44-preview.gs。每天早上由兩個觸發器執行，repair/web 不修改。', title, '有底色的是這一章新增或修改的檔案，其他檔案不用動')
+    a = folder(d, 48, 122, 612, 'repair/gas/gs', '用 clasp 上傳到 Google', 'gas', repair_gas(7, {'13-notify.gs': ('加上逾期提醒與彙整', '修改')}) + [
         (0, 'code', '44-preview.gs', 'gas', '預演逾期名單', '新增')], now)
     b = outside(d, 684, 122, 468, [('clock', 'mail', 'dailySummary', '每天 8 點多，寄出未結案清單'), ('clock', 'mail', 'remindOverdue', '每天 9 點多，提醒逾期的報修')], '每天自動執行的觸發器')
     b = outside(d, 684, b + 18, 468, [('sheet', 'sheet', '報修', '寄出後在「已提醒」填上日期')], '「設備報修」試算表')
@@ -607,8 +615,8 @@ def repair_remind_folders():
 @fig
 def repair_practice_folders():
     title, now = '課堂練習會用到的檔案', ('A', 'B', 'C', '三題')
-    d = D('repair-practice-folders', 1200, 2000, title, '三題選一題，每題在 repair/gas 新增一個檔案。使用參考程式時，三題都要加入共用的 40-practice-common.gs。練習 A 新增保管人工作表，A 和 B 在報修工作表最右邊各多一欄，練習 C 不改試算表。', title, '三題選一題，只看標示那一題的檔案')
-    a = folder(d, 48, 122, 612, 'repair/gas', '用 clasp 上傳到 Google', 'gas', [
+    d = D('repair-practice-folders', 1200, 2000, title, '三題選一題，每題在 repair/gas/gs 新增一個檔案。使用參考程式時，三題都要加入共用的 40-practice-common.gs。練習 A 新增保管人工作表，A 和 B 在報修工作表最右邊各多一欄，練習 C 不改試算表。', title, '三題選一題，只看標示那一題的檔案')
+    a = folder(d, 48, 122, 612, 'repair/gas/gs', '用 clasp 上傳到 Google', 'gas', [
         (0, 'code', '40-practice-common.gs', 'gas', '參考程式的工具', '三題共用'),
         (0, 'code', '41-keeper.gs', 'mail', '通知設備的保管人', 'A 新增'),
         (0, 'code', '42-record.gs', 'mail', '寄出維修紀錄', 'B 新增'),

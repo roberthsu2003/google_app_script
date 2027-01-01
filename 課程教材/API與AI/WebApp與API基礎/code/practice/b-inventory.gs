@@ -1,6 +1,6 @@
 /**
  * 「Web App 與 API 基礎」 ｜ 課堂練習 B 參考程式：庫存查詢與出貨 API
- * 放在 unit05-practice 專案。同一個專案只能有一個 doGet 與 doPost，不要和其他題並存。
+ * 放在 unit05-practice/gs。同一個專案只能有一個 doGet 與 doPost，不要和其他題並存。
  *
  * 使用方式：先執行 createSampleStock、testGet、testShip，再部署為 Web App。
  *   GET  網址?action=list

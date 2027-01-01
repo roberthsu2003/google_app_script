@@ -1,6 +1,6 @@
 /**
  * 「HtmlService 內部工具」 ｜ 課堂練習 B 參考程式：訪客登記
- * 和同資料夾的 index.html 一起放進 unit05A-practice。先執行 setupVisitor。
+ * 和同資料夾的 index.html 一起放進 unit05A-practice/gs。先執行 setupVisitor。
  */
 // 建立工作表並記住試算表 ID。已有資料時停止，不會清空
 function setupVisitor() {

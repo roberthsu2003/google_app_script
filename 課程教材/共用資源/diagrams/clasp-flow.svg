@@ -16,8 +16,8 @@
   <text x="150" y="199" font-size="15" font-weight="600" fill="#C9D6E4" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">AI 工具</text>
   <text x="88" y="233.84" font-size="17" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">unit02/</text>
   <text x="88" y="261.84" font-size="17" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">  .clasp.json</text>
-  <text x="88" y="289.84" font-size="17" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">  00-sample-data.gs</text>
-  <text x="88" y="317.84" font-size="17" fill="#F7D774" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">  03-sales-report.gs　已修改</text>
+  <text x="88" y="289.84" font-size="17" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">  gs/</text>
+  <text x="88" y="317.84" font-size="17" fill="#F7D774" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">    03-sales-report.gs　已修改</text>
   <rect x="68" y="352" width="360" height="104" rx="14" fill="#FFFFFF" stroke="#C1A9E8" stroke-width="1.8"/>
   <rect x="84" y="368" width="48" height="48" rx="12" fill="#6B3FB5"/>
   <g transform="translate(94.08 378.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.1 6.9L20 12l-6.9 2.1L11 21l-2.1-6.9L2 12l6.9-2.1zM19.5 2.5v4M17.5 4.5h4"/></g>

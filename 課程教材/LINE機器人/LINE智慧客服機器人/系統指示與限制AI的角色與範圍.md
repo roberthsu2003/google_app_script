@@ -128,7 +128,7 @@ const CHAT_SCHEMA = {
    「便當要去哪裡拿」「便當有附湯嗎」
    知識庫裡只有取餐地點，沒有寫附湯的事。
 
-   請看 lunch/gas 的 buildChatSystem 和 askChatbot，
+   請看 lunch/gas/gs 的 buildChatSystem 和 askChatbot，
    每一題請告訴我：
    - AI 會根據哪一筆資料回答？找不到會怎麼做？
    - 「需要真人」會是 true 還是 false？

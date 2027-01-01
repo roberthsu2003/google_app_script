@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 888" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">設定提醒後的 repair 資料夾</title>
-  <desc id="desc">這一章修改 repair/gas 的 13-notify.gs，加上逾期提醒與每日彙整，再新增練習用的 44-preview.gs。每天早上由兩個觸發器執行，repair/web 不修改。</desc>
+  <desc id="desc">這一章修改 repair/gas/gs 的 13-notify.gs，加上逾期提醒與每日彙整，再新增練習用的 44-preview.gs。每天早上由兩個觸發器執行，repair/web 不修改。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs></defs>
   <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">設定提醒後的 repair 資料夾</text>
   <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">有底色的是這一章新增或修改的檔案，其他檔案不用動</text>
   <rect x="48" y="122" width="612" height="700" rx="16" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="2"/>
   <g transform="translate(68 139) scale(1.167)" fill="none" stroke="#22406B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
-  <text x="106" y="160" font-size="21" font-weight="700" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">repair/gas</text>
+  <text x="106" y="160" font-size="21" font-weight="700" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">repair/gas/gs</text>
   <text x="640" y="160" font-size="18" fill="#506274" text-anchor="end" xml:space="preserve">用 clasp 上傳到 Google</text>
   <g transform="translate(70.5 189.5) scale(0.958)" fill="none" stroke="#6B3FB5" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="102" y="208" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">01-gemini.gs</text>

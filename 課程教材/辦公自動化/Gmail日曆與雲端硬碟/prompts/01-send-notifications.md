@@ -16,7 +16,7 @@
 姓名 | Email | 金額 | 截止日 | 寄送狀態
 王小明	me+test1@gmail.com	1200	{今天加 7 天，格式 yyyy-MM-dd}
 
-請寫在 unit03/03-send-notifications.gs，分成兩個功能。
+請寫在 unit03/gs/03-send-notifications.gs，分成兩個功能。
 
 1. sendNotifications：寄信給所有還沒寄的人
    - 「寄送狀態」是空白的才寄。
@@ -35,7 +35,7 @@
 主旨和內容用 {{姓名}}、{{金額}}、{{截止日}}
 標出要填的地方，集中放在程式最上面，方便我修改。
 
-請先看 unit03 現有的程式，填範本的功能已經有了，
+請先看 unit03/gs 現有的程式，填範本的功能已經有了，
 直接使用 fillTemplate，不要重複寫。
 做 PDF 時還會再讀名單和寄信，
 請把它們寫成共用函式 getNotifyRecords 和 sendOne。

@@ -68,7 +68,7 @@ JSON 長得很像 JavaScript 的物件，但它是**文字**：
 我想用四個小程式看懂 JSON，
 結果都印在執行記錄。
 
-請在 event-system 的新檔案 01-json-basics.gs 寫：
+請在 event-system/gs 的新檔案 01-json-basics.gs 寫：
 1. demoJson：拿一場活動來轉換，依序印出
    - 變成 JSON 之後的樣子
    - 它現在是哪一種型別（用 typeof 看）

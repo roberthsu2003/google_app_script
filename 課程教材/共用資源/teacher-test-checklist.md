@@ -80,12 +80,13 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 🆕🔍 依 clasp 教學〈建立第一個專案並安裝 clasp〉，用課堂的每一種 AI 工具開啟 `gas-course`，在 `unit01` 執行 `npm init -y` 並安裝，再依提示詞整理 `package.json` | 內容和教材相同；`npm ls --depth=0` 只有 `@google/clasp@3.4.1`；最外層沒有 `package.json`；執行指令前會詢問。Windows 另外確認內建終端機能執行 `npx` |
 | ☐ | 🔍 在課堂使用的 AI 工具設定「終端機指令需要確認」 | 記下各工具實際的設定名稱，上課時說明 |
 | ☐ | 🔍 依 clasp 教學〈建立第一個專案並安裝 clasp〉的步驟 4，開新對話問人工智慧（AI）工作資料夾和會不會自己上傳 | 回答 `unit01`，而且不會自行 push |
-| ☐ | 🆕🔍 把 `AGENTS.md` 的工作資料夾從 `unit01` 改成 `unit02`，開新對話請 AI 新增檔案 | 檔案放在 `unit02`，沒有改到其他資料夾 |
+| ☐ | 🆕🔍 把 `AGENTS.md` 的工作資料夾從 `unit01` 改成 `unit02`，開新對話請 AI 新增檔案 | 檔案放在 `unit02/gs`，沒有改到其他資料夾 |
 | ☐ | 🆕 Windows 命令提示字元執行〈認識 Node.js 專案〉的四個步驟 | `node-practice-2` 有 `package.json`，最外層沒有 |
+| ☐ | 🆕🔍 用提示詞連到線上專案後執行 `npx clasp pull`，再請 AI 新增一個程式並 push | 程式都在 `專案資料夾/gs`，外面沒有 `.gs`；線上看得到新程式 |
 | ☐ | 在 `gas-course` 最外層執行 `npx clasp --version` | 詢問是否安裝另一個套件，輸入 `n` 取消；和教材的說明一致 |
 | ☐ | 🆕🔍 依 clasp 教學〈建立用戶端並登入〉，用沒有專案的 Gmail 帳號建立專案、啟用兩個服務、填寫應用程式資訊、建立 Desktop app 用戶端，再於 `unit01` 執行 `npx clasp login --creds ../clasp-creds.json` | `npx clasp show-authorized-user` 顯示測試信箱，沒有 `google-provided`；能 pull 與 push。記下畫面文字與教材不同之處 |
 | ☐ | 🔍 超過 7 天後執行 `npx clasp pull`，再重新登入 | 記下過期時的錯誤訊息；執行 `npx clasp login --creds ../clasp-creds.json` 後恢復正常；其他專案也能使用 |
-| ☐ | 在 `unit01` 建立 `.clasp.json` 並執行 `npx clasp pull` | 有 `appsscript.json`、`程式碼.gs`，**沒有** `.js` |
+| ☐ | 在 `unit01` 建立 `.clasp.json` 並執行 `npx clasp pull` | `unit01/gs` 裡有 `appsscript.json`、`程式碼.gs`，**沒有** `.js`；`package.json` 和 `.clasp.json` 在外面 |
 | ☐ | 指令碼 ID 故意填錯，再執行 `npx clasp pull` | 顯示 `Invalid script ID` |
 | ☐ | 資料夾已經有檔案時，再貼一次準備資料夾的提示詞 | AI 停下來說明，不會覆蓋 |
 | ☐ | clasp 教學〈第一次下載與上傳〉：AI 新增 `sayHello.gs`，自己 `npx clasp push` | AI 只新增這個檔案，沒有自己 push；線上看得到 `sayHello.gs` |

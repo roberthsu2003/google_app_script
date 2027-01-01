@@ -20,9 +20,9 @@
 有些學員的回饋需要回信，一封一封寫很花時間。
 我想請 Gemini 先寫好草稿，我看過再寄。
 
-請先看 unit06 現有的檔案，
+請先看 unit06/gs 現有的檔案，
 讀回饋和連線 Gemini 的功能都有了，直接使用。
-這次寫在新檔案 05-reply-drafts.gs。
+這次寫在 unit06/gs 的新檔案 05-reply-drafts.gs。
 
 我執行 createReplyDrafts 之後：
 1. 「需要回覆」是「是」的，每一筆都有一封 Gmail 草稿，
@@ -138,7 +138,7 @@ unit06 的 createReplyDrafts 會直接建立草稿。
    在請 Gemini 寫草稿之前，
    我想先知道總共要寫幾封。
 
-   請先看 unit06 裡的 createReplyDrafts，
+   請先看 unit06/gs 裡的 createReplyDrafts，
    再新增一個函式 previewDrafts06，
    算出「需要回覆」是「是」的有幾筆，印出來。
 
@@ -168,7 +168,7 @@ unit06 的 createReplyDrafts 會直接建立草稿。
    ```text
    我想比較有沒有寫規則，Gemini 的回信差多少。
 
-   請在 unit06 新增檔案 compareReply06.gs，
+   請在 unit06/gs 新增檔案 compareReply06.gs，
    寫一個函式 compareReply06，用現有的 askGemini，
    替這則回饋各寫一次回信：
    「現場多收了 200 元，請給我一個說明。」

@@ -185,7 +185,7 @@ def error_message():
 def clasp_flow():
     d = D('clasp-flow', 1200, 600, '用 clasp 同步電腦與 Apps Script', 'AI 工具修改電腦上的 gs 檔，檢查差異後執行 clasp push 上傳。線上編輯器的修改用 clasp pull 下載。上傳後重新整理編輯器，就能看到新的程式。', '用 clasp 同步電腦與雲端的程式', '從試算表自動化 起，人工智慧（AI）直接修改電腦上的檔案')
     d.panel(48, 126, 400, 350, '電腦上的 gas-course', 'web', 'folder')
-    d.code(68, 176, 360, ['unit02/', '  .clasp.json', '  00-sample-data.gs', ('  03-sales-report.gs　已修改', '#F7D774')], 'AI 工具')
+    d.code(68, 176, 360, ['unit02/', '  .clasp.json', '  gs/', ('    03-sales-report.gs　已修改', '#F7D774')], 'AI 工具')
     d.card(68, 352, 360, 104, 'AI 修改，你檢查差異', ['確認後再自己執行上傳'], 'ai', 'spark')
     d.panel(752, 126, 400, 350, 'Google 雲端', 'gas', 'cloud')
     d.card(772, 180, 360, 108, 'Apps Script 專案', ['在編輯器執行與查看記錄'], 'gas', 'code')
@@ -200,18 +200,18 @@ def clasp_flow():
 
 @fig
 def course_folders():
-    d = D('course-folders', 1200, 620, '課程資料夾的樣子', 'gas-course 最外層放 AGENTS.md、.gitignore 和 clasp-creds.json。unit02 有自己的 package.json、.clasp.json 和程式。catalog 分成 gas 和 web，一個裝 clasp，一個裝 Wrangler。', '每個專案有自己的資料夾和工具', '最外層只放共用的檔案，不安裝工具')
+    d = D('course-folders', 1200, 666, '課程資料夾的樣子', 'gas-course 最外層放 AGENTS.md、.gitignore 和 clasp-creds.json。unit02 有自己的 package.json、.clasp.json，程式放在裡面的 gs 資料夾。catalog 分成 gas 和 web，一個裝 clasp，一個裝 Wrangler。', '每個專案有自己的資料夾和工具', '最外層只放共用的檔案，不安裝工具')
     def tree(x, y, w, rows):
         for i, (dep, ic, s, c, m) in enumerate(rows):
             yy = y + i * 46
             if dep: d.raw(f'<path d="M{x + dep * 32 - 18} {yy - 32}V{yy - 6}h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>')
             d.icon(ic, x + dep * 32 + 10, yy - 6, 23, C[c][0], 1.9); d.t(x + dep * 32 + 30, yy, s, 18, 600 if ic == 'folder' else 400)
             if m: d.t(x + w, yy, m, 17, fill=MUTE, a='end')
-    d.panel(48, 126, 536, 420, 'gas-course 最外層與一般單元', 'web', 'folder')
-    tree(72, 204, 488, [(0, 'doc', 'AGENTS.md', 'none', '人工智慧（AI）的規則與工作資料夾'), (0, 'doc', '.gitignore', 'none', '不要上傳的檔案'), (0, 'key', 'clasp-creds.json', 'mail', 'clasp 的識別證'), (0, 'folder', 'unit02', 'web', '一個專案'), (1, 'doc', 'package.json', 'none', '安裝 clasp'), (1, 'doc', '.clasp.json', 'none', '對應線上專案'), (1, 'code', '00-sample-data.gs', 'gas', '請 AI 寫的程式')])
-    d.panel(616, 126, 536, 420, 'gas-course 裡的網站專案', 'cf', 'folder')
-    tree(640, 204, 488, [(0, 'folder', 'catalog', 'web', '型錄網站'), (1, 'folder', 'gas', 'gas', 'Apps Script 專案'), (2, 'doc', 'package.json', 'none', '安裝 clasp'), (2, 'doc', '.clasp.json', 'none', '對應線上專案'), (1, 'folder', 'web', 'cf', 'Cloudflare 專案'), (2, 'doc', 'package.json', 'none', '安裝 Wrangler'), (2, 'doc', 'wrangler.jsonc', 'none', '部署的設定')])
-    d.note(48, 594, '一個 Apps Script 專案對應一個資料夾，不要混放', 'mail', 'bell')
+    d.panel(48, 126, 536, 466, 'gas-course 最外層與一般單元', 'web', 'folder')
+    tree(72, 204, 488, [(0, 'doc', 'AGENTS.md', 'none', '人工智慧（AI）的規則與工作資料夾'), (0, 'doc', '.gitignore', 'none', '不要上傳的檔案'), (0, 'key', 'clasp-creds.json', 'mail', 'clasp 的識別證'), (0, 'folder', 'unit02', 'web', '一個專案'), (1, 'doc', 'package.json', 'none', '安裝 clasp'), (1, 'doc', '.clasp.json', 'none', '對應線上專案'), (1, 'folder', 'gs', 'gas', '程式都放在這裡'), (2, 'code', '00-sample-data.gs', 'gas', '請 AI 寫的程式')])
+    d.panel(616, 126, 536, 466, 'gas-course 裡的網站專案', 'cf', 'folder')
+    tree(640, 204, 488, [(0, 'folder', 'catalog', 'web', '型錄網站'), (1, 'folder', 'gas', 'gas', 'Apps Script 專案'), (2, 'doc', 'package.json', 'none', '安裝 clasp'), (2, 'doc', '.clasp.json', 'none', '對應線上專案'), (2, 'folder', 'gs', 'gas', '程式'), (1, 'folder', 'web', 'cf', 'Cloudflare 專案'), (2, 'doc', 'package.json', 'none', '安裝 Wrangler'), (2, 'doc', 'wrangler.jsonc', 'none', '部署的設定')])
+    d.note(48, 640, '一個 Apps Script 專案對應一個資料夾，不要混放', 'mail', 'bell')
     return d
 
 

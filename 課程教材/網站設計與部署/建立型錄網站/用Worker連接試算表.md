@@ -39,7 +39,7 @@
    商品放在 Google 試算表，由 Apps Script 提供。
    我想寫一個 Worker，幫網頁去拿商品。
 
-   請先看 catalog/gas/01-catalog-api.gs，
+   請先看 catalog/gas/gs/01-catalog-api.gs，
    了解 Apps Script 會怎麼回答，
    再新增 catalog/web/src/index.js：
    - 網頁打開 /api/products，就能拿到最新的商品

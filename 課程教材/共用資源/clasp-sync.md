@@ -39,6 +39,8 @@
 | `unit01`、`unit02`、`catalog/gas` 等 Apps Script 專案 | clasp |
 | `catalog/web`、`lunch/worker`、`repair/web` 等 Cloudflare 專案 | Wrangler |
 
+Apps Script 專案的程式都放在裡面的 `gs` 資料夾，例如 `unit02/gs`。`package.json` 等設定檔留在 `unit02`，clasp 的指令也在 `unit02` 執行。
+
 這樣在哪個資料夾，就用哪個工具，不會弄錯。每個新專案都由你自己建立並安裝，重複幾次就會記住。登入只要做一次，所有專案都能使用。
 
 ## 出現錯誤時

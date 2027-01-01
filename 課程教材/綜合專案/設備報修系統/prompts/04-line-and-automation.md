@@ -2,7 +2,7 @@
 
 > 「用 AI 分類」在〈用 AI 分類與回答〉使用。先用人工智慧（AI）工具開啟 `gas-course` 再貼上。
 >
-> 「LINE 指令」和「知識庫問答」用來做自己的題目，請在新的專案使用。報修系統的 LINE 指令寫在〈建立試算表與報修規則〉。
+> 「LINE 指令」和「知識庫問答」用來做自己的題目，請在新的專案使用，程式一樣放在專案的 `gs` 資料夾。報修系統的 LINE 指令寫在〈建立試算表與報修規則〉。
 >
 > 做不出來時，對照完成檔：[`14-ai-classify.gs`](../code/14-ai-classify.gs)、[`15-bot-commands.gs`](../code/15-bot-commands.gs)
 
@@ -42,8 +42,8 @@
 報修一多，總務要花很多時間看哪些比較急。
 我想請 AI 先幫忙分類，總務再自己決定。
 
-請先看 repair/gas 現有的檔案，直接使用裡面的函式，
-再新增檔案 14-ai-classify.gs。
+請先看 repair/gas/gs 現有的檔案，直接使用裡面的函式，
+再到 repair/gas/gs 新增檔案 14-ai-classify.gs。
 
 我執行 classifyTickets 之後：
 1. 還沒結案、「AI類別」還是空白的報修，

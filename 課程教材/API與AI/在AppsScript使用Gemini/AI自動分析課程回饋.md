@@ -74,8 +74,8 @@
    - Email 用我自己的 +fb1 到 +fb10 別名
    - 做完後告訴我建立了幾筆
 
-   這個函式請加在 unit06 的 00-setup.gs。
-   另外新增檔案 03-analyze-feedback.gs，
+   這個函式請加在 unit06/gs 的 00-setup.gs。
+   另外在 unit06/gs 新增檔案 03-analyze-feedback.gs，
    分析的程式我下一步再寫，
    這次先放兩個之後會用到的設定：
    - FEEDBACK_SHEET：工作表的名稱「回饋」
@@ -154,7 +154,7 @@
 | 每一筆都失敗 | 不用等它跑完。到編輯器左側的「執行項目」終止，再回到〈取得應用程式介面（API）金鑰〉測試連線 |
 | 顯示接近執行時間上限 | 再執行一次，會從還沒分析的列繼續 |
 
-程式一直修不好時，用[完成檔](./code/03-analyze-feedback.gs)取代 `unit06/03-analyze-feedback.gs`，不要兩份並存。
+程式一直修不好時，用[完成檔](./code/03-analyze-feedback.gs)取代 `unit06/gs/03-analyze-feedback.gs`，不要兩份並存。
 
 <a id="area-2"></a>
 
@@ -201,7 +201,7 @@
    Gemini 已經分析完回饋了，
    我想檢查它有沒有亂填。
 
-   請先看 unit06 裡的 analyzeFeedback 有哪四種分類，
+   請先看 unit06/gs 裡的 analyzeFeedback 有哪四種分類，
    再新增一個函式 audit06，
    一次讀出所有分析過的資料，檢查：
    - 分類是不是那四種之一

@@ -120,7 +120,8 @@
 
    - 整理 package.json，只留專案名稱和 clasp，
      並設定成不會公開到網路上
-   - 下載回來的程式檔，副檔名要是 .gs
+   - 下載回來的程式檔都放在 gs 資料夾，
+     副檔名要是 .gs
    - unit06 已經有 .clasp.json 或程式檔時，
      先停下來問我，不要蓋掉
    - 設定檔的每一項都要用繁體中文註解，
@@ -155,8 +156,8 @@
    {
      "//scriptId": "線上專案的編號；填錯會把程式傳到別的專案",
      "scriptId": "你的指令碼ID",
-     "//rootDir": "空白表示程式就放在這個資料夾，不用再分一層",
-     "rootDir": "",
+     "//rootDir": "程式都放在 gs 資料夾，和設定檔分開，比較好管理",
+     "rootDir": "gs",
      "//scriptExtensions": ".gs 放前面，下載的檔名才會和線上編輯器一樣",
      "scriptExtensions": [".gs", ".js"]
    }
@@ -166,6 +167,7 @@
    | --- | --- |
    | `scriptId` 和你複製的指令碼 ID 相同 | 「指令碼 ID 不對，正確的是【貼上指令碼ID】。」 |
    | clasp 的版本是 `3.4.1`，前面沒有 `^` | 「clasp 請固定用 3.4.1 版，再重新安裝。」 |
+   | `rootDir` 是 `gs` | 「程式要放在 gs 資料夾，請修改設定。」 |
    | `.gs` 排在 `.js` 前面，或只寫 `.gs` | 「下載回來的程式檔，副檔名要是 .gs，請修改設定。」 |
    | 每一項都有註解，說明為什麼這樣設定 | 「請幫每一項設定補上繁體中文註解，說明為什麼要這樣設定。」 |
    | `unit06` 裡有 `node_modules`，表示 clasp 裝好了 | 「clasp 沒有裝好，請找出原因再裝一次。Windows 擋下指令時，改用 cmd 執行。」 |
@@ -177,7 +179,7 @@
    npx clasp pull
    ```
 
-   ✅ `unit06` 裡有 `package.json`、`.clasp.json`、`appsscript.json` 和 `程式碼.gs`（英文介面是 `Code.gs`）。出現 `No credentials found.` 或 `invalid_grant` 時，執行 `npx clasp login --creds ../clasp-creds.json` 重新登入。
+   ✅ 多了 `gs` 資料夾，裡面有 `appsscript.json` 和 `程式碼.gs`（英文介面是 `Code.gs`）。設定檔留在外面。出現 `No credentials found.` 或 `invalid_grant` 時，執行 `npx clasp login --creds ../clasp-creds.json` 重新登入。
 
 **請 AI 寫程式**
 
@@ -190,7 +192,7 @@
    ```text
    我要在試算表使用 Gemini，
    想先做好選單，並把金鑰存在安全的地方。
-   請寫在 unit06 的新檔案 00-setup.gs。
+   請寫在 unit06/gs 的新檔案 00-setup.gs。
 
    1. 打開試算表時，出現「AI 工具」選單，
       選項和要執行的函式依序是：

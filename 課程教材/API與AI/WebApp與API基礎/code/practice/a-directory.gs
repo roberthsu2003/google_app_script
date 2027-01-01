@@ -1,6 +1,6 @@
 /**
  * 「Web App 與 API 基礎」 ｜ 課堂練習 A 參考程式：同事分機查詢 API
- * 放在 unit05-practice 專案。同一個專案只能有一個 doGet，不要和其他題並存。
+ * 放在 unit05-practice/gs。同一個專案只能有一個 doGet，不要和其他題並存。
  *
  * 使用方式：先執行 createSampleDirectory 與 testSearch，再部署為 Web App。
  *   GET 網址?action=search&q=業務

@@ -25,7 +25,7 @@
    「活動」工作表的欄位是：
    活動名稱 | 開始 | 結束 | 地點 | 說明 | 事件ID
 
-   請在 unit03 的新檔案 04-calendar.gs
+   請在 unit03/gs 的新檔案 04-calendar.gs
    寫四個功能，只使用我的預設日曆：
 
    1. createEventsFromSheet：
@@ -49,7 +49,7 @@
    請加上繁體中文註解。
    ```
 
-2. 上傳前，先打開 `unit03/04-calendar.gs`，找出下面的重點。變數名稱可以不同，做的事要相同。
+2. 上傳前，先打開 `unit03/gs/04-calendar.gs`，找出下面的重點。變數名稱可以不同，做的事要相同。
 
    | 找找看 | 為什麼需要它 |
    | --- | --- |
@@ -152,7 +152,7 @@
    ```text
    把活動放進日曆之前，我想先知道會新增幾場。
 
-   請先看 unit03 裡的 createEventsFromSheet，
+   請先看 unit03/gs 裡的 createEventsFromSheet，
    再新增一個函式 previewCalendar03，
    用同樣的判斷方式，算出可以新增的活動有幾筆。
 

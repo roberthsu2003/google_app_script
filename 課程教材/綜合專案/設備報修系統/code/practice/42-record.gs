@@ -1,6 +1,6 @@
 /**
  * 「設備報修系統」 ｜ 課堂練習 B 參考程式：完工後寄出維修紀錄 PDF
- * 放在 repair/gas 專案，需要 40-practice-common.gs。
+ * 放在 repair/gas/gs，需要 40-practice-common.gs。
  *
  * 使用方式：testRecord10x（假資料）→ sendRepairRecords10x → setupRecordTrigger10x
  */

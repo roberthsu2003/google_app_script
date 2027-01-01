@@ -1,6 +1,6 @@
 /**
  * 「LINE 智慧客服」 ｜ 課堂練習 B 參考程式：產品售後客服
- * 放在 lunch/gas 專案，需要 30-practice-common.gs。
+ * 放在 lunch/gas/gs，需要 30-practice-common.gs。
  *
  * 使用方式：createSampleProduct09 → testAfterSales09（呼叫 Gemini 10 次，不送出 LINE）
  *

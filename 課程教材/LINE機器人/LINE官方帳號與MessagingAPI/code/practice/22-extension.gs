@@ -1,6 +1,6 @@
 /**
  * 「LINE 訂便當」 ｜ 課堂練習 B 參考程式：LINE 查分機
- * 放在 lunch/gas 專案，需要本單元的 01-line.gs。
+ * 放在 lunch/gas/gs，需要本單元的 01-line.gs。
  *
  * 使用方式：createSampleContacts08 → testExtension08（只印出、不送出）
  * 要在 LINE 使用時，在 04-bot-commands.gs 的 handleTextMessage() 最前面加入一行：

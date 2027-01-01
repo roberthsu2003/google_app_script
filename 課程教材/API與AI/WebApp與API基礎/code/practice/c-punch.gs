@@ -1,6 +1,6 @@
 /**
  * 「Web App 與 API 基礎」 ｜ 課堂練習 C 參考程式：簡易打卡 API
- * 放在 unit05-practice 專案。同一個專案只能有一個 doGet 與 doPost，不要和其他題並存。
+ * 放在 unit05-practice/gs。同一個專案只能有一個 doGet 與 doPost，不要和其他題並存。
  *
  * 使用方式：先執行 createSampleStaff、testPunch、testToday，再部署為 Web App。
  *   POST 網址  { "action": "punch", "id": "S001", "code": "482913", "type": "in" }

@@ -14,7 +14,7 @@
 「回饋」工作表的欄位是：
 姓名 | Email | 回饋內容 | AI 摘要 | 分類 | 情緒分數 | 需要回覆 | 分析時間
 
-請寫在 unit06/03-analyze-feedback.gs。
+請寫在 unit06/gs/03-analyze-feedback.gs。
 我執行 analyzeFeedback 之後，
 每一則回饋右邊要填好這些：
 - 摘要：20 個字以內
@@ -41,7 +41,7 @@
 只把回饋的內容交給 Gemini，
 不要送出姓名和 Email。
 
-請先看 unit06 現有的檔案，
+請先看 unit06/gs 現有的檔案，
 和 Gemini 連線、顯示訊息的功能都有了，
 直接使用，不要重複寫。
 檔案裡原本的兩個設定也要留著。

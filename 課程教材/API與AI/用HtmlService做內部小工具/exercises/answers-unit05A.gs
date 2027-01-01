@@ -1,6 +1,6 @@
 /**
  * 「HtmlService 內部工具」 ｜ 練習題 C 參考答案
- * 複製到 unit05A 使用。C1 只改 index.html，寫在 answers.md。
+ * 複製到 unit05A/gs 使用。C1 只改 index.html，寫在 answers.md。
  */
 
 // C2：歸還用品，庫存加回去，紀錄的數量寫成負數

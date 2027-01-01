@@ -38,7 +38,7 @@ if (item['庫存'] < item['安全庫存']) {
 
 資料夾庫存 1、安全庫存 5，膠帶庫存 0、安全庫存 2，所以這兩項會出現提醒。
 
-**C2.** 把[答案程式](./answers-unit05A.gs)複製到 `unit05A`。原子筆庫存是 20 時，在編輯器新增下列測試並執行：
+**C2.** 把[答案程式](./answers-unit05A.gs)複製到 `unit05A/gs`。原子筆庫存是 20 時，在編輯器新增下列測試並執行：
 
 ```javascript
 function testReturn05A() {

@@ -1,6 +1,6 @@
 /**
  * 「設備報修系統」 ｜ 課堂練習 C 參考程式：主管週報
- * 放在 repair/gas 專案，需要 40-practice-common.gs 與「Gemini 回饋分析」的 01-gemini.gs。
+ * 放在 repair/gas/gs，需要 40-practice-common.gs 與「Gemini 回饋分析」的 01-gemini.gs。
  *
  * 使用方式：testWeeklyStats10x（假資料，不寄信）→ weeklyReport10x → setupWeeklyTrigger10x
  * 收件者：指令碼屬性 MANAGER_EMAIL，沒有設定時寄給自己。

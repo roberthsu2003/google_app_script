@@ -120,8 +120,8 @@
 ```text
 我的活動服務部署好了，想用程式測試新增、
 修改和刪除能不能用。
-請先看 event-system 的 03-api.gs，
-再寫在新檔案 04-test-client.gs，
+請先看 event-system/gs 的 03-api.gs，
+再寫在 event-system/gs 的新檔案 04-test-client.gs，
 像外面的使用者一樣，從網址連進來測試。
 
 1. testApiGet：依序測試查詢，並印出結果
@@ -176,7 +176,7 @@
    請在 gas-course 最外層新增 api-tester.html，
    不要放進 event-system，它不用上傳。
    我按兩下檔案就要能打開，不要安裝任何東西。
-   我的服務怎麼收資料，請先看 event-system/03-api.gs。
+   我的服務怎麼收資料，請先看 event-system/gs/03-api.gs。
 
    畫面由上到下要有：
    1. 設定：填 Web App 網址和 API 金鑰，
@@ -274,7 +274,7 @@
    我的活動查詢服務已經部署好了，
    想用瀏覽器測試看看。
 
-   請看 event-system 裡的 03-api.gs，
+   請看 event-system/gs 裡的 03-api.gs，
    給我兩個可以貼到網址列的測試網址：
    1. 列出全部的活動
    2. 查 E003 這一場

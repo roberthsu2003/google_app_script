@@ -168,6 +168,21 @@ for path, text in docs.items():
         check(f'目前的工作資料夾：{folder}\n' in text, path, f'沒有把 AGENTS.md 的工作資料夾改成 {folder}')
 
 
+# Apps Script 的程式都放在「專案資料夾/gs」。
+for path, text in docs.items():
+    for value in re.findall(r'"rootDir": "([^"]*)"', text):
+        check(value == 'gs', path, '.clasp.json 的 rootDir 要寫 gs')
+    for hit in re.findall(r'(?<![\w/-])(?:unit0[1-6]A?(?:-practice)?|event-system|(?:catalog|lunch|repair)/gas)/[\w*.-]+\.(?:gs|html)', text):
+        check(False, path, f'程式要放在 gs 資料夾：{hit}')
+    for hit in re.findall(r'(?:請(?:先看|看|用) |只修改 `|寫在 `?)(?:unit0[1-6]A?(?:-practice)?|event-system|(?:catalog|lunch|repair)/gas)(?= 裡| 的|` )', text):
+        check(False, path, f'要寫明 gs 資料夾：{hit}')
+    # 新增程式、取代完成檔時，要寫出 gs 資料夾。「Apps Script 入門」用複製貼上，不檢查。
+    if '認識AppsScript' not in str(path):
+        for line in text.splitlines():
+            if '/gs' not in line and re.search(r'(?:新檔案|新增檔案|【新增|【修改) `?[\w-]+\.gs|取代同名檔案', line):
+                check(False, path, f'要寫明 gs 資料夾：{line.strip()[:40]}')
+
+
 # 單元首頁只做導覽。這時還沒有資料，不能放要貼上執行的提示詞。
 for path, text in docs.items():
     if path.name == 'README.md' and '## 章節導覽' in text:

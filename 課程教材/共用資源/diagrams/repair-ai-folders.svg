@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 846" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">分類完成後的 repair 資料夾</title>
-  <desc id="desc">這一章在 repair/gas 新增五個和 AI 有關的程式，並修改 15-bot-commands.gs 與 16-knowledge.gs。repair/web 不修改。分類結果寫在報修工作表，AI 的草稿寫在對話紀錄。</desc>
+  <desc id="desc">這一章在 repair/gas/gs 新增五個和 AI 有關的程式，並修改 15-bot-commands.gs 與 16-knowledge.gs。repair/web 不修改。分類結果寫在報修工作表，AI 的草稿寫在對話紀錄。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs></defs>
   <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">分類完成後的 repair 資料夾</text>
   <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">這一章只改 repair/gas，有底色的是新增或修改的檔案</text>
   <rect x="48" y="122" width="612" height="658" rx="16" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="2"/>
   <g transform="translate(68 139) scale(1.167)" fill="none" stroke="#22406B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
-  <text x="106" y="160" font-size="21" font-weight="700" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">repair/gas</text>
+  <text x="106" y="160" font-size="21" font-weight="700" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">repair/gas/gs</text>
   <text x="640" y="160" font-size="18" fill="#506274" text-anchor="end" xml:space="preserve">用 clasp 上傳到 Google</text>
   <rect x="62" y="182" width="584" height="38" rx="8" fill="#E9EEF6"/>
   <g transform="translate(70.5 189.5) scale(0.958)" fill="none" stroke="#6B3FB5" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>

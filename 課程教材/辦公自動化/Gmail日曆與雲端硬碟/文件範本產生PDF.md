@@ -59,11 +59,11 @@
 我每個月都要幫名單上的每個人
 做一份繳費通知單的 PDF，現在都是複製貼上。
 
-請先看 unit03 現有的程式。
+請先看 unit03/gs 現有的程式。
 讀名單、填範本、寄信和建立資料夾的功能都有了，
 可以用的直接使用，不要重複寫。
 
-請寫在新檔案 06-pdf-from-template.gs，
+請寫在 unit03/gs 的新檔案 06-pdf-from-template.gs，
 我要三個可以執行的功能：
 
 1. createSampleTemplate：幫我做一份範本
@@ -119,7 +119,7 @@
 | --- | --- |
 | `找不到 TEMPLATE_ID` | 先執行 `createSampleTemplate` |
 | 出現 `is not defined` | 新程式用了 `unit03` 沒有的名稱。把錯誤訊息貼給 AI，請它改用現有的函式 |
-| 一直修不好 | 用本章檔案的 2 個完成檔取代 `unit03` 中的同名檔案，兩個要一起換 |
+| 一直修不好 | 用本章檔案的 2 個完成檔取代 `unit03/gs` 中的同名檔案，兩個要一起換 |
 | `has already been declared` | `unit03` 有兩個檔案內容重複，刪除自己寫的那一份再上傳 |
 
 想改成自己的文件，例如報價單或證書，可參考[提示詞 03](./prompts/03-pdf-from-template.md)。
@@ -144,7 +144,7 @@
    ```text
    我想看懂產生 PDF 的程式，之後才知道要改哪裡。
 
-   請看 unit03 裡的 generatePdfs 和 createPdf，
+   請看 unit03/gs 裡的 generatePdfs 和 createPdf，
    告訴我這四件事各寫在哪裡：
    1. 用的是哪一份範本
    2. 哪些佔位符會被換成資料

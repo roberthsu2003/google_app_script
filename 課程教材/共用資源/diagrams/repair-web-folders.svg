@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 912" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">網頁完成後的 repair 資料夾</title>
-  <desc id="desc">這一章在 repair/gas 新增 12-api.gs，並新增整個 repair/web 資料夾，有報修網頁、Worker 程式、測試與設定檔。網址與密碼放在 .dev.vars，只留在自己的電腦。</desc>
+  <desc id="desc">這一章在 repair/gas/gs 新增 12-api.gs，並新增整個 repair/web 資料夾，有報修網頁、Worker 程式、測試與設定檔。網址與密碼放在 .dev.vars，只留在自己的電腦。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs></defs>
   <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">網頁完成後的 repair 資料夾</text>
@@ -92,7 +92,7 @@
   <text x="136" y="813" font-size="17" fill="#506274" xml:space="preserve">管理才部署到 Cloudflare</text>
   <rect x="632" y="122" width="520" height="448" rx="16" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="2"/>
   <g transform="translate(652 139) scale(1.167)" fill="none" stroke="#22406B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
-  <text x="690" y="160" font-size="21" font-weight="700" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">repair/gas</text>
+  <text x="690" y="160" font-size="21" font-weight="700" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">repair/gas/gs</text>
   <text x="1132" y="160" font-size="18" fill="#506274" text-anchor="end" xml:space="preserve">用 clasp 上傳到 Google</text>
   <g transform="translate(654.5 189.5) scale(0.958)" fill="none" stroke="#067A3C" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
   <text x="686" y="208" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">01-line.gs</text>

@@ -27,7 +27,7 @@
 
 報修、查進度和取消的功能都寫好了，
 要怎麼使用、會得到什麼，請先看
-repair/web/src/index.js 和 repair/gas/12-api.gs。
+repair/web/src/index.js 和 repair/gas/gs/12-api.gs。
 
 為了安全，請注意：
 - 同事填的內容只能當成文字顯示，

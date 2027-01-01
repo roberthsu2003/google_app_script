@@ -1,6 +1,6 @@
 /**
  * 「設備報修系統」 ｜ 課後練習 C1～C3 參考答案
- * 放在 repair/gas 專案。
+ * 放在 repair/gas/gs。
  *
  * C2 要讓 LINE 看得懂新指令，在 15-bot-commands.gs 的 runCommand_ 最後，
  * return null 的上一行加入：

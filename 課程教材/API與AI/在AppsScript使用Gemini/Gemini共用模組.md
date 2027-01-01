@@ -31,7 +31,7 @@ askGeminiJson('從留言擷取資料：我是陳大文，電話 0912345678', sch
 
 這位顧問**不會記得你上一封信**。每次呼叫都是全新的一封，需要他知道的事，都要寫在這一封裡。
 
-打開 `unit06/01-gemini.gs`，對照上圖找出每一步。[完成檔](./code/01-gemini.gs)把送出的步驟寫在 `callGemini`，你的名稱可能不同。
+打開 `unit06/gs/01-gemini.gs`，對照上圖找出每一步。[完成檔](./code/01-gemini.gs)把送出的步驟寫在 `callGemini`，你的名稱可能不同。
 
 程式把金鑰放在 `x-goog-api-key` 標頭。遇到 `429` 或 `5xx` 會等待再試，含首次請求最多嘗試 3 次。其他錯誤會顯示中文說明。
 
@@ -94,7 +94,7 @@ Gemini 的模型更新很快，名稱也會改變。模組預設使用 `gemini-f
    ```text
    我想試試看從自己的程式呼叫 Gemini。
 
-   請在 unit06 新增一個函式 greeting06：
+   請在 unit06/gs 新增一個函式 greeting06：
    - 用現有的 askGemini，
      請 Gemini 用繁體中文寫一句課程的開場白
    - 把結果印出來
@@ -133,7 +133,7 @@ askGemini('寫課程開場白', {
    ```text
    我想知道 Gemini 會不會記得上一次說的話。
 
-   請在 unit06 新增檔案 memory06.gs，
+   請在 unit06/gs 新增檔案 memory06.gs，
    寫一個函式 memory06，用現有的 askGemini：
    1. 先說「我叫小明，請記住」，印出回答
    2. 再另外問一次「我叫什麼名字？」，印出回答

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 666" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">課程資料夾的樣子</title>
-  <desc id="desc">gas-course 最外層放 AGENTS.md、.gitignore 和 clasp-creds.json。unit02 有自己的 package.json、.clasp.json 和程式。catalog 分成 gas 和 web，一個裝 clasp，一個裝 Wrangler。</desc>
+  <desc id="desc">gas-course 最外層放 AGENTS.md、.gitignore 和 clasp-creds.json。unit02 有自己的 package.json、.clasp.json，程式放在裡面的 gs 資料夾。catalog 分成 gas 和 web，一個裝 clasp，一個裝 Wrangler。</desc>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <defs></defs>
   <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">每個專案有自己的資料夾和工具</text>
   <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">最外層只放共用的檔案，不安裝工具</text>
-  <rect x="48" y="126" width="536" height="420" rx="16" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.5"/>
+  <rect x="48" y="126" width="536" height="466" rx="16" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.5"/>
   <g transform="translate(69 142) scale(1.083)" fill="none" stroke="#1D5FBF" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="106" y="162" font-size="20" font-weight="700" fill="#1D5FBF" xml:space="preserve">gas-course 最外層與一般單元</text>
   <g transform="translate(70.5 186.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
@@ -29,10 +29,14 @@
   <text x="134" y="434" font-size="18" fill="#1B2B3A" xml:space="preserve">.clasp.json</text>
   <text x="560" y="434" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">對應線上專案</text>
   <path d="M86 448V474h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
-  <g transform="translate(102.5 462.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
-  <text x="134" y="480" font-size="18" fill="#1B2B3A" xml:space="preserve">00-sample-data.gs</text>
-  <text x="560" y="480" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">請 AI 寫的程式</text>
-  <rect x="616" y="126" width="536" height="420" rx="16" fill="#FDF0E3" stroke="#EBB98A" stroke-width="1.5"/>
+  <g transform="translate(102.5 462.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="134" y="480" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">gs</text>
+  <text x="560" y="480" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">程式都放在這裡</text>
+  <path d="M118 494V520h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
+  <g transform="translate(134.5 508.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="166" y="526" font-size="18" fill="#1B2B3A" xml:space="preserve">00-sample-data.gs</text>
+  <text x="560" y="526" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">請 AI 寫的程式</text>
+  <rect x="616" y="126" width="536" height="466" rx="16" fill="#FDF0E3" stroke="#EBB98A" stroke-width="1.5"/>
   <g transform="translate(637 142) scale(1.083)" fill="none" stroke="#B4560B" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="674" y="162" font-size="20" font-weight="700" fill="#B4560B" xml:space="preserve">gas-course 裡的網站專案</text>
   <g transform="translate(638.5 186.5) scale(0.958)" fill="none" stroke="#1D5FBF" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
@@ -50,18 +54,22 @@
   <g transform="translate(702.5 324.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
   <text x="734" y="342" font-size="18" fill="#1B2B3A" xml:space="preserve">.clasp.json</text>
   <text x="1128" y="342" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">對應線上專案</text>
-  <path d="M654 356V382h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
-  <g transform="translate(670.5 370.5) scale(0.958)" fill="none" stroke="#B4560B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
-  <text x="702" y="388" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">web</text>
-  <text x="1128" y="388" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">Cloudflare 專案</text>
-  <path d="M686 402V428h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
-  <g transform="translate(702.5 416.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
-  <text x="734" y="434" font-size="18" fill="#1B2B3A" xml:space="preserve">package.json</text>
-  <text x="1128" y="434" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">安裝 Wrangler</text>
+  <path d="M686 356V382h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
+  <g transform="translate(702.5 370.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="734" y="388" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">gs</text>
+  <text x="1128" y="388" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">程式</text>
+  <path d="M654 402V428h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
+  <g transform="translate(670.5 416.5) scale(0.958)" fill="none" stroke="#B4560B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="702" y="434" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">web</text>
+  <text x="1128" y="434" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">Cloudflare 專案</text>
   <path d="M686 448V474h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
   <g transform="translate(702.5 462.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
-  <text x="734" y="480" font-size="18" fill="#1B2B3A" xml:space="preserve">wrangler.jsonc</text>
-  <text x="1128" y="480" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">部署的設定</text>
-  <g transform="translate(49 575) scale(1.000)" fill="none" stroke="#9A6700" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
-  <text x="82" y="594" font-size="19" font-weight="600" fill="#9A6700" xml:space="preserve">一個 Apps Script 專案對應一個資料夾，不要混放</text>
+  <text x="734" y="480" font-size="18" fill="#1B2B3A" xml:space="preserve">package.json</text>
+  <text x="1128" y="480" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">安裝 Wrangler</text>
+  <path d="M686 494V520h12" fill="none" stroke="#9FB0C0" stroke-width="1.5"/>
+  <g transform="translate(702.5 508.5) scale(0.958)" fill="none" stroke="#506274" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
+  <text x="734" y="526" font-size="18" fill="#1B2B3A" xml:space="preserve">wrangler.jsonc</text>
+  <text x="1128" y="526" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">部署的設定</text>
+  <g transform="translate(49 621) scale(1.000)" fill="none" stroke="#9A6700" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="640" font-size="19" font-weight="600" fill="#9A6700" xml:space="preserve">一個 Apps Script 專案對應一個資料夾，不要混放</text>
 </svg>

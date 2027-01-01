@@ -6,7 +6,7 @@
 
 | 位置 | 內容 |
 | --- | --- |
-| `gas/` | Apps Script 程式，對應 `catalog/gas` |
+| `gas/` | Apps Script 程式，對應 `catalog/gas/gs` |
 | `web/` | 完成版網站，對應 `catalog/web` |
 | `steps/` | 〈做出靜態型錄〉、〈用 Worker 連接試算表〉、〈用 D1 儲存詢價單〉的階段版本 |
 | `practice/` | 課堂練習 A、B 的參考網頁，對應 `catalog/web/public` |

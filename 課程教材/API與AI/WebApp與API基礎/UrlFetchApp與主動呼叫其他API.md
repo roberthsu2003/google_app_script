@@ -42,7 +42,7 @@ JSON.parse(res.getContentText()); // 回應內容
    我們每天都要上網查匯率，再抄到試算表，
    我想讓程式自動更新。
 
-   請寫在 event-system 的新檔案 05-fetch-open-data.gs，
+   請寫在 event-system/gs 的新檔案 05-fetch-open-data.gs，
    使用這個不用金鑰的網址：
    https://open.er-api.com/v6/latest/TWD
    它的說明文件在這裡，請先看懂它會回傳什麼：
@@ -69,7 +69,7 @@ JSON.parse(res.getContentText()); // 回應內容
    請加上繁體中文註解。
    ```
 
-2. 上傳前，先打開 `event-system/05-fetch-open-data.gs`，找出下面的重點。變數名稱可以不同，做的事要相同。
+2. 上傳前，先打開 `event-system/gs/05-fetch-open-data.gs`，找出下面的重點。變數名稱可以不同，做的事要相同。
 
    | 找找看 | 為什麼需要它 |
    | --- | --- |
@@ -80,7 +80,7 @@ JSON.parse(res.getContentText()); // 回應內容
 3. 在 `event-system` 執行 `npx clasp push`，再重新整理 Apps Script 編輯器。
 4. 照下一節執行並核對。
 
-> 結果不同時，把看到的內容和預期結果一起貼給 AI，請它先說明原因再修改。試了幾次還是不行，再對照[完成檔](./code/05-fetch-open-data.gs)，用它取代同名檔案。不要兩份並存，否則函式會重複。
+> 結果不同時，把看到的內容和預期結果一起貼給 AI，請它先說明原因再修改。試了幾次還是不行，再對照[完成檔](./code/05-fetch-open-data.gs)，用它取代 `event-system/gs` 裡的同名檔案。不要兩份並存，否則函式會重複。
 
 <a id="area-1"></a>
 
@@ -150,7 +150,7 @@ JSON.parse(res.getContentText()); // 回應內容
    ```text
    我想確認匯率的換算沒有寫錯。
 
-   請先看 event-system 裡的 updateRateSheet
+   請先看 event-system/gs 裡的 updateRateSheet
    怎麼換算，再新增一個函式 rateCheck05：
    - 用假的匯率 0.025 算一次，印出結果
    - 匯率是 0 的時候，不要拿去除，

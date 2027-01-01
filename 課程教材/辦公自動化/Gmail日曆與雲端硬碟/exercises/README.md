@@ -36,10 +36,10 @@ console.log(fillTemplate('{{姓名}} 的分數是 {{分數}}', { 姓名: '小美
 
 操作步驟：
 
-1. C 部分會用到〈實作：自動寄送個人化繳費通知信〉參考答案的 `NOTIFY_CONFIG`、`sendOne` 與 `getNotifyRecords`。先用練習檔案的 [`03-send-notifications.gs`](../code/03-send-notifications.gs) 取代 `unit03` 中的同名檔案。
-2. 請人工智慧（AI）把新函式寫在 `unit03` 的新檔案，不執行上傳。
+1. C 部分會用到〈實作：自動寄送個人化繳費通知信〉參考答案的 `NOTIFY_CONFIG`、`sendOne` 與 `getNotifyRecords`。先用練習檔案的 [`03-send-notifications.gs`](../code/03-send-notifications.gs) 取代 `unit03/gs` 中的同名檔案。
+2. 請人工智慧（AI）把新函式寫在 `unit03/gs` 的新檔案，不執行上傳。
 3. 自己執行 `npx clasp push`，重新整理編輯器後測試。
-4. 對答案前，先刪除自己的練習檔，再複製答案檔到 `unit03`，避免函式名稱重複。C1 是修改原有檔案，請依答案說明手動修改。
+4. 對答案前，先刪除自己的練習檔，再複製答案檔到 `unit03/gs`，避免函式名稱重複。C1 是修改原有檔案，請依答案說明手動修改。
 
 **C1.** 信件中加入「繳費帳號：台灣銀行（004）012-345678」，並讓金額顯示千分位（1200 → 1,200）。
 

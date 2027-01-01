@@ -1,6 +1,6 @@
 /**
  * 「HtmlService 內部工具」 ｜ 課堂練習 A 參考程式：會議室借用登記
- * 和同資料夾的 index.html 一起放進 unit05A-practice。先執行 setupRoom。
+ * 和同資料夾的 index.html 一起放進 unit05A-practice/gs。先執行 setupRoom。
  */
 const ROOMS = ['大會議室', '小會議室'];
 

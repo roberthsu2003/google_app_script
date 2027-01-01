@@ -165,8 +165,8 @@ npx clasp --version
    {
      "//scriptId": "線上專案的編號；填錯會把程式傳到別的專案",
      "scriptId": "貼上指令碼ID",
-     "//rootDir": "空白表示程式就放在這個資料夾，不用再分一層",
-     "rootDir": "",
+     "//rootDir": "程式都放在 gs 資料夾，和設定檔分開，比較好管理",
+     "rootDir": "gs",
      "//scriptExtensions": ".gs 放前面，下載的檔名才會和線上編輯器一樣",
      "scriptExtensions": [".gs", ".js"]
    }
@@ -175,7 +175,7 @@ npx clasp --version
    | 內容 | 用途 |
    | --- | --- |
    | `scriptId` | 這個資料夾要連到哪一個 Apps Script 專案 |
-   | `rootDir` | 程式放在哪裡，空白表示就在這個資料夾 |
+   | `rootDir` | 程式放在哪裡，`gs` 表示放在裡面的 `gs` 資料夾 |
    | `scriptExtensions` | 下載的程式使用 `.gs` 結尾，和編輯器相同 |
 
 4. 在 `catalog/gas` 執行，把線上的專案下載下來：
@@ -184,7 +184,7 @@ npx clasp --version
    npx clasp pull
    ```
 
-✅ **檢查**　`gas` 裡多了 `appsscript.json` 和 `程式碼.gs`。英文介面的檔名是 `Code.gs`。
+✅ **檢查**　`catalog/gas` 裡多了 `gs` 資料夾，裡面有 `appsscript.json` 和 `程式碼.gs`。英文介面的檔名是 `Code.gs`。
 
 | 看到的狀況 | 處理方法 |
 | --- | --- |
@@ -217,7 +217,7 @@ npx clasp --version
 讓同事自己改價格和庫存。
 請先幫我寫一支程式，把範例商品放進試算表。
 
-請寫在新檔案 catalog/gas/00-setup.gs。
+請寫在新檔案 catalog/gas/gs/00-setup.gs。
 我執行 setup07 之後，要看到：
 1. 「商品」工作表有下面的 6 筆商品，
    標題要明顯，往下捲動時也看得到
@@ -266,7 +266,7 @@ P006 | 白板筆組 | 文具耗材 | 180 | 26 | 黑、藍、紅、綠各一支 |
    npx clasp push
    ```
 
-   只會上傳 `.gs` 和 `appsscript.json`，`package.json` 和 `node_modules` 會留在電腦裡。
+   只會上傳 `gs` 資料夾裡的檔案，`package.json` 和 `node_modules` 會留在電腦裡。
 
 2. 重新整理 Apps Script 編輯器，開啟 `00-setup.gs`，執行 `setup07`。第一次會要求授權，請用課程帳號完成。
 3. 回到試算表，核對「商品」工作表。
@@ -297,8 +297,8 @@ P006 | 白板筆組 | 文具耗材 | 180 | 26 | 黑、藍、紅、綠各一支 |
 接下來我要讓網站用網址就能讀到商品，
 但是「成本」是公司內部的資料，絕對不能公開。
 
-請先看 catalog/gas/00-setup.gs，
-再新增檔案 catalog/gas/01-catalog-api.gs：
+請先看 catalog/gas/gs/00-setup.gs，
+再新增檔案 catalog/gas/gs/01-catalog-api.gs：
 
 1. 在最上面列出可以公開的欄位，取名 PUBLIC_FIELDS：
    編號、名稱、分類、價格、庫存、說明
@@ -333,7 +333,7 @@ P006 | 白板筆組 | 文具耗材 | 180 | 26 | 黑、藍、紅、綠各一支 |
 還看不懂程式時，用這段**練習提示詞**請 AI 帶你找。只看回答，不改檔，也不上傳。
 
 ```text
-我是初學者，想看懂 catalog/gas/01-catalog-api.gs
+我是初學者，想看懂 catalog/gas/gs/01-catalog-api.gs
 這個程式，請用簡單的話告訴我：
 
 1. 有人打開網址時，程式會先跑哪個函式？
@@ -374,7 +374,7 @@ P006 | 白板筆組 | 文具耗材 | 180 | 26 | 黑、藍、紅、綠各一支 |
 實際看到的是：【貼上執行記錄】
 
 請先告訴我為什麼會這樣，再說明要改哪一行。
-只改 catalog/gas/01-catalog-api.gs，
+只改 catalog/gas/gs/01-catalog-api.gs，
 其他檔案不要動，也不要上傳。
 ```
 
@@ -382,7 +382,7 @@ P006 | 白板筆組 | 文具耗材 | 180 | 26 | 黑、藍、紅、綠各一支 |
 <summary>試了幾次還是不行，用完成檔對照</summary>
 
 1. 打開 `unit07-03.zip` 裡同名的檔案，和你的程式並排比較，找出不同的地方。
-2. 仍然找不到原因時，用完成檔**取代** `catalog/gas` 裡同名的檔案，再執行 `npx clasp push`。
+2. 仍然找不到原因時，用完成檔**取代** `catalog/gas/gs` 裡同名的檔案，再執行 `npx clasp push`。
 
 同一個函式只能有一份。檔名不同的兩份程式都放進去，會出現 `has already been declared`，或執行到不是你要的那一份。
 

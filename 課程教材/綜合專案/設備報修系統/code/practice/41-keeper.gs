@@ -1,6 +1,6 @@
 /**
  * 「設備報修系統」 ｜ 課堂練習 A 參考程式：有新報修時通知保管人
- * 放在 repair/gas 專案，需要 40-practice-common.gs。
+ * 放在 repair/gas/gs，需要 40-practice-common.gs。
  *
  * 使用方式：setupKeepers10x → notifyKeepers10x → setupKeeperTrigger10x
  */

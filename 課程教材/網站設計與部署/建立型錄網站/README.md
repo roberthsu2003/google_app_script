@@ -11,7 +11,7 @@
 - **環境需求**　Google 帳號、Cloudflare 帳號、Node.js 22 以上，以及能修改本機檔案的人工智慧（AI）工具。Wrangler 在〈用 Wrangler 部署網頁〉安裝，clasp 在〈用 clasp 建立商品 API〉安裝。
 - **完成標準**　用手機開啟網站，看得到試算表的價格。送出一筆詢價後，輸入管理密碼查得到。
 
-> **操作方式**　依章節順序操作。Apps Script 的程式放在 `catalog/gas`，用 clasp 上傳。網站放在 `catalog/web`，用 Wrangler 測試與部署。請 AI 只改指定檔案，檢查差異後再自己上傳。
+> **操作方式**　依章節順序操作。Apps Script 的程式放在 `catalog/gas/gs`，在 `catalog/gas` 用 clasp 上傳。網站放在 `catalog/web`，用 Wrangler 測試與部署。請 AI 只改指定檔案，檢查差異後再自己上傳。
 
 ## 章節導覽
 

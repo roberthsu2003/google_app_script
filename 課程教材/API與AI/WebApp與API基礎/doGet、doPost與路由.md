@@ -67,9 +67,9 @@ const ROUTES = {
 我想讓別人用同一個網址，
 可以查活動，也可以新增、修改和刪除活動。
 
-請先看 event-system 現有的檔案，
+請先看 event-system/gs 現有的檔案，
 查詢和修改活動的功能都有了，直接使用。
-這次寫在新檔案 03-api.gs，當成對外的窗口。
+這次寫在 event-system/gs 的新檔案 03-api.gs，當成對外的窗口。
 
 【查詢】用瀏覽器打開網址就能用，不用金鑰：
 - ?action=hello&name=小明：
@@ -142,7 +142,7 @@ const ROUTES = {
    ```text
    部署之前，我想先在編輯器裡測試查詢對不對。
 
-   請在 event-system 新增一個函式 routeCheck05，
+   請在 event-system/gs 新增一個函式 routeCheck05，
    假裝有人打開網址，執行 doGet 兩次：
    - action 是 get，查 E002
    - action 是 get，查 E999，這個編號不存在

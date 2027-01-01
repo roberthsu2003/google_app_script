@@ -42,7 +42,7 @@ LINE 的指令〈建立試算表與報修規則〉已經寫好，還少了網路
 
    ```text
    我要讓報修網站也能接收 LINE 的訊息。
-   請先看 repair/web 和 repair/gas 現有的檔案，
+   請先看 repair/web 和 repair/gas/gs 現有的檔案，
    直接使用裡面的函式，再做這三件事。
    確認訊息真的來自 LINE 的方法，請看官方文件：
    https://developers.line.biz/en/docs/messaging-api/verify-webhook-signature/
@@ -68,7 +68,7 @@ LINE 的指令〈建立試算表與報修規則〉已經寫好，還少了網路
    - 簽章和內容相符：200，有正確的 relayToken
    - 沒有設定 LINE_RELAY_TOKEN：503
 
-   【在 repair/gas/10-setup.gs 加上四個函式】
+   【在 repair/gas/gs/10-setup.gs 加上四個函式】
    1. saveLineToken：跳出對話框讓我貼上 Token，
       存到指令碼屬性 LINE_TOKEN，
       再把機器人自己的 userId 存到 LINE_BOT_USER_ID，
@@ -171,7 +171,7 @@ LINE 的訊息先由 Worker 核對簽章，確認真的來自 LINE，才轉給 A
 
 ```text
 我擔心有人亂猜編號，把別人的報修綁到自己的 LINE。
-請看 repair/gas 的 bindTicket 和 findOwnTicket_，
+請看 repair/gas/gs 的 bindTicket 和 findOwnTicket_，
 用假編號 F009、假信箱 test@example.com 舉例告訴我：
 
 1. 要符合哪些條件才能綁定？
