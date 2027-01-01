@@ -76,10 +76,10 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 |---|------|---------|
 | ☐ | 🆕 用未登入 GitHub 的瀏覽器下載 `unit02-01.zip` 和 `unit10-03.zip`，在 Windows 和 Mac 各解壓縮一次 | 按連結直接下載；解壓縮後得到同名資料夾；`unit10-03` 裡有 `src`、`public`、`migrations`、`test` |
 | ☐ | 🆕🔍 依 clasp 教學〈認識 Node.js 專案〉做三個範例和弄壞練習 | 報價為 2070 元，`qr.png` 用手機掃得開。在 Windows 核對中文顯示，以及刪除 `node_modules` 後的錯誤訊息 |
-| ☐ | 依 clasp 教學〈準備電腦與資料夾〉準備 `gas-course` | 「文件」裡有 `gas-course`，最外層的 `AGENTS.md` 寫著目前的工作資料夾，檔名沒有多出 `.txt` 或 `.rtf` |
+| ☐ | 依 clasp 教學〈準備電腦與資料夾〉準備 `gas-course` | 「文件」裡有 `gas-course`，最外層的 `AGENTS.md` 寫著目前的工作資料夾和 5 條規則，檔名沒有多出 `.txt` 或 `.rtf` |
 | ☐ | 🆕🔍 依 clasp 教學〈建立第一個專案並安裝 clasp〉，用課堂的每一種 AI 工具開啟 `gas-course`，在 `unit01` 執行 `npm init -y` 並安裝，再依提示詞整理 `package.json` | 內容和教材相同；`npm ls --depth=0` 只有 `@google/clasp@3.4.1`；最外層沒有 `package.json`；執行指令前會詢問。Windows 另外確認內建終端機能執行 `npx` |
 | ☐ | 🔍 在課堂使用的 AI 工具設定「終端機指令需要確認」 | 記下各工具實際的設定名稱，上課時說明 |
-| ☐ | 🔍 依 clasp 教學〈在 AGENTS.md 加入人工智慧（AI）要遵守的規則〉補上規則，開新對話問人工智慧（AI）要遵守哪些規則 | 回答包含目前的工作資料夾，以及 `AGENTS.md` 的規則（不能自行 push 等） |
+| ☐ | 🔍 依 clasp 教學〈建立第一個專案並安裝 clasp〉的步驟 4，開新對話問人工智慧（AI）工作資料夾和會不會自己上傳 | 回答 `unit01`，而且不會自行 push |
 | ☐ | 🆕🔍 把 `AGENTS.md` 的工作資料夾從 `unit01` 改成 `unit02`，開新對話請 AI 新增檔案 | 檔案放在 `unit02`，沒有改到其他資料夾 |
 | ☐ | 🆕 Windows 命令提示字元執行〈認識 Node.js 專案〉的四個步驟 | `node-practice-2` 有 `package.json`，最外層沒有 |
 | ☐ | 在 `gas-course` 最外層執行 `npx clasp --version` | 詢問是否安裝另一個套件，輸入 `n` 取消；和教材的說明一致 |

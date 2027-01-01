@@ -14,7 +14,7 @@
   <circle cx="110" cy="209" r="5" fill="#F2C14E"/>
   <circle cx="128" cy="209" r="5" fill="#5FC27E"/>
   <text x="154" y="215" font-size="15" font-weight="600" fill="#C9D6E4" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">AGENTS.md</text>
-  <text x="92" y="257.64" font-size="18" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">## 目前的工作資料夾</text>
+  <text x="92" y="257.64" font-size="18" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve"># 給 AI 工具的規則</text>
   <text x="92" y="333.64" font-size="18" fill="#81C995" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">目前的工作資料夾：unit02</text>
   <text x="72" y="412" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">最外層只放共用的規則和連線設定</text>
   <text x="72" y="444" font-size="18" fill="#506274" xml:space="preserve">不在這裡安裝工具</text>

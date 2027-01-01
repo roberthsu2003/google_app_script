@@ -219,7 +219,7 @@ def course_folders():
 def course_entrance():
     d = D('course-entrance', 1200, 640, '課程的入口與次專案', 'AI 工具每次都開啟 gas-course。最外層的 AGENTS.md 寫著目前的工作資料夾是 unit02，所以 AI 只在 unit02 修改檔案。unit01、unit02、event-system 和 catalog/web 各有自己的 package.json 和工具。', 'gas-course 是入口，每個單元有自己的次專案', '人工智慧（AI）工具先讀 AGENTS.md，才知道這一次要在哪裡工作')
     d.panel(48, 126, 470, 400, 'gas-course 最外層（入口）', 'ai', 'folder')
-    d.code(72, 192, 422, ['## 目前的工作資料夾', '', ('目前的工作資料夾：unit02', '#81C995')], 'AGENTS.md', 18, 38)
+    d.code(72, 192, 422, ['# 給 AI 工具的規則', '', ('目前的工作資料夾：unit02', '#81C995')], 'AGENTS.md', 18, 38)
     d.t(72, 412, '最外層只放共用的規則和連線設定', 18, 600)
     d.t(72, 444, '不在這裡安裝工具', 18, fill=MUTE)
     d.t(72, 476, '換單元時，修改這一行，再開新對話', 18, fill=MUTE)
