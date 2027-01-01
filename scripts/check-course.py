@@ -168,6 +168,12 @@ for path, text in docs.items():
         check(f'目前的工作資料夾：{folder}\n' in text, path, f'沒有把 AGENTS.md 的工作資料夾改成 {folder}')
 
 
+# 單元首頁只做導覽。這時還沒有資料，不能放要貼上執行的提示詞。
+for path, text in docs.items():
+    if path.name == 'README.md' and '## 章節導覽' in text:
+        check('```text' not in text, path, '單元首頁不要放提示詞，請移到用到的章節')
+
+
 def rules(text):
     return {re.sub(r'\s', '', r) for r in re.findall(r'^ *- (.+(?:\n +[^-\s`#].*)*)', text, re.M)}
 
