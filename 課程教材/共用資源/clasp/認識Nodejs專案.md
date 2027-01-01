@@ -95,7 +95,13 @@ JavaScript 程式原本只能在瀏覽器裡執行。**Node.js** 讓電腦不用
    cd node-practice
    ```
 
-3. 用文字編輯器或 AI 工具的檔案清單，在 `node-practice` 新增檔案 `quote.js`，輸入下列內容並存檔。
+3. 打開上一章建立的 `gas-course/AGENTS.md`，把工作資料夾改成下面這一行，再存檔。以後每建立一個新專案，都要改這一行。
+
+   ```md
+   目前的工作資料夾：node-practice
+   ```
+
+4. 用文字編輯器，在 `node-practice` 新增檔案 `quote.js`，輸入下列內容並存檔。
 
    ```js
    const price = 690;
@@ -103,7 +109,7 @@ JavaScript 程式原本只能在瀏覽器裡執行。**Node.js** 讓電腦不用
    console.log('無線滑鼠 ' + quantity + ' 個，共 ' + price * quantity + ' 元');
    ```
 
-4. 執行程式。
+5. 執行程式。
 
    ```bash
    node quote.js
@@ -252,11 +258,14 @@ npx qrcode -o qr.png https://www.google.com
 | 3. 安裝工具 | `npm install -D -E 工具@版本` | 裝好，並寫進清單 |
 | 4. 核對 | `npm ls --depth=0` | 列出這個專案裝了什麼 |
 
+四步做完後，記得把 `gas-course/AGENTS.md` 的工作資料夾改成新專案的名稱，AI 才知道你換了位置。
+
 **動手做｜不看答案，再建立一次**
 
 1. 執行 `cd ..` 回到 `gas-course`。
 2. 只看上面的表，建立第二個次專案 `node-practice-2`，並安裝 `qrcode` 的 `1.5.4` 版。
 3. 執行第 4 步核對。
+4. 把 `AGENTS.md` 的工作資料夾改成 `node-practice-2`。
 
 ✅ **檢查**　`npm ls` 顯示 `qrcode@1.5.4`。`node-practice` 和 `node-practice-2` 各有一份 `package.json`，`gas-course` 最外層沒有。
 
@@ -276,7 +285,7 @@ npm ls --depth=0
 
 > **`gas-course` 最外層多了 `package.json`？** 你在第 1 步少做了 `cd`。刪除最外層的 `package.json`、`package-lock.json` 和 `node_modules`，再從 `cd` 重做。
 
-做完後執行 `cd ..`，再執行 `cd node-practice`，回到第一個專案繼續。
+做完後執行 `cd ..`，再執行 `cd node-practice`，回到第一個專案繼續。`AGENTS.md` 也要改回 `node-practice`。
 
 <a id="area-6"></a>
 

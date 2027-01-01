@@ -64,7 +64,13 @@
    npx clasp --version
    ```
 
-✅ **檢查**　游標前面的文字有 `unit01`。清單只有 `@google/clasp@3.4.1`，下一行顯示 `3.4.1`。
+   ✅ **檢查**　游標前面的文字有 `unit01`。清單只有 `@google/clasp@3.4.1`，下一行顯示 `3.4.1`。
+
+4. 打開 `gas-course/AGENTS.md`，把工作資料夾改成下面這一行，再存檔。
+
+   ```md
+   目前的工作資料夾：unit01
+   ```
 
 > 看到 `vulnerabilities` 或 `npm audit` 的提示可以略過。不要執行 `npm audit fix --force`，它會改掉課程使用的版本。
 
@@ -89,7 +95,7 @@ npx clasp --version
 
 `npm init -y` 產生的清單有些項目用不到，也沒有說明。請 AI 整理，你負責核對。
 
-1. 把下列提示詞（Prompt）貼到 AI 工具並送出。
+1. 在 AI 工具開新對話，讓它讀到修改後的 `AGENTS.md`，再貼上下列提示詞（Prompt）並送出。
 
    🎯 **目的**　把工具清單整理得簡單好讀，並說明每一項設定的用途，之後忘記時可以回來查。
 

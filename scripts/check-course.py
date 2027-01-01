@@ -174,8 +174,8 @@ def rules(text):
 
 taught = set()
 for path, text in docs.items():
-    for block in re.findall(r'```text\n(.+?)```', text, re.S):
-        if re.search(r'AGENTS\.md 的最後|建立 AGENTS\.md', block):
+    for block in re.findall(r'```(?:text|md)\n(.+?)```', text, re.S):
+        if re.search(r'AGENTS\.md 的最後|# 給 AI 工具的規則', block):
             taught |= rules(block)
 complete = rules((starter / 'AGENTS.md').read_text(encoding='utf-8'))
 for rule in taught ^ complete:

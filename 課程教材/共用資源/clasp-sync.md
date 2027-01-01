@@ -22,10 +22,10 @@
 
 | 章節 | 完成後 |
 | --- | --- |
-| [準備電腦與資料夾](./clasp/準備電腦與資料夾.md) | 「文件」裡有課程的入口 `gas-course` |
+| [準備電腦與資料夾](./clasp/準備電腦與資料夾.md) | 「文件」裡有課程的入口 `gas-course`，最外層有 `AGENTS.md` |
 | [認識 Node.js 專案](./clasp/認識Nodejs專案.md) | 能自己建立 Node.js 專案，並說得出 `npm install`、`npx` 和 `npm run` 的差別 |
 | [建立第一個專案並安裝 clasp](./clasp/安裝clasp.md) | `gas-course/unit01` 裡裝好 clasp，看得到版本號 |
-| [建立 AGENTS.md](./clasp/建立AGENTS_md.md) | AI 說得出目前的工作資料夾和規則，而且不會自己上傳 |
+| [在 AGENTS.md 加入規則](./clasp/建立AGENTS_md.md) | AI 說得出目前的工作資料夾和規則，而且不會自己上傳 |
 | [建立用戶端並登入](./clasp/建立用戶端並登入.md) | 終端機（Terminal）顯示你的課程信箱 |
 | [第一次下載與上傳](./clasp/第一次下載與上傳.md) | 線上的專案多了 `sayHello.gs`，而且說得出 `pull` 和 `push` 各會蓋掉什麼 |
 
