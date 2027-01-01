@@ -11,17 +11,6 @@
 
 > **操作方式**　從〈觀念：網頁怎麼向試算表拿資料（API）〉開始，依章節順序操作。每一章會告訴你什麼時候請 AI 寫程式、自己上傳，以及用 MCP 核對結果。操作與除錯方式見 [AI 提示詞撰寫指南](../../共用資源/ai-prompt-guide.md#練習操作)。
 
-### 下 Prompt 前先認識這幾個關鍵字
-
-| 專有名詞（關鍵字） | 先懂這個觀念 | 自己下 Prompt 時怎麼說 |
-| --- | --- | --- |
-| 網頁應用程式（Web App）與部署 | 改程式上傳（push）不會更新網址，要重新「部署」才生效 | 「告訴我改完後要更新部署才能看到新版本」 |
-| `doGet` / `doPost`（GET / POST） | GET 負責「查詢資料」，POST 負責「送出新增或修改」 | 「`doGet` 回傳活動清單，`doPost` 接收更新請求」 |
-| `ContentService` 與 JSON | 程式之間交換資料的純文字格式，前端 POST 要用 `text/plain` | 「請用 `ContentService` 回傳 JSON，POST 用 `text/plain`」 |
-| 指令碼屬性（`PropertiesService`） | 藏金鑰與密碼的安全保險箱，不可寫死在程式碼裡 | 「API 金鑰請從指令碼屬性讀取，不要寫在程式裡」 |
-| 鎖定服務（`LockService`） | 避免兩個人同時送出修改請求時互相覆蓋 | 「寫入試算表前先用 `LockService` 排隊」 |
-| `UrlFetchApp` 與快取（`CacheService`） | 主動抓外部網站資料，並把結果暫存起來加快速度 | 「用 `UrlFetchApp` 抓資料，並用快取暫存 5 分鐘」 |
-
 ## 章節導覽
 
 | 章節 | 完成後可以核對的結果 |
@@ -35,3 +24,14 @@
 | [延伸：讓試算表主動去抓外部網站資料](./UrlFetchApp與主動呼叫其他API.md) | 讀取外部公開資料並檢查快取 |
 | [課堂練習](./課堂練習.md) | 三選一，展示測試結果與修改內容 |
 | [常見問題與自我檢核](./常見問題與自我檢核.md) | 核對成品並排除常見錯誤 |
+
+## 下 Prompt 前先認識這幾個關鍵字
+
+| 專有名詞（關鍵字） | 先懂這個觀念 | 自己下 Prompt 時怎麼說 |
+| --- | --- | --- |
+| 網頁應用程式（Web App）與部署 | 改程式上傳（push）不會更新網址，要重新「部署」才生效 | 「告訴我改完後要更新部署才能看到新版本」 |
+| `doGet` / `doPost`（GET / POST） | GET 負責「查詢資料」，POST 負責「送出新增或修改」 | 「`doGet` 回傳活動清單，`doPost` 接收更新請求」 |
+| `ContentService` 與 JSON | 程式之間交換資料的純文字格式，前端 POST 要用 `text/plain` | 「請用 `ContentService` 回傳 JSON，POST 用 `text/plain`」 |
+| 指令碼屬性（`PropertiesService`） | 藏金鑰與密碼的安全保險箱，不可寫死在程式碼裡 | 「API 金鑰請從指令碼屬性讀取，不要寫在程式裡」 |
+| 鎖定服務（`LockService`） | 避免兩個人同時送出修改請求時互相覆蓋 | 「寫入試算表前先用 `LockService` 排隊」 |
+| `UrlFetchApp` 與快取（`CacheService`） | 主動抓外部網站資料，並把結果暫存起來加快速度 | 「用 `UrlFetchApp` 抓資料，並用快取暫存 5 分鐘」 |

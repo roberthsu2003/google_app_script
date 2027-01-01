@@ -13,16 +13,6 @@
 
 > **操作方式**　從〈HtmlService 與 ContentService〉開始，依章節順序操作。每一章會告訴你什麼時候請 AI 寫程式、自己上傳，以及用 MCP 核對結果。
 
-### 下 Prompt 前先認識這幾個關鍵字
-
-| 專有名詞（關鍵字） | 先懂這個觀念 | 自己下 Prompt 時怎麼說 |
-| --- | --- | --- |
-| `HtmlService` vs `ContentService` | `HtmlService` 給人直接看網頁；`ContentService` 給程式讀資料 | 「這是內部登記網頁，請用 `HtmlService`」 |
-| `google.script.run` | 網頁前端呼叫後端 Apps Script 函式的橋樑（要處理成功與失敗） | 「用 `google.script.run` 送出表單，並處理失敗提示」 |
-| `textContent`（不用 `innerHTML`） | 安全地把文字顯示在畫面上，避免被塞入惡意程式 | 「顯示資料一律用 `textContent`，不要用 `innerHTML`」 |
-| 底線結尾（`_`）內部函式 | 能開網頁的人都能呼叫一般函式；不想被外部呼叫的函式加底線 | 「內部輔助函式名稱請用底線結尾」 |
-| 鎖定服務（`LockService`） | 兩人同時領用文具時排隊扣庫存，避免數字算錯 | 「扣庫存前請用 `LockService` 確認剩餘數量」 |
-
 ## 章節導覽
 
 | 章節 | 完成後可以核對的結果 |
@@ -36,3 +26,13 @@
 | [常見問題與自我檢核](./常見問題與自我檢核.md) | 核對成品並排除常見錯誤 |
 
 想改成自己的工具，可以使用[內部小工具提示詞](./prompts/01-internal-tool.md)。
+
+## 下 Prompt 前先認識這幾個關鍵字
+
+| 專有名詞（關鍵字） | 先懂這個觀念 | 自己下 Prompt 時怎麼說 |
+| --- | --- | --- |
+| `HtmlService` vs `ContentService` | `HtmlService` 給人直接看網頁；`ContentService` 給程式讀資料 | 「這是內部登記網頁，請用 `HtmlService`」 |
+| `google.script.run` | 網頁前端呼叫後端 Apps Script 函式的橋樑（要處理成功與失敗） | 「用 `google.script.run` 送出表單，並處理失敗提示」 |
+| `textContent`（不用 `innerHTML`） | 安全地把文字顯示在畫面上，避免被塞入惡意程式 | 「顯示資料一律用 `textContent`，不要用 `innerHTML`」 |
+| 底線結尾（`_`）內部函式 | 能開網頁的人都能呼叫一般函式；不想被外部呼叫的函式加底線 | 「內部輔助函式名稱請用底線結尾」 |
+| 鎖定服務（`LockService`） | 兩人同時領用文具時排隊扣庫存，避免數字算錯 | 「扣庫存前請用 `LockService` 確認剩餘數量」 |
