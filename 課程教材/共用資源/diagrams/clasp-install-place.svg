@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">clasp 裝在專案資料夾裡</title>
+  <desc id="desc">gas-course 資料夾裡有 AGENTS.md 與 unit01。clasp 裝在 unit01。在 unit01 執行 npx clasp --version 會看到 3.4.1；在外層的 gas-course 執行，會詢問是否安裝，因為那裡沒有 clasp。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#B3261E"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">clasp 裝在 unit01，只有在那裡才找得到</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">同一個指令，在不同的資料夾執行，結果不同</text>
+  <rect x="48" y="126" width="480" height="376" rx="16" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.8"/>
+  <g transform="translate(64 144) scale(1.167)" fill="none" stroke="#506274" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="104" y="166" font-size="21" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">gas-course</text>
+  <g transform="translate(80 196) scale(1.000)" fill="none" stroke="#506274" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
+  <text x="116" y="215" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">AGENTS.md</text>
+  <text x="500" y="215" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">課程的規則</text>
+  <rect x="76" y="242" width="424" height="232" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <g transform="translate(92 260) scale(1.167)" fill="none" stroke="#22406B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="132" y="282" font-size="21" font-weight="700" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">unit01</text>
+  <g transform="translate(98 308) scale(1.000)" fill="none" stroke="#22406B" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
+  <text x="134" y="326" font-size="17" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">package.json</text>
+  <text x="484" y="326" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">工具清單</text>
+  <g transform="translate(98 356) scale(1.000)" fill="none" stroke="#22406B" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
+  <text x="134" y="374" font-size="17" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">package-lock.json</text>
+  <text x="484" y="374" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">實際安裝的版本</text>
+  <g transform="translate(98 404) scale(1.000)" fill="none" stroke="#22406B" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2.5v5M15.5 2.5v5M5.5 7.5h13v3.5a6.5 6.5 0 0 1-13 0zM12 17.5v4"/></g>
+  <text x="134" y="422" font-size="17" font-weight="600" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">node_modules</text>
+  <text x="484" y="422" font-size="17" font-weight="600" fill="#1B7A43" text-anchor="end" xml:space="preserve">clasp 在這裡</text>
+  <rect x="620" y="126" width="532" height="130" rx="12" fill="#1E2B3A"/>
+  <path d="M620 160h532" stroke="#3A4A5C"/>
+  <circle cx="640" cy="143" r="5" fill="#F2766B"/>
+  <circle cx="658" cy="143" r="5" fill="#F2C14E"/>
+  <circle cx="676" cy="143" r="5" fill="#5FC27E"/>
+  <text x="702" y="149" font-size="15" font-weight="600" fill="#C9D6E4" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">終端機</text>
+  <text x="640" y="183.84" font-size="17" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">gas-course &gt; npx clasp --version</text>
+  <text x="640" y="211.84" font-size="17" fill="#FFB4AB" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">Need to install the</text>
+  <text x="640" y="239.84" font-size="17" fill="#FFB4AB" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">following packages…</text>
+  <circle cx="636" cy="280" r="15" fill="#B3261E"/>
+  <g transform="translate(626.625 270.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <text x="662" y="286" font-size="18" font-weight="600" fill="#B3261E" xml:space="preserve">這裡沒有 clasp，輸入 n 取消</text>
+  <rect x="620" y="322" width="532" height="130" rx="12" fill="#1E2B3A"/>
+  <path d="M620 356h532" stroke="#3A4A5C"/>
+  <circle cx="640" cy="339" r="5" fill="#F2766B"/>
+  <circle cx="658" cy="339" r="5" fill="#F2C14E"/>
+  <circle cx="676" cy="339" r="5" fill="#5FC27E"/>
+  <text x="702" y="345" font-size="15" font-weight="600" fill="#C9D6E4" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">終端機</text>
+  <text x="640" y="379.84" font-size="17" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">unit01 &gt; npx clasp --version</text>
+  <text x="640" y="407.84" font-size="17" fill="#8FE3AE" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">3.4.1</text>
+  <circle cx="636" cy="476" r="15" fill="#1B7A43"/>
+  <g transform="translate(626.625 466.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="662" y="482" font-size="18" font-weight="600" fill="#1B7A43" xml:space="preserve">位置正確，看得到版本</text>
+  <path d="M532 196 L614 196" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
+  <path d="M506 388 L614 388" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <g transform="translate(49 541) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="560" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">看到 Need to install，就是位置不對。先執行 cd unit01</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">部署時誰可以存取的四個選項</title>
+  <desc id="desc">選只有我自己，只有你能打開網頁。選公司或學校名稱，你和同事能打開。選所有 Google 帳戶使用者，任何登入 Google 的人都能打開。選所有人，不用登入也能打開。個人 Gmail 沒有公司這個選項。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">「誰可以存取」選錯，外人也打得開</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">同一個網址，四種選項能打開的人不同</text>
+  <rect x="446" y="120" width="48" height="48" rx="12" fill="#1D5FBF"/>
+  <g transform="translate(456.08 130.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.8" r="4.3"/><path d="M3.8 21c.6-4.6 4-6.8 8.2-6.8s7.6 2.2 8.2 6.8"/></g>
+  <text x="470" y="196" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">你</text>
+  <rect x="626" y="120" width="48" height="48" rx="12" fill="#1D5FBF"/>
+  <g transform="translate(636.08 130.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.8" r="4.3"/><path d="M3.8 21c.6-4.6 4-6.8 8.2-6.8s7.6 2.2 8.2 6.8"/></g>
+  <text x="650" y="196" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">同事</text>
+  <rect x="806" y="120" width="48" height="48" rx="12" fill="#506274"/>
+  <g transform="translate(816.08 130.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
+  <text x="830" y="196" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">其他 Google 帳號</text>
+  <rect x="1006" y="120" width="48" height="48" rx="12" fill="#506274"/>
+  <g transform="translate(1016.08 130.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
+  <text x="1030" y="196" font-size="18" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">沒登入的人</text>
+  <rect x="48" y="216" width="1104" height="66" rx="12" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="68" y="245" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">只有我自己</text>
+  <text x="68" y="270" font-size="17" fill="#506274" xml:space="preserve">個人工具</text>
+  <circle cx="470" cy="249" r="15" fill="#1B7A43"/>
+  <g transform="translate(460.625 239.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <g transform="translate(637 236) scale(1.083)" fill="none" stroke="#8A99A8" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <g transform="translate(817 236) scale(1.083)" fill="none" stroke="#8A99A8" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <g transform="translate(1017 236) scale(1.083)" fill="none" stroke="#8A99A8" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <rect x="48" y="294" width="1104" height="66" rx="12" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="68" y="323" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">公司或學校名稱</text>
+  <text x="68" y="348" font-size="17" fill="#506274" xml:space="preserve">內部工具</text>
+  <circle cx="470" cy="327" r="15" fill="#1B7A43"/>
+  <g transform="translate(460.625 317.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <circle cx="650" cy="327" r="15" fill="#1B7A43"/>
+  <g transform="translate(640.625 317.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <g transform="translate(817 314) scale(1.083)" fill="none" stroke="#8A99A8" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <g transform="translate(1017 314) scale(1.083)" fill="none" stroke="#8A99A8" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <rect x="48" y="372" width="1104" height="66" rx="12" fill="#FFF6DB" stroke="#E6CB7A" stroke-width="1.5"/>
+  <text x="68" y="401" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">所有 Google 帳戶使用者</text>
+  <text x="68" y="426" font-size="17" fill="#506274" xml:space="preserve">不適合放內部資料</text>
+  <circle cx="470" cy="405" r="15" fill="#1B7A43"/>
+  <g transform="translate(460.625 395.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <circle cx="650" cy="405" r="15" fill="#1B7A43"/>
+  <g transform="translate(640.625 395.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <circle cx="830" cy="405" r="15" fill="#1B7A43"/>
+  <g transform="translate(820.625 395.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <g transform="translate(1017 392) scale(1.083)" fill="none" stroke="#8A99A8" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <rect x="48" y="450" width="1104" height="66" rx="12" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="68" y="479" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">所有人</text>
+  <text x="68" y="504" font-size="17" fill="#506274" xml:space="preserve">只放公開資訊</text>
+  <circle cx="470" cy="483" r="15" fill="#1B7A43"/>
+  <g transform="translate(460.625 473.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <circle cx="650" cy="483" r="15" fill="#1B7A43"/>
+  <g transform="translate(640.625 473.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <circle cx="830" cy="483" r="15" fill="#1B7A43"/>
+  <g transform="translate(820.625 473.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <circle cx="1030" cy="483" r="15" fill="#1B7A43"/>
+  <g transform="translate(1020.62 473.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <g transform="translate(49 549) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="568" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">個人 Gmail 沒有「公司」這個選項，練習時請選「只有我自己」</text>
+</svg>

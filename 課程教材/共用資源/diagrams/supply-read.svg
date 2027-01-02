@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">網頁怎麼拿到試算表的庫存</title>
+  <desc id="desc">網頁不能直接讀試算表。它請 Apps Script 的 listSupplies 讀取「用品」，再把結果交回網頁。等待時顯示讀取中，成功時列出用品，失敗時用紅字說明原因。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">網頁向 Apps Script 要資料，再自己顯示</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">網頁不能直接讀試算表，要請 listSupplies 幫忙</text>
+  <rect x="48" y="150" width="93.02" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(59.5 157.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="86" y="173" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">用品</text>
+  <rect x="48" y="188" width="300" height="160" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="48" y="188" width="300" height="40" rx="0" fill="#DCEFE3"/>
+  <text x="84" y="214.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">編號</text>
+  <text x="166" y="214.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">名稱</text>
+  <text x="248" y="214.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">單位</text>
+  <text x="316" y="214.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">庫存</text>
+  <text x="84" y="254.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">S001</text>
+  <text x="166" y="254.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">原子筆</text>
+  <text x="248" y="254.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">支</text>
+  <text x="316" y="254.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">20</text>
+  <text x="84" y="294.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">S002</text>
+  <text x="166" y="294.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">影印紙</text>
+  <text x="248" y="294.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">包</text>
+  <text x="316" y="294.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">5</text>
+  <text x="84" y="334.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">S003</text>
+  <text x="166" y="334.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">便利貼</text>
+  <text x="248" y="334.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">本</text>
+  <text x="316" y="334.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">12</text>
+  <path d="M48 228h300M48 268h300M48 308h300M120 188v160M212 188v160M284 188v160" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="448" y="200" width="250" height="110" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="464" y="216" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(474.08 226.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="526" y="249.45" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">listSupplies</text>
+  <text x="526" y="275.95" font-size="17" fill="#506274" xml:space="preserve">讀好資料再交出去</text>
+  <path d="M354 255 L442 255" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <rect x="373.49" y="224.76" width="49.02" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="398" y="243.12" font-size="17" font-weight="600" fill="#1B7A43" text-anchor="middle" xml:space="preserve">讀取</text>
+  <rect x="840" y="130" width="312" height="236" rx="12" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <path d="M841 172h310" stroke="#9DBDEB"/>
+  <circle cx="860" cy="151" r="4.5" fill="#B9C7D6"/>
+  <circle cx="876" cy="151" r="4.5" fill="#B9C7D6"/>
+  <circle cx="892" cy="151" r="4.5" fill="#B9C7D6"/>
+  <rect x="912" y="138" width="226" height="26" rx="13" fill="#EEF3F9"/>
+  <text x="926" y="157" font-size="15" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">辦公用品領用登記</text>
+  <text x="860" y="202" font-size="18" font-weight="700" fill="#1B7A43" xml:space="preserve">共 5 項用品</text>
+  <text x="860" y="238" font-size="18" fill="#1B2B3A" xml:space="preserve">原子筆</text>
+  <text x="1130" y="238" font-size="18" fill="#1B2B3A" text-anchor="end" xml:space="preserve">20 支</text>
+  <text x="860" y="270" font-size="18" fill="#1B2B3A" xml:space="preserve">影印紙</text>
+  <text x="1130" y="270" font-size="18" fill="#1B2B3A" text-anchor="end" xml:space="preserve">5 包</text>
+  <text x="860" y="302" font-size="18" fill="#1B2B3A" xml:space="preserve">便利貼</text>
+  <text x="1130" y="302" font-size="18" fill="#1B2B3A" text-anchor="end" xml:space="preserve">12 本</text>
+  <text x="860" y="334" font-size="18" fill="#1B2B3A" xml:space="preserve">…</text>
+  <text x="1130" y="334" font-size="18" fill="#1B2B3A" text-anchor="end" xml:space="preserve"></text>
+  <path d="M834 230 L704 230" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <rect x="720.8" y="194.48" width="96.4" height="23.04" rx="6" fill="#FFFFFF"/>
+  <text x="769" y="211.76" font-size="16" font-weight="600" fill="#1D5FBF" text-anchor="middle" xml:space="preserve">請給我用品</text>
+  <path d="M704 282 L834 282" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="729.04" y="296.48" width="79.92" height="23.04" rx="6" fill="#FFFFFF"/>
+  <text x="769" y="313.76" font-size="16" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">用品資料</text>
+  <text x="48" y="424" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">要讓同事看得懂現在的狀況</text>
+  <rect x="48" y="444" width="348" height="92" rx="14" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.8"/>
+  <rect x="66" y="466" width="48" height="48" rx="12" fill="#506274"/>
+  <g transform="translate(76.08 476.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.6 2.2"/></g>
+  <text x="132" y="482" font-size="17" fill="#506274" xml:space="preserve">等待時</text>
+  <text x="132" y="514" font-size="20" font-weight="700" fill="#506274" xml:space="preserve">讀取中…</text>
+  <rect x="426" y="444" width="348" height="92" rx="14" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.8"/>
+  <rect x="444" y="466" width="48" height="48" rx="12" fill="#1B7A43"/>
+  <g transform="translate(454.08 476.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="510" y="482" font-size="17" fill="#506274" xml:space="preserve">成功時</text>
+  <text x="510" y="514" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">共 5 項用品</text>
+  <rect x="804" y="444" width="348" height="92" rx="14" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.8"/>
+  <rect x="822" y="466" width="48" height="48" rx="12" fill="#B3261E"/>
+  <g transform="translate(832.08 476.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <text x="888" y="482" font-size="17" fill="#506274" xml:space="preserve">失敗時</text>
+  <text x="888" y="514" font-size="20" font-weight="700" fill="#B3261E" xml:space="preserve">用紅色字寫出原因</text>
+  <g transform="translate(49 573) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="592" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">沒有處理失敗，畫面會一直停在「讀取中」</text>
+</svg>

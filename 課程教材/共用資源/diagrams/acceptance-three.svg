@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">每個功能都用三種方式測試</title>
+  <desc id="desc">第一種是正常操作，投影機報修後顯示編號。第二種是違反規則，同一台投影機再報修一次，顯示已有人報修。第三種不用網頁，直接送出網頁沒有列出的碎紙機 EQ06，後端也擋下來。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#B3261E"/></marker><marker id="m-mail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#9A6700"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">驗收時，要想辦法讓它出錯</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">只試成功的那一次，看不出規則有沒有漏洞</text>
+  <text x="48" y="148" font-size="21" font-weight="700" fill="#1B7A43" xml:space="preserve">1 正常操作</text>
+  <text x="48" y="178" font-size="18" fill="#506274" xml:space="preserve">做得到該做的事嗎？</text>
+  <rect x="48" y="196" width="348" height="172" rx="12" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <path d="M49 238h346" stroke="#9DBDEB"/>
+  <circle cx="68" cy="217" r="4.5" fill="#B9C7D6"/>
+  <circle cx="84" cy="217" r="4.5" fill="#B9C7D6"/>
+  <circle cx="100" cy="217" r="4.5" fill="#B9C7D6"/>
+  <rect x="120" y="204" width="262" height="26" rx="13" fill="#EEF3F9"/>
+  <text x="134" y="223" font-size="15" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">設備報修</text>
+  <text x="68" y="272" font-size="17" fill="#506274" xml:space="preserve">設備</text>
+  <rect x="124" y="248" width="250" height="38" rx="7" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="138" y="274" font-size="18" fill="#1B2B3A" xml:space="preserve">投影機　3樓會議室</text>
+  <rect x="124" y="308" width="92" height="40" rx="8" fill="#1D5FBF"/>
+  <text x="170" y="334" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">送出</text>
+  <text x="234" y="334" font-size="17" fill="#506274" xml:space="preserve">第一次</text>
+  <path d="M222 374 L222 412" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <rect x="48" y="420" width="348" height="108" rx="14" fill="#FFFFFF" stroke="#93CBA8" stroke-width="1.8"/>
+  <circle cx="80" cy="456" r="15" fill="#1B7A43"/>
+  <g transform="translate(70.625 446.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="106" y="463" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">報修成功，有編號</text>
+  <text x="68" y="504" font-size="18" fill="#1B2B3A" xml:space="preserve">試算表多一列</text>
+  <text x="426" y="148" font-size="21" font-weight="700" fill="#9A6700" xml:space="preserve">2 違反規則</text>
+  <text x="426" y="178" font-size="18" fill="#506274" xml:space="preserve">擋得住不該做的事嗎？</text>
+  <rect x="426" y="196" width="348" height="172" rx="12" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <path d="M427 238h346" stroke="#9DBDEB"/>
+  <circle cx="446" cy="217" r="4.5" fill="#B9C7D6"/>
+  <circle cx="462" cy="217" r="4.5" fill="#B9C7D6"/>
+  <circle cx="478" cy="217" r="4.5" fill="#B9C7D6"/>
+  <rect x="498" y="204" width="262" height="26" rx="13" fill="#EEF3F9"/>
+  <text x="512" y="223" font-size="15" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">設備報修</text>
+  <text x="446" y="272" font-size="17" fill="#506274" xml:space="preserve">設備</text>
+  <rect x="502" y="248" width="250" height="38" rx="7" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="516" y="274" font-size="18" fill="#1B2B3A" xml:space="preserve">投影機　3樓會議室</text>
+  <rect x="502" y="308" width="92" height="40" rx="8" fill="#1D5FBF"/>
+  <text x="548" y="334" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">送出</text>
+  <text x="612" y="334" font-size="17" fill="#506274" xml:space="preserve">同一台再送</text>
+  <path d="M600 374 L600 412" fill="none" stroke="#9A6700" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-mail)"/>
+  <rect x="426" y="420" width="348" height="108" rx="14" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.8"/>
+  <circle cx="458" cy="456" r="15" fill="#1B7A43"/>
+  <g transform="translate(448.625 446.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="484" y="463" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">「已有人報修」</text>
+  <text x="446" y="504" font-size="18" fill="#1B2B3A" xml:space="preserve">試算表沒有新增</text>
+  <text x="804" y="148" font-size="21" font-weight="700" fill="#B3261E" xml:space="preserve">3 不用網頁，直接送資料</text>
+  <text x="804" y="178" font-size="18" fill="#506274" xml:space="preserve">後端也會擋嗎？</text>
+  <rect x="804" y="196" width="348" height="172" rx="12" fill="#1E2B3A"/>
+  <path d="M804 230h348" stroke="#3A4A5C"/>
+  <circle cx="824" cy="213" r="5" fill="#F2766B"/>
+  <circle cx="842" cy="213" r="5" fill="#F2C14E"/>
+  <circle cx="860" cy="213" r="5" fill="#5FC27E"/>
+  <text x="886" y="219" font-size="15" font-weight="600" fill="#C9D6E4" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">F12 → Console</text>
+  <text x="824" y="255.4" font-size="17" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">fetch(&#x27;/api/tickets&#x27;, {</text>
+  <text x="824" y="285.4" font-size="17" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">  …</text>
+  <text x="824" y="315.4" font-size="17" fill="#FFD98A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">  equipmentId: &#x27;EQ06&#x27;</text>
+  <text x="824" y="345.4" font-size="17" fill="#E6EDF5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">})</text>
+  <path d="M978 374 L978 412" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-bad)"/>
+  <rect x="804" y="420" width="348" height="108" rx="14" fill="#FFFFFF" stroke="#E9A9A4" stroke-width="1.8"/>
+  <circle cx="836" cy="456" r="15" fill="#1B7A43"/>
+  <g transform="translate(826.625 446.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="862" y="463" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">「不接受報修」</text>
+  <text x="824" y="504" font-size="18" fill="#1B2B3A" xml:space="preserve">網頁沒列出的碎紙機也被擋</text>
+  <g transform="translate(49 563) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="582" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">三種都看到預期的結果，這個功能才算通過</text>
+</svg>

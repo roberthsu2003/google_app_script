@@ -8,6 +8,8 @@
 
 **先懂原理**　網路只能傳送文字，不能直接傳送程式裡的物件。就像把組好的櫃子寄給別人，要先拆開、附上說明書，對方收到後再照著組回來。JSON 就是雙方說好的說明書寫法。拆開是 `JSON.stringify`，組回來是 `JSON.parse`。
 
+![活動資料用 JSON.stringify 變成文字傳送，網頁收到後用 JSON.parse 變回資料](../../共用資源/diagrams/json-letter.svg)
+
 JSON 長得很像 JavaScript 的物件，但它是**文字**：
 
 ```json

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">向別人的網站要匯率</title>
+  <desc id="desc">你的程式向匯率網站送出請求。收到回應後檢查兩件事：狀態碼是不是 200，內容的 result 是不是 success。兩項都通過才換算並寫入匯率工作表。404 代表網址錯，200 但 result 是 error 代表內容失敗，兩種都停下來。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">這次換你的程式，去問別人的網站</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">收到回應像收包裹：先看有沒有送到，再打開看內容</text>
+  <rect x="48" y="150" width="250" height="110" rx="14" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="64" y="166" width="48" height="48" rx="12" fill="#22406B"/>
+  <g transform="translate(74.08 176.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="126" y="199.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">你的程式</text>
+  <text x="126" y="227.06" font-size="18" fill="#506274" xml:space="preserve">UrlFetchApp</text>
+  <rect x="902" y="150" width="250" height="110" rx="14" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <rect x="918" y="166" width="48" height="48" rx="12" fill="#1D5FBF"/>
+  <g transform="translate(928.08 176.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19a4.8 4.8 0 0 1-.6-9.6 6 6 0 0 1 11.5 1.3A4.2 4.2 0 0 1 17.5 19z"/></g>
+  <text x="980" y="199.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">匯率網站</text>
+  <text x="980" y="227.06" font-size="18" fill="#506274" xml:space="preserve">提供每天的匯率</text>
+  <path d="M304 180 L896 180" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="522.96" y="149.76" width="154.08" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="600" y="168.12" font-size="17" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">請給我台幣的匯率</text>
+  <path d="M896 232 L304 232" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <rect x="478.31" y="201.76" width="243.381" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="600" y="220.12" font-size="17" font-weight="600" fill="#1D5FBF" text-anchor="middle" xml:space="preserve">應用程式介面（API）的回應</text>
+  <text x="330" y="322" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">檢查 1：狀態碼</text>
+  <text x="330" y="348" font-size="17" fill="#506274" xml:space="preserve">包裹有沒有送到</text>
+  <text x="620" y="322" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">檢查 2：result</text>
+  <text x="620" y="348" font-size="17" fill="#506274" xml:space="preserve">是不是你要的東西</text>
+  <rect x="48" y="366" width="1104" height="60" rx="12" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="70" y="404" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">網址寫錯</text>
+  <circle cx="346" cy="396" r="15" fill="#B3261E"/>
+  <g transform="translate(336.625 386.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <text x="372" y="403" font-size="20" font-weight="600" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">404</text>
+  <text x="636" y="403" font-size="17" fill="#506274" xml:space="preserve">不用再看</text>
+  <text x="880" y="403" font-size="18" font-weight="700" fill="#B3261E" xml:space="preserve">停下來，說明原因</text>
+  <rect x="48" y="438" width="1104" height="60" rx="12" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="70" y="476" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">幣別不存在</text>
+  <circle cx="346" cy="468" r="15" fill="#1B7A43"/>
+  <g transform="translate(336.625 458.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="372" y="475" font-size="20" font-weight="600" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">200</text>
+  <circle cx="636" cy="468" r="15" fill="#B3261E"/>
+  <g transform="translate(626.625 458.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <text x="662" y="475" font-size="20" font-weight="600" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">error</text>
+  <text x="880" y="475" font-size="18" font-weight="700" fill="#B3261E" xml:space="preserve">停下來，說明原因</text>
+  <rect x="48" y="510" width="1104" height="60" rx="12" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="70" y="548" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">一切正常</text>
+  <circle cx="346" cy="540" r="15" fill="#1B7A43"/>
+  <g transform="translate(336.625 530.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="372" y="547" font-size="20" font-weight="600" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">200</text>
+  <circle cx="636" cy="540" r="15" fill="#1B7A43"/>
+  <g transform="translate(626.625 530.625) scale(0.781)" fill="none" stroke="#FFFFFF" stroke-width="3.53" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="662" y="547" font-size="20" font-weight="600" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">success</text>
+  <text x="880" y="547" font-size="18" font-weight="700" fill="#1B7A43" xml:space="preserve">換算後寫進「匯率」</text>
+  <g transform="translate(49 597) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="616" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">狀態碼是 200，也可能是失敗的內容，所以兩項都要檢查</text>
+</svg>

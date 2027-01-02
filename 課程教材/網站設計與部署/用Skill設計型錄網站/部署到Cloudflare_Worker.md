@@ -8,6 +8,8 @@
 
 新版網頁目前只有你的電腦看得到。這一章把它部署到正式網址，讓客戶用手機也能看到。
 
+![只改 public 的網頁時，用 npm run deploy 更新 Cloudflare 網站，不用執行 clasp push](../../共用資源/diagrams/deploy-targets.svg)
+
 <a id="area-1"></a>
 
 ## 部署前檢查

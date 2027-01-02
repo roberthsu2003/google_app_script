@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">同一個網頁在螢幕和紙本的樣子</title>
+  <desc id="desc">螢幕上的型錄有深色頁首、搜尋框和詢價按鈕。按列印後，列印專用的樣式隱藏搜尋框和按鈕，頁首改成白底深色字，卡片一列兩張，缺貨仍然印出來。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">同一個網頁，列印時換一套樣式</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">紙上用不到的按鈕和搜尋框，列印時先藏起來</text>
+  <text x="48" y="146" font-size="20" font-weight="700" fill="#1D5FBF" xml:space="preserve">螢幕</text>
+  <rect x="48" y="162" width="560" height="376" rx="12" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <path d="M49 204h558" stroke="#9DBDEB"/>
+  <circle cx="68" cy="183" r="4.5" fill="#B9C7D6"/>
+  <circle cx="84" cy="183" r="4.5" fill="#B9C7D6"/>
+  <circle cx="100" cy="183" r="4.5" fill="#B9C7D6"/>
+  <rect x="120" y="170" width="474" height="26" rx="13" fill="#EEF3F9"/>
+  <text x="134" y="189" font-size="15" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">商品型錄</text>
+  <rect x="50" y="205" width="556" height="56" rx="0" fill="#0F5C5C"/>
+  <text x="72" y="241" font-size="22" font-weight="700" fill="#FFFFFF" xml:space="preserve">商品型錄</text>
+  <rect x="72" y="278" width="330" height="40" rx="8" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="88" y="305" font-size="18" fill="#1B2B3A" xml:space="preserve">辦公家具</text>
+  <rect x="72" y="336" width="248" height="180" rx="12" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="90" y="374" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">人體工學椅</text>
+  <text x="90" y="414" font-size="20" fill="#1B2B3A" xml:space="preserve">NT$ 4,800</text>
+  <rect x="90" y="452" width="90" height="44" rx="8" fill="#0F5C5C"/>
+  <text x="135" y="480" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">詢價</text>
+  <rect x="334" y="336" width="248" height="180" rx="12" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="352" y="374" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">電動升降桌</text>
+  <text x="352" y="414" font-size="20" fill="#1B2B3A" xml:space="preserve">NT$ 12,800</text>
+  <rect x="352" y="452" width="90" height="44" rx="8" fill="#0F5C5C"/>
+  <text x="397" y="480" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">詢價</text>
+  <path d="M620 340 L722 340" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <rect x="646.49" y="309.76" width="49.02" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="671" y="328.12" font-size="17" font-weight="600" fill="#1D5FBF" text-anchor="middle" xml:space="preserve">列印</text>
+  <text x="671" y="376" font-size="17" fill="#506274" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">Ctrl+P</text>
+  <text x="740" y="146" font-size="20" font-weight="700" fill="#506274" xml:space="preserve">紙本或 PDF</text>
+  <rect x="746" y="168" width="412" height="376" rx="2" fill="#D5DDE5"/>
+  <rect x="740" y="162" width="412" height="376" rx="2" fill="#FFFFFF" stroke="#8A99A8" stroke-width="1.5"/>
+  <text x="766" y="210" font-size="22" font-weight="700" fill="#1B2B3A" xml:space="preserve">商品型錄</text>
+  <path d="M766 226h360" stroke="#1B2B3A" stroke-width="2"/>
+  <rect x="766" y="246" width="176" height="138" rx="4" fill="#FFFFFF" stroke="#8A99A8" stroke-width="1.5"/>
+  <text x="780" y="280" font-size="18" font-weight="700" fill="#1B2B3A" xml:space="preserve">人體工學椅</text>
+  <text x="780" y="316" font-size="18" fill="#1B2B3A" xml:space="preserve">NT$ 4,800</text>
+  <text x="780" y="356" font-size="17" fill="#1B2B3A" xml:space="preserve">庫存 12</text>
+  <rect x="950" y="246" width="176" height="138" rx="4" fill="#FFFFFF" stroke="#8A99A8" stroke-width="1.5"/>
+  <text x="964" y="280" font-size="18" font-weight="700" fill="#1B2B3A" xml:space="preserve">電動升降桌</text>
+  <text x="964" y="316" font-size="18" fill="#1B2B3A" xml:space="preserve">NT$ 12,800</text>
+  <text x="964" y="356" font-size="17" fill="#1B2B3A" xml:space="preserve">庫存 3</text>
+  <circle cx="780" cy="416" r="12" fill="#1B7A43"/>
+  <g transform="translate(772.5 408.5) scale(0.625)" fill="none" stroke="#FFFFFF" stroke-width="4.42" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="802" y="422" font-size="18" fill="#1B2B3A" xml:space="preserve">沒有搜尋框和詢價按鈕</text>
+  <circle cx="780" cy="456" r="12" fill="#1B7A43"/>
+  <g transform="translate(772.5 448.5) scale(0.625)" fill="none" stroke="#FFFFFF" stroke-width="4.42" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="802" y="462" font-size="18" fill="#1B2B3A" xml:space="preserve">卡片一列兩張，不會切成兩頁</text>
+  <circle cx="780" cy="496" r="12" fill="#1B7A43"/>
+  <g transform="translate(772.5 488.5) scale(0.625)" fill="none" stroke="#FFFFFF" stroke-width="4.42" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="802" y="502" font-size="18" fill="#1B2B3A" xml:space="preserve">白底深色字，比較省墨水</text>
+  <g transform="translate(49 579) scale(1.000)" fill="none" stroke="#9A6700" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="598" font-size="19" font-weight="600" fill="#9A6700" xml:space="preserve">紙本印出後不會更新，交給客戶前，先核對試算表的價格</text>
+</svg>

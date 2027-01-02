@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">資料先變成文字才能傳送</title>
+  <desc id="desc">左邊 Apps Script 有活動的物件，用 JSON.stringify 變成一行文字，經過網路傳送。右邊的網頁收到文字，用 JSON.parse 變回物件，再顯示入門工作坊、名額 30。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">網路只能傳文字，所以資料要先拆開再組回去</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">JavaScript 物件表示法（JSON）是兩邊說好的寫法</text>
+  <rect x="48" y="126" width="320" height="276" rx="16" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.5"/>
+  <g transform="translate(69 142) scale(1.083)" fill="none" stroke="#22406B" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="106" y="162" font-size="20" font-weight="700" fill="#22406B" xml:space="preserve">Apps Script</text>
+  <text x="68" y="200" font-size="17" fill="#506274" xml:space="preserve">程式裡的資料（物件）</text>
+  <rect x="832" y="126" width="320" height="276" rx="16" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.5"/>
+  <g transform="translate(853 142) scale(1.083)" fill="none" stroke="#1D5FBF" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
+  <text x="890" y="162" font-size="20" font-weight="700" fill="#1D5FBF" xml:space="preserve">網頁</text>
+  <text x="852" y="200" font-size="17" fill="#506274" xml:space="preserve">又變回資料，可以顯示</text>
+  <rect x="68" y="220" width="280" height="44" rx="8" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="84" y="249" font-size="18" font-weight="600" fill="#22406B" xml:space="preserve">編號</text>
+  <text x="160" y="249" font-size="19" fill="#1B2B3A" xml:space="preserve">E001</text>
+  <rect x="68" y="274" width="280" height="44" rx="8" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="84" y="303" font-size="18" font-weight="600" fill="#22406B" xml:space="preserve">名稱</text>
+  <text x="160" y="303" font-size="19" fill="#1B2B3A" xml:space="preserve">入門工作坊</text>
+  <rect x="68" y="328" width="280" height="44" rx="8" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.5"/>
+  <text x="84" y="357" font-size="18" font-weight="600" fill="#22406B" xml:space="preserve">名額</text>
+  <text x="160" y="357" font-size="19" fill="#1B2B3A" xml:space="preserve">30</text>
+  <rect x="852" y="220" width="280" height="152" rx="12" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.5"/>
+  <text x="872" y="260" font-size="22" font-weight="700" fill="#1B2B3A" xml:space="preserve">入門工作坊</text>
+  <text x="872" y="296" font-size="18" fill="#506274" xml:space="preserve">編號 E001</text>
+  <text x="872" y="342" font-size="20" font-weight="600" fill="#1D5FBF" xml:space="preserve">名額 30</text>
+  <rect x="446" y="212" width="308" height="128" rx="12" fill="#FFF6DB" stroke="#E6CB7A" stroke-width="1.8"/>
+  <text x="466" y="242" font-size="17" font-weight="700" fill="#9A6700" xml:space="preserve">網路上傳送的文字</text>
+  <text x="466" y="268" font-size="17" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">{ &quot;編號&quot;: &quot;E001&quot;,</text>
+  <text x="466" y="294" font-size="17" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">  &quot;名稱&quot;: &quot;入門工作坊&quot;,</text>
+  <text x="466" y="320" font-size="17" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">  &quot;名額&quot;: 30 }</text>
+  <path d="M374 276 L440 276" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <path d="M760 276 L826 276" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <text x="407" y="440" font-size="19" font-weight="700" fill="#22406B" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">JSON.stringify</text>
+  <text x="407" y="468" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">拆開，變成文字</text>
+  <text x="793" y="440" font-size="19" font-weight="700" fill="#1D5FBF" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">JSON.parse</text>
+  <text x="793" y="468" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">組回來，變成資料</text>
+  <path d="M407 418V300M793 418V300" stroke="#C5D0DB" stroke-width="2" stroke-dasharray="5 5"/>
+  <g transform="translate(49 533) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="552" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">文字裡的欄位名稱要用雙引號，少一個，對方就組不回來</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">選擇簡單觸發器或可安裝觸發器</title>
+  <desc id="desc">三件工作先問同一個問題：要不要寄信、存取其他檔案或定時執行。修改狀態時寫入時間不需要，用簡單觸發器。修改狀態時寄信和每週一寄待辦清單都需要，用可安裝觸發器。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">要寄信或定時執行，就用可安裝觸發器</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">三件工作，先問同一個問題</text>
+  <rect x="48" y="130" width="328" height="92" rx="14" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <rect x="64" y="152" width="48" height="48" rx="12" fill="#1D5FBF"/>
+  <g transform="translate(74.08 162.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="128" y="183" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">改狀態時，旁邊寫上時間</text>
+  <rect x="48" y="256" width="328" height="92" rx="14" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <rect x="64" y="278" width="48" height="48" rx="12" fill="#1D5FBF"/>
+  <g transform="translate(74.08 288.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 7 9-7"/></g>
+  <text x="128" y="309" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">改狀態時，寄信通知主管</text>
+  <rect x="48" y="382" width="328" height="92" rx="14" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <rect x="64" y="404" width="48" height="48" rx="12" fill="#1D5FBF"/>
+  <g transform="translate(74.08 414.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.6 2.2"/></g>
+  <text x="128" y="435" font-size="18" font-weight="600" fill="#1B2B3A" xml:space="preserve">每週一早上，寄出待辦清單</text>
+  <rect x="452" y="130" width="252" height="344" rx="16" fill="#FFF6DB" stroke="#E6CB7A" stroke-width="1.8"/>
+  <text x="578" y="176" font-size="21" font-weight="700" fill="#9A6700" text-anchor="middle" xml:space="preserve">需要其中一項嗎？</text>
+  <g transform="translate(485 221) scale(1.250)" fill="none" stroke="#9A6700" stroke-width="1.84" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 7 9-7"/></g>
+  <text x="530" y="243" font-size="20" fill="#1B2B3A" xml:space="preserve">寄信</text>
+  <g transform="translate(485 293) scale(1.250)" fill="none" stroke="#9A6700" stroke-width="1.84" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="530" y="315" font-size="20" fill="#1B2B3A" xml:space="preserve">打開其他檔案</text>
+  <g transform="translate(485 365) scale(1.250)" fill="none" stroke="#9A6700" stroke-width="1.84" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.6 2.2"/></g>
+  <text x="530" y="387" font-size="20" fill="#1B2B3A" xml:space="preserve">定時執行</text>
+  <path d="M382 176 L446 176" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <path d="M382 302 L446 302" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <path d="M382 428 L446 428" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <rect x="800" y="122" width="352" height="120" rx="14" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.8"/>
+  <text x="820" y="158" font-size="21" font-weight="700" fill="#1B7A43" xml:space="preserve">簡單觸發器</text>
+  <text x="820" y="190" font-size="17" fill="#506274" xml:space="preserve">（Simple Trigger）</text>
+  <text x="820" y="222" font-size="18" fill="#1B2B3A" xml:space="preserve">函式取名 onEdit 就會執行</text>
+  <rect x="800" y="262" width="352" height="232" rx="14" fill="#E9EEF6" stroke="#9FB2CE" stroke-width="1.8"/>
+  <text x="820" y="300" font-size="21" font-weight="700" fill="#22406B" xml:space="preserve">可安裝觸發器</text>
+  <text x="820" y="332" font-size="17" fill="#506274" xml:space="preserve">（Installable Trigger）</text>
+  <text x="820" y="380" font-size="18" fill="#1B2B3A" xml:space="preserve">要先安裝，並按同意授權</text>
+  <text x="820" y="414" font-size="18" fill="#1B2B3A" xml:space="preserve">才能用你的身分寄信</text>
+  <text x="820" y="462" font-size="17" fill="#506274" xml:space="preserve">安裝一次就好，不要重複</text>
+  <path d="M710 176 L794 176" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <rect x="727.49" y="145.76" width="49.02" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="752" y="164.12" font-size="17" font-weight="600" fill="#1B7A43" text-anchor="middle" xml:space="preserve">不用</text>
+  <path d="M710 302 L794 302" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="727.49" y="271.76" width="49.02" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="752" y="290.12" font-size="17" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">寄信</text>
+  <path d="M710 428 L794 428" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <rect x="727.49" y="397.76" width="49.02" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="752" y="416.12" font-size="17" font-weight="600" fill="#22406B" text-anchor="middle" xml:space="preserve">定時</text>
+  <g transform="translate(49 553) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="82" y="572" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">把寄信寫在簡單觸發器 onEdit 裡，信不會寄出去</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">改了哪裡就用對應的指令</title>
+  <desc id="desc">這次只改 catalog/web/public 的網頁，執行 npm run deploy，會更新 Cloudflare 的網站，客戶用手機就看到新畫面。clasp push 更新的是 Apps Script，這次不需要。DESIGN.md 放在 public 外面，不會公開。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-cf" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#B4560B"/></marker><marker id="m-none" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#506274"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">只改了網頁，用 npm run deploy 就好</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">兩個指令更新的地方不同</text>
+  <rect x="48" y="126" width="380" height="282" rx="16" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.8"/>
+  <g transform="translate(64 144) scale(1.167)" fill="none" stroke="#506274" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="104" y="166" font-size="20" font-weight="700" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">catalog/web</text>
+  <g transform="translate(80 196) scale(1.000)" fill="none" stroke="#506274" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12h7M9 15.5h7"/></g>
+  <text x="116" y="215" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">DESIGN.md</text>
+  <text x="404" y="215" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">不會公開</text>
+  <rect x="72" y="240" width="332" height="144" rx="12" fill="#FFFFFF" stroke="#1D5FBF" stroke-width="2.4"/>
+  <g transform="translate(87 257) scale(1.083)" fill="none" stroke="#1D5FBF" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
+  <text x="126" y="278" font-size="20" font-weight="700" fill="#1D5FBF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">public</text>
+  <rect x="312.56" y="255" width="75.44" height="31" rx="15.5" fill="#E8F0FC" stroke="#9DBDEB" stroke-width="1.5"/>
+  <text x="350.28" y="276.26" font-size="16" font-weight="600" fill="#1D5FBF" text-anchor="middle" xml:space="preserve">會公開</text>
+  <g transform="translate(96 310) scale(1.000)" fill="none" stroke="#1D5FBF" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
+  <text x="132" y="329" font-size="18" font-weight="600" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">index.html</text>
+  <text x="132" y="362" font-size="17" font-weight="600" fill="#1D5FBF" xml:space="preserve">這次只改這個檔案</text>
+  <rect x="660" y="244" width="230" height="104" rx="14" fill="#FFFFFF" stroke="#EBB98A" stroke-width="1.8"/>
+  <rect x="676" y="260" width="48" height="48" rx="12" fill="#B4560B"/>
+  <g transform="translate(686.08 270.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19a4.8 4.8 0 0 1-.6-9.6 6 6 0 0 1 11.5 1.3A4.2 4.2 0 0 1 17.5 19z"/></g>
+  <text x="738" y="290.06" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">Cloudflare</text>
+  <text x="738" y="318.06" font-size="18" fill="#506274" xml:space="preserve">型錄網站</text>
+  <path d="M434 296 L654 296" fill="none" stroke="#B4560B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-cf)"/>
+  <rect x="462.232" y="265.76" width="163.535" height="24.48" rx="6" fill="#FFFFFF"/>
+  <text x="544" y="284.12" font-size="17" font-weight="600" fill="#B4560B" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">npm run deploy</text>
+  <rect x="984" y="146" width="168" height="262" rx="24" fill="#1B2B3A"/>
+  <rect x="992" y="154" width="152" height="246" rx="18" fill="#FFFFFF"/>
+  <rect x="992" y="154" width="152" height="46" rx="18" fill="#0F5C5C"/>
+  <rect x="992" y="180" width="152" height="20" rx="0" fill="#0F5C5C"/>
+  <text x="1068" y="185" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">商品型錄</text>
+  <rect x="1002" y="212" width="132" height="82" rx="9" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1012" y="240" font-size="17" font-weight="700" fill="#1B2B3A" xml:space="preserve">無線滑鼠</text>
+  <rect x="1012" y="252" width="75.749" height="29" rx="14.5" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <text x="1049.87" y="271.54" font-size="14" font-weight="600" fill="#1B7A43" text-anchor="middle" xml:space="preserve">庫存 45</text>
+  <rect x="1002" y="304" width="132" height="82" rx="9" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5"/>
+  <text x="1012" y="332" font-size="17" font-weight="700" fill="#1B2B3A" xml:space="preserve">27 吋螢幕</text>
+  <rect x="1012" y="344" width="54.84" height="29" rx="14.5" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <text x="1039.42" y="363.54" font-size="14" font-weight="600" fill="#B3261E" text-anchor="middle" xml:space="preserve">缺貨</text>
+  <path d="M896 296 L978 296" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <text x="1068" y="434" font-size="17" fill="#506274" text-anchor="middle" xml:space="preserve">客戶的手機</text>
+  <rect x="48" y="448" width="842" height="84" rx="14" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <g transform="translate(68 476) scale(1.167)" fill="none" stroke="#506274" stroke-width="1.77" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
+  <text x="112" y="497" font-size="19" font-weight="600" fill="#506274" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">npx clasp push</text>
+  <path d="M300 490 L380 490" fill="none" stroke="#506274" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m-none)"/>
+  <text x="398" y="497" font-size="18" fill="#506274" xml:space="preserve">更新 Apps Script，這次沒有改到，不用執行</text>
+  <g transform="translate(49 567) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="586" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">部署後，用手機打開正式網址，再測一次搜尋和詢價</text>
+</svg>

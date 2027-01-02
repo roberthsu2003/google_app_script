@@ -8,6 +8,8 @@
 
 這一章替「Apps Script 入門」建立第一個課程專案 `unit01`，由你自己安裝 clasp，再請人工智慧（AI）工具整理設定。
 
+![clasp 裝在 unit01，在 unit01 執行看得到版本，在外層的 gas-course 執行會詢問是否安裝](../diagrams/clasp-install-place.svg)
+
 <a id="area-1"></a>
 
 ## 步驟 1：用 AI 工具開啟 gas-course

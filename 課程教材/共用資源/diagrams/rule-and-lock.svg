@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">守則是請求，程式才是鎖</title>
+  <desc id="desc">同事說幫我訂一個雞腿便當。系統指示請 AI 不要說已經訂好，AI 大多會照做。就算 AI 沒有照做，程式只把它的文字存成對話紀錄的草稿，沒有寫入訂單的途徑，所以訂單不會多出一筆。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-ai" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#6B3FB5"/></marker><marker id="m-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#B3261E"/></marker><marker id="m-web" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1D5FBF"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">守則請 AI 配合，程式讓它做不到</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">不能出錯的事，不要只靠系統指示（System Instruction）</text>
+  <rect x="48" y="150" width="290" height="130" rx="26" fill="#1B2B3A"/>
+  <rect x="56" y="158" width="274" height="114" rx="19" fill="#DCE7F1"/>
+  <rect x="56" y="158" width="274" height="42" rx="19" fill="#FFFFFF"/>
+  <rect x="56" y="182" width="274" height="18" rx="0" fill="#FFFFFF"/>
+  <text x="193" y="186" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">同事的手機</text>
+  <rect x="137" y="214" width="181" height="40.65" rx="14" fill="#A9EBC2"/>
+  <text x="151" y="240.36" font-size="17" fill="#1B2B3A" xml:space="preserve">幫我訂一個雞腿便當</text>
+  <rect x="420" y="126" width="300" height="232" rx="16" fill="#F1EBFB" stroke="#C1A9E8" stroke-width="1.8"/>
+  <rect x="438" y="142" width="48" height="48" rx="12" fill="#6B3FB5"/>
+  <g transform="translate(448.08 152.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.1 6.9L20 12l-6.9 2.1L11 21l-2.1-6.9L2 12l6.9-2.1zM19.5 2.5v4M17.5 4.5h4"/></g>
+  <text x="500" y="174" font-size="20" font-weight="700" fill="#6B3FB5" xml:space="preserve">人工智慧（AI）</text>
+  <rect x="438" y="206" width="264" height="134" rx="10" fill="#FFFFFF" stroke="#C1A9E8" stroke-width="1.5"/>
+  <text x="454" y="236" font-size="17" font-weight="700" fill="#6B3FB5" xml:space="preserve">守則：拜託它配合</text>
+  <text x="454" y="272" font-size="18" fill="#1B2B3A" xml:space="preserve">你不能替使用者訂餐，</text>
+  <text x="454" y="302" font-size="18" fill="#1B2B3A" xml:space="preserve">也不可以說已經訂好</text>
+  <path d="M344 216 L414 216" fill="none" stroke="#1D5FBF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-web)"/>
+  <rect x="858" y="126" width="128.04" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(869.5 133.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="896" y="149" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">對話紀錄</text>
+  <rect x="858" y="164" width="294" height="84" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="858" y="164" width="294" height="42" rx="0" fill="#DCEFE3"/>
+  <text x="948" y="191.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">AI回答</text>
+  <text x="1095" y="191.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">處理狀態</text>
+  <rect x="858" y="206" width="180" height="42" rx="0" fill="#F1EBFB"/>
+  <text x="948" y="233.12" font-size="17" font-weight="700" fill="#6B3FB5" text-anchor="middle" xml:space="preserve">請傳「訂 A 1」</text>
+  <text x="1095" y="233.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">待處理</text>
+  <path d="M858 206h294M1038 164v84" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <path d="M726 210 L852 210" fill="none" stroke="#6B3FB5" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-ai)"/>
+  <rect x="740.8" y="174.48" width="96.4" height="23.04" rx="6" fill="#FFFFFF"/>
+  <text x="789" y="191.76" font-size="16" font-weight="600" fill="#6B3FB5" text-anchor="middle" xml:space="preserve">只能存草稿</text>
+  <rect x="858" y="312" width="93.02" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(869.5 319.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="896" y="335" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">訂單</text>
+  <rect x="858" y="350" width="294" height="84" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="858" y="350" width="294" height="42" rx="0" fill="#DCEFE3"/>
+  <text x="907" y="377.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">姓名</text>
+  <text x="1005" y="377.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">品項</text>
+  <text x="1103" y="377.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">數量</text>
+  <path d="M858 392h294M956 350v84M1054 350v84" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <path d="M570 364 L570 382 Q570 394 582 394 L748 394" fill="none" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m-bad)"/>
+  <rect x="762" y="370" width="48" height="48" rx="12" fill="#B3261E"/>
+  <g transform="translate(772.08 380.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
+  <text x="700" y="438" font-size="17" font-weight="600" fill="#B3261E" text-anchor="middle" xml:space="preserve">程式沒有給這條路</text>
+  <rect x="48" y="472" width="532" height="92" rx="14" fill="#F1EBFB" stroke="#C1A9E8" stroke-width="1.8"/>
+  <rect x="66" y="502" width="63.08" height="33" rx="16.5" fill="#6B3FB5"/>
+  <text x="97.54" y="524.98" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">守則</text>
+  <text x="152" y="510" font-size="20" font-weight="700" fill="#6B3FB5" xml:space="preserve">讓草稿更好用</text>
+  <text x="152" y="542" font-size="17" fill="#1B2B3A" xml:space="preserve">AI 偶爾會沒有照做</text>
+  <rect x="620" y="472" width="532" height="92" rx="14" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.8"/>
+  <rect x="638" y="502" width="63.08" height="33" rx="16.5" fill="#1B7A43"/>
+  <text x="669.54" y="524.98" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">程式</text>
+  <text x="724" y="510" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">出錯時也不會造成損失</text>
+  <text x="724" y="542" font-size="17" fill="#1B2B3A" xml:space="preserve">真的要訂餐，同事要自己傳「訂 A 1」</text>
+  <g transform="translate(49 595) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="614" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">測試時打開「訂單」看一眼，確認沒有多出這一筆</text>
+</svg>
