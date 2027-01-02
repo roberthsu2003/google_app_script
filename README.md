@@ -1,4 +1,4 @@
-# Google Apps Script × 人工智慧（AI）自動化實戰：從試算表到 LINE 機器人
+# Google Apps Script × 人工智慧（AI）自動化實戰
 
 > 不用先學會 JavaScript，也能用 AI 做出真正能用的自動化系統。
 >
