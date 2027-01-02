@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 730" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">一鍵產生業績報表</title>
+  <desc id="desc">左邊是只有各月業績的「業績」工作表。從選單選「自動化工具」的「產生業績報表」後，「業績」多出季合計、月平均與評等，月平均低於 60 萬的張家傑整列變成淡紅色。另外產生「統計」工作表，列出各月平均、最高、最低與達標人數，以及「需關懷名單」工作表，由低到高列出鄭家豪、張家傑、劉建宏與黃志豪。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">按一下選單，業績表就變成主管要的報表</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">「業績」只畫出前 4 位業務，單位為萬元</text>
+  <text x="48" y="142" font-size="20" font-weight="700" fill="#506274" xml:space="preserve">執行前</text>
+  <rect x="48" y="158" width="93.02" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(59.5 165.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="86" y="181" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">業績</text>
+  <rect x="48" y="196" width="326" height="208" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="48" y="196" width="326" height="28" rx="4" fill="#EEF2F0"/>
+  <text x="111" y="216" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">A</text>
+  <text x="174" y="216" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">B</text>
+  <text x="239" y="216" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">C</text>
+  <text x="293" y="216" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">D</text>
+  <text x="347" y="216" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">E</text>
+  <rect x="48" y="224" width="38" height="180" rx="0" fill="#EEF2F0"/>
+  <rect x="86" y="224" width="288" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="67" y="247" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="111" y="248.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">員編</text>
+  <text x="174" y="248.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">姓名</text>
+  <text x="239" y="248.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">10月</text>
+  <text x="293" y="248.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">11月</text>
+  <text x="347" y="248.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">12月</text>
+  <text x="67" y="283" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="111" y="284.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="174" y="284.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
+  <text x="239" y="284.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">85</text>
+  <text x="293" y="284.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">92</text>
+  <text x="347" y="284.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">78</text>
+  <text x="67" y="319" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="111" y="320.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="174" y="320.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳美華</text>
+  <text x="239" y="320.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">72</text>
+  <text x="293" y="320.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">65</text>
+  <text x="347" y="320.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">58</text>
+  <text x="67" y="355" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">4</text>
+  <text x="111" y="356.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="174" y="356.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王美玲</text>
+  <text x="239" y="356.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">95</text>
+  <text x="293" y="356.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">88</text>
+  <text x="347" y="356.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">91</text>
+  <text x="67" y="391" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">5</text>
+  <text x="111" y="392.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">4</text>
+  <text x="174" y="392.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">張家傑</text>
+  <text x="239" y="392.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">45</text>
+  <text x="293" y="392.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">52</text>
+  <text x="347" y="392.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">60</text>
+  <path d="M48 224h326M48 260h326M48 296h326M48 332h326M48 368h326M86 196v208M136 196v208M212 196v208M266 196v208M320 196v208" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="396" y="196" width="148" height="82" rx="10" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="1.8"/>
+  <rect x="396" y="196" width="148" height="38" rx="10" fill="#E9EEF6"/>
+  <text x="470" y="221" font-size="17" font-weight="700" fill="#22406B" text-anchor="middle" xml:space="preserve">自動化工具</text>
+  <text x="470" y="262" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">產生業績報表</text>
+  <path d="M390 318 L550 318" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <text x="560" y="142" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">執行後</text>
+  <rect x="560" y="158" width="93.02" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(571.5 165.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="598" y="181" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">業績</text>
+  <rect x="560" y="196" width="590" height="208" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="560" y="196" width="590" height="28" rx="4" fill="#EEF2F0"/>
+  <text x="623" y="216" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">A</text>
+  <text x="686" y="216" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">B</text>
+  <text x="751" y="216" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">C</text>
+  <text x="805" y="216" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">D</text>
+  <text x="859" y="216" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">E</text>
+  <text x="931" y="216" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">F</text>
+  <text x="1021" y="216" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">G</text>
+  <text x="1108" y="216" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">H</text>
+  <rect x="560" y="224" width="38" height="180" rx="0" fill="#EEF2F0"/>
+  <rect x="598" y="224" width="552" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="579" y="247" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="623" y="248.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">員編</text>
+  <text x="686" y="248.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">姓名</text>
+  <text x="751" y="248.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">10月</text>
+  <text x="805" y="248.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">11月</text>
+  <text x="859" y="248.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">12月</text>
+  <text x="931" y="248.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">季合計</text>
+  <text x="1021" y="248.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">月平均</text>
+  <text x="1108" y="248.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">評等</text>
+  <text x="579" y="283" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="623" y="284.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="686" y="284.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林志明</text>
+  <text x="751" y="284.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">85</text>
+  <text x="805" y="284.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">92</text>
+  <text x="859" y="284.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">78</text>
+  <text x="931" y="284.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">255</text>
+  <text x="1021" y="284.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">85</text>
+  <text x="1108" y="284.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">B</text>
+  <text x="579" y="319" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="623" y="320.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="686" y="320.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳美華</text>
+  <text x="751" y="320.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">72</text>
+  <text x="805" y="320.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">65</text>
+  <text x="859" y="320.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">58</text>
+  <text x="931" y="320.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">195</text>
+  <text x="1021" y="320.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">65</text>
+  <text x="1108" y="320.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">D</text>
+  <text x="579" y="355" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">4</text>
+  <text x="623" y="356.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="686" y="356.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王美玲</text>
+  <text x="751" y="356.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">95</text>
+  <text x="805" y="356.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">88</text>
+  <text x="859" y="356.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">91</text>
+  <text x="931" y="356.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">274</text>
+  <text x="1021" y="356.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">91.3</text>
+  <text x="1108" y="356.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">A</text>
+  <text x="579" y="391" font-size="15" fill="#506274" text-anchor="middle" xml:space="preserve">5</text>
+  <rect x="598" y="368" width="50" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="623" y="392.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">4</text>
+  <rect x="648" y="368" width="76" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="686" y="392.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">張家傑</text>
+  <rect x="724" y="368" width="54" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="751" y="392.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">45</text>
+  <rect x="778" y="368" width="54" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="805" y="392.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">52</text>
+  <rect x="832" y="368" width="54" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="859" y="392.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">60</text>
+  <rect x="886" y="368" width="90" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="931" y="392.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">157</text>
+  <rect x="976" y="368" width="90" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="1021" y="392.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">52.3</text>
+  <rect x="1066" y="368" width="84" height="36" rx="0" fill="#FCEBE9"/>
+  <text x="1108" y="392.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">F</text>
+  <path d="M560 224h590M560 260h590M560 296h590M560 332h590M560 368h590M598 196v208M648 196v208M724 196v208M778 196v208M832 196v208M886 196v208M976 196v208M1066 196v208" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="886" y="224" width="264" height="180" rx="2" fill="none" stroke="#1B7A43" stroke-width="3"/>
+  <circle cx="1130" cy="175" r="17" fill="#1B7A43"/>
+  <text x="1130" y="181.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">1</text>
+  <rect x="560" y="440" width="93.02" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(571.5 447.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="598" y="463" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">統計</text>
+  <rect x="560" y="478" width="324" height="144" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="560" y="478" width="324" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="589" y="502.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">月份</text>
+  <text x="647" y="502.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">平均</text>
+  <text x="705" y="502.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">最高</text>
+  <text x="763" y="502.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">最低</text>
+  <text x="838" y="502.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">達標人數</text>
+  <text x="589" y="538.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">10月</text>
+  <text x="647" y="538.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">72.3</text>
+  <text x="705" y="538.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">95</text>
+  <text x="763" y="538.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">45</text>
+  <text x="838" y="538.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">9</text>
+  <text x="589" y="574.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">11月</text>
+  <text x="647" y="574.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">73.2</text>
+  <text x="705" y="574.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">94</text>
+  <text x="763" y="574.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">48</text>
+  <text x="838" y="574.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">9</text>
+  <text x="589" y="610.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">12月</text>
+  <text x="647" y="610.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">71.8</text>
+  <text x="705" y="610.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">96</text>
+  <text x="763" y="610.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">45</text>
+  <text x="838" y="610.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">9</text>
+  <path d="M560 514h324M560 550h324M560 586h324M618 478v144M676 478v144M734 478v144M792 478v144" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <circle cx="867" cy="457" r="17" fill="#1B7A43"/>
+  <text x="867" y="463.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">2</text>
+  <rect x="924" y="440" width="145.55" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(935.5 447.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="962" y="463" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">需關懷名單</text>
+  <rect x="924" y="478" width="228" height="180" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="924" y="478" width="228" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="954" y="502.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">員編</text>
+  <text x="1026" y="502.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">姓名</text>
+  <text x="1110" y="502.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">月平均</text>
+  <text x="954" y="538.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">12</text>
+  <text x="1026" y="538.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">鄭家豪</text>
+  <text x="1110" y="538.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">52</text>
+  <text x="954" y="574.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">4</text>
+  <text x="1026" y="574.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">張家傑</text>
+  <text x="1110" y="574.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">52.3</text>
+  <text x="954" y="610.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">8</text>
+  <text x="1026" y="610.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">劉建宏</text>
+  <text x="1110" y="610.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">55</text>
+  <text x="954" y="646.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">6</text>
+  <text x="1026" y="646.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">黃志豪</text>
+  <text x="1110" y="646.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">57.7</text>
+  <path d="M924 514h228M924 550h228M924 586h228M924 622h228M984 478v180M1068 478v180" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <circle cx="1135" cy="457" r="17" fill="#1B7A43"/>
+  <text x="1135" y="463.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="48" y="462" font-size="20" font-weight="700" fill="#1B2B3A" xml:space="preserve">主管想知道的三件事</text>
+  <circle cx="65" cy="506" r="17" fill="#1B7A43"/>
+  <text x="65" y="512.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">1</text>
+  <text x="96" y="506" font-size="19" font-weight="600" fill="#1B2B3A" xml:space="preserve">每個人做得如何？</text>
+  <text x="96" y="532" font-size="17" fill="#506274" xml:space="preserve">看合計、平均和評等</text>
+  <circle cx="65" cy="568" r="17" fill="#1B7A43"/>
+  <text x="65" y="574.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">2</text>
+  <text x="96" y="568" font-size="19" font-weight="600" fill="#1B2B3A" xml:space="preserve">整體表現如何？</text>
+  <text x="96" y="594" font-size="17" fill="#506274" xml:space="preserve">看各月平均和達標人數</text>
+  <circle cx="65" cy="630" r="17" fill="#1B7A43"/>
+  <text x="65" y="636.5" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">3</text>
+  <text x="96" y="630" font-size="19" font-weight="600" fill="#1B2B3A" xml:space="preserve">要先關心誰？</text>
+  <text x="96" y="656" font-size="17" fill="#506274" xml:space="preserve">看名單，平均最低的排最前面</text>
+  <g transform="translate(561 681) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V11a6.5 6.5 0 0 1 13 0v6l1.5 1.5H4zM10 21h4"/></g>
+  <text x="594" y="700" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">月平均低於目標 60 萬，整列變成淡紅色</text>
+</svg>

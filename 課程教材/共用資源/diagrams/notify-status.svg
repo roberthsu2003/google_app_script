@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">用寄送狀態避免重複寄信</title>
+  <desc id="desc">通知名單有五個人，寄送狀態原本都空白。第一次執行寄出兩封後中途停止，只有王小明和陳小華有寄送時間。再執行一次時，程式跳過這兩人，只寄給林小美、張阿傑和李雅婷。最後每個人都只收到一封信。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">寄到一半停下來，再執行也不會重寄</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">程式只寄給「寄送狀態」空白的人，寄完一封就馬上記錄</text>
+  <text x="48" y="146" font-size="20" font-weight="700" fill="#506274" xml:space="preserve">執行前</text>
+  <rect x="48" y="164" width="128.04" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(59.5 171.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="86" y="187" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">通知名單</text>
+  <rect x="48" y="202" width="326" height="216" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="48" y="202" width="326" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="90" y="226.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">姓名</text>
+  <text x="253" y="226.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">寄送狀態</text>
+  <text x="90" y="262.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王小明</text>
+  <text x="90" y="298.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳小華</text>
+  <text x="90" y="334.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林小美</text>
+  <text x="90" y="370.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">張阿傑</text>
+  <text x="90" y="406.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">李雅婷</text>
+  <path d="M48 238h326M48 274h326M48 310h326M48 346h326M48 382h326M132 202v216" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="48" y="440" width="52" height="52" rx="12" fill="#506274"/>
+  <g transform="translate(58.92 450.92) scale(1.257)" fill="none" stroke="#FFFFFF" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 7 9-7"/></g>
+  <text x="116" y="462" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">待寄 5 人</text>
+  <text x="116" y="488" font-size="17" fill="#506274" xml:space="preserve">狀態全部空白</text>
+  <path d="M380 310 L430 310" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <text x="436" y="146" font-size="20" font-weight="700" fill="#B3261E" xml:space="preserve">第 1 次：寄到一半停下來</text>
+  <rect x="436" y="164" width="128.04" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(447.5 171.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="474" y="187" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">通知名單</text>
+  <rect x="436" y="202" width="326" height="216" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="436" y="202" width="326" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="478" y="226.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">姓名</text>
+  <text x="641" y="226.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">寄送狀態</text>
+  <text x="478" y="262.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王小明</text>
+  <rect x="520" y="238" width="242" height="36" rx="0" fill="#E6F4EB"/>
+  <text x="641" y="262.12" font-size="17" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">已寄送 2026-12-05 14:30</text>
+  <text x="478" y="298.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳小華</text>
+  <rect x="520" y="274" width="242" height="36" rx="0" fill="#E6F4EB"/>
+  <text x="641" y="298.12" font-size="17" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">已寄送 2026-12-05 14:30</text>
+  <text x="478" y="334.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林小美</text>
+  <text x="478" y="370.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">張阿傑</text>
+  <text x="478" y="406.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">李雅婷</text>
+  <path d="M436 238h326M436 274h326M436 310h326M436 346h326M436 382h326M520 202v216" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="436" y="440" width="52" height="52" rx="12" fill="#9A6700"/>
+  <g transform="translate(446.92 450.92) scale(1.257)" fill="none" stroke="#FFFFFF" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 7 9-7"/></g>
+  <text x="504" y="462" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">寄出 2 封</text>
+  <text x="504" y="488" font-size="17" fill="#506274" xml:space="preserve">還有 3 人空白</text>
+  <path d="M768 310 L818 310" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <text x="824" y="146" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">第 2 次：再執行一次</text>
+  <rect x="824" y="164" width="128.04" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(835.5 171.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="862" y="187" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">通知名單</text>
+  <rect x="824" y="202" width="326" height="216" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="824" y="202" width="326" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="866" y="226.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">姓名</text>
+  <text x="1029" y="226.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">寄送狀態</text>
+  <text x="866" y="262.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">王小明</text>
+  <text x="1029" y="262.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已寄送 2026-12-05 14:30</text>
+  <text x="866" y="298.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">陳小華</text>
+  <text x="1029" y="298.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">已寄送 2026-12-05 14:30</text>
+  <text x="866" y="334.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">林小美</text>
+  <rect x="908" y="310" width="242" height="36" rx="0" fill="#E6F4EB"/>
+  <text x="1029" y="334.12" font-size="17" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">已寄送 2026-12-05 14:45</text>
+  <text x="866" y="370.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">張阿傑</text>
+  <rect x="908" y="346" width="242" height="36" rx="0" fill="#E6F4EB"/>
+  <text x="1029" y="370.12" font-size="17" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">已寄送 2026-12-05 14:45</text>
+  <text x="866" y="406.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">李雅婷</text>
+  <rect x="908" y="382" width="242" height="36" rx="0" fill="#E6F4EB"/>
+  <text x="1029" y="406.12" font-size="17" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">已寄送 2026-12-05 14:45</text>
+  <path d="M824 238h326M824 274h326M824 310h326M824 346h326M824 382h326M908 202v216" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <rect x="824" y="440" width="52" height="52" rx="12" fill="#9A6700"/>
+  <g transform="translate(834.92 450.92) scale(1.257)" fill="none" stroke="#FFFFFF" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 7 9-7"/></g>
+  <text x="892" y="462" font-size="21" font-weight="700" fill="#1B2B3A" xml:space="preserve">寄出 3 封</text>
+  <text x="892" y="488" font-size="17" fill="#506274" xml:space="preserve">跳過前面 2 人</text>
+  <g transform="translate(49 537) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="556" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">兩次加起來 5 封，每個人都只收到一封</text>
+</svg>

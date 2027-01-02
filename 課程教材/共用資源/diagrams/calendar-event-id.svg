@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">用事件識別碼避免重複建立活動</title>
+  <desc id="desc">「活動」工作表的三場活動原本沒有事件識別碼。第一次執行時，程式在日曆的下週一、三、五各建立一個活動，並把識別碼寫回工作表。第二次執行時，三列都已有識別碼，程式全部跳過，日曆仍是三個活動。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs><marker id="m-gas" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#22406B"/></marker><marker id="m-none" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#506274"/></marker><marker id="m-sheet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5 0 9.2z" fill="#1B7A43"/></marker></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">試算表的活動，一次放進日曆</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">建立後記下事件識別碼（ID），再執行就知道要跳過</text>
+  <text x="48" y="146" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">第 1 次執行：事件ID 空白</text>
+  <rect x="48" y="162" width="93.02" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(59.5 169.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="86" y="185" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">活動</text>
+  <rect x="48" y="200" width="358" height="144" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="48" y="200" width="358" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="107" y="224.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">活動名稱</text>
+  <text x="236" y="224.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">開始</text>
+  <text x="356" y="224.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">事件ID</text>
+  <text x="107" y="260.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">新生說明會</text>
+  <text x="236" y="260.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">下週一 10:00</text>
+  <rect x="306" y="236" width="100" height="36" rx="0" fill="#FFF6DB"/>
+  <text x="107" y="296.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">社團博覽會</text>
+  <text x="236" y="296.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">下週三 14:00</text>
+  <rect x="306" y="272" width="100" height="36" rx="0" fill="#FFF6DB"/>
+  <text x="107" y="332.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">期末成果展</text>
+  <text x="236" y="332.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">下週五 09:00</text>
+  <rect x="306" y="308" width="100" height="36" rx="0" fill="#FFF6DB"/>
+  <path d="M48 236h358M48 272h358M48 308h358M166 200v144M306 200v144" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <text x="48" y="408" font-size="20" font-weight="700" fill="#506274" xml:space="preserve">第 2 次執行：已經有 ID</text>
+  <rect x="48" y="424" width="93.02" height="34" rx="8" fill="#1B7A43"/>
+  <g transform="translate(59.5 431.5) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M9 3.5v17"/></g>
+  <text x="86" y="447" font-size="17" font-weight="700" fill="#FFFFFF" xml:space="preserve">活動</text>
+  <rect x="48" y="462" width="358" height="144" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="48" y="462" width="358" height="36" rx="0" fill="#DCEFE3"/>
+  <text x="107" y="486.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">活動名稱</text>
+  <text x="236" y="486.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">開始</text>
+  <text x="356" y="486.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">事件ID</text>
+  <text x="107" y="522.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">新生說明會</text>
+  <text x="236" y="522.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">下週一 10:00</text>
+  <rect x="306" y="498" width="100" height="36" rx="0" fill="#E6F4EB"/>
+  <text x="356" y="522.12" font-size="17" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">k3m8…</text>
+  <text x="107" y="558.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">社團博覽會</text>
+  <text x="236" y="558.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">下週三 14:00</text>
+  <rect x="306" y="534" width="100" height="36" rx="0" fill="#E6F4EB"/>
+  <text x="356" y="558.12" font-size="17" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">p7d2…</text>
+  <text x="107" y="594.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">期末成果展</text>
+  <text x="236" y="594.12" font-size="17" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">下週五 09:00</text>
+  <rect x="306" y="570" width="100" height="36" rx="0" fill="#E6F4EB"/>
+  <text x="356" y="594.12" font-size="17" font-weight="700" fill="#1B7A43" text-anchor="middle" xml:space="preserve">x5q9…</text>
+  <path d="M48 498h358M48 534h358M48 570h358M166 462v144M306 462v144" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <path d="M414 272 L632 272" fill="none" stroke="#22406B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-gas)"/>
+  <text x="522" y="254" font-size="18" font-weight="700" fill="#22406B" text-anchor="middle" xml:space="preserve">建立 3 個活動</text>
+  <path d="M228 350 L228 380" fill="none" stroke="#1B7A43" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m-sheet)"/>
+  <text x="244" y="372" font-size="17" font-weight="600" fill="#1B7A43" xml:space="preserve">寫回 ID</text>
+  <path d="M414 534 L632 534" fill="none" stroke="#506274" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#m-none)"/>
+  <text x="522" y="516" font-size="18" font-weight="700" fill="#506274" text-anchor="middle" xml:space="preserve">全部跳過，建立 0 個</text>
+  <rect x="640" y="162" width="512" height="428" rx="12" fill="#FFFFFF" stroke="#9DBDEB" stroke-width="1.8"/>
+  <path d="M640 204h512" stroke="#9DBDEB"/>
+  <text x="747" y="190" font-size="17" font-weight="700" fill="#1D5FBF" text-anchor="middle" xml:space="preserve">下週一</text>
+  <path d="M702 204v386" stroke="#C5D0DB"/>
+  <text x="837" y="190" font-size="17" font-weight="700" fill="#1D5FBF" text-anchor="middle" xml:space="preserve">下週二</text>
+  <path d="M792 204v386" stroke="#C5D0DB"/>
+  <text x="927" y="190" font-size="17" font-weight="700" fill="#1D5FBF" text-anchor="middle" xml:space="preserve">下週三</text>
+  <path d="M882 204v386" stroke="#C5D0DB"/>
+  <text x="1017" y="190" font-size="17" font-weight="700" fill="#1D5FBF" text-anchor="middle" xml:space="preserve">下週四</text>
+  <path d="M972 204v386" stroke="#C5D0DB"/>
+  <text x="1107" y="190" font-size="17" font-weight="700" fill="#1D5FBF" text-anchor="middle" xml:space="preserve">下週五</text>
+  <path d="M1062 204v386" stroke="#C5D0DB"/>
+  <text x="692" y="233" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">09:00</text>
+  <path d="M702 228h450" stroke="#C5D0DB"/>
+  <text x="692" y="277" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">10:00</text>
+  <path d="M702 272h450" stroke="#C5D0DB"/>
+  <text x="692" y="321" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">11:00</text>
+  <path d="M702 316h450" stroke="#C5D0DB"/>
+  <text x="692" y="365" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">12:00</text>
+  <path d="M702 360h450" stroke="#C5D0DB"/>
+  <text x="692" y="409" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">13:00</text>
+  <path d="M702 404h450" stroke="#C5D0DB"/>
+  <text x="692" y="453" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">14:00</text>
+  <path d="M702 448h450" stroke="#C5D0DB"/>
+  <text x="692" y="497" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">15:00</text>
+  <path d="M702 492h450" stroke="#C5D0DB"/>
+  <text x="692" y="541" font-size="15" fill="#506274" text-anchor="end" xml:space="preserve">16:00</text>
+  <path d="M702 536h450" stroke="#C5D0DB"/>
+  <rect x="707" y="273" width="80" height="86" rx="8" fill="#1D5FBF"/>
+  <text x="747" y="310" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">新生</text>
+  <text x="747" y="334" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">說明會</text>
+  <rect x="887" y="449" width="80" height="86" rx="8" fill="#1D5FBF"/>
+  <text x="927" y="486" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">社團</text>
+  <text x="927" y="510" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">博覽會</text>
+  <rect x="1067" y="229" width="80" height="86" rx="8" fill="#1D5FBF"/>
+  <text x="1107" y="266" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">期末</text>
+  <text x="1107" y="290" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">成果展</text>
+  <g transform="translate(641 609) scale(1.000)" fill="none" stroke="#1B7A43" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="674" y="628" font-size="19" font-weight="600" fill="#1B7A43" xml:space="preserve">執行兩次，日曆上仍然只有 3 個活動</text>
+</svg>
