@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #fff" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">沒有人開口，AI 就不會動</title>
+  <desc id="desc">你在試算表新增第七筆未付款的訂單。沒有告訴 AI 時，整列會因為條件式格式設定變紅，但小計空白，催款草稿仍然是 2 封。告訴 AI 之後，小計補上 6,000，草稿變成 3 封。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs></defs>
+  <text x="48" y="58" font-size="30" font-weight="700" fill="#1B2B3A" xml:space="preserve">新增一筆訂單，AI 會自己處理嗎？</text>
+  <text x="48" y="92" font-size="19" fill="#506274" xml:space="preserve">同一筆訂單，差別只在有沒有人開口</text>
+  <rect x="48" y="124" width="536" height="404" rx="16" fill="#FCEBE9" stroke="#E9A9A4" stroke-width="1.5"/>
+  <g transform="translate(69 140) scale(1.083)" fill="none" stroke="#B3261E" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.6 2.2"/></g>
+  <text x="106" y="160" font-size="20" font-weight="700" fill="#B3261E" xml:space="preserve">沒有告訴 AI</text>
+  <rect x="68" y="182" width="496" height="50" rx="12" fill="#FFFFFF" stroke="#C5D0DB" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <text x="86" y="214" font-size="18" fill="#506274" xml:space="preserve">（沒有人說話）</text>
+  <rect x="68" y="254" width="496" height="84" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="68" y="254" width="496" height="42" rx="0" fill="#DCEFE3"/>
+  <text x="138" y="281.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">訂單編號</text>
+  <text x="268" y="281.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">客戶名稱</text>
+  <text x="383" y="281.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">小計</text>
+  <text x="501" y="281.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">付款狀態</text>
+  <rect x="68" y="296" width="140" height="42" rx="0" fill="#FCEBE9"/>
+  <text x="138" y="323.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">ORD2026007</text>
+  <rect x="208" y="296" width="120" height="42" rx="0" fill="#FCEBE9"/>
+  <text x="268" y="323.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">山海設計</text>
+  <rect x="328" y="296" width="110" height="42" rx="0" fill="#FCEBE9"/>
+  <rect x="438" y="296" width="126" height="42" rx="0" fill="#FCEBE9"/>
+  <text x="501" y="323.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">未付款</text>
+  <path d="M68 296h496M208 254v84M328 254v84M438 254v84" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <text x="68" y="366" font-size="17" fill="#506274" xml:space="preserve">變紅是試算表裡的規則，和 AI 無關</text>
+  <rect x="68" y="392" width="496" height="110" rx="14" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.8"/>
+  <rect x="86" y="423" width="48" height="48" rx="12" fill="#9A6700"/>
+  <g transform="translate(96.08 433.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 7 9-7"/></g>
+  <text x="152" y="440" font-size="21" font-weight="700" fill="#9A6700" xml:space="preserve">催款草稿：2 封</text>
+  <text x="152" y="474" font-size="18" fill="#1B2B3A" xml:space="preserve">沒有新增草稿</text>
+  <circle cx="528" cy="447" r="18" fill="#B3261E"/>
+  <g transform="translate(516.75 435.75) scale(0.938)" fill="none" stroke="#FFFFFF" stroke-width="2.94" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <rect x="616" y="124" width="536" height="404" rx="16" fill="#E6F4EB" stroke="#93CBA8" stroke-width="1.5"/>
+  <g transform="translate(637 140) scale(1.083)" fill="none" stroke="#1B7A43" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h18v12.5H11l-5 4v-4H3z"/><path d="M7.5 9h9M7.5 12.5h6"/></g>
+  <text x="674" y="160" font-size="20" font-weight="700" fill="#1B7A43" xml:space="preserve">告訴 AI 之後</text>
+  <rect x="636" y="182" width="496" height="50" rx="12" fill="#FFFFFF" stroke="#C1A9E8" stroke-width="1.5"/>
+  <text x="654" y="214" font-size="18" fill="#1B2B3A" xml:space="preserve">「多了一筆訂單，請補小計並寫草稿」</text>
+  <rect x="636" y="254" width="496" height="84" rx="4" fill="#FFFFFF" stroke="#9FB3A6" stroke-width="1.5"/>
+  <rect x="636" y="254" width="496" height="42" rx="0" fill="#DCEFE3"/>
+  <text x="706" y="281.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">訂單編號</text>
+  <text x="836" y="281.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">客戶名稱</text>
+  <text x="951" y="281.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">小計</text>
+  <text x="1069" y="281.12" font-size="17" font-weight="700" fill="#1B2B3A" text-anchor="middle" xml:space="preserve">付款狀態</text>
+  <rect x="636" y="296" width="140" height="42" rx="0" fill="#FCEBE9"/>
+  <text x="706" y="323.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">ORD2026007</text>
+  <rect x="776" y="296" width="120" height="42" rx="0" fill="#FCEBE9"/>
+  <text x="836" y="323.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">山海設計</text>
+  <rect x="896" y="296" width="110" height="42" rx="0" fill="#FCEBE9"/>
+  <text x="951" y="323.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">6,000</text>
+  <rect x="1006" y="296" width="126" height="42" rx="0" fill="#FCEBE9"/>
+  <text x="1069" y="323.12" font-size="17" font-weight="700" fill="#B3261E" text-anchor="middle" xml:space="preserve">未付款</text>
+  <path d="M636 296h496M776 254v84M896 254v84M1006 254v84" stroke="#C6D3CB" stroke-width="1" fill="none"/>
+  <text x="636" y="366" font-size="17" fill="#506274" xml:space="preserve">變紅是試算表裡的規則，和 AI 無關</text>
+  <rect x="636" y="392" width="496" height="110" rx="14" fill="#FFFFFF" stroke="#E6CB7A" stroke-width="1.8"/>
+  <rect x="654" y="423" width="48" height="48" rx="12" fill="#9A6700"/>
+  <g transform="translate(664.08 433.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 7 9-7"/></g>
+  <text x="720" y="440" font-size="21" font-weight="700" fill="#9A6700" xml:space="preserve">催款草稿：3 封</text>
+  <text x="720" y="474" font-size="18" fill="#1B2B3A" xml:space="preserve">多了山海設計的草稿</text>
+  <circle cx="1096" cy="447" r="18" fill="#1B7A43"/>
+  <g transform="translate(1084.75 435.75) scale(0.938)" fill="none" stroke="#FFFFFF" stroke-width="2.94" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <g transform="translate(49 563) scale(1.000)" fill="none" stroke="#22406B" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g>
+  <text x="82" y="582" font-size="19" font-weight="600" fill="#22406B" xml:space="preserve">臨時問一次，用 MCP。要一直自動做下去，用 Apps Script</text>
+</svg>

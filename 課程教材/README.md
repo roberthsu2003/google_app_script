@@ -25,8 +25,9 @@
 
 不用寫程式，把想做的事告訴 AI，就能整理試算表。
 
-- [課前準備](./用AI操作試算表/課前準備/README.md)　需要：Google 帳號、AI 工具
+- [課前準備](./用AI操作試算表/課前準備/README.md)　需要：Google 帳號、Antigravity App
 - [連接 Google Workspace MCP](./用AI操作試算表/連接GoogleWorkspaceMCP/README.md)　需要：練習用 Google 帳號、Antigravity App
+- [用提示詞操作試算表](./用AI操作試算表/用提示詞操作試算表/README.md)　需要：Antigravity App、Google Workspace MCP
 
 ## Apps Script 入門
 

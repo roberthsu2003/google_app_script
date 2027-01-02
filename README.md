@@ -20,10 +20,13 @@
 
 - [課前準備](./課程教材/用AI操作試算表/課前準備/README.md)
   - 實作成品：帳號、工具與 AI 助手就緒
-  - 開始前要有：Google 帳號、AI 工具
+  - 開始前要有：Google 帳號、可以安裝軟體的電腦
 - [連接 Google Workspace MCP](./課程教材/用AI操作試算表/連接GoogleWorkspaceMCP/README.md)
   - 實作成品：讓 Antigravity 連上 Google Sheets、Google Drive、Gmail 與 Google Calendar
   - 開始前要有：練習用 Google 帳號、Antigravity App
+- [用提示詞操作試算表](./課程教材/用AI操作試算表/用提示詞操作試算表/README.md)
+  - 實作成品：不寫程式，做出有公式、標色、下拉選單與圖表的訂單報表，再建立催款草稿
+  - 開始前要有：Antigravity App、Google Workspace MCP、「課前準備」的試算表
 
 ### Apps Script 入門
 
