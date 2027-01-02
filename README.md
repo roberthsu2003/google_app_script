@@ -6,30 +6,36 @@
 
 ## 課程大綱
 
-**學習路線：** 開始之前 → 辦公自動化 → API與AI → 網站設計與部署 → LINE機器人 → 綜合專案
+**學習路線：** 用 AI 操作試算表 → Apps Script 入門 → 辦公自動化 → API與AI → 網站設計與部署 → LINE機器人 → 綜合專案
 
 **想直接跳到某個單元？** 先看各單元的「開始前要有」，缺少的項目依下方說明準備：
 
-- **clasp**：把程式上傳到 Apps Script，「試算表自動化」起都會用到（在下方「開始之前」的 clasp 設定準備）
-- **Google Workspace MCP**：讓 AI 直接讀取試算表欄位並驗收結果，「辦公自動化」與「API與AI」單元皆可搭配使用（在下方「開始之前」準備）
+- **clasp**：把程式上傳到 Apps Script，「試算表自動化」起都會用到（在下方「Apps Script 入門」的 clasp 設定準備）
+- **Google Workspace MCP**：讓 AI 直接讀取試算表欄位並驗收結果，「辦公自動化」與「API與AI」單元皆可搭配使用（Antigravity 在下方「用 AI 操作試算表」準備，OpenCode 在「Apps Script 入門」準備）
 - **Wrangler**：把網站與 LINE 入口部署到 Cloudflare，需要 Cloudflare 帳號（在「建立型錄網站」準備）
 - **Gemini API 金鑰**：讓程式使用 AI（在「Gemini 回饋分析」〈取得應用程式介面（API）金鑰〉準備）
 - **LINE 官方帳號**：收發 LINE 訊息，要啟用 Messaging API（在「LINE 訂便當」〈用 Wrangler 部署 LINE 入口〉準備）
 
-### 開始之前
+### 用 AI 操作試算表
 
-- [課前準備](./課程教材/開始之前/課前準備/README.md)
+- [課前準備](./課程教材/用AI操作試算表/課前準備/README.md)
   - 實作成品：帳號、工具與 AI 助手就緒
   - 開始前要有：Google 帳號、AI 工具
-- [認識 Apps Script：用 Workspace AI 做出一鍵自動化](./課程教材/開始之前/認識AppsScript與AI協作/README.md)
+- [連接 Google Workspace MCP](./課程教材/用AI操作試算表/連接GoogleWorkspaceMCP/README.md)
+  - 實作成品：讓 Antigravity 連上 Google Sheets、Google Drive、Gmail 與 Google Calendar
+  - 開始前要有：練習用 Google 帳號、Antigravity App
+
+### Apps Script 入門
+
+- [認識 Apps Script：用 Workspace AI 做出一鍵自動化](./課程教材/AppsScript入門/認識AppsScript與AI協作/README.md)
   - 實作成品：用 Workspace AI 做出訂單報表，再寫出「訂單工具」選單與催款草稿
   - 開始前要有：Google 帳號、AI 工具
-- [連接 Google Workspace MCP](./課程教材/開始之前/連接GoogleWorkspaceMCP/README.md)
-  - 實作成品：核對 Google Sheets、Google Drive、Gmail 與 Google Calendar 的連線
-  - 開始前要有：練習用 Google 帳號、Antigravity App（或 OpenCode Desktop 2.x 與 Google Cloud）
 - **設定**：[設定 clasp，同步 Apps Script 專案](./課程教材/共用資源/clasp-sync.md)
   - 實作成品：用 AI 工具改檔並上傳第一支程式，開始「試算表自動化」前完成
   - 開始前要有：Node.js、能修改本機檔案的 AI 工具
+- [讓 OpenCode 連接 Google Workspace](./課程教材/AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md)
+  - 實作成品：OpenCode 能直接讀取試算表，用來核對程式結果
+  - 開始前要有：OpenCode Desktop 2.x、Google Cloud、`gas-course` 資料夾
 
 ### 辦公自動化
 

@@ -21,14 +21,20 @@
 - **clasp** 把程式上傳到 Apps Script，**Wrangler** 把網站與 LINE 入口部署到 Cloudflare。
 - LINE 官方帳號要啟用 Messaging API。「LINE 訂便當」〈準備專案並模擬訂餐〉、〈回覆與推播〉用模擬訊息練習，只要有 clasp 就能開始，〈用 Wrangler 部署 LINE 入口〉才需要 Wrangler 和 LINE 帳號。
 
-## 開始之前
+## 用 AI 操作試算表
 
-準備帳號與工具，寫出第一支程式。
+不用寫程式，把想做的事告訴 AI，就能整理試算表。
 
-- [課前準備](./開始之前/課前準備/README.md)　需要：Google 帳號、AI 工具
-- [認識 Apps Script：用 Workspace AI 做出一鍵自動化](./開始之前/認識AppsScript與AI協作/README.md)　需要：Google 帳號、AI 工具
-- [連接 Google Workspace MCP](./開始之前/連接GoogleWorkspaceMCP/README.md)　需要：練習用 Google 帳號、Antigravity App（或 OpenCode Desktop 2.x 與 Google Cloud）
+- [課前準備](./用AI操作試算表/課前準備/README.md)　需要：Google 帳號、AI 工具
+- [連接 Google Workspace MCP](./用AI操作試算表/連接GoogleWorkspaceMCP/README.md)　需要：練習用 Google 帳號、Antigravity App
+
+## Apps Script 入門
+
+寫出第一支程式，並準備好之後要用的工具。
+
+- [認識 Apps Script：用 Workspace AI 做出一鍵自動化](./AppsScript入門/認識AppsScript與AI協作/README.md)　需要：Google 帳號、AI 工具
 - [設定 clasp，同步 Apps Script 專案](./共用資源/clasp-sync.md)　需要：Node.js、能修改本機檔案的 AI 工具
+- [讓 OpenCode 連接 Google Workspace](./AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md)　需要：OpenCode Desktop 2.x、Google Cloud、`gas-course` 資料夾
 
 ## 辦公自動化
 

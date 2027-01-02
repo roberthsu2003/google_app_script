@@ -4,7 +4,7 @@
 
 - **適用情境**　每月要寄個人化通知信、建立會議日曆活動、整理雲端硬碟檔案或把文件範本轉成 PDF。全程用 **MCP 讀表與驗收＋下提示詞（Prompt）寫程式**，測試信一律只寄給自己。
 - **先備知識**　完成 [自動整理業績報表](../Google試算表自動化/README.md) 的自我檢核。
-- **環境需求**　Google 試算表、人工智慧（AI）工具、[clasp 同步環境](../../共用資源/clasp-sync.md)，並接好 [Google Workspace MCP](../../開始之前/連接GoogleWorkspaceMCP/README.md)。
+- **環境需求**　Google 試算表、人工智慧（AI）工具、[clasp 同步環境](../../共用資源/clasp-sync.md)，並接好 [Google Workspace MCP](../../AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md)。
 - **完成標準**　測試信的收件人、稱呼與附件都正確，且能用 MCP 查證結果。
 
 > **操作方式**　從〈準備與安全測試原則〉開始，依章節順序操作。每一章會告訴你什麼時候請 AI 寫程式、自己上傳，以及用 MCP 核對結果。操作與除錯方式見 [AI 提示詞撰寫指南](../../共用資源/ai-prompt-guide.md#練習操作)。

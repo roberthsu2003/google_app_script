@@ -1,6 +1,6 @@
 # 課前準備
 
-[課程總覽](../../../README.md) › 開始之前 › 課前準備
+[課程總覽](../../../README.md) › 用 AI 操作試算表 › 課前準備
 
 **本頁導覽** ｜ [這門課會做出什麼](#area-1) ｜ [準備帳號與工具](#area-2) ｜ [開啟編輯器](#area-3) ｜ [做出第一張表](#first-purchase) ｜ [課堂練習](#area-4) ｜ [常見問題](#area-5) ｜ [自我檢核](#area-6)
 
@@ -379,4 +379,4 @@ AI 常把天數算錯，用公式檢查：
 
 ---
 
-接著學習 [認識 Apps Script 與 AI 協作寫程式 →](../認識AppsScript與AI協作/README.md)
+接著學習 [連接 Google Workspace MCP →](../連接GoogleWorkspaceMCP/README.md)

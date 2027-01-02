@@ -6,7 +6,7 @@
 
 - **適用情境**　想做個人或公司內部使用的小網頁，不想另外準備網站主機。
 - **先備知識**　完成 [把試算表變成查詢網址](../WebApp與API基礎/README.md)，知道怎麼部署網頁應用程式（Web App）。
-- **環境需求**　Google 試算表、人工智慧（AI）工具、[clasp 同步環境](../../共用資源/clasp-sync.md)，並接好 [Google Workspace MCP](../../開始之前/連接GoogleWorkspaceMCP/README.md)。
+- **環境需求**　Google 試算表、人工智慧（AI）工具、[clasp 同步環境](../../共用資源/clasp-sync.md)，並接好 [Google Workspace MCP](../../AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md)。
 - **完成標準**　領用 3 支原子筆，庫存從 20 變 17，並新增一筆領用紀錄。
 
 > **修改範圍**　本單元使用新的試算表和 `unit05A` 專案，不會改到 `event-system`。跳過這個單元，也能繼續「讓試算表自己摘要與擬稿」。

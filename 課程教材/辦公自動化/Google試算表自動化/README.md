@@ -5,8 +5,8 @@
 主管想知道第四季哪些業務需要協助。你會先建立範例資料，再用提示詞（Prompt）請人工智慧（AI）工具寫程式，把 12 人的業績整理成統計表，並列出月平均低於 60 萬元的 4 人，從最低排到最高。
 
 - **適用情境**　每月收到相同格式的試算表，需要重複加總、評等和篩選。
-- **先備知識**　完成 [Apps Script 入門](../../開始之前/認識AppsScript與AI協作/README.md)，能執行函式（Function）並查看執行記錄。
-- **環境需求**　Google 帳號、AI 工具，已依 [同步指南](../../共用資源/clasp-sync.md) 設定好 `gas-course` 和 `clasp`，並接好 [Google Workspace MCP](../../開始之前/連接GoogleWorkspaceMCP/README.md)。
+- **先備知識**　完成 [Apps Script 入門](../../AppsScript入門/認識AppsScript與AI協作/README.md)，能執行函式（Function）並查看執行記錄。
+- **環境需求**　Google 帳號、AI 工具，已依 [同步指南](../../共用資源/clasp-sync.md) 設定好 `gas-course` 和 `clasp`，並接好 [Google Workspace MCP](../../AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md)。
 
 > **操作方式**　從〈準備範例資料〉開始，依章節順序操作。每一章會告訴你什麼時候請 AI 寫程式、自己上傳，以及用 MCP 核對結果。操作與除錯方式見 [AI 提示詞撰寫指南](../../共用資源/ai-prompt-guide.md#練習操作)。
 

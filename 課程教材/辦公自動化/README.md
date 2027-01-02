@@ -4,7 +4,7 @@
 
 把試算表、信件、日曆與表單的重複工作交給程式。全程不需要背語法，只要在同一個工作區下提示詞（Prompt），就能完成從讀表、寫程式到驗收的流程。
 
-**需要的工具**　clasp，以及 [Google Workspace MCP](../開始之前/連接GoogleWorkspaceMCP/README.md) 的模型情境協定（MCP）連線。
+**需要的工具**　clasp，以及 [Google Workspace MCP](../AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md) 的模型情境協定（MCP）連線。
 
 **本部的統一操作流程**
 

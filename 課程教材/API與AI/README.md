@@ -4,7 +4,7 @@
 
 把試算表變成可查詢的網址、做成內部登記小網頁，並串接 Gemini AI 自動摘要與擬稿。
 
-**需要的工具**　clasp，以及 [Google Workspace MCP](../開始之前/連接GoogleWorkspaceMCP/README.md) 的模型情境協定（MCP）連線。「讓試算表自己摘要與擬稿」另需 Gemini 應用程式介面（API）金鑰。
+**需要的工具**　clasp，以及 [Google Workspace MCP](../AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md) 的模型情境協定（MCP）連線。「讓試算表自己摘要與擬稿」另需 Gemini 應用程式介面（API）金鑰。
 
 **本部的統一操作流程**
 

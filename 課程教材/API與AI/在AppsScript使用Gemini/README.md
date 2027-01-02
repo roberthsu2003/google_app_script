@@ -6,7 +6,7 @@
 
 - **適用情境**　有大量文字意見要定期整理分類、需要程式自動呼叫 AI（而不必每次人工貼進對話框）。「LINE 智慧客服」、「設備報修系統」會再用到這裡的 Gemini 共用模組。
 - **先備知識**　完成 [把試算表變成查詢網址](../WebApp與API基礎/README.md) 的自我檢核。
-- **環境需求**　Google 試算表、人工智慧（AI）工具、[clasp 同步環境](../../共用資源/clasp-sync.md)，並接好 [Google Workspace MCP](../../開始之前/連接GoogleWorkspaceMCP/README.md)。Gemini API 金鑰在〈取得應用程式介面（API）金鑰〉取得。
+- **環境需求**　Google 試算表、人工智慧（AI）工具、[clasp 同步環境](../../共用資源/clasp-sync.md)，並接好 [Google Workspace MCP](../../AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md)。Gemini API 金鑰在〈取得應用程式介面（API）金鑰〉取得。
 - **完成標準**　每筆回饋都有摘要和分類，重跑不會重複浪費額度，且 Gmail 只新增草稿。
 
 > **操作方式**　從〈從「AI 幫我寫程式」到「程式使用 AI」〉開始，依章節順序操作。每一章會告訴你什麼時候請 AI 寫程式、自己上傳，以及用 MCP 核對結果。操作與除錯方式見 [AI 提示詞撰寫指南](../../共用資源/ai-prompt-guide.md#練習操作)。

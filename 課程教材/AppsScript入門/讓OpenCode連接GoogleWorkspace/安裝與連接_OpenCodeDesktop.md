@@ -1,10 +1,10 @@
-[課程總覽](../../../README.md) › [Google Workspace MCP](./README.md) › 安裝與連接：OpenCode Desktop
+[課程總覽](../../../README.md) › [OpenCode 連接 Google Workspace](./README.md) › 安裝與連接：OpenCode Desktop
 
 # 安裝與連接：OpenCode Desktop
 
 **本章導覽** ｜ [為什麼要先註冊用戶端](#client-registration) ｜ [用提示詞建立連線設定](#area-2) ｜ [到 Google Cloud 註冊用戶端](#area-1) ｜ [登入並測試](#login) ｜ [授權後如何讀取資料](#oauth-flow) ｜ [延伸建立另外 3 組 MCP](#area-3)
 
-> 本章為 **OpenCode Desktop 2.x** 專用。使用 Antigravity App 只要完成上一章即可，不需要閱讀本章。
+> 本章為 **OpenCode Desktop 2.x** 專用。Antigravity App 在「連接 Google Workspace MCP」已經連好，不用重做。
 
 <a id="client-registration"></a>
 
@@ -17,7 +17,7 @@
 - **Antigravity App**　這是 Google 自己的工具，官方外掛程式（Plugin）已經註冊好用戶端。安裝後登入並按「同意」，就會取得授權憑證。
 - **OpenCode Desktop**　連接 Google 時無法自動註冊用戶端，所以要先到 Google Cloud 自己註冊。完成後，同樣登入並按「同意」，就會取得授權憑證。
 
-所以本章只比上一章多一件事：**自己到 Google Cloud 註冊用戶端，取得用戶端識別碼（Client ID）與用戶端金鑰（Client Secret）**。
+所以本章只比 Antigravity App 多一件事：**自己到 Google Cloud 註冊用戶端，取得用戶端識別碼（Client ID）與用戶端金鑰（Client Secret）**。
 
 註冊時，Google 會問你一個 **重新導向網址（Redirect URI）**，也就是按下「同意」後要回到哪裡。這個網址由 OpenCode 決定，所以操作順序是：
 
@@ -299,5 +299,3 @@ opencode mcp auth google-calendar
 ```
 
 </details>
-
-[⬅️ 上一章](./安裝與連接_Antigravity外掛程式.md)

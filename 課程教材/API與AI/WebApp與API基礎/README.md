@@ -6,7 +6,7 @@
 
 - **適用情境**　需要讓網頁、同事或 LINE 透過網址讀取試算表資料，而不想直接把試算表分享給所有人。
 - **先備知識**　完成 [表單送出就自動回信與每日彙整](../../辦公自動化/觸發器與Google表單/README.md) 的自我檢核。
-- **環境需求**　Google 試算表、人工智慧（AI）工具、[clasp 同步環境](../../共用資源/clasp-sync.md)，並接好 [Google Workspace MCP](../../開始之前/連接GoogleWorkspaceMCP/README.md)。
+- **環境需求**　Google 試算表、人工智慧（AI）工具、[clasp 同步環境](../../共用資源/clasp-sync.md)，並接好 [Google Workspace MCP](../../AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md)。
 - **完成標準**　透過公開網址搜尋「線上」只回傳兩場活動，且剩餘名額與試算表一致。
 
 > **操作方式**　從〈觀念：網頁怎麼向試算表拿資料（API）〉開始，依章節順序操作。每一章會告訴你什麼時候請 AI 寫程式、自己上傳，以及用 MCP 核對結果。操作與除錯方式見 [AI 提示詞撰寫指南](../../共用資源/ai-prompt-guide.md#練習操作)。

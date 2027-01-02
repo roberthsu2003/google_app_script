@@ -1,9 +1,8 @@
-# 開始之前
+# 開始之前（已移動）
 
 [課程總覽](../../README.md) › 開始之前
 
-準備帳號與工具，寫出第一支程式。
+這個部分已經分成兩個部，請從新的位置開始：
 
-- [課前準備](./課前準備/README.md)
-- [認識 Apps Script：用 Workspace AI 做出一鍵自動化](./認識AppsScript與AI協作/README.md)
-- [連接 Google Workspace MCP](./連接GoogleWorkspaceMCP/README.md)
+- [用 AI 操作試算表](../用AI操作試算表/README.md)：課前準備、連接 Google Workspace MCP
+- [Apps Script 入門](../AppsScript入門/README.md)：第一支程式、clasp、OpenCode 的連線設定

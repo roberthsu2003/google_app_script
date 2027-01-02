@@ -1,9 +1,9 @@
 # 認識 Apps Script：用 Workspace AI 做出一鍵自動化
 
-[課程總覽](../../../README.md) › 開始之前 › Apps Script 入門
+[課程總覽](../../../README.md) › Apps Script 入門 › 認識 Apps Script
 
 - **適用情境**　用 Google 試算表右側內建的 Workspace AI（Gemini）先建立訂單、加上統計和圖表，再請它看著你的表格欄位寫出 Apps Script，變成試算表上方的「一鍵按鈕」與 Gmail 催款草稿。
-- **先備知識**　完成 [課前準備](../課前準備/README.md) 的自我檢核。
+- **先備知識**　完成 [課前準備](../../用AI操作試算表/課前準備/README.md) 的自我檢核。
 - **環境需求**　Google 試算表、Apps Script 與 Workspace 內建 Gemini（若帳號尚無側邊欄，可改用一般 AI 工具並照手動做法完成）。
 - **完成標準**　用 Workspace AI 做出一份可以交給主管的訂單報表；「訂單工具」選單可 1 秒產出並更新「業績彙總」表，且能批次把未付款訂單建成 Gmail 草稿而不重複建立。
 

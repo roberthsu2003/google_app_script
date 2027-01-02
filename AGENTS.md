@@ -4,20 +4,20 @@
 
 ## 課程原則
 - 全部使用繁體中文
-- 由淺至深：「課前準備」到「設備報修系統」為主線，後面單元會重複使用前面單元的共用函式（`gemini.gs`、`line.gs`）；「Google Workspace MCP」（連接 Google Workspace MCP）放在「開始之前」，「HtmlService 內部工具」（用 HtmlService 做內部小工具）、「型錄網站設計」（用 Skill 設計型錄網站）與「連接 Cloudflare MCP」為選修延伸
+- 由淺至深：「課前準備」到「設備報修系統」為主線，後面單元會重複使用前面單元的共用函式（`gemini.gs`、`line.gs`）；第一個部用 Antigravity 透過 MCP 操作試算表（不寫程式），學會後，第二個部才用 OpenCode 學 Apps Script，「HtmlService 內部工具」（用 HtmlService 做內部小工具）、「型錄網站設計」（用 Skill 設計型錄網站）與「連接 Cloudflare MCP」為選修延伸
 - 學生不需要會 JavaScript，但要懂基本觀念；範例程式以「AI 產生 → 學生讀懂、修改」的方式教學，每個實作都附 AI 提示詞
 - 每個單元都要有實作成品，步驟完整，讀者可自行完成並核對（附自我檢核）
 - 教材同時是**上課講義**，學員多為上班族：範例與練習優先使用職場情境（報表、催款、請假、會議、客服…）
 - 每個單元都有「課堂練習（三選一）」：3 題職場情境，學生上課選 1 題做；每題含情境、要做出、AI 提示詞、完成標準；原有 `exercises/` 為課後練習
 - 「課前準備」和「Apps Script 入門」用複製貼上；**「試算表自動化」起一律用 AI 工具 + clasp**，見 `課程教材/共用資源/clasp-sync.md`（入口）與 `clasp/` 各章。課程資料夾 `gas-course` 是整個課程的**入口**，AI 工具每次都開啟它，專案等級的 MCP 設定（`.opencode/`、`.secret/`）也放在這裡。最外層另外只放 `AGENTS.md`、`.gitignore` 與 `clasp-creds.json`，**不放 `package.json`**。每個單元在裡面建立自己的次專案，讓學生重複練習建立 Node.js 專案。每個專案資料夾自帶 `package.json`，Apps Script 專案只裝 `@google/clasp` 3.4.1，Cloudflare 專案只裝 Wrangler。`.clasp.json` 固定寫 `scriptId`、`rootDir`（固定是 `gs`）與 `scriptExtensions`（`.gs` 在前），再執行 `npx clasp pull`，程式就會放進 `專案資料夾/gs`，副檔名是 `.gs`。`.gs`、`.html` 與 `appsscript.json` 都在 `gs`，`package.json`、`.clasp.json` 留在專案資料夾，clasp 指令也在專案資料夾執行。兩層的專案同樣處理，例如 `repair/gas/gs`。一個 Apps Script 專案對應一個子資料夾：`unit02`～`unit04`、`unit06`；「Web App 與 API 基礎」用 `event-system`；「LINE 訂便當」、「LINE 智慧客服」共用獨立專案 `lunch`，Apps Script 放 `lunch/gas`（clasp），LINE 入口放 `lunch/worker`（Wrangler）；「建立型錄網站」是獨立專案 `catalog`，Apps Script 放 `catalog/gas`（clasp），網站放 `catalog/web`（Wrangler）；「設備報修系統」是獨立專案 `repair`，Apps Script 放 `repair/gas`（clasp），網站與 LINE 入口放 `repair/web`（Wrangler）；「Web App 與 API 基礎」課堂練習用 `unit05-practice`；「HtmlService 內部工具」用 `unit05A`，課堂練習用 `unit05A-practice`。建立專案的步驟寫成「建立試算表 → 複製指令碼 ID → 學生自己輸入 `mkdir`、`cd`、`npm init -y`、`npm install -D -E 工具@版本`、`npm ls --depth=0` → 修改 `gas-course/AGENTS.md` 的工作資料夾 → 用提示詞整理 `package.json` 並連到線上專案 → `clasp pull` → 請 AI 寫程式 → `clasp push`」，各單元使用相同的指令、提示詞與驗收表，提示詞只說資料夾、指令碼 ID 和 `.gs` 副檔名，不列出設定檔內容；沿用專案時先 `clasp pull` 再請 AI 修改。`gas-course/AGENTS.md` 在〈準備電腦與資料夾〉由學生一次建立，包含工作資料夾和第一批規則，從 `node-practice` 開始練習修改，在〈建立第一個專案並安裝 clasp〉確認 AI 讀得到。第一段固定寫「目前的工作資料夾：unit02」，換專案時由學生修改這一行，再開新對話；同一章要改兩個資料夾時兩個都寫。「試算表自動化」起，每一章的「本章導覽」下方都放一行「**工作資料夾**」。clasp 一律用學生自己建立的用戶端登入（在專案資料夾執行 `npx clasp login --creds ../clasp-creds.json`，兩層的資料夾用 `../../`；「建立型錄網站」例外，把識別證放進 `catalog/gas`，由該資料夾的 `.gitignore` 排除，執行 `npx clasp login --creds clasp-creds.json`），不教內建用戶端的 `npx clasp login`，它在 2027 年 3 月 1 日停用。AI 不可自行 `clasp push`；push 不等於部署
-- AI 工具**不指定品牌**：老師上課會使用多種工具（例如 Antigravity、opencode）。教材一律寫「AI 工具」，操作步驟寫成通用做法，工具專屬的設定請學生查該工具的官方文件。「課前準備」和「Apps Script 入門」用對話產生程式；「試算表自動化」起用能直接修改本機檔案的工具；「Google Workspace MCP」與「連接 Cloudflare MCP」使用 Antigravity App（內建外掛程式）或 OpenCode Desktop 2.x（遠端 MCP 與 OAuth 登入）。只有 `共用資源/clasp/安裝clasp.md` 可以舉例工具名稱。「Gemini 回饋分析」起程式呼叫的 Gemini API 是成品功能，不在此限
+- AI 工具分兩段：「用 AI 操作試算表」用 Antigravity，設定簡單；「Apps Script 入門」起用 OpenCode，有免費模型。免費模型會變動，也可能保留資料，教材不寫死模型名稱，並提醒只用假資料。「試算表自動化」起的內文仍寫「AI 工具」，操作步驟寫成通用做法。「課前準備」和「Apps Script 入門」用對話產生程式；「試算表自動化」起用能直接修改本機檔案的工具；「連接 Cloudflare MCP」使用 Antigravity App（內建外掛程式）或 OpenCode Desktop 2.x（遠端 MCP 與 OAuth 登入）。「Gemini 回饋分析」起程式呼叫的 Gemini API 是成品功能，不在此限
 - 必須整合 Cloudflare（`catalog/web`、`lunch/worker` 與 `repair/web` 各自安裝 Wrangler，Static Assets 搭配 Worker 轉送 GAS；型錄的 D1 儲存詢價單，報修系統的 D1 儲存每日統計）與 LINE（Messaging API，LINE Notify 已停止服務）
 
 - 教材以「你」為對象，寫成讀者自己照著做的步驟。內文不用「老師示範」「學生跟做」「全班驗收」等分工標籤，也不用「自學」一詞。給老師看的授課安排只放在 `課程教材/共用資源/teaching-guide.md` 與 `teacher-test-checklist.md`
 
 ## 教材結構
 
-- 教材採三層結構：`課程教材/<部>/<單元名稱>/`。六個部依序為開始之前、辦公自動化、API與AI、網站設計與部署、LINE機器人、綜合專案。`課程教材/README.md` 與每個部的 `README.md` 是導覽頁，新增或改名單元時要同步更新。學生可能直接跳到某個單元，所以根目錄 `README.md` 的「開始前要有」欄與 `課程教材/README.md` 的「需要：」要列出每個單元用到的工具與前置專案，單元首頁的「環境需求」要一致。
+- 教材採三層結構：`課程教材/<部>/<單元名稱>/`。七個部依序為用AI操作試算表、AppsScript入門、辦公自動化、API與AI、網站設計與部署、LINE機器人、綜合專案。`課程教材/README.md` 與每個部的 `README.md` 是導覽頁，新增或改名單元時要同步更新。學生可能直接跳到某個單元，所以根目錄 `README.md` 的「開始前要有」欄與 `課程教材/README.md` 的「需要：」要列出每個單元用到的工具與前置專案，單元首頁的「環境需求」要一致。
 - 單元資料夾與標題直接使用主題名稱，跨單元引用使用主題。篇章不用編號，以首頁導覽表與上下篇連結決定順序。既有實作專案與下載檔名保持相容。
 - `課程教材/<部>/<單元名稱>/README.md` 是單元入口，標題下方放一行麵包屑「課程總覽 › 部 › 單元」，只有課程總覽可點選。單元須涵蓋核心觀念、實作、課堂練習、常見問題與自我檢核。課後練習只在自我檢核下方放一行連結。
 - 單元資料夾下的 `prompts/`、`code/`、`exercises/` 分別存放提示詞、參考程式碼（`.gs`）與課後練習。
@@ -227,7 +227,9 @@ GitHub 的程式碼區塊不會自動換行，過長的行只能左右捲動。�
 - 完成版網站在 `設備報修系統/code/web`。`check-examples.mjs` 會模擬報修規則、通知與課堂練習，修改後要一起更新
 
 ## Workspace MCP 慣例（「Google Workspace MCP」）
-- 「Google Workspace MCP」放在 `課程教材/開始之前/連接GoogleWorkspaceMCP/`，設定放在課程的入口 `gas-course`，不另外建立練習資料夾
+- Antigravity 的連線放在 `課程教材/用AI操作試算表/連接GoogleWorkspaceMCP/`。OpenCode 的連線放在 `課程教材/AppsScript入門/讓OpenCode連接GoogleWorkspace/`，排在 clasp 之後，設定放在課程的入口 `gas-course`，不另外建立練習資料夾
+- 要讓學生知道 MCP 能做什麼，也要親手試出界線：沒有人開口，MCP 就不會動。MCP 可以寫入與建立草稿，不可寫成「只能讀取」。官方 Sheets MCP 沒有列出樞紐分析表，彙總用公式
+- 「臨時問一次用 MCP，一直自動做用 Apps Script」。後面單元的 MCP 查詢用來核對程式結果，保留不刪
 - Antigravity App 直接安裝官方 Google Workspace 外掛程式（`Google Sheets`、`Google Drive`、`Gmail`、`Google Calendar`）並登入練習帳號，不需自建 Google Cloud 專案
 - OpenCode Desktop 2.x 使用 Google 官方 Workspace MCP 伺服器（`https://<產品>mcp.googleapis.com/mcp/v1`），以官方設定指南為準：https://developers.google.com/workspace/guides/configure-mcp-servers；用戶端金鑰只由學生自己貼進本機設定檔，不可出現在對話、程式碼或教材範例
 - Gmail 使用 `https://gmailmcp.googleapis.com/mcp/v1self`，`v1self` 仍有 `trash_message` 與 `create_filter`，要在工具設定關閉；`gmail.compose` 權限包含寄信，不可寫成「只給草稿權限就寄不出去」
@@ -235,7 +237,7 @@ GitHub 的程式碼區塊不會自動換行，過長的行只能左右捲動。�
 - 本單元**不修改**其他單元的 Apps Script 專案；設定畫面與配額變動快，教材不寫死畫面細節與價格，提醒以官方文件為準
 
 ## Cloudflare MCP 慣例（「連接 Cloudflare MCP」）
-- 單元放在 `課程教材/網站設計與部署/用MCP連接Cloudflare/`，比照「連接 Google Workspace MCP」只保留兩章（Antigravity 外掛程式 + OpenCode Desktop），連線完直接測試
+- 單元放在 `課程教材/網站設計與部署/用MCP連接Cloudflare/`，只保留兩章（Antigravity 外掛程式 + OpenCode Desktop），連線完直接測試
 - Antigravity App 從市集安裝官方合作夥伴 `Cloudflare` 外掛程式並登入；OpenCode Desktop 2.x 直接使用官方的 `https://mcp.cloudflare.com/mcp` 遠端 OAuth 自動授權，不需自建用戶端或 `.secret` 金鑰檔
 - `observability`、`bindings` 等專用伺服器已被官方標示為停用，`/sse` 網址也不能使用。以官方說明為準：https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/
 - 授權選擇 `Read only`，用 `whoami` 與 `docs` 查詢核對連線成功；部署、刪除與設定機密仍由學生自己執行

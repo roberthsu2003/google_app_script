@@ -229,10 +229,10 @@ function selfCheck02() {
 
 | 想做的事 | 範本 |
 |---------|------|
-| 請 AI 寫程式 | [提示詞 01](../開始之前/認識AppsScript與AI協作/prompts/01-first-program.md) |
-| 看不懂程式 | [提示詞 02](../開始之前/認識AppsScript與AI協作/prompts/02-explain-code.md) |
-| 出現錯誤或結果不對 | [提示詞 03](../開始之前/認識AppsScript與AI協作/prompts/03-fix-error.md) |
-| 在現有程式加功能 | [提示詞 04](../開始之前/認識AppsScript與AI協作/prompts/04-modify-code.md) |
+| 請 AI 寫程式 | [提示詞 01](../AppsScript入門/認識AppsScript與AI協作/prompts/01-first-program.md) |
+| 看不懂程式 | [提示詞 02](../AppsScript入門/認識AppsScript與AI協作/prompts/02-explain-code.md) |
+| 出現錯誤或結果不對 | [提示詞 03](../AppsScript入門/認識AppsScript與AI協作/prompts/03-fix-error.md) |
+| 在現有程式加功能 | [提示詞 04](../AppsScript入門/認識AppsScript與AI協作/prompts/04-modify-code.md) |
 
 <a id="area-4"></a>
 

@@ -4,7 +4,7 @@
 
 - **適用情境**　同事填完報名表單後，試算表自動判斷正取／候補、寄出確認信，並在每天固定時間自動把報名統計寄給承辦人，電腦關機也照樣跑。
 - **先備知識**　完成 [自動寄信、排行程與產生 PDF](../Gmail日曆與雲端硬碟/README.md) 的自我檢核。
-- **環境需求**　Google 試算表、人工智慧（AI）工具、[clasp 同步環境](../../共用資源/clasp-sync.md)，並接好 [Google Workspace MCP](../../開始之前/連接GoogleWorkspaceMCP/README.md)。
+- **環境需求**　Google 試算表、人工智慧（AI）工具、[clasp 同步環境](../../共用資源/clasp-sync.md)，並接好 [Google Workspace MCP](../../AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md)。
 - **完成標準**　送出一筆表單，只會收到一封確認信。
 
 > **操作方式**　從〈事件驅動的觀念〉開始，依章節順序操作。每一章會告訴你什麼時候請 AI 寫程式、自己上傳，以及用 MCP 核對結果。操作與除錯方式見 [AI 提示詞撰寫指南](../../共用資源/ai-prompt-guide.md#練習操作)。
