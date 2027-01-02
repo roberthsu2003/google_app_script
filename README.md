@@ -1,4 +1,4 @@
-# Google Apps Script × 人工智慧（AI）自動化實戰：從試算表到 LINE 智慧機器人
+# Google Apps Script × 人工智慧（AI）自動化實戰：從試算表到 LINE 機器人
 
 > 不用先學會 JavaScript，也能用 AI 做出真正能用的自動化系統。
 >
@@ -6,14 +6,13 @@
 
 ## 課程大綱
 
-**學習路線：** 用 AI 操作試算表 → Apps Script 入門 → 辦公自動化 → API與AI → 網站設計與部署 → LINE機器人 → 綜合專案
+**學習路線：** 用 AI 操作試算表 → Apps Script 入門 → 辦公自動化 → API與網頁工具 → 網站設計與部署 → LINE機器人 → 綜合專案
 
 **想直接跳到某個單元？** 先看各單元的「開始前要有」，缺少的項目依下方說明準備：
 
 - **clasp**：把程式上傳到 Apps Script，「試算表自動化」起都會用到（在下方「Apps Script 入門」的 clasp 設定準備）
-- **Google Workspace MCP**：讓 AI 直接讀取試算表欄位並驗收結果，「辦公自動化」與「API與AI」單元皆可搭配使用（Antigravity 在下方「用 AI 操作試算表」準備，OpenCode 在「Apps Script 入門」準備）
+- **Google Workspace MCP**：讓 AI 直接讀取試算表欄位並驗收結果，「辦公自動化」與「API與網頁工具」單元皆可搭配使用（Antigravity 在下方「用 AI 操作試算表」準備，OpenCode 在「Apps Script 入門」準備）
 - **Wrangler**：把網站與 LINE 入口部署到 Cloudflare，需要 Cloudflare 帳號（在「建立型錄網站」準備）
-- **Gemini API 金鑰**：讓程式使用 AI（在「Gemini 回饋分析」〈取得應用程式介面（API）金鑰〉準備）
 - **LINE 官方帳號**：收發 LINE 訊息，要啟用 Messaging API（在「LINE 訂便當」〈用 Wrangler 部署 LINE 入口〉準備）
 
 ### 用 AI 操作試算表
@@ -55,17 +54,14 @@
   - 實作成品：報名表單自動回覆與每日彙整
   - 開始前要有：clasp
 
-### API與AI
+### API與網頁工具
 
-- [把試算表變成查詢網址（Web App 與 API 基礎）](./課程教材/API與AI/WebApp與API基礎/README.md)
+- [把試算表變成查詢網址（Web App 與 API 基礎）](./課程教材/API與網頁工具/WebApp與API基礎/README.md)
   - 實作成品：把試算表變成只回傳指定資料的查詢網址（API）
   - 開始前要有：clasp
-- [做一個公司內部登記網頁（用品領用小工具）](./課程教材/API與AI/用HtmlService做內部小工具/README.md)
+- [做一個公司內部登記網頁（用品領用小工具）](./課程教材/API與網頁工具/用HtmlService做內部小工具/README.md)
   - 實作成品：辦公用品領用登記網頁，送出後自動扣庫存
   - 開始前要有：clasp
-- [讓試算表自己摘要與擬稿（串接 Gemini AI）](./課程教材/API與AI/在AppsScript使用Gemini/README.md)
-  - 實作成品：AI 自動摘要、分類意見回饋並建立回覆草稿
-  - 開始前要有：clasp、Gemini API 金鑰
 
 ### 網站設計與部署
 
@@ -87,12 +83,9 @@
 - [LINE 官方帳號與 Messaging API](./課程教材/LINE機器人/LINE官方帳號與MessagingAPI/README.md)
   - 實作成品：訂便當機器人：看菜單、訂餐與提醒
   - 開始前要有：clasp、Wrangler、LINE 官方帳號
-- [LINE × Gemini 智慧客服機器人](./課程教材/LINE機器人/LINE智慧客服機器人/README.md)
-  - 實作成品：回答訂便當問題的客服，依知識庫擬稿、由總務審核
-  - 開始前要有：clasp、Gemini API 金鑰，以及「LINE 訂便當」的 `lunch`
 
 ### 綜合專案
 
 - [綜合專案：設備報修系統](./課程教材/綜合專案/設備報修系統/README.md)
-  - 實作成品：網頁與 LINE 報修、進度通知、AI 分類與逾期提醒
-  - 開始前要有：clasp、Wrangler、LINE 官方帳號、Gemini API 金鑰
+  - 實作成品：網頁與 LINE 報修、進度通知與逾期提醒
+  - 開始前要有：clasp、Wrangler、LINE 官方帳號

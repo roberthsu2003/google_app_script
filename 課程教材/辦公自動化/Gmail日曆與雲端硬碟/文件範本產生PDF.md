@@ -113,7 +113,7 @@ unit03 已經有讀名單、填範本、寄信和建立資料夾的功能，
 
 `PropertiesService.getScriptProperties()` 用來存放設定值，例如範本 ID。可以在編輯器左側「⚙️ 專案設定 → 指令碼屬性」查看與修改。
 
-> 「Gemini 回饋分析」起，Gemini API 金鑰、LINE Token 等**機密資料**都會存在這裡，而不是寫在程式碼中。
+> 後面單元的 API 金鑰、LINE Token 等**機密資料**都會存在這裡，而不是寫在程式碼中。
 
 <a id="area-3"></a>
 

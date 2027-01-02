@@ -2,14 +2,14 @@
  * 「設備報修系統」 ｜ 選單、範例資料與設定
  *
  * 專案是 repair/gas，試算表是「設備報修」。
- * 檔名 01～06 開頭的是「Gemini 回饋分析」、「LINE 訂便當」、「LINE 智慧客服」的共用模組，10 之後是本單元的程式。
+ * 檔名 01～06 開頭的是「LINE 訂便當」的共用模組，10 之後是本單元的程式。
  */
 
 const EQUIPMENT_SHEET = '設備';
 const TICKET_SHEET = '報修';
 const TICKET_HEADER = [
   '編號', '報修時間', '設備編號', '設備名稱', '地點', '問題', '姓名', 'Email', 'LINE userId',
-  '狀態', '處理說明', '更新時間', '已提醒', 'AI類別', 'AI急迫性', 'AI建議',
+  '狀態', '處理說明', '更新時間', '已提醒',
 ];
 
 // 試算表開啟時建立選單（整個專案只能有一個 onOpen）
@@ -18,8 +18,8 @@ function onOpen() {
   ui.createMenu('報修系統')
     .addItem('① 建立範例資料', 'setup10')
     .addItem('② 設定 LINE Token', 'saveLineToken')
-    .addItem('③ 設定管理員 LINE userId', 'saveAdminId')
-    .addItem('④ 檢查設定', 'checkRepairSetup')
+    .addItem('③ 檢查設定', 'checkRepairSetup')
+    .addItem('④ 查詢本月推播額度', 'showQuota')
     .addSeparator()
     .addSubMenu(ui.createMenu('模擬測試')
       .addItem('用 LINE 報修投影機', 'simulateRepair')
@@ -27,18 +27,13 @@ function onOpen() {
       .addItem('自己輸入訊息', 'simulateCustom'))
     .addSubMenu(ui.createMenu('處理報修')
       .addItem('選取列改成「處理中」並通知', 'markProcessing')
-      .addItem('選取列改成「已完成」並通知', 'markDone')
-      .addItem('用 AI 分類未結案的報修', 'classifyTickets'))
+      .addItem('選取列改成「已完成」並通知', 'markDone'))
     .addSubMenu(ui.createMenu('提醒與彙整')
       .addItem('預覽逾期清單（不寄信）', 'previewOverdue')
       .addItem('寄出逾期提醒', 'remindOverdue')
       .addItem('寄出每日彙整', 'dailySummary')
       .addItem('安裝每天早上的觸發器', 'setupTriggers10')
       .addItem('移除觸發器', 'removeTriggers10'))
-    .addSubMenu(ui.createMenu('AI 客服')
-      .addItem('把選取列的「真人回覆」傳給使用者', 'sendHumanReply')
-      .addItem('從對話紀錄產生知識庫建議', 'suggestFaqFromLogs')
-      .addItem('查詢本月推播額度', 'showQuota'))
     .addToUi();
 }
 
@@ -68,12 +63,11 @@ function setup10() {
   const day = n => shiftDay_(repairToday(), n) + ' 09:00';
   createRepairSheet_(ss, TICKET_SHEET, [
     TICKET_HEADER,
-    ['F001', day(-4), 'EQ03', '冷氣', '1樓會客室', '開了半小時還是不冷', '測試甲', me, '', '待處理', '', day(-4), '', '', '', ''],
-    ['F002', day(-1), 'EQ02', '印表機', '2樓辦公區', '印到一半就卡紙', '測試乙', me, '', '處理中', '已聯絡廠商', day(-1), '', '', '', ''],
-    ['F003', day(-2), 'EQ04', '飲水機', '1樓茶水間', '出水口一直滴水', '測試丙', me, '', '已完成', '已更換墊片', day(-1), '', '', '', ''],
+    ['F001', day(-4), 'EQ03', '冷氣', '1樓會客室', '開了半小時還是不冷', '測試甲', me, '', '待處理', '', day(-4), ''],
+    ['F002', day(-1), 'EQ02', '印表機', '2樓辦公區', '印到一半就卡紙', '測試乙', me, '', '處理中', '已聯絡廠商', day(-1), ''],
+    ['F003', day(-2), 'EQ04', '飲水機', '1樓茶水間', '出水口一直滴水', '測試丙', me, '', '已完成', '已更換墊片', day(-1), ''],
   ]);
-  createRepairSheet_(ss, KB_SHEET, SAMPLE_KB);
-  showLineResult('已建立 6 項設備、3 筆測試報修與知識庫');
+  showLineResult('已建立 6 項設備和 3 筆測試報修');
 }
 
 // 建立一張工作表，全部存成文字格式，避免日期被自動轉換
@@ -108,15 +102,6 @@ function saveLineToken() {
   }
 }
 
-// 設定管理員：先在 LINE 傳「我的ID」取得自己的 userId
-function saveAdminId() {
-  const ui = SpreadsheetApp.getUi();
-  const res = ui.prompt('設定管理員', '請貼上管理員的 userId（在 LINE 傳「我的ID」給機器人即可取得）：', ui.ButtonSet.OK_CANCEL);
-  if (res.getSelectedButton() !== ui.Button.OK) return;
-  PropertiesService.getScriptProperties().setProperty('ADMIN_USER_ID', res.getResponseText().trim());
-  ui.alert('✅ 已設定。需要真人客服時，機器人會推播通知這個帳號。');
-}
-
 // 檢查各項設定，依照使用的章節分組
 function checkRepairSetup() {
   const props = PropertiesService.getScriptProperties();
@@ -124,11 +109,10 @@ function checkRepairSetup() {
   const has = name => [name, !!props.getProperty(name)];
   const groups = [
     ['〈建立試算表與報修規則〉：資料', [
-      ...[EQUIPMENT_SHEET, TICKET_SHEET, KB_SHEET].map(name => [`「${name}」工作表`, !!ss.getSheetByName(name)]),
+      ...[EQUIPMENT_SHEET, TICKET_SHEET].map(name => [`「${name}」工作表`, !!ss.getSheetByName(name)]),
       has('COURSE_SPREADSHEET_ID'), has('API_KEY')]],
     ['〈用 LINE 報修〉：LINE', [has('LINE_TOKEN'), has('LINE_BOT_USER_ID'), has('LINE_RELAY_TOKEN'),
       ['教學直連已關閉', props.getProperty('LINE_LAB_WEBHOOK_ENABLED') !== 'true']]],
-    ['〈用 AI 分類與回答〉：AI', [has('GEMINI_API_KEY'), has('ADMIN_USER_ID')]],
   ];
   SpreadsheetApp.getUi().alert(groups.map(([title, items]) =>
     title + '\n' + items.map(([name, ok]) => `${ok ? '✅' : '❌'} ${name}`).join('\n')).join('\n\n'));

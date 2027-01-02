@@ -14,7 +14,7 @@ const REPAIR_ACTIONS = {
   query: b => queryTicket(b.id, b.email),
   cancel: b => cancelTicket(b.id, { email: b.email }),
   list: () => listTickets().map(t => {
-    const item = pick_(t, PUBLIC_TICKET.concat(['姓名', 'AI類別', 'AI急迫性', 'AI建議']));
+    const item = pick_(t, PUBLIC_TICKET.concat(['姓名']));
     item.已綁定LINE = !!t['LINE userId'];
     return item;
   }).reverse(),

@@ -14,13 +14,11 @@ URL = 'https://github.com/roberthsu2003/google_app_script/raw/main/downloads/'
 U02 = '辦公自動化/Google試算表自動化'
 U03 = '辦公自動化/Gmail日曆與雲端硬碟'
 U04 = '辦公自動化/觸發器與Google表單'
-U05 = 'API與AI/WebApp與API基礎'
-U05A = 'API與AI/用HtmlService做內部小工具'
-U06 = 'API與AI/在AppsScript使用Gemini'
+U05 = 'API與網頁工具/WebApp與API基礎'
+U05A = 'API與網頁工具/用HtmlService做內部小工具'
 U07 = '網站設計與部署/建立型錄網站'
 U07A = '網站設計與部署/用Skill設計型錄網站'
 U08 = 'LINE機器人/LINE官方帳號與MessagingAPI'
-U09 = 'LINE機器人/LINE智慧客服機器人'
 U10 = '綜合專案/設備報修系統'
 
 # zip 檔名: (使用的單元, 頁面, 檔案)。檔案是單元資料夾內的路徑，../ 開頭表示從「課程教材」算起。
@@ -53,10 +51,6 @@ ZIPS = {
     'unit05A-06': (U05A, '課堂練習.md', 'code/practice/a-room/ > a-room', 'code/practice/b-visitor/ > b-visitor',
                    'code/practice/c-todo/ > c-todo'),
     'unit05A-exercise': (U05A, 'exercises/README.md', 'exercises/answers-unit05A.gs'),
-    'unit06-02': (U06, '取得API金鑰.md', 'code/00-setup.gs', 'code/01-gemini.gs', 'code/02-prompt-basics.gs',
-                  'code/03-analyze-feedback.gs', 'code/04-custom-function.gs', 'code/05-reply-drafts.gs'),
-    'unit06-09': (U06, '課堂練習.md', 'code/06-complaints.gs', 'code/07-meeting-summary.gs', 'code/08-inquiry-drafts.gs'),
-    'unit06-exercise': (U06, 'exercises/README.md', 'exercises/answers-unit06.gs'),
     'unit07-01': (U07, '做出靜態型錄.md', 'code/steps/01-index.html > index.html'),
     'unit07-03': (U07, '用clasp建立商品API.md', 'code/gas/00-setup.gs', 'code/gas/01-catalog-api.gs'),
     'unit07-04': (U07, '用Worker連接試算表.md', 'code/steps/04-worker.js > src/index.js',
@@ -79,17 +73,10 @@ ZIPS = {
     'unit08-04': (U08, '用Wrangler部署LINE入口.md', 'code/worker/src/ > src', 'code/worker/test/ > test'),
     'unit08-05': (U08, '課堂練習.md', 'code/practice/21-announcement.gs', 'code/practice/22-extension.gs', 'code/practice/23-morning.gs'),
     'unit08-exercise': (U08, 'exercises/README.md', 'exercises/answers-unit08.gs'),
-    'unit09-02': (U09, '準備專案.md', f'../{U06}/code/01-gemini.gs', 'code/00-line-setup.gs', 'code/01-knowledge.gs', 'code/02-memory.gs',
-                  'code/03-ai-chat.gs', 'code/04-bot-commands.gs', 'code/05-chat-log.gs'),
-    'unit09-09': (U09, '課堂練習.md', 'code/practice/30-practice-common.gs', 'code/practice/31-policy.gs',
-                  'code/practice/32-after-sales.gs', 'code/practice/33-onboarding.gs'),
-    'unit09-exercise': (U09, 'exercises/README.md', 'exercises/answers-unit09.gs'),
-    # 前六個是共用模組，和「Gemini 回饋分析」、「LINE 訂便當」、「LINE 智慧客服」使用同一份原始檔。
-    'unit10-02': (U10, '建立試算表與報修規則.md', f'../{U06}/code/01-gemini.gs', f'../{U08}/code/01-line.gs',
-                  f'../{U08}/code/02-webhook.gs', f'../{U08}/code/06-users.gs', f'../{U09}/code/02-memory.gs',
-                  f'../{U09}/code/05-chat-log.gs', 'code/10-setup.gs', 'code/11-repair-service.gs', 'code/12-api.gs',
-                  'code/13-notify.gs', 'code/14-ai-classify.gs', 'code/15-bot-commands.gs', 'code/16-knowledge.gs',
-                  'code/17-ai-chat.gs'),
+    # 前三個是共用模組，和「LINE 訂便當」使用同一份原始檔。
+    'unit10-02': (U10, '建立試算表與報修規則.md', f'../{U08}/code/01-line.gs',
+                  f'../{U08}/code/02-webhook.gs', f'../{U08}/code/06-users.gs', 'code/10-setup.gs', 'code/11-repair-service.gs', 'code/12-api.gs',
+                  'code/13-notify.gs', 'code/15-bot-commands.gs'),
     'unit10-03': (U10, '做出報修網頁.md', 'code/web/src/ > src', 'code/web/migrations/ > migrations',
                   'code/web/test/ > test', 'code/web/public/index.html > public/index.html'),
     'unit10-04': (U10, '管理頁與每日統計.md', 'code/web/public/admin.html'),

@@ -90,7 +90,7 @@
   <g transform="translate(82.08 776.08) scale(1.160)" fill="none" stroke="#FFFFFF" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g>
   <text x="136" y="786" font-size="19" font-weight="700" fill="#1B2B3A" xml:space="preserve">先在自己的電腦測試</text>
   <text x="136" y="813" font-size="17" fill="#506274" xml:space="preserve">管理才部署到 Cloudflare</text>
-  <rect x="632" y="122" width="520" height="448" rx="16" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="2"/>
+  <rect x="632" y="122" width="520" height="406" rx="16" fill="#FFFFFF" stroke="#9FB2CE" stroke-width="2"/>
   <g transform="translate(652 139) scale(1.167)" fill="none" stroke="#22406B" stroke-width="1.97" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5v-14h7l2 2.5h10v11.5z"/></g>
   <text x="690" y="160" font-size="21" font-weight="700" fill="#22406B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">repair/gas/gs</text>
   <text x="1132" y="160" font-size="18" fill="#506274" text-anchor="end" xml:space="preserve">用 clasp 上傳到 Google</text>
@@ -135,11 +135,6 @@
   <rect x="1071.1" y="480" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
   <text x="1099.55" y="500.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">報修</text>
   <text x="1061.1" y="502" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">看懂同事的指令</text>
-  <g transform="translate(654.5 525.5) scale(0.958)" fill="none" stroke="#22406B" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></g>
-  <text x="686" y="544" font-size="18" fill="#1B2B3A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace" xml:space="preserve">16-knowledge.gs</text>
-  <rect x="1071.1" y="522" width="56.9" height="30" rx="15.0" fill="#F4F7FA" stroke="#C5D0DB" stroke-width="1.5"/>
-  <text x="1099.55" y="542.4" font-size="15" font-weight="600" fill="#506274" text-anchor="middle" xml:space="preserve">報修</text>
-  <text x="1061.1" y="544" font-size="17" fill="#506274" text-anchor="end" xml:space="preserve">客服的知識庫</text>
   <g transform="translate(49 865) scale(1.000)" fill="none" stroke="#B3261E" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.6"/></g>
   <text x="82" y="884" font-size="19" font-weight="600" fill="#B3261E" xml:space="preserve">.dev.vars 裡是密碼，不要貼給 AI，也不要上傳到 GitHub</text>
 </svg>

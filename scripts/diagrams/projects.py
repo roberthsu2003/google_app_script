@@ -7,7 +7,7 @@ def fig(f): ALL.append(f); return f
 
 @fig
 def course_architecture():
-    d = D('course-architecture', 1200, 760, '設備報修系統架構', '網站與 LINE 的請求先到 Cloudflare Worker，經驗證後轉給 Apps Script。設備與報修保存在試算表，D1 保存每日統計，Gemini 協助分類，Gmail 與 LINE 發送通知。', '最終成品：網站與 LINE 共用一套報修系統', '同一份報修資料，可以從兩個地方新增與查詢')
+    d = D('course-architecture', 1200, 760, '設備報修系統架構', '網站與 LINE 的請求先到 Cloudflare Worker，經驗證後轉給 Apps Script。設備與報修保存在試算表，D1 保存每日統計，Gmail 與 LINE 發送通知。', '最終成品：網站與 LINE 共用一套報修系統', '同一份報修資料，可以從兩個地方新增與查詢')
     d.browser(48, 122, 420, 210, '你的網站/?item=EQ01')
     d.t(72, 206, '設備', 17, fill=MUTE); d.r(130, 182, 318, 38, 8, '#FFFFFF', LINE); d.t(144, 208, 'EQ01 投影機（3樓會議室）', 17)
     d.t(72, 254, '問題', 17, fill=MUTE); d.r(130, 230, 318, 38, 8, '#FFFFFF', LINE); d.t(144, 256, '開機後沒有畫面', 17)
@@ -18,8 +18,8 @@ def course_architecture():
     d.card(48, 512, 250, 92, 'D1 資料庫', ['每日統計'], 'cf', 'db', 20); d.arrow([(400, 494), (400, 513), (340, 513), (340, 558), (304, 558)], c='cf', r=8)
     d.r(380, 536, 440, 94, 16, '#1E2B3A', None); d.tile('code', 398, 559, 'web'); d.t(464, 576, 'Apps Script', 22, 700, '#FFFFFF'); d.t(464, 606, '檢查規則、寫入報修、寄出通知', 18, fill='#C9D6E4')
     d.arrow([(600, 494), (600, 530)], c='cf')
-    d.card(140, 660, 280, 78, 'Google 試算表', ['設備與報修'], 'sheet', 'sheet', 19, 17); d.card(460, 660, 280, 78, 'Gemini', ['分類與回答草稿'], 'ai', 'spark', 19, 17); d.card(780, 660, 280, 78, 'Gmail 與 LINE', ['進度通知與提醒'], 'mail', 'bell', 19, 17)
-    d.arrow([(440, 634), (440, 645), (280, 645), (280, 655)], c='sheet', r=5); d.arrow([(600, 634), (600, 655)], c='ai'); d.arrow([(760, 634), (760, 645), (920, 645), (920, 655)], c='mail', r=5)
+    d.card(280, 660, 280, 78, 'Google 試算表', ['設備與報修'], 'sheet', 'sheet', 19, 17); d.card(640, 660, 280, 78, 'Gmail 與 LINE', ['進度通知與提醒'], 'mail', 'bell', 19, 17)
+    d.arrow([(470, 634), (470, 655)], c='sheet'); d.arrow([(730, 634), (730, 655)], c='mail')
     return d
 
 

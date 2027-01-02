@@ -1,5 +1,5 @@
 /**
- * 「LINE 訂便當」 ｜ LINE 共用模組（「LINE 智慧客服」、「設備報修系統」使用同一個檔案）
+ * 「LINE 訂便當」 ｜ LINE 共用模組（「設備報修系統」使用同一個檔案）
  *
  *   lineReply(replyToken, messages)   回覆訊息（免費，不計入每月額度）
  *   linePush(userId, messages)        主動推播（計入每月額度）

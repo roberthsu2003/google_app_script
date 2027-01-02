@@ -63,7 +63,7 @@
       </div>
       <div class="scroll"><table>
         <thead><tr><th>編號</th><th>設備</th><th>問題</th><th>報修人</th>
-          <th>狀態</th><th>AI 參考</th><th>處理</th></tr></thead>
+          <th>狀態</th><th>處理</th></tr></thead>
         <tbody id="rows"></tbody>
       </table></div>
     </section>
@@ -131,14 +131,12 @@
       $('count').textContent = `${list.length} 筆`;
       $('rows').replaceChildren(...list.map(t => {
         const row = el('tr');
-        const ai = t.AI類別 ? `${t.AI類別}・${t.AI急迫性}` : '—';
         row.append(
           cell(t.編號, el('br'), el('span', t.報修時間, 'hint')),
           cell(t.設備名稱, el('br'), el('span', t.地點, 'hint')),
           cell(t.問題),
           cell(t.姓名, el('br'), el('span', t.已綁定LINE ? 'LINE 通知' : 'Email 通知', 'hint')),
           cell(el('span', t.狀態, 'badge ' + t.狀態)),
-          cell(ai, el('br'), el('span', t.AI建議, 'hint')),
           actions(t));
         return row;
       }));

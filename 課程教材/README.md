@@ -10,13 +10,13 @@
 
 每個部分各有自己的範例。開始前，先確認下列工具和帳號已準備好。
 
-| 部分 | clasp | Wrangler 與 Cloudflare | LINE 官方帳號 | Gemini API 金鑰 |
-| --- | :---: | :---: | :---: | :---: |
-| 辦公自動化 | 需要 | — | — | — |
-| API與AI | 需要 | — | — | 「Gemini 回饋分析」 |
-| 網站設計與部署 | 建立型錄網站時需要 | 需要 | — | — |
-| LINE機器人 | 需要 | 需要 | 需要 | 「LINE 智慧客服」 |
-| 綜合專案 | 需要 | 需要 | 需要 | 需要 |
+| 部分 | clasp | Wrangler 與 Cloudflare | LINE 官方帳號 |
+| --- | :---: | :---: | :---: |
+| 辦公自動化 | 需要 | — | — |
+| API與網頁工具 | 需要 | — | — |
+| 網站設計與部署 | 建立型錄網站時需要 | 需要 | — |
+| LINE機器人 | 需要 | 需要 | 需要 |
+| 綜合專案 | 需要 | 需要 | 需要 |
 
 - **clasp** 把程式上傳到 Apps Script，**Wrangler** 把網站與 LINE 入口部署到 Cloudflare。
 - LINE 官方帳號要啟用 Messaging API。「LINE 訂便當」〈準備專案並模擬訂餐〉、〈回覆與推播〉用模擬訊息練習，只要有 clasp 就能開始，〈用 Wrangler 部署 LINE 入口〉才需要 Wrangler 和 LINE 帳號。
@@ -46,13 +46,12 @@
 - [自動寄信、排行程與產生 PDF（Gmail、日曆與雲端硬碟）](./辦公自動化/Gmail日曆與雲端硬碟/README.md)　需要：clasp、Google Workspace MCP
 - [表單送出就自動回信與每日彙整（觸發器與 Google 表單）](./辦公自動化/觸發器與Google表單/README.md)　需要：clasp、Google Workspace MCP
 
-## API與AI
+## API與網頁工具
 
-讓試算表可供網頁查詢，並在程式中使用 Gemini。
+讓試算表可供網頁查詢，再做成公司內部使用的小網頁。
 
-- [把試算表變成查詢網址（Web App 與 API 基礎）](./API與AI/WebApp與API基礎/README.md)　需要：clasp、Google Workspace MCP
-- [做一個公司內部登記網頁（用品領用小工具）](./API與AI/用HtmlService做內部小工具/README.md)　需要：clasp、Google Workspace MCP
-- [讓試算表自己摘要與擬稿（串接 Gemini AI）](./API與AI/在AppsScript使用Gemini/README.md)　需要：clasp、Gemini API 金鑰、Google Workspace MCP
+- [把試算表變成查詢網址（Web App 與 API 基礎）](./API與網頁工具/WebApp與API基礎/README.md)　需要：clasp、Google Workspace MCP
+- [做一個公司內部登記網頁（用品領用小工具）](./API與網頁工具/用HtmlService做內部小工具/README.md)　需要：clasp、Google Workspace MCP
 
 ## 網站設計與部署
 
@@ -65,13 +64,12 @@
 
 ## LINE機器人
 
-用 LINE 訂便當、提醒還沒訂的人，並回答常見問題。
+用 LINE 訂便當、統計數量，並提醒還沒訂的人。
 
 - [LINE 官方帳號與 Messaging API](./LINE機器人/LINE官方帳號與MessagingAPI/README.md)　需要：clasp、Wrangler、LINE 官方帳號
-- [LINE × Gemini 智慧客服機器人](./LINE機器人/LINE智慧客服機器人/README.md)　需要：clasp、Gemini API 金鑰，以及「LINE 訂便當」的 `lunch`
 
 ## 綜合專案
 
-把網站、LINE、試算表、AI 與通知串成一套設備報修系統。
+把網站、LINE、試算表與通知串成一套設備報修系統。
 
-- [綜合專案：設備報修系統](./綜合專案/設備報修系統/README.md)　需要：clasp、Wrangler、LINE 官方帳號、Gemini API 金鑰
+- [綜合專案：設備報修系統](./綜合專案/設備報修系統/README.md)　需要：clasp、Wrangler、LINE 官方帳號

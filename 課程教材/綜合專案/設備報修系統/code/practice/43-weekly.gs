@@ -1,6 +1,6 @@
 /**
  * 「設備報修系統」 ｜ 課堂練習 C 參考程式：主管週報
- * 放在 repair/gas/gs，需要 40-practice-common.gs 與「Gemini 回饋分析」的 01-gemini.gs。
+ * 放在 repair/gas/gs，需要 40-practice-common.gs。
  *
  * 使用方式：testWeeklyStats10x（假資料，不寄信）→ weeklyReport10x → setupWeeklyTrigger10x
  * 收件者：指令碼屬性 MANAGER_EMAIL，沒有設定時寄給自己。
@@ -34,29 +34,21 @@ function buildWeeklyStats10x(tickets, today) {
   };
 }
 
-// 找出 AI 摘要中，統計資料沒有的數字
-function unknownNumbers10x(text, stats) {
-  const known = new Set((JSON.stringify(stats).match(/\d+/g) || []).map(Number));
-  return [...new Set((text.match(/\d+/g) || []).map(Number))].filter(n => !known.has(n));
+// 把數字寫成一段摘要。文字由程式依統計結果組合，數字不會寫錯
+function summaryText10x(stats) {
+  const diff = stats.上週新增 - stats.前一週新增;
+  const compare = diff === 0 ? '和前一週相同' : `比前一週${diff > 0 ? '多' : '少'} ${Math.abs(diff)} 筆`;
+  const top = stats.各設備[0];
+  return `上週新增 ${stats.上週新增} 筆，${compare}。` +
+    (top ? `最常報修的是${top.名稱}（${top.次數} 次）。` : '') +
+    `目前還有 ${stats.目前未結案} 筆未結案。`;
 }
 
 function weeklyReport10x() {
   const stats = buildWeeklyStats10x(listTickets(), repairToday());
-  let summary;
-  try {
-    summary = askGemini(`請根據以下設備報修統計，寫一段 100 字以內的重點摘要給主管。
-只能使用資料中的數字，不要推測原因，不要使用 Markdown 符號。
-
-${JSON.stringify(stats)}`);
-    const unknown = unknownNumbers10x(summary, stats);
-    if (unknown.length) summary += `\n（請核對：摘要中的 ${unknown.join('、')} 不在統計資料中）`;
-  } catch (err) {
-    console.error(err.message);
-    summary = 'AI 摘要暫時無法產生，請直接看下方數字。';   // AI 失敗時，週報仍要寄出
-  }
 
   const html = `<h2>報修週報（${stats.期間}）</h2>
-    <p>${escapeHtml10x(summary).replace(/\n/g, '<br>')}</p>
+    <p>${escapeHtml10x(summaryText10x(stats))}</p>
     ${htmlTable10x([['上週新增', '其中已完成', '前一週新增', '目前未結案'],
       [stats.上週新增, stats.其中已完成, stats.前一週新增, stats.目前未結案]])}
     <h3>各設備報修次數</h3>
@@ -80,7 +72,7 @@ function testWeeklyStats10x() {
   console.log(`期間：${s.期間}`);
   console.log(`上週新增 ${s.上週新增}，其中已完成 ${s.其中已完成}，前一週 ${s.前一週新增}，目前未結案 ${s.目前未結案}`);
   console.log('各設備：' + s.各設備.map(e => `${e.名稱} ${e.次數} 次`).join('、'));
-  console.log('摘要中的未知數字：' + unknownNumbers10x('上週新增 3 筆，預估下週 99 筆', s).join('、'));
+  console.log('摘要：' + summaryText10x(s));
 }
 
 // 每週一早上 8 點

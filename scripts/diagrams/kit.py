@@ -16,7 +16,7 @@ C = {
     'web': ('#1D5FBF', '#E8F0FC', '#9DBDEB'),     # 網頁、瀏覽器、使用者操作
     'gas': ('#22406B', '#E9EEF6', '#9FB2CE'),     # Apps Script 與程式
     'sheet': ('#1B7A43', '#E6F4EB', '#93CBA8'),   # 試算表、資料、成功
-    'ai': ('#6B3FB5', '#F1EBFB', '#C1A9E8'),      # Gemini 與 AI
+    'ai': ('#6B3FB5', '#F1EBFB', '#C1A9E8'),      # AI
     'cf': ('#B4560B', '#FDF0E3', '#EBB98A'),      # Cloudflare
     'line': ('#067A3C', '#E3F7EB', '#7FD3A2'),    # LINE
     'mail': ('#9A6700', '#FFF6DB', '#E6CB7A'),    # 信件、通知、提醒

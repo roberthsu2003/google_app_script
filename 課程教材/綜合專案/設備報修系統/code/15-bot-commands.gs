@@ -6,8 +6,8 @@
  *   綁定 F001 me@gmail.com   → 把網頁的報修綁定到這個 LINE 帳號
  *   我的報修                 → 列出還沒結案的報修
  *   取消 F001                → 先確認，再取消
- *   我的ID、說明、重新開始、真人客服
- *   其他文字                 → 交給 AI 客服擬稿（17-ai-chat.gs）
+ *   我的ID、說明
+ *   其他文字                 → 回覆可以使用的指令
  *
  * 02-webhook.gs 收到文字訊息時，會呼叫 handleTextMessage。
  */
@@ -22,9 +22,8 @@ function handleTextMessage(event, text) {
     // 規則不允許時，把原因告訴使用者，例如「已有人報修」
     message = textMessage('❌ ' + err.message, MAIN_MENU);
   }
-  if (message) return lineReply(event.replyToken, message);
-  // 不是指令：交給 AI 客服
-  return handleAiMessage(event, text);
+  // 不是指令：告訴他可以怎麼說
+  return lineReply(event.replyToken, message || helpMessage());
 }
 
 // 是指令就執行並回傳訊息，不是指令就回傳 null
@@ -81,15 +80,13 @@ function runCommand_(userId, text) {
 
   if (text === '我的ID') return textMessage('你的 userId 是：\n' + userId);
   if (text === '說明') return helpMessage();
-  if (text === '重新開始') {
-    clearHistory(userId);
-    return textMessage('好的，我們重新開始！有什麼想問的嗎？', MAIN_MENU);
-  }
-  if (text === '真人客服') {
-    requestHuman(userId, '（使用者主動要求真人客服）');
-    return textMessage('已通知總務，我們會盡快回覆你');
-  }
   return null;
+}
+
+// 從「使用者」工作表找出 LINE 顯示名稱
+function getDisplayName(userId) {
+  const row = getUserSheet().getDataRange().getValues().find(r => r[0] === userId);
+  return row ? row[1] : '';
 }
 
 function welcomeMessage() {
@@ -104,8 +101,8 @@ function helpMessage() {
     '📋 我的報修\n' +
     '❌ 取消 報修編號\n' +
     '🔗 綁定 報修編號 Email：用 LINE 接收網頁報修的進度\n' +
-    '💬 其他問題直接問我，例如「印表機卡紙怎麼辦？」\n' +
-    '🙋 真人客服：轉給總務',
+    '☎️ 其他問題請撥總務分機 501\n\n' +
+    '有冒煙、漏電或燒焦味時，請先遠離設備，再撥分機 501。',
     MAIN_MENU
   );
 }
@@ -118,5 +115,15 @@ function simulateRepair() {
 
 function simulateMyTickets() {
   simulateText('我的報修');
+  showSimulation();
+}
+
+// 從選單輸入任何訊息來測試
+function simulateCustom() {
+  const ui = SpreadsheetApp.getUi();
+  const res = ui.prompt('模擬訊息', '請輸入要測試的訊息（不會送到 LINE）：', ui.ButtonSet.OK_CANCEL);
+  const text = res.getResponseText().trim();
+  if (res.getSelectedButton() !== ui.Button.OK || !text) return;
+  simulateText(text);
   showSimulation();
 }

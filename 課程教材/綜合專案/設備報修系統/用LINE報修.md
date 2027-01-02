@@ -72,11 +72,9 @@ LINE 的指令〈建立試算表與報修規則〉已經寫好，還少了網路
    試算表的選單也需要這些設定功能：
    - 跳出對話框讓我貼上 Token，
      存好之後顯示機器人的名稱
-   - 跳出對話框讓我貼上管理員的 userId
    - 檢查哪些設定還沒好，用 ✅ 和 ❌ 告訴我：
-     三張工作表、COURSE_SPREADSHEET_ID、API_KEY、
-     LINE_TOKEN、LINE_BOT_USER_ID、LINE_RELAY_TOKEN、
-     GEMINI_API_KEY、ADMIN_USER_ID。
+     兩張工作表、COURSE_SPREADSHEET_ID、API_KEY、
+     LINE_TOKEN、LINE_BOT_USER_ID、LINE_RELAY_TOKEN。
      LINE_LAB_WEBHOOK_ENABLED 不是 true 才算正常。
      只告訴我有沒有，不要顯示內容
    - 查看這個月推播了幾則、上限是多少
@@ -91,7 +89,6 @@ LINE 的指令〈建立試算表與報修規則〉已經寫好，還少了網路
    - repair/gas/gs/10-setup.gs：選單已經用了這些名稱
      - saveLineToken：存到指令碼屬性 LINE_TOKEN，
        機器人自己的 userId 存到 LINE_BOT_USER_ID
-     - saveAdminId：存到 ADMIN_USER_ID
      - checkRepairSetup：檢查設定
      - showQuota：查看推播則數
 
@@ -256,4 +253,4 @@ LINE 的訊息先由 Worker 核對簽章，確認真的來自 LINE，才轉給 A
 
 ---
 
-[⬅️ 上一章](./管理頁與每日統計.md) ｜ [下一章 ➔](./用AI分類與回答.md)
+[⬅️ 上一章](./管理頁與每日統計.md) ｜ [下一章 ➔](./逾期提醒與每日彙整.md)

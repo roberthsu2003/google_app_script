@@ -61,7 +61,7 @@ stats: () => Object.assign(getRepairStats(),
 
 Worker 的 `saveStats` 目前只把總數和未結案存進 D1。可以新增一個欄位保存平均天數，或另外做一個只讀取現在數字的路徑。改完要更新 Apps Script 的部署，並執行 `npm run deploy`。
 
-**C5.** 參考課堂練習 C 的 `buildWeeklyStats10x`，把期間改成一個月。統計數字由程式計算，再請 `askGemini` 寫成報告，用 `DocumentApp.create()` 存成文件。報告是草稿，確認後才能給主管。
+**C5.** 參考課堂練習 C 的 `buildWeeklyStats10x`，把期間改成一個月。統計數字和摘要都由程式產生，再用 `DocumentApp.create()` 存成文件。先核對數字，再交給主管。
 
 **C6.** 防護方式：
 

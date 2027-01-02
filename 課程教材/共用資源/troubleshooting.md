@@ -2,7 +2,7 @@
 
 # 常見錯誤與除錯
 
-**本頁導覽** ｜ [Apps Script](#area-1) ｜ [網頁應用程式](#area-2) ｜ [Gemini](#area-3) ｜ [LINE](#area-4) ｜ [電腦工具與網站](#area-5) ｜ [看懂錯誤訊息](#area-6) ｜ [除錯好習慣](#area-7)
+**本頁導覽** ｜ [Apps Script](#area-1) ｜ [網頁應用程式](#area-2) ｜ [LINE](#area-3) ｜ [電腦工具與網站](#area-4) ｜ [看懂錯誤訊息](#area-5) ｜ [除錯好習慣](#area-6)
 
 <a id="area-1"></a>
 
@@ -41,23 +41,10 @@
 |------|---------------|
 | 「Web App 與 API 基礎」 | `00-setup.gs`、`02-events-service.gs`。若專案仍停在「Web App 與 API 基礎」，也更新 `03-api.gs` 的模擬測試 |
 | 「LINE 訂便當」 | `02-webhook.gs`、`06-users.gs`、`08-lunch-service.gs` |
-| 「LINE 智慧客服」 | `01-knowledge.gs`、`05-chat-log.gs` |
-| 目前單元（08 或 09） | 各自版本的 `00-line-setup.gs` |
 
 從原本的試算表開啟 Apps Script，執行 `saveCourseSpreadsheetId`。它只更新指令碼屬性。接著部署新版本，再用 `/exec?action=list` 確認原有活動仍可讀取。
 
 <a id="area-3"></a>
-
-## Gemini API 問題
-
-| 症狀 | 可能原因 | 處理方式 |
-|------|---------|---------|
-| 400 且訊息提到 API key、401、403 | 金鑰錯誤或未設定 | 檢查指令碼屬性 `GEMINI_API_KEY` |
-| 404 | 模型名稱已更新或拼錯 | 到 [Gemini 模型清單](https://ai.google.dev/gemini-api/docs/models) 確認目前可用的模型名稱 |
-| 429 | 超過免費額度或請求太頻繁 | 稍後再試、降低頻率 |
-| 500 / 503 | Gemini 暫時忙碌 | 共用模組會自動重試。仍失敗時，過幾分鐘再執行 |
-
-<a id="area-4"></a>
 
 ## LINE 機器人問題
 
@@ -69,10 +56,9 @@
 | `Invalid reply token` | replyToken 已使用過或逾時 | 每個 replyToken 只回覆一次，處理太久時改用 Push |
 | 推播失敗 | 超過當月訊息則數 | 查看官方帳號方案與用量 |
 | 不確定 LINE 有沒有送到程式 | — | 看「LINE紀錄」工作表：沒有紀錄＝Webhook 設定或部署問題；有紀錄但沒回覆＝看備註欄的錯誤（「LINE 訂便當」） |
-| 人工智慧（AI）客服一直回「暫時無法回答」 | Gemini 金鑰、額度或部署版本 | 看「對話紀錄」AI回答欄的錯誤訊息（「LINE 智慧客服」） |
 | Apps Script 不允許新增同名檔案 | 不同單元的檔案同名 | 同一個功能只留一份檔案；「LINE 訂便當」起 LINE 的設定檔名為 `00-line-setup.gs` |
 
-<a id="area-5"></a>
+<a id="area-4"></a>
 
 ## 電腦工具與網站問題
 
@@ -93,7 +79,7 @@
 
 執行 `npx wrangler` 或網站沒有資料，看[依順序找出問題](../網站設計與部署/建立型錄網站/依順序找出問題.md)
 
-<a id="area-6"></a>
+<a id="area-5"></a>
 
 ## 動手做｜從一則錯誤訊息找到原因
 
@@ -120,7 +106,7 @@
 4. 把「不存在的工作表」改成試算表下方真正的分頁名稱，再執行一次，應印出該名稱。
 5. 確認後刪除這個檔案。
 
-<a id="area-7"></a>
+<a id="area-6"></a>
 
 ## 除錯好習慣
 

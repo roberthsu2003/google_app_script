@@ -8,11 +8,8 @@
 - [`11-repair-service.gs`](./11-repair-service.gs)
 - [`12-api.gs`](./12-api.gs)
 - [`13-notify.gs`](./13-notify.gs)
-- [`14-ai-classify.gs`](./14-ai-classify.gs)
 - [`15-bot-commands.gs`](./15-bot-commands.gs)
-- [`16-knowledge.gs`](./16-knowledge.gs)
-- [`17-ai-chat.gs`](./17-ai-chat.gs)
-- `01-gemini.gs` 和「Gemini 回饋分析」相同，`01-line.gs`、`02-webhook.gs`、`06-users.gs` 和「LINE 訂便當」相同，`02-memory.gs`、`05-chat-log.gs` 和「LINE 智慧客服」相同，已放在〈建立試算表與報修規則〉的下載檔案中
+- `01-line.gs`、`02-webhook.gs`、`06-users.gs` 和「LINE 訂便當」相同，已放在〈建立試算表與報修規則〉的下載檔案中
 - [`web/src/index.js`](./web/src/index.js)，Worker
 - [`web/public/index.html`](./web/public/index.html)，報修網頁
 - [`web/public/admin.html`](./web/public/admin.html)，管理頁

@@ -12,8 +12,8 @@
 
 我打算用這些工具：
 Google Apps Script、Google 試算表、
-Cloudflare Worker（網頁和 D1）、
-Gemini API 和 LINE 官方帳號
+Cloudflare Worker（網頁和 D1）
+和 LINE 官方帳號
 
 我還沒想清楚要做哪些功能，請幫我：
 1. 用「身為…我想要…這樣…」的句子，

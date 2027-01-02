@@ -1,4 +1,4 @@
-// 只在本機解析教學程式，使用模擬服務檢查客服流程，不會寄信、上傳或推播。
+// 只在本機解析教學程式，使用模擬服務檢查流程，不會寄信、上傳或推播。
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { Script, runInNewContext } from 'node:vm';
@@ -23,13 +23,10 @@ for (const unit of units) {
 // 兩個會逐章累積檔案的專案。files 是學生最後會有的檔案，同名時後面的取代前面的。
 const inCode = (id, only = () => true) => readdirSync(join(unitOf(id), 'code'))
   .filter(name => name.endsWith('.gs') && only(name)).map(name => join(unitOf(id), 'code', name));
-const gemini = inCode('在AppsScript使用Gemini', name => name === '01-gemini.gs');
-const shared = [...inCode('LINE官方帳號與MessagingAPI', name => ['01-line.gs', '02-webhook.gs', '06-users.gs'].includes(name)),
-  ...inCode('LINE智慧客服機器人', name => ['02-memory.gs', '05-chat-log.gs'].includes(name))];
+const shared = inCode('LINE官方帳號與MessagingAPI', name => ['01-line.gs', '02-webhook.gs', '06-users.gs'].includes(name));
 const projects = {
   'lunch/gas（「LINE 訂便當」）': inCode('LINE官方帳號與MessagingAPI'),
-  'lunch/gas（「LINE 智慧客服」）': [...inCode('LINE官方帳號與MessagingAPI'), ...gemini, ...inCode('LINE智慧客服機器人')],
-  'repair/gas（「設備報修系統」）': [...gemini, ...shared, ...inCode('設備報修系統')],
+  'repair/gas（「設備報修系統」）': [...shared, ...inCode('設備報修系統')],
 };
 const merged = {};
 for (const [title, files] of Object.entries(projects)) {
@@ -48,38 +45,6 @@ for (const [title, files] of Object.entries(projects)) {
   merged[title] = project;
 }
 console.log(count + ' 個指令碼通過語法檢查，lunch 與 repair 專案無重複宣告');
-
-// 即使模型判定無須轉接，也不能把未確認的草稿傳給真實使用者。
-for (const [title, file] of [['lunch/gas（「LINE 智慧客服」）', '03-ai-chat.gs'], ['repair/gas（「設備報修系統」）', '17-ai-chat.gs']])
-for (const test of [true, false]) {
-  for (const handoff of [true, false]) {
-    const calls = [];
-    const context = {
-      getHistory: () => [], getKnowledgeText: () => '',
-      Utilities: { formatDate: () => '2026-01-05' }, // 系統指示會寫入今天日期
-      askGeminiJson: () => ({ 回答: '未審草稿', 需要真人: handoff }),
-      textMessage: text => text,
-      lineLoading: () => calls.push('動畫'),
-      saveTurn: () => calls.push('記憶'),
-      logChat: (user, question, result, review) => {
-        assert.equal(review, !test);
-        assert.equal(result.回答, '未審草稿');
-        calls.push('紀錄');
-        return 2;
-      },
-      requestHuman: () => calls.push('審核'),
-      lineReply: (token, text) => {
-        assert.equal(text.includes('未審草稿'), test);
-        calls.push('回覆');
-      },
-    };
-    runInNewContext(merged[title].get(file), context);
-    const event = { source: { userId: test ? 'U_TEST_USER' : '範例使用者' }, replyToken: test ? 'TEST' : '模擬權杖' };
-    context.handleAiMessage(event, '範例問題');
-    assert.deepEqual(calls, test ? ['記憶', '紀錄', '回覆'] : ['動畫', '紀錄', '審核', '回覆']);
-  }
-}
-console.log('兩個專案的客服模擬與人工審核組合均通過');
 
 // 移動系統欄位時，不可覆蓋使用者插入的備註。
 for (const moved of [false, true]) {
@@ -250,7 +215,7 @@ const loadProject = (extra = [], title = 'lunch/gas（「LINE 訂便當」）') 
   return { context, sheets, props, pushed, mails, clock, say };
 };
 
-// 「LINE 訂便當」、「LINE 智慧客服」：用模擬試算表檢查訂便當的規則、提醒名單與知識庫。
+// 「LINE 訂便當」：用模擬試算表檢查訂便當的規則與提醒名單。
 {
   const { context: lunch, sheets, props, pushed, clock, say } = loadProject();
   lunch.setup08();
@@ -314,30 +279,10 @@ const loadProject = (extra = [], title = 'lunch/gas（「LINE 訂便當」）') 
   extra.props.ADMIN_USER_ID = 'U_TEST_USER';
   assert.match(extra.say('統計'), /合計 6 份，630 元/);
 
-  // 「LINE 智慧客服」：知識庫包含菜單，未知文字交給 AI
-  const chat = loadProject([], 'lunch/gas（「LINE 智慧客服」）');
-  const cache = {};
-  chat.context.CacheService = { getScriptCache: () => ({ get: k => cache[k] || null,
-    put: (k, v) => { cache[k] = v; }, remove: k => { delete cache[k]; } }) };
-  chat.context.setup08(); chat.context.setup09();
-  assert.equal(chat.sheets['知識庫'].getLastRow(), 14);
-  const knowledge = chat.context.getKnowledgeText();
-  assert.match(knowledge, /1 樓茶水間/);
-  assert.match(knowledge, /E｜滷肉飯｜70 元｜今天沒有供應/);
-  const asked = [];
-  chat.context.askGeminiJson = (question, schema, options) => {
-    asked.push(options.history.length);
-    return { 回答: '測試回答', 意圖: '取餐', 需要真人: false };
-  };
-  chat.context.simulateConversation();
-  assert.deepEqual(asked, [0, 2]);
-  chat.say('菜單'); chat.say('訂 A 1');
-  assert.equal(asked.length, 2); // 指令不經過 AI
-  assert.equal(chat.sheets['對話紀錄'].getLastRow(), 3);
-  console.log('「LINE 訂便當」、「LINE 智慧客服」的訂餐、截止、提醒、轉送憑證與知識庫規則通過檢查');
+  console.log('「LINE 訂便當」的訂餐、截止、提醒與轉送憑證規則通過檢查');
 }
 
-// 「設備報修系統」：用模擬試算表檢查報修規則、通知、LINE 指令、AI 分類與課堂練習。
+// 「設備報修系統」：用模擬試算表檢查報修規則、通知、LINE 指令與課堂練習。
 {
   const unit = unitOf('設備報修系統');
   const title = 'repair/gas（「設備報修系統」）';
@@ -423,21 +368,11 @@ const loadProject = (extra = [], title = 'lunch/gas（「LINE 訂便當」）') 
   repair.dailySummary();
   assert.match(mails[1].body, /未結案 1 筆，已完成 3 筆\n逾期 1 筆/);
 
-  // AI 分類：不送出個資，只接受正確的編號與選項
-  let sent;
-  repair.askGeminiJson = prompt => {
-    sent = prompt;
-    return { 結果: [{ 編號: 'F001', 類別: '需要維修', 急迫性: '中', 建議: '=檢查濾網' },
-      { 編號: 'F999', 類別: '其他', 急迫性: '低', 建議: '' }] };
-  };
-  repair.classifyTickets();
-  assert(!/example\.com|測試甲|U_TEST/.test(sent));
-  assert.equal(cell('F001', 'AI類別'), '需要維修');
-  assert.equal(cell('F001', 'AI建議'), '檢查濾網');
-  assert.equal(cell('F001', '狀態'), '處理中'); // AI 不改狀態
-  const knowledge = repair.getKnowledgeText();
-  assert.match(knowledge, /分機 501/);
-  assert(!/碎紙機|測試甲/.test(knowledge));
+  // 看不懂的訊息：回覆可用的指令，不新增報修；選單可以自己輸入訊息
+  const before = sheets['報修'].getLastRow();
+  assert.match(say('你好'), /你可以傳這些指令[\s\S]*分機 501/);
+  assert.equal(sheets['報修'].getLastRow(), before);
+  assert(!sheets['知識庫'] && !sheets['報修'].rows[0].some(name => /AI/.test(name)));
 
   // LINE 事件要有轉送憑證
   props.LINE_BOT_USER_ID = 'U123';
@@ -464,7 +399,11 @@ const loadProject = (extra = [], title = 'lunch/gas（「LINE 訂便當」）') 
   repair.console.log = text => logs.push(text);
   repair.testWeeklyStats10x();
   assert.deepEqual(logs, ['期間：2026-01-05～2026-01-11', '上週新增 3，其中已完成 1，前一週 1，目前未結案 3',
-    '各設備：印表機 2 次、投影機 1 次', '摘要中的未知數字：99']);
+    '各設備：印表機 2 次、投影機 1 次', '摘要：上週新增 3 筆，比前一週多 2 筆。最常報修的是印表機（2 次）。目前還有 3 筆未結案。']);
+  assert.match(repair.summaryText10x({ 上週新增: 0, 前一週新增: 0, 目前未結案: 1, 各設備: [] }), /新增 0 筆，和前一週相同。目前還有 1 筆/);
+  mails.length = 0;
+  repair.weeklyReport10x();
+  assert.equal(mails.length, 1);
   assert.equal(repair.findFrequentFaults10(30, 2).length, 0);
   assert.deepEqual([...repair.findFrequentFaults10(30, 1)].map(e => e.編號), ['EQ01', 'EQ02', 'EQ03', 'EQ04', 'EQ05']);
   assert.equal(repair.averageRepairDays10(), 0.7);
@@ -482,5 +421,5 @@ const loadProject = (extra = [], title = 'lunch/gas（「LINE 訂便當」）') 
     const [, script] = read(join(unit, 'code/web/public', page)).match(/<script>([\s\S]*)<\/script>/);
     new Script(script, { filename: page });
   }
-  console.log('「設備報修系統」的報修、通知、LINE 指令、AI 分類與課堂練習規則通過檢查');
+  console.log('「設備報修系統」的報修、通知、LINE 指令與課堂練習規則通過檢查');
 }

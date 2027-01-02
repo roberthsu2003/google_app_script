@@ -165,7 +165,7 @@ for page, name in (('LINE機器人/LINE官方帳號與MessagingAPI/用Wrangler�
 # 每一章都要告訴讀者工作資料夾，建立專案的章節也要讓學生自己輸入指令。
 for path, text in docs.items():
     unit = path.parent
-    if (unit.parent.name in {'辦公自動化', 'API與AI', '網站設計與部署', 'LINE機器人', '綜合專案'}
+    if (unit.parent.name in {'辦公自動化', 'API與網頁工具', '網站設計與部署', 'LINE機器人', '綜合專案'}
             and unit.name not in {'用MCP連接Cloudflare', '認識Wrangler'}
             and path.name not in {'README.md', 'planning-template.md', 'presentation-guide.md'}):
         check('\n**工作資料夾**　' in text, path, '缺少「**工作資料夾**」')

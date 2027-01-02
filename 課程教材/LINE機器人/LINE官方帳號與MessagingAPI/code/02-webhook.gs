@@ -1,5 +1,5 @@
 /**
- * 「LINE 訂便當」 ｜ LINE Webhook：接收使用者的訊息與事件（「LINE 智慧客服」、「設備報修系統」使用同一個檔案）
+ * 「LINE 訂便當」 ｜ LINE Webhook：接收使用者的訊息與事件（「設備報修系統」使用同一個檔案）
  *
  * 流程：使用者傳訊息 → LINE 平台 → Worker 驗簽後送到 Web App → doPost → handleLineWebhook
  *
