@@ -55,6 +55,9 @@ for path, text in docs.items():
                 check(fragment in anchors(docs.get(dest, '')), path,
                       f'第 {number} 行找不到錨點 {target}')
     check(not code, path, '程式碼區塊未關閉')
+    # 有「要學的觀念」就要有解說提示詞，想學原理與只想完成的學生才都用得到。
+    if '📘 **要學的觀念**' in text and 'AGENTS' not in path.name:
+        check('🔍 **請 AI 解說程式**' in text, path, '有「📘 要學的觀念」，缺少「🔍 請 AI 解說程式」')
     # 要貼給 AI 的文字方框，上方都要說明目的。執行結果、網址與範例資料不算提示詞。
     if 'exercises' not in path.parts:
         above = 0

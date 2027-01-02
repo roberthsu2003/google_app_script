@@ -36,57 +36,88 @@ LINE 的訊息要通過三關，每一關回答不同的問題：
 
 LINE 的指令〈建立試算表與報修規則〉已經寫好，還少了網路上的入口。任何人都能傳假訊息到你的網址，所以 Worker 要核對簽章，確認真的來自 LINE 才轉送。
 
+📘 **要學的觀念**
+
+- **簽章**　LINE 用只有你們知道的密碼替內容蓋章，內容改一個字就對不上
+- **兩道關卡**　Worker 核對簽章，Apps Script 再核對 Worker 附上的憑證
+- **同一套規則**　LINE 進來後，仍交給原本的報修規則處理
+
 1. 在人工智慧（AI）工具貼上下列提示詞（Prompt）：
 
    🎯 **目的**　把 LINE 接上報修系統。訊息要先通過來源檢查，才會交給報修規則處理。
 
    ```text
    我要讓報修網站也能接收 LINE 的訊息。
-   請先看 repair/web 和 repair/gas/gs 現有的檔案，
-   直接使用裡面的函式，再做這三件事。
-   確認訊息真的來自 LINE 的方法，請看官方文件：
+   任何人都能傳假訊息到我的網址，
+   所以要先確認真的來自 LINE，才交給 Apps Script。
+   確認的方法請看官方文件：
    https://developers.line.biz/en/docs/messaging-api/verify-webhook-signature/
 
-   【修改 repair/web/src/index.js】
    LINE 會用 POST 把訊息送到 /api/line，收到時：
-   1. 先檢查簽章。沒有簽章，或內容被改過一個字，
-      都回答 401，不可以轉送
-   2. 簽章正確，但內容不是 LINE 的格式，回答 400
-   3. 都正確才轉給 Apps Script，
-      原本的 destination 和 events 照樣送過去，
-      再加上 relayToken，讓它知道是我的網站送的
-   4. Apps Script 回答 OK，才算成功，
-      回答 200 和 OK。其他情況回答 502
-   這兩個值我會自己設定，少了任何一個就回答 503：
-   - LINE_CHANNEL_SECRET：檢查簽章用
-   - LINE_RELAY_TOKEN：轉送時附上的憑證
-   原本的功能不要改。
+   - 沒有簽章，或內容被改過一個字：
+     回答 401，不可以轉送
+   - 簽章正確，但內容不是 LINE 的格式：回答 400
+   - 都正確才轉給 Apps Script。
+     原本的 destination 和 events 照樣送過去，
+     再加上 relayToken，讓它知道是我的網站送的
+   - Apps Script 回答 OK，才回答 200 和 OK，
+     其他情況回答 502
+   - 簽章的密碼或憑證還沒設定：回答 503
 
-   【修改 repair/web/test/worker.test.js】
-   再加一個測試，一樣不可以真的連到外面：
+   請再加一個測試，不可以真的連到外面：
    - 沒有簽章、內容被更動：401，沒有轉送
    - 簽章和內容相符：200，有正確的 relayToken
-   - 沒有設定 LINE_RELAY_TOKEN：503
+   - 沒有設定憑證：503
 
-   【在 repair/gas/gs/10-setup.gs 加上四個函式】
-   1. saveLineToken：跳出對話框讓我貼上 Token，
-      存到指令碼屬性 LINE_TOKEN，
-      再把機器人自己的 userId 存到 LINE_BOT_USER_ID，
-      並顯示機器人的名稱
-   2. saveAdminId：跳出對話框讓我貼上管理員的 userId，
-      存到 ADMIN_USER_ID
-   3. checkRepairSetup：用 ✅ 和 ❌ 告訴我這些準備好了沒：
-      三張工作表、COURSE_SPREADSHEET_ID、API_KEY、
-      LINE_TOKEN、LINE_BOT_USER_ID、LINE_RELAY_TOKEN、
-      GEMINI_API_KEY、ADMIN_USER_ID。
-      LINE_LAB_WEBHOOK_ENABLED 不是 true 才算正常。
-      只告訴我有沒有，不要顯示內容
-   4. showQuota：顯示本月已用的推播則數和上限
+   試算表的選單也需要這些設定功能：
+   - 跳出對話框讓我貼上 Token，
+     存好之後顯示機器人的名稱
+   - 跳出對話框讓我貼上管理員的 userId
+   - 檢查哪些設定還沒好，用 ✅ 和 ❌ 告訴我：
+     三張工作表、COURSE_SPREADSHEET_ID、API_KEY、
+     LINE_TOKEN、LINE_BOT_USER_ID、LINE_RELAY_TOKEN、
+     GEMINI_API_KEY、ADMIN_USER_ID。
+     LINE_LAB_WEBHOOK_ENABLED 不是 true 才算正常。
+     只告訴我有沒有，不要顯示內容
+   - 查看這個月推播了幾則、上限是多少
 
-   這些值不要寫在程式裡或印出來，
+   請先看 repair/web 和 repair/gas/gs 現有的檔案，
+   直接使用裡面的函式，原本的功能不要改。
+   檔名和名稱請照教材取：
+   - repair/web/src/index.js：接收 LINE 的訊息。
+     我會自己設定 LINE_CHANNEL_SECRET（檢查簽章用）
+     和 LINE_RELAY_TOKEN（轉送的憑證）
+   - repair/web/test/worker.test.js：加上測試
+   - repair/gas/gs/10-setup.gs：選單已經用了這些名稱
+     - saveLineToken：存到指令碼屬性 LINE_TOKEN，
+       機器人自己的 userId 存到 LINE_BOT_USER_ID
+     - saveAdminId：存到 ADMIN_USER_ID
+     - checkRepairSetup：檢查設定
+     - showQuota：查看推播則數
+
+   密碼和 Token 不要寫在程式裡或印出來，
    也不要打開 .dev.vars。
-   不要上傳，也不要部署。
-   請加上繁體中文註解。
+   不要部署。請加上繁體中文註解。
+   ```
+
+   🔍 **請 AI 解說程式**　想懂原理時，把這段貼到同一個對話，再打開程式閱讀。只想先完成的人可以跳過。
+
+   🎯 **目的**　看懂一則 LINE 訊息進來之後，經過哪兩道檢查才變成報修。
+
+   ```text
+   程式寫好了，我想看懂它。
+   請在 repair/web/src/index.js 接收 LINE 的部分，和
+   repair/gas/gs/02-webhook.gs
+   加上教學用的註解，
+   告訴我下面這些是在哪裡做到的、為什麼要這樣寫：
+   - 簽章怎麼計算和比對
+   - 為什麼要先檢查簽章，才讀內容
+   - relayToken 在哪裡加上，在哪裡核對
+   - 沒有通過時，會回答什麼
+
+   請用「報修 EQ01 沒有畫面」當例子。
+   不要讀取或印出密碼和 Token。
+   只加註解，程式的做法不要改。
    ```
 
 2. 確認 `src/index.js` 核對簽章的程式，在解析 JSON 和轉送**之前**。
