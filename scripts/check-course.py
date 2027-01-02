@@ -107,11 +107,15 @@ for unit in sorted(p for p in (root / '課程教材').glob('*/*') if p.parent.na
             label = '除錯提示詞' if diagnostic else '練習提示詞'
             prompt = re.search(r'\*\*' + label + r'\*\*([^\n]+)\s*```text\n(.+?)\n```\s*\*\*自己核對\*\*[^\n]+',
                                text, re.S)
-            check(prompt and '工具' in prompt[1] and prompt[2].strip(), page,
+            # 已有解說提示詞，或提示詞寫在 prompts/ 時，不用再放一段重複的練習提示詞。
+            linked = 'prompts/' in text
+            tested = re.search(r'🎯 \*\*目的\*\*[^\n]+\s*```text\n', text) and '核對結果' in text
+            check((prompt and '工具' in prompt[1] and prompt[2].strip())
+                  or not diagnostic and ('🔍 **請 AI 解說程式**' in text or linked or tested), page,
                   f'章節須有{label}、使用的工具與核對方式')
             if diagnostic:
                 diagnostics += 1
-            else:
+            elif prompt:
                 examples += 1
         check(not re.match(r'^[0-9]+[A-Z]?_', page.name), page, '章節檔名請直接使用主題')
         check(f'](./{page.name})' in docs[home], home, f'未列出 {page.name}')

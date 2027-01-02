@@ -17,6 +17,10 @@ function demoGetSheet() {
   });
 
   const salesSheet = ss.getSheetByName('業績');       // 依名稱取得工作表
+  if (!salesSheet) {                                  // 找不到時說明原因，不往下做
+    console.log('找不到「業績」工作表，請先執行 createSampleData，並確認名稱一字不差');
+    return;
+  }
   console.log('「業績」有 ' + salesSheet.getLastRow() + ' 列、' + salesSheet.getLastColumn() + ' 欄資料');
 }
 
@@ -41,6 +45,11 @@ function demoGetRange() {
 // 1-3：讀取資料 —— getValue（一格）與 getValues（一區，二維陣列）
 function demoRead() {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('業績');
+
+  if (!sheet) {                            // 找不到時說明原因，不往下做
+    console.log('找不到「業績」工作表，請先執行 createSampleData，並確認名稱一字不差');
+    return;
+  }
 
   const name = sheet.getRange('B2').getValue();
   console.log('B2 是：' + name); // 林志明
