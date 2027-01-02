@@ -5,6 +5,7 @@
 以前要一則一則讀客戶或學員的意見回饋，再手動寫分類與回信。這個單元把 Gemini 接進 Apps Script，讓試算表自動產出 **摘要、分類、情緒分數** 與 **Gmail 回覆草稿**。
 
 - **適用情境**　有大量文字意見要定期整理分類、需要程式自動呼叫 AI（而不必每次人工貼進對話框）。「LINE 智慧客服」、「設備報修系統」會再用到這裡的 Gemini 共用模組。
+- **誰啟動程式**　**人**。從試算表的「AI 工具」選單點選，再由程式呼叫 Gemini。
 - **先備知識**　完成 [把試算表變成查詢網址](../WebApp與API基礎/README.md) 的自我檢核。
 - **環境需求**　Google 試算表、人工智慧（AI）工具、[clasp 同步環境](../../共用資源/clasp-sync.md)，並接好 [Google Workspace MCP](../../AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md)。Gemini API 金鑰在〈取得應用程式介面（API）金鑰〉取得。
 - **完成標準**　每筆回饋都有摘要和分類，重跑不會重複浪費額度，且 Gmail 只新增草稿。

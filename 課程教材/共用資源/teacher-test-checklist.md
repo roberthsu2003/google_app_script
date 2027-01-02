@@ -27,8 +27,8 @@ node --test 課程教材/綜合專案/設備報修系統/code/web/test/worker.te
 | Gemini API 金鑰 | 「Gemini 回饋分析」起需要（依「Gemini 回饋分析」的指南取得） |
 | LINE 測試官方帳號 | 「LINE 訂便當」起需要，手機要能加好友 |
 | 瀏覽器 | Chrome，建議另開一個設定檔，避免授權時選錯帳號 |
-| 課堂使用的 AI 工具、Node.js | 「試算表自動化」起需要（clasp），工具要能修改本機檔案；「Google Workspace MCP」與「連接 Cloudflare MCP」使用 Antigravity App（外掛程式）或 OpenCode Desktop 2.x（遠端 MCP 與 OAuth 登入）。每種工具各測一次 |
-| Google Cloud 專案 | 「Google Workspace MCP」（僅 OpenCode Desktop）需要，可沿用「Gemini 回饋分析」的專案 |
+| 課堂使用的 AI 工具、Node.js | 「試算表自動化」起需要（clasp），工具要能修改本機檔案；「用 AI 操作試算表」用 Antigravity App，「Apps Script 入門」起用 OpenCode Desktop 2.x，「連接 Cloudflare MCP」兩種各測一次 |
+| Google Cloud 專案 | clasp 設定時建立。「讓 OpenCode 連接 Google Workspace」沿用同一個專案，另外建立用戶端 |
 
 **符號說明：** 🆕 = 最近一次改版新增或修改過；🔍 = 畫面或規格可能改版，要對照官方文件確認教材；✉️ = 會寄信；📅 = 會建立日曆活動；📁 = 會在雲端硬碟建立檔案；📣 = 會用掉 LINE 推播額度。
 
@@ -36,8 +36,8 @@ node --test 課程教材/綜合專案/設備報修系統/code/web/test/worker.te
 
 | 單元 | Apps Script 專案 | 本機資料夾（`gas-course`） |
 |------|-----------------|------------------------|
-| Apps Script 入門 | 新試算表，複製貼上 | 設定完成後下載成 `unit01` |
-| Google Workspace MCP | 練習帳號與四項查詢 | `gas-course` 最外層 |
+| 用 AI 操作試算表、Apps Script 入門 | 「程式入門練習」，複製貼上 | 設定完成後下載成 `unit01` |
+| 讓 OpenCode 連接 Google Workspace | 練習帳號 | `gas-course` 最外層 |
 | 試算表自動化、Gmail、日曆與雲端硬碟、觸發器與表單、Gemini 回饋分析 | 各自一份新試算表 | `unit02`、`unit03`、`unit04`、`unit06` |
 | HtmlService 內部工具 | 「用品領用」，練習另用一份 | `unit05A`、`unit05A-practice` |
 | 建立型錄網站 | 新試算表「商品型錄」 | `catalog/gas`、`catalog/web` |
@@ -471,7 +471,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 
 ## 連接 Google Workspace MCP
 
-- [ ] Antigravity App：開啟 `gas-course`，從市集安裝 `Google Sheets`、`Google Drive`、`Gmail`、`Google Calendar` 四個官方外掛程式並登入練習帳號。
+- [ ] Antigravity App：不用先建立資料夾，從市集安裝 `Google Sheets`、`Google Drive`、`Gmail`、`Google Calendar` 四個官方外掛程式並登入練習帳號。
 - [ ] OpenCode Desktop 2.x：已實測 `.secret/` 憑證檔、專案等級 `.opencode/opencode.jsonc`（`{file:../.secret/...}`、`scope` 與 `callback_port: 19876`，沒有 `scope` 無法授權）及「擴充功能 → MCP → 管理 MCP 伺服器」亮綠燈（開課前可視版本再複測）。
 - [ ] 比對 B2、檔案識別碼、Gmail 標籤與測試日曆名稱。
 - [ ] 確認未寄信，也未將憑證加入版本控制。

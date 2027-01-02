@@ -24,7 +24,7 @@
 | 配額（Quota） | Google 限制每日可寄信數、執行時間等用量的上限 |
 | 批次讀寫 | 用 `getValues()`、`setValues()` 一次處理整個範圍，比逐格讀寫快 |
 | 指令碼屬性（Script Properties） | Apps Script 中保存金鑰等設定的地方，不會出現在程式碼中 |
-| 觸發器（Trigger） | 在特定事件發生時自動執行函式的設定 |
+| 觸發器（Trigger） | 和 Google 約定「這件事發生時，就執行這支函式」，例如表單送出或每天早上 8 點。你關掉電腦也會執行 |
 | 事件物件（e） | 觸發器執行時傳入的資料，例如表單填答內容 |
 
 <a id="area-2"></a>
@@ -70,7 +70,8 @@
 | 名詞 | 說明 |
 |------|------|
 | 人工智慧（AI） | 本課程用來協助寫程式，並在程式中呼叫 Gemini 整理文字、分類回饋與產生草稿 |
-| AI 工具 | 你用來對話、產生程式的軟體。「試算表自動化」起要能直接修改電腦上的檔案，「Google Workspace MCP」、「連接 Cloudflare MCP」還要支援 MCP 或外掛程式 |
+| AI 工具 | 你用來對話、產生程式的軟體。「用 AI 操作試算表」使用 Antigravity，「Apps Script 入門」起使用 OpenCode |
+| 免費模型 | OpenCode 提供、不用付費的模型。可選的名稱會改變，部分模型會保留輸入內容，只能使用假資料 |
 | 提示詞（Prompt） | 給 AI 的指令或問題 |
 | 系統指示（System Instruction） | 設定 AI 角色與規則的提示詞 |
 | 模型（Model） | 實際產生回答的 AI，例如 `gemini-flash-latest` |
@@ -103,7 +104,8 @@
 
 | 名詞 | 說明 |
 |------|------|
-| 模型情境協定（MCP） | 讓 AI 工具連接外部服務的標準協定，「Google Workspace MCP」用它操作 Workspace，「連接 Cloudflare MCP」用它查看 Cloudflare |
+| 模型情境協定（MCP） | 讓 AI 工具連接外部服務的標準協定。有人開口才會動，不會自己定時執行。「Google Workspace MCP」用它操作 Workspace，「連接 Cloudflare MCP」用它查看 Cloudflare |
+| 外掛程式（Plugin） | 替 AI 工具加上新功能的套件。Antigravity 安裝官方外掛程式後，就能連接 Google 服務 |
 | 人工智慧代理（AI Agent） | 能依你的指示自己決定步驟、使用工具完成工作的 AI |
 | 開放授權用戶端（OAuth Client） | 讓程式或 AI 代理人以你的身分、經你同意存取 Google 服務的設定 |
 | 權限範圍（Scope） | OAuth 授權時，允許存取的資料與動作範圍 |
