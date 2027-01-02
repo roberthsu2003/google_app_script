@@ -32,15 +32,15 @@
 - [準備 OpenCode](./課程教材/AppsScript入門/準備OpenCode/README.md)
   - 實作成品：能使用免費模型對話，執行指令前會先詢問
   - 開始前要有：可以安裝軟體的電腦
+- [讓 OpenCode 連接 Google Workspace](./課程教材/AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md)
+  - 實作成品：OpenCode 能直接讀取試算表，用來核對程式結果
+  - 開始前要有：練習用 Google 帳號、OpenCode Desktop 2.x、`gas-course` 資料夾
 - [認識 Apps Script：讓試算表自己動起來](./課程教材/AppsScript入門/認識AppsScript與AI協作/README.md)
   - 實作成品：「訂單工具」選單、催款草稿，以及第一個會自己執行的觸發器
-  - 開始前要有：OpenCode、「用提示詞操作試算表」的「訂單」工作表
+  - 開始前要有：OpenCode、Google Workspace MCP、「用提示詞操作試算表」的「訂單」工作表
 - **設定**：[設定 clasp，同步 Apps Script 專案](./課程教材/共用資源/clasp-sync.md)
   - 實作成品：用 AI 工具改檔並上傳第一支程式，開始「試算表自動化」前完成
   - 開始前要有：Node.js、能修改本機檔案的 AI 工具
-- [讓 OpenCode 連接 Google Workspace](./課程教材/AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md)
-  - 實作成品：OpenCode 能直接讀取試算表，用來核對程式結果
-  - 開始前要有：OpenCode Desktop 2.x、Google Cloud、`gas-course` 資料夾
 
 ### 辦公自動化
 

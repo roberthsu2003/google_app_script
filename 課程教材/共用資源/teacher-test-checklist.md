@@ -27,7 +27,7 @@ node --test 課程教材/綜合專案/設備報修系統/code/web/test/worker.te
 | LINE 測試官方帳號 | 「LINE 訂便當」起需要，手機要能加好友 |
 | 瀏覽器 | Chrome，建議另開一個設定檔，避免授權時選錯帳號 |
 | 課堂使用的 AI 工具、Node.js | 「試算表自動化」起需要（clasp），工具要能修改本機檔案；「用 AI 操作試算表」用 Antigravity App，「Apps Script 入門」起用 OpenCode Desktop 2.x，「連接 Cloudflare MCP」兩種各測一次 |
-| Google Cloud 專案 | clasp 設定時建立。「讓 OpenCode 連接 Google Workspace」沿用同一個專案，另外建立用戶端 |
+| Google Cloud 專案 | 「讓 OpenCode 連接 Google Workspace」時建立 `course-tools`，clasp 沿用同一個專案，另外建立用戶端 |
 
 **符號說明：** 🆕 = 最近一次改版新增或修改過；🔍 = 畫面或規格可能改版，要對照官方文件確認教材；✉️ = 會寄信；📅 = 會建立日曆活動；📁 = 會在雲端硬碟建立檔案；📣 = 會用掉 LINE 推播額度。
 
@@ -54,7 +54,7 @@ node --test 課程教材/綜合專案/設備報修系統/code/web/test/worker.te
 
 下列項目無法在本機檢查，要用真實帳號與裝置確認。每次開課前先測，有問題先修正教材：
 
-- [ ] 🔍 clasp 登入。依 clasp 教學〈建立用戶端並登入〉，用沒有專案的新帳號從建立專案做到登入，「目標對象」選「外部」並加入測試使用者，計入課堂安排
+- [ ] 🔍 clasp 登入。依 clasp 教學〈建立用戶端並登入〉，沿用 `course-tools` 專案，建立電腦版用戶端並登入
 - [ ] 🔍 「Apps Script 入門」、「Gmail、日曆與雲端硬碟」的授權畫面文字與按鈕位置
 - [ ] ✉️ 「Gmail、日曆與雲端硬碟」、「觸發器與表單」、「設備報修系統」的實際寄信，確認收件人都是測試信箱
 - [ ] 🔍 「建立型錄網站」型錄發布到 Cloudflare、填入 Secrets，用手機送出一筆詢價
@@ -81,7 +81,7 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 | ☐ | 🆕 Windows 命令提示字元執行〈認識 Node.js 專案〉的四個步驟 | `node-practice-2` 有 `package.json`，最外層沒有 |
 | ☐ | 🆕🔍 用提示詞連到線上專案後執行 `npx clasp pull`，再請 AI 新增一個程式並 push | 程式都在 `專案資料夾/gs`，外面沒有 `.gs`；線上看得到新程式 |
 | ☐ | 在 `gas-course` 最外層執行 `npx clasp --version` | 詢問是否安裝另一個套件，輸入 `n` 取消；和教材的說明一致 |
-| ☐ | 🆕🔍 依 clasp 教學〈建立用戶端並登入〉，用沒有專案的 Gmail 帳號建立專案、啟用兩個服務、填寫應用程式資訊、建立 Desktop app 用戶端，再於 `unit01` 執行 `npx clasp login --creds ../clasp-creds.json` | `npx clasp show-authorized-user` 顯示測試信箱，沒有 `google-provided`；能 pull 與 push。記下畫面文字與教材不同之處 |
+| ☐ | 🆕🔍 依 clasp 教學〈建立用戶端並登入〉，沿用 `course-tools` 專案，啟用兩個服務、確認測試使用者、建立 Desktop app 用戶端，再於 `unit01` 執行 `npx clasp login --creds ../clasp-creds.json` | `npx clasp show-authorized-user` 顯示測試信箱，沒有 `google-provided`；能 pull 與 push。記下畫面文字與教材不同之處 |
 | ☐ | 🔍 超過 7 天後執行 `npx clasp pull`，再重新登入 | 記下過期時的錯誤訊息；執行 `npx clasp login --creds ../clasp-creds.json` 後恢復正常；其他專案也能使用 |
 | ☐ | 在 `unit01` 建立 `.clasp.json` 並執行 `npx clasp pull` | `unit01/gs` 裡有 `appsscript.json`、`程式碼.gs`，**沒有** `.js`；`package.json` 和 `.clasp.json` 在外面 |
 | ☐ | 指令碼 ID 故意填錯，再執行 `npx clasp pull` | 顯示 `Invalid script ID` |
@@ -410,6 +410,9 @@ Mac 和 Windows 各測一次（Windows 用「命令提示字元」）。
 ## 連接 Google Workspace MCP
 
 - [ ] Antigravity App：不用先建立資料夾，從市集安裝 `Google Sheets`、`Google Drive`、`Gmail`、`Google Calendar` 四個官方外掛程式並登入練習帳號。
+- [ ] 🆕🔍 用沒有專案的新帳號，依〈建立 Google Cloud 專案〉做到「測試使用者」，計入課堂安排。
+- [ ] 🆕🔍 在**沒有安裝 Node.js** 的電腦，只用 OpenCode Desktop 的開關完成 `google-sheets` 登入，並讀出「訂單」6 筆。
+- [ ] 🆕🔍 免費模型能依網址讀取試算表的欄位，再寫出 `countOrders`。
 - [ ] OpenCode Desktop 2.x：已實測 `.secret/` 憑證檔、專案等級 `.opencode/opencode.jsonc`（`{file:../.secret/...}`、`scope` 與 `callback_port: 19876`，沒有 `scope` 無法授權）及「擴充功能 → MCP → 管理 MCP 伺服器」亮綠燈（開課前可視版本再複測）。
 - [ ] 比對 B2、檔案識別碼、Gmail 標籤與測試日曆名稱。
 - [ ] 確認未寄信，也未將憑證加入版本控制。

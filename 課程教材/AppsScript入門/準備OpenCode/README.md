@@ -16,11 +16,11 @@ OpenCode 的設定比較多，所以分成三次完成：
 
 | 什麼時候 | 設定什麼 | 完成後可以做什麼 |
 | --- | --- | --- |
-| **現在** | 安裝、選模型、建立資料夾 | 用對話請 AI 寫程式，再自己貼上 |
+| **現在** | 安裝、選模型、建立資料夾 | 用對話請 AI 回答和寫程式 |
+| 下一個單元 | Google Cloud 和 MCP 連線 | AI 直接讀取試算表 |
 | clasp 設定 | Node.js 和 clasp | AI 直接修改電腦裡的程式檔 |
-| 讓 OpenCode 連接 Google Workspace | Google Cloud | AI 直接讀取試算表 |
 
-**這時的 OpenCode 看不到你的試算表**，所以提示詞要寫出工作表名稱和欄位。
+**這時的 OpenCode 還看不到你的試算表**。完成這一頁後，下一個單元就會接上。
 
 <a id="area-2"></a>
 
@@ -127,4 +127,4 @@ OpenCode 預設可以直接執行電腦上的指令，不會先問你。初學�
 
 ---
 
-接著學習 [認識 Apps Script →](../認識AppsScript與AI協作/README.md)
+接著學習 [讓 OpenCode 連接 Google Workspace →](../讓OpenCode連接GoogleWorkspace/README.md)

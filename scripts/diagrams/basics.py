@@ -832,9 +832,22 @@ def agents_md():
 
 
 @fig
+def cloud_project_share():
+    d = D('cloud-project-share', 1200, 560, '一個 Google Cloud 專案放兩張識別證', 'Google Cloud 專案 course-tools 裡有一份應用程式資訊和兩個用戶端。網路應用程式的用戶端給 OpenCode 讀取試算表，電腦版應用程式的用戶端之後給 clasp 上傳程式。', '一個專案，兩張識別證', '專案和應用程式資訊只要填一次，OpenCode 和 clasp 都能使用')
+    d.panel(48, 122, 560, 390, 'Google Cloud 專案：course-tools', 'gas', 'cloud')
+    d.card(76, 180, 504, 90, '應用程式資訊', ['登入畫面的名稱，以及誰可以登入'], 'gas', 'form')
+    d.card(76, 290, 504, 90, 'OpenCode 的用戶端（Client）', ['類型：網路應用程式'], 'ai', 'key')
+    d.card(76, 400, 504, 90, 'clasp 的用戶端', ['類型：電腦版應用程式，之後再建立'], 'web', 'key')
+    d.arrow([(586, 335), (744, 335)], '登入', 'ai'); d.arrow([(586, 445), (744, 445)], '登入', 'web')
+    d.card(752, 290, 400, 90, 'OpenCode', ['讀取和修改試算表'], 'ai', 'sheet')
+    d.card(752, 400, 400, 90, 'clasp', ['下載和上傳程式'], 'web', 'code')
+    return d
+
+
+@fig
 def clasp_client_setup():
-    d = D('clasp-client-setup', 1200, 600, '為什麼要先建立 Google Cloud 專案', 'Google Cloud 專案 clasp-course 裡依序放入兩個服務、應用程式資訊和用戶端。用戶端下載成 clasp-creds.json，放在電腦上，讓 clasp 在你同意後存取 Apps Script。', '先有專案，才能放進其他設定', '依照 1 到 5 的順序完成，最後 clasp 才能存取你的程式')
-    d.panel(48, 122, 560, 430, 'Google Cloud 專案：clasp-course', 'gas', 'cloud'); d.badge(1, 574, 150, 'gas')
+    d = D('clasp-client-setup', 1200, 600, '在同一個專案建立 clasp 的識別證', 'Google Cloud 專案 course-tools 裡依序放入兩個服務、應用程式資訊和用戶端。用戶端下載成 clasp-creds.json，放在電腦上，讓 clasp 在你同意後存取 Apps Script。', '沿用同一個專案，替 clasp 加上識別證', '依照 1 到 5 的順序完成，最後 clasp 才能存取你的程式')
+    d.panel(48, 122, 560, 430, 'Google Cloud 專案：course-tools', 'gas', 'cloud'); d.badge(1, 574, 150, 'gas')
     d.card(76, 180, 504, 100, '啟用服務', ['Apps Script API、Drive API'], 'gas', 'plug'); d.badge(2, 546, 230, 'gas')
     d.card(76, 300, 504, 100, '應用程式資訊', ['登入畫面的名稱，以及誰可以登入'], 'gas', 'form'); d.badge(3, 546, 350, 'gas')
     d.card(76, 420, 504, 100, '用戶端（Client）', ['clasp 的識別證'], 'gas', 'key'); d.badge(4, 546, 470, 'gas')

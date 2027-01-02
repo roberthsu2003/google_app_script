@@ -10,7 +10,7 @@
 
 ## 開始前先確認
 
-- 已完成「準備 OpenCode」和「認識 Apps Script」，有一份「程式入門練習」試算表。
+- 已完成「準備 OpenCode」、「讓 OpenCode 連接 Google Workspace」和「認識 Apps Script」，有一份「程式入門練習」試算表。
 - 知道課程使用哪一個 Google 帳號，全程都用同一個。
 - 使用可以安裝軟體的 Windows 或 Mac 電腦。
 

@@ -16,8 +16,8 @@
 | [Google Workspace MCP](../用AI操作試算表/連接GoogleWorkspaceMCP/README.md) | 示範 Antigravity App 外掛程式安裝與登入 | 連結四個服務的練習帳號 | 核對 B2、檔案識別碼、標籤與日曆名稱 |
 | [用提示詞操作試算表](../用AI操作試算表/用提示詞操作試算表/README.md) | 示範提示詞要說清楚在哪裡、要什麼結果、什麼不能動 | 做出訂單報表與催款草稿，再自己新增一筆訂單 | 總金額 226,700、未付款 52,200；沒有開口時，草稿沒有增加 |
 | [準備 OpenCode](../AppsScript入門/準備OpenCode/README.md) | 示範選擇免費模型，說明哪些資料不能輸入 | 建立 `gas-course`，設定執行指令前先詢問 | AI 執行指令前有詢問 |
+| [讓 OpenCode 連接 Google Workspace](../AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md) | 示範建立 Google Cloud 專案與用戶端 | 在 `gas-course` 設定並登入 | `google-sheets` 亮綠燈，讀出「訂單」6 筆 |
 | [Apps Script 入門](../AppsScript入門/認識AppsScript與AI協作/README.md) | 比較 MCP 與 Apps Script，示範授權、選單和觸發器 | 做出業績總表、催款草稿按鈕和第一個觸發器 | 草稿重跑不重複；關掉試算表後紀錄仍增加，最後全班執行 `stopClock` |
-| [讓 OpenCode 連接 Google Workspace](../AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md) | 示範建立 Google Cloud 用戶端 | 在 `gas-course` 設定並登入 | `google-sheets` 亮綠燈，讀得到 A1 |
 | [試算表自動化](../辦公自動化/Google試算表自動化/README.md) | 示範資料範圍和批次讀寫 | 計算月平均，再調整門檻 | 門檻從 60 改為 55，名單從四人減為兩人 |
 | [Gmail、日曆與雲端硬碟](../辦公自動化/Gmail日曆與雲端硬碟/README.md) | 示範範本如何套入收件人資料 | 用自己的信箱測試個人化通知 | 收件人、稱呼及附件正確 |
 | [觸發器與表單](../辦公自動化/觸發器與Google表單/README.md) | 區分手動執行與事件觸發 | 提交一筆測試表單 | 一筆提交只觸發一次回覆 |

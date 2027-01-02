@@ -101,8 +101,8 @@ for unit in sorted(p for p in (root / '課程教材').glob('*/*') if p.parent.na
     for index, page in enumerate(pages):
         chapters += 1
         text = docs[page]
-        # 純觀念的章節只看說明，沒有要貼給 AI 的提示詞。
-        if page not in practice and page.name != 'AppsScript可以幫你做什麼.md':
+        # 純觀念或只在網頁上操作的章節，沒有要貼給 AI 的提示詞。
+        if page not in practice and page.name not in {'AppsScript可以幫你做什麼.md', '建立GoogleCloud專案.md'}:
             diagnostic = '自我檢核' in page.name
             label = '除錯提示詞' if diagnostic else '練習提示詞'
             prompt = re.search(r'\*\*' + label + r'\*\*([^\n]+)\s*```text\n(.+?)\n```\s*\*\*自己核對\*\*[^\n]+',

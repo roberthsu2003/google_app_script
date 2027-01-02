@@ -23,7 +23,7 @@
 
 1. 請 AI 建立設定檔，它會告訴你重新導向網址。
 2. 帶著這個網址到 Google Cloud 註冊用戶端，再把取得的兩項資料貼進檔案。
-3. 用指令登入，再回到 OpenCode Desktop 測試。
+3. 在 OpenCode Desktop 登入並測試。
 
 <a id="area-2"></a>
 
@@ -72,6 +72,8 @@
 請先建立空白檔，我自己貼上，也不要上傳到 Git：
 - .secret/google-mcp-client-id
 - .secret/google-mcp-client-secret
+
+我貼上之後，你不要打開或讀取這兩個檔案。
 
 登入用的重新導向網址請固定，不要每次改變。
 .opencode/opencode.jsonc 原本的內容要保留，
@@ -138,7 +140,7 @@
 
 ## 到 Google Cloud 註冊用戶端
 
-1. 開啟 clasp 設定時建立的 Google Cloud 專案（Project），啟用要使用的服務。以 Google Sheets 為例，需啟用 `Sheets MCP API` 與 `Google Drive API`（畫面顯示「API 已啟用」即可），或透過 [Google 官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers) 的個人模式一併啟用。
+1. 開啟上一章建立的 Google Cloud 專案（Project）`course-tools`，啟用要使用的服務。以 Google Sheets 為例，需啟用 `Sheets MCP API` 與 `Google Drive API`（畫面顯示「API 已啟用」即可），或透過 [Google 官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers) 的個人模式一併啟用。
 
    ![在 Google Cloud 確認 Sheets MCP API 與 Google Drive API 皆顯示 API 已啟用](./images/01-enable-apis.svg)
 
@@ -166,33 +168,60 @@
 
 ## 登入並測試
 
-1. 在 `gas-course` 打開終端機（Terminal），執行登入指令：
+1. 關閉並重新開啟 OpenCode Desktop，開啟 `gas-course`。
+2. 點右上角 **「擴充功能」** → **「MCP」** → **「管理 MCP 伺服器」**，打開 `google-sheets` 的開關。
+3. 瀏覽器會開啟 Google 登入頁。選擇練習帳號，確認要求的權限包含修改試算表，再按「同意」。
 
-   ```sh
-   opencode mcp auth google-sheets
-   ```
+   > 出現「Google 尚未驗證這個應用程式」時，確認名稱是 `course-tools`，也就是你自己建立的，再按「繼續」（Continue）。名稱不同就關閉視窗。
 
-2. 瀏覽器會開啟 Google 登入頁。選擇練習帳號，確認要求的權限包含修改試算表，再按「同意」。
-3. 回到終端機，執行以下指令，確認 `google-sheets` 已經連線：
+4. 回到 OpenCode Desktop，確認 `google-sheets` 左側亮起 **綠燈**。
 
-   ```sh
-   opencode mcp list
-   ```
+**讀讀看**　開新對話，把【】換成「程式入門練習」試算表的網址，再送出。
 
-4. 回到 OpenCode Desktop，點右上角 **「擴充功能」** → **「MCP」** → **「管理 MCP 伺服器」**，確認 `google-sheets` 左側亮起 **綠燈**。
+🎯 **目的**　確認 OpenCode 真的讀得到你的資料，之後請它寫程式時，就不用自己抄欄位名稱。
 
-> **出現 `command not found`**　桌面版和終端機指令要分開安裝。可以直接在第 4 步的畫面開啟 `google-sheets` 開關，同樣會打開瀏覽器登入。想用指令時，執行 `npm install -g @opencode/cli`，再重新開啟終端機。
+```text
+請讀取這份 Google 試算表：
+【貼上「程式入門練習」的網址】
 
-> 不同版本的介面或欄位若有調整，以 [OpenCode 官方設定說明](https://opencode.ai/docs/mcp-servers/) 為準。若登入遇到 `redirect_uri_mismatch`，代表 Google Cloud 填的網址和設定檔裡的不同，請改成 AI 告訴你的網址。
+告訴我「訂單」工作表的第一列有哪些標題，
+以及總共有幾筆訂單。
+
+只要讀取，不要修改試算表，也不要建立檔案。
+```
+
+✅ **檢查**　AI 回答 8 個標題，從「訂單編號」到「付款狀態」，總共 6 筆。和試算表不同時，確認網址和登入的帳號。
 
 **換你試試**　建一份空白練習試算表，請 OpenCode Desktop 幫你在 `A1` 寫入「連線測試成功」，再到瀏覽器確認文字有沒有出現。寫入成功，才代表真的有修改權限；只看綠燈還不夠。
 
-> **無法授權，或能讀取卻不能修改**　先確認設定檔有 `scope`，而且用的是 `spreadsheets`。修改後先登出，再重新登入：
+### 連不上時
+
+| 狀況 | 怎麼做 |
+| --- | --- |
+| `redirect_uri_mismatch` | Google Cloud 填的網址和設定檔裡的不同，改成 AI 告訴你的網址 |
+| 403，或說應用程式正在測試 | 回到上一章，把登入的信箱加入測試使用者 |
+| 無法授權，或能讀取卻不能修改 | 確認設定檔有 `scope`，而且用的是 `spreadsheets`，改好後重新登入 |
+| 上週可以用，這週連不上 | 測試模式每 7 天要重新登入，把開關關閉再打開 |
+
+<details>
+<summary>開關沒有跳出登入頁時，改用終端機指令</summary>
+
+這個方法要先安裝 Node.js，〈認識 Node.js 專案〉會教。還沒安裝的人，等安裝後再回來做，先用 Antigravity 讀取試算表。
+
+在 `gas-course` 打開終端機（Terminal），執行：
 
 ```sh
+npm install -g @opencode/cli
 opencode mcp logout google-sheets
 opencode mcp auth google-sheets
+opencode mcp list
 ```
+
+第一行只要執行一次，安裝後重新開啟終端機。最後一行應顯示 `google-sheets` 已經連線。
+
+</details>
+
+> 不同版本的介面或欄位若有調整，以 [OpenCode 官方設定說明](https://opencode.ai/docs/mcp-servers/) 為準。
 
 <a id="oauth-flow"></a>
 
@@ -210,7 +239,7 @@ opencode mcp auth google-sheets
 | `gas-course/.secret/` | 你在 Google Cloud 建立的用戶端識別碼（Client ID）與用戶端金鑰（Client Secret） | 自己填寫，整個資料夾排除在 Git 之外 |
 | OpenCode 的本機憑證庫 | 瀏覽器授權後取得的權杖 | 用 `/mcps` 管理連線，無須自行複製權杖 |
 
-[OpenCode 官方說明](https://opencode.ai/docs/mcp-servers/)指出登入憑證存放在專案設定之外。以本機 macOS 環境為例，`~/.local/share/opencode/opencode.db` 有憑證資料表（`credential`），實際位置可能因版本與安裝方式而異。請勿分享整份資料庫（Database），也不要靠刪除專案來撤銷授權。
+OpenCode 官方說明指出登入憑證存放在專案設定之外。以本機 macOS 環境為例，`~/.local/share/opencode/opencode.db` 有憑證資料表（`credential`），實際位置可能因版本與安裝方式而異。請勿分享整份資料庫（Database），也不要靠刪除專案來撤銷授權。
 
 **查詢時送出什麼？**　工具用一次性授權碼（Authorization Code）換取存取權杖（Access Token）。當你透過 MCP 查詢 A1，工具會隨請求附上存取權杖。Google 檢查授權範圍與帳號對這份檔案的權限，通過後才傳回儲存格內容。圖中的「連線測試成功」是 A1 的文字。
 
@@ -255,13 +284,7 @@ Google Sheets 的 MCP 已經連上了，原本的設定不要動。
 
 > **為什麼這樣寫提示詞**　先說「原本的設定不要動」，AI 就不會改掉已經連上的 Google Sheets。三個新服務先只給讀取權限，比較安全。
 
-設定完成後，一次執行一行，等瀏覽器登入完成再執行下一行：
-
-```sh
-opencode mcp auth google-drive
-opencode mcp auth gmail
-opencode mcp auth google-calendar
-```
+設定完成後，重新開啟 OpenCode Desktop。在「管理 MCP 伺服器」一次打開一個開關，等瀏覽器登入完成，再打開下一個。三個都亮綠燈就完成了。
 
 <details>
 <summary>展開核對：新增 Drive、Gmail 與 Calendar 後應包含的設定內容</summary>
@@ -308,4 +331,6 @@ opencode mcp auth google-calendar
 
 ---
 
-接著學習 [Google 試算表自動化 →](../../辦公自動化/Google試算表自動化/README.md)
+接著學習 [認識 Apps Script →](../認識AppsScript與AI協作/README.md)
+
+[⬅️ 上一章](./建立GoogleCloud專案.md)

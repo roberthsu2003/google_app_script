@@ -75,8 +75,8 @@ AI 加完註解後，先比較修改前後的差異，確認只多了註解。�
 | --- | --- |
 | 課前準備 | 在 Antigravity 產生假資料，貼到空白工作表。 |
 | 用提示詞操作試算表 | 在 Antigravity 寫出試算表名稱、工作表和範圍，修改前先請它說明會改哪裡，再到試算表核對。 |
-| Apps Script 入門 | 在 OpenCode 產生程式，只貼程式碼本身，儲存後選取指定函式執行。OpenCode 這時看不到試算表，提示詞要寫出工作表和欄位。 |
 | 讓 OpenCode 連接 Google Workspace | 只用練習帳號。連上之後，OpenCode 可以直接讀取試算表並核對結果。 |
+| Apps Script 入門 | 在 OpenCode 產生程式，只貼程式碼本身，儲存後選取指定函式執行。提示詞貼上試算表的網址，請它先讀取欄位。連不上時，改成寫出工作表和欄位。 |
 | 辦公自動化、API與網頁工具 | 用 AI 工具開啟 `gas-course`，並確認 `AGENTS.md` 的工作資料夾。依該單元的步驟準備子資料夾，沿用專案時先保留未同步修改，再自行執行 `npx clasp pull`。 |
 | 建立型錄網站 | Apps Script 放在 `catalog/gas` 用 clasp 上傳，網站放在 `catalog/web` 用 Wrangler 測試。 |
 | LINE 機器人 | Apps Script 使用 `lunch/gas`，LINE 入口在 `lunch/worker` 用 Wrangler 部署。兩者分開操作。 |
