@@ -48,7 +48,7 @@
 
 練習時選專案等級，處理其他工作的資料夾就不會連到你的試算表。
 
-1. 在「文件」建立資料夾 `gas-course`，已經有了就沿用，再用 OpenCode Desktop 開啟它。它是整個課程的**入口**，之後每個單元都在裡面建立自己的次專案。每次都開啟 `gas-course`，就能一邊用 MCP 讀試算表，一邊修改各單元的程式。
+1. 用 OpenCode Desktop 開啟 `gas-course`。每次都開啟 `gas-course`，就能一邊用 MCP 讀試算表，一邊修改各單元的程式。
 2. 在新對話貼上下方提示詞：
 
 🎯 **目的**　請 AI 寫好 Google 試算表的連線設定，並告訴你重新導向網址。下一段會用這個網址註冊用戶端。
@@ -74,6 +74,8 @@
 - .secret/google-mcp-client-secret
 
 登入用的重新導向網址請固定，不要每次改變。
+.opencode/opencode.jsonc 原本的內容要保留，
+特別是執行指令前先問我的設定。
 設定好後告訴我網址，我要填到 Google Cloud。
 ```
 
@@ -82,9 +84,10 @@
 - [ ] 名稱是 `google-sheets`，`url` 是 `https://sheetsmcp.googleapis.com/mcp/v1`。
 - [ ] `client_id` 和 `client_secret` 指向 `../.secret/` 裡的檔案，沒有直接寫出金鑰。
 - [ ] 有 `scope`，裡面的 `spreadsheets` 後面沒有接 `.readonly`，最後有 `offline_access`。
+- [ ] 「準備 OpenCode」加上的 `permissions` 還在。
 - [ ] 有 `callback_port` 和 `redirect_uri`，兩個的數字相同。`redirect_uri` 就是要填到 Google Cloud 的網址。
 
-欄位順序不同沒有關係。上面四項有不一樣的，就把下方的參考內容貼給 AI，請它照著修正。
+欄位順序不同沒有關係。上面五項有不一樣的，就把下方的參考內容貼給 AI，請它照著修正。
 
 > **為什麼這樣寫提示詞（Prompt）**　只說你要連什麼、檔案放在哪裡，設定檔的寫法交給 AI。網址要請它固定，因為 OpenCode 沒有指定連接埠（Port）時，每次登入可能使用不同的號碼，就會和 Google Cloud 登記的網址對不上。
 
@@ -99,6 +102,9 @@
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" }
+  ],
   "mcp": {
     "servers": {
       "google-sheets": {
@@ -132,7 +138,7 @@
 
 ## 到 Google Cloud 註冊用戶端
 
-1. 在 Google Cloud 專案（Project）啟用要使用的服務。以 Google Sheets 為例，需啟用 `Sheets MCP API` 與 `Google Drive API`（畫面顯示「API 已啟用」即可），或透過 [Google 官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers) 的個人模式一併啟用。
+1. 開啟 clasp 設定時建立的 Google Cloud 專案（Project），啟用要使用的服務。以 Google Sheets 為例，需啟用 `Sheets MCP API` 與 `Google Drive API`（畫面顯示「API 已啟用」即可），或透過 [Google 官方設定指南](https://developers.google.com/workspace/guides/configure-mcp-servers) 的個人模式一併啟用。
 
    ![在 Google Cloud 確認 Sheets MCP API 與 Google Drive API 皆顯示 API 已啟用](./images/01-enable-apis.svg)
 
@@ -175,7 +181,7 @@
 
 4. 回到 OpenCode Desktop，點右上角 **「擴充功能」** → **「MCP」** → **「管理 MCP 伺服器」**，確認 `google-sheets` 左側亮起 **綠燈**。
 
-> **出現 `command not found`**　代表終端機找不到 `opencode` 指令。可以改在第 4 步的畫面開啟 `google-sheets` 開關，同樣會打開瀏覽器登入。
+> **出現 `command not found`**　桌面版和終端機指令要分開安裝。可以直接在第 4 步的畫面開啟 `google-sheets` 開關，同樣會打開瀏覽器登入。想用指令時，執行 `npm install -g @opencode/cli`，再重新開啟終端機。
 
 > 不同版本的介面或欄位若有調整，以 [OpenCode 官方設定說明](https://opencode.ai/docs/mcp-servers/) 為準。若登入遇到 `redirect_uri_mismatch`，代表 Google Cloud 填的網址和設定檔裡的不同，請改成 AI 告訴你的網址。
 
@@ -299,3 +305,7 @@ opencode mcp auth google-calendar
 ```
 
 </details>
+
+---
+
+接著學習 [Google 試算表自動化 →](../../辦公自動化/Google試算表自動化/README.md)

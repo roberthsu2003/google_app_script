@@ -33,7 +33,8 @@
 
 寫出第一支程式，並準備好之後要用的工具。
 
-- [認識 Apps Script：用 Workspace AI 做出一鍵自動化](./AppsScript入門/認識AppsScript與AI協作/README.md)　需要：Google 帳號、AI 工具
+- [準備 OpenCode](./AppsScript入門/準備OpenCode/README.md)　需要：可以安裝軟體的電腦
+- [認識 Apps Script：讓試算表自己動起來](./AppsScript入門/認識AppsScript與AI協作/README.md)　需要：OpenCode、「用提示詞操作試算表」的「訂單」
 - [設定 clasp，同步 Apps Script 專案](./共用資源/clasp-sync.md)　需要：Node.js、能修改本機檔案的 AI 工具
 - [讓 OpenCode 連接 Google Workspace](./AppsScript入門/讓OpenCode連接GoogleWorkspace/README.md)　需要：OpenCode Desktop 2.x、Google Cloud、`gas-course` 資料夾
 

@@ -30,9 +30,12 @@
 
 ### Apps Script 入門
 
-- [認識 Apps Script：用 Workspace AI 做出一鍵自動化](./課程教材/AppsScript入門/認識AppsScript與AI協作/README.md)
-  - 實作成品：用 Workspace AI 做出訂單報表，再寫出「訂單工具」選單與催款草稿
-  - 開始前要有：Google 帳號、AI 工具
+- [準備 OpenCode](./課程教材/AppsScript入門/準備OpenCode/README.md)
+  - 實作成品：能使用免費模型對話，執行指令前會先詢問
+  - 開始前要有：可以安裝軟體的電腦
+- [認識 Apps Script：讓試算表自己動起來](./課程教材/AppsScript入門/認識AppsScript與AI協作/README.md)
+  - 實作成品：「訂單工具」選單、催款草稿，以及第一個會自己執行的觸發器
+  - 開始前要有：OpenCode、「用提示詞操作試算表」的「訂單」工作表
 - **設定**：[設定 clasp，同步 Apps Script 專案](./課程教材/共用資源/clasp-sync.md)
   - 實作成品：用 AI 工具改檔並上傳第一支程式，開始「試算表自動化」前完成
   - 開始前要有：Node.js、能修改本機檔案的 AI 工具
